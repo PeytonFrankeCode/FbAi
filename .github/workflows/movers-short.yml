@@ -7,5 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          sleep 5
-          curl -sS -m 90 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131' "https://the-card-huddle.thecardhuddleoffical.workers.dev/api/debug/sold-stats-builds" | head -c 4000; echo
+          for d in 7 30; do
+            for s in football basketball baseball; do
+              curl -sS -m 90 "https://the-card-huddle.thecardhuddleoffical.workers.dev/api/sold-stats?days=$d&sport=$s" \
+                | jq -c --arg d "$d" --arg s "$s" '{days:$d, sport:$s, tiles:(.mostSold|length), cardsFound:.mostSoldBasis.cardsFound, refreshing, generatedAt}'
+            done
+          done
