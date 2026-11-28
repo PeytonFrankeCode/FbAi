@@ -251,6 +251,9 @@ const d1 = {
 
 const dbMod = require(path.join(__dirname, '..', 'db.js'));
 dbMod.getNflDb = () => d1;
+// The 90-day build's pauses between queries (_soldStatsRun) are wall time, not
+// the CPU budget measured below.
+process.env.SOLD_STATS_LONG_PAUSE_MS = '1';
 process.env.CF_WORKER = '1';
 
 const { app } = require(path.join(__dirname, '..', 'server.js'));

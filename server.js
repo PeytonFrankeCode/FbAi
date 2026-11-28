@@ -11133,6 +11133,24 @@ async function _salesThroughMs(db) {
   return Date.now();
 }
 
+// How a board's queries are run. Short periods: all at once, as before.
+// 90 and 365 days read millions of rows, and five of those at the same moment
+// is what D1 refused ("overloaded ... within a 10 second window": the 90 and
+// 365-day football boards were stuck on their 3 Nov copy, 28 Nov). Those run
+// one at a time with a pause between, each retried once on an overload. The
+// cron's gap warm builds them (minutes allowed); a visitor never waits on one.
+const SOLD_STATS_LONG_DAYS = 90;
+const SOLD_STATS_LONG_PAUSE_MS = Number(process.env.SOLD_STATS_LONG_PAUSE_MS) || 8000;   // env: tests only
+async function _soldStatsRun(days, steps) {
+  if (days < SOLD_STATS_LONG_DAYS) return Promise.all(steps.map(f => f()));
+  const out = [];
+  for (let i = 0; i < steps.length; i++) {
+    if (i) await new Promise(r => setTimeout(r, SOLD_STATS_LONG_PAUSE_MS));
+    out.push(await _d1Retry(steps[i], SOLD_STATS_LONG_PAUSE_MS));
+  }
+  return out;
+}
+
 async function _computeSoldStats(db, days, sport = 'football') {
   // The window ends at the newest sale held, not at today (Oct 2026). Sales
   // arrive a few days behind, so "the last 7 days" from today had little or
@@ -11170,12 +11188,12 @@ async function _computeSoldStats(db, days, sport = 'football') {
   const moverSaleTests = `${RSI_BASE_SERIAL}${noOffer}${RSI_RAW_ONLY}`;
 
   try {
-    const [totals, priciest, mostSold, topSets, movers] = await Promise.all([
+    const [totals, priciest, mostSold, topSets, movers] = await _soldStatsRun(days, [
       // Pre-aggregated: cheap regardless of how many sales the period holds.
-      _soldStatsTotals(db, since, sport, hasSport),
+      () => _soldStatsTotals(db, since, sport, hasSport),
 
       // Priciest individual sales in the window.
-      db.prepare(`SELECT item_id, title, price_cents, sold_date, grader, grade${imgCol}
+      () => db.prepare(`SELECT item_id, title, price_cents, sold_date, grader, grade${imgCol}
                   FROM sales WHERE price_cents IS NOT NULL${noOffer} AND sold_date >= ?
                   ORDER BY price_cents DESC LIMIT ?`).bind(since, SOLD_STATS_TOP).all(),
 
@@ -11204,7 +11222,7 @@ async function _computeSoldStats(db, days, sport = 'football') {
       // card group, re-reading the window for each, ~30M rows a build. Now the
       // groups are found in one pass and their sales fetched in a second,
       // matched against the list (json_each) rather than joined.
-      (async () => {
+      () => (async () => {
         const groups = await db.prepare(`SELECT player, COALESCE(year, '') AS y, COALESCE(set_name, '') AS st, card_number
                             FROM sales
                            WHERE price_cents IS NOT NULL${noOffer} AND sold_date >= ?
@@ -11232,7 +11250,7 @@ async function _computeSoldStats(db, days, sport = 'football') {
       // market is absorbing, and a set of cheap cards trading constantly is in
       // higher demand than a set of expensive ones that barely move. Both
       // figures are returned so the tile can say which kind of set it is.
-      db.prepare(`SELECT year, set_name, COUNT(*) AS n,
+      () => db.prepare(`SELECT year, set_name, COUNT(*) AS n,
                          AVG(price_cents) AS avg_cents, SUM(price_cents) AS total_cents,
                          COUNT(DISTINCT player) AS players
                   FROM sales
@@ -11259,7 +11277,7 @@ async function _computeSoldStats(db, days, sport = 'football') {
       //            tests — a necessary condition, re-checked after cleaning;
       //   m_rows   those cards' sales only, each title cleaned once;
       // then the whole-word test, the kind test, and the thresholds for real.
-      db.prepare(`WITH m_pick AS MATERIALIZED (
+      () => db.prepare(`WITH m_pick AS MATERIALIZED (
                     SELECT player, year, set_name, card_number
                       FROM sales
                      WHERE ${moverColTests}${moverSaleTests}
@@ -11872,7 +11890,9 @@ app.get('/api/sold-stats', async (req, res) => {
   // built them, and the new ones are built behind the visitor.
   const last = await cacheGet(SOLD_STATS_LAST_KEY(days, sport)) || await cacheGet(SOLD_STATS_PREV_KEY(days, sport));
   if (last && last.available) {
-    if (!_soldStatsInFlight.has(`${days}${_ssSport(sport)}`) && !(await _soldStatsBackingOff(days, sport))) {
+    // Long periods are left to the cron: their build takes most of a minute,
+    // past what a request may keep running after it has answered.
+    if (days < SOLD_STATS_LONG_DAYS && !_soldStatsInFlight.has(`${days}${_ssSport(sport)}`) && !(await _soldStatsBackingOff(days, sport))) {
       const p = _soldStatsBuild(db, days, sport)
         .catch(err => console.error('[SoldStats] background build failed', days, err && err.message));
       if (typeof globalThis.__kvWaitUntil === 'function') globalThis.__kvWaitUntil(p);
@@ -24042,7 +24062,7 @@ app.post('/api/admin/game/swap', async (req, res) => {
   } catch (err) { _gameFail(res, 'swap', err); }
 });
 
-module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, _saleLink, _salePlatform, _ebayOnlyBoards, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk };
+module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk };
 
 // Node.js (local / Render): connect to DB then bind to a port as usual.
 // In Cloudflare Workers, worker.js handles startup via the fetch adapter.
