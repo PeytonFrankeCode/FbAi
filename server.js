@@ -142,7 +142,12 @@ const _KIND_LABEL = { auto: 'Auto', relic: 'Relic', redemption: 'Redemption' };
 // Taking the largest groups explicitly is correct and cheaper. The board shows
 // 50, and splitting one pre-split group by parallel and kind yields a handful
 // of rows, so 150 groups is ample headroom for a 50-row board.
-const MOST_SOLD_MIN_GROUP = 25;
+// 25 when the home collector gathered most of eBay's sales. Collected now with
+// at most 6 sales of a card a day (the Card API's rule), only 9 football cards
+// reached 25 in a week and the board showed 9 tiles (owner, Nov 2026: "the
+// most sold items is only 9?"). 5 still drops one-off cards in SQL; the
+// busiest cards still come first, and MOST_SOLD_MAX_GROUPS still bounds it.
+const MOST_SOLD_MIN_GROUP = 5;
 // Basketball and baseball began with a day of sales, where 25 of one card is a
 // handful of cards at most. Their bar is lower until they have football's depth.
 const MOST_SOLD_MIN_GROUP_NEW_SPORT = 3;
@@ -11089,10 +11094,10 @@ const _ssSport = (sport) => (sport && sport !== 'football' ? `:${sport}` : '');
 // hold a 7-day movers board with nothing in its last days.
 // v15: rebuilt after Card API sales were re-filed by sport and given photos.
 // v16: each sale carries its itemId, so a photo-less one can be filled.
-const SOLD_STATS_KEY = (days, sport) => `soldstats:v16:${days}${_ssSport(sport)}`;
+const SOLD_STATS_KEY = (days, sport) => `soldstats:v17:${days}${_ssSport(sport)}`;
 // The version before, served on a cold key like the last good copy: until a
 // build has stored one, it is the last good copy.
-const SOLD_STATS_PREV_KEY = (days, sport) => `soldstats:v15:${days}${_ssSport(sport)}`;
+const SOLD_STATS_PREV_KEY = (days, sport) => `soldstats:v16:${days}${_ssSport(sport)}`;
 
 // The boards, computed. Lifted out of the request handler so the cron can call
 // it too — see warmSoldStats below. Returns the payload rather than writing a
