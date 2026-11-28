@@ -11094,10 +11094,10 @@ const _ssSport = (sport) => (sport && sport !== 'football' ? `:${sport}` : '');
 // hold a 7-day movers board with nothing in its last days.
 // v15: rebuilt after Card API sales were re-filed by sport and given photos.
 // v16: each sale carries its itemId, so a photo-less one can be filled.
-const SOLD_STATS_KEY = (days, sport) => `soldstats:v17:${days}${_ssSport(sport)}`;
+const SOLD_STATS_KEY = (days, sport) => `soldstats:v18:${days}${_ssSport(sport)}`;
 // The version before, served on a cold key like the last good copy: until a
 // build has stored one, it is the last good copy.
-const SOLD_STATS_PREV_KEY = (days, sport) => `soldstats:v16:${days}${_ssSport(sport)}`;
+const SOLD_STATS_PREV_KEY = (days, sport) => `soldstats:v17:${days}${_ssSport(sport)}`;
 
 // The boards, computed. Lifted out of the request handler so the cron can call
 // it too — see warmSoldStats below. Returns the payload rather than writing a
@@ -11179,7 +11179,10 @@ async function _computeSoldStats(db, days, sport = 'football') {
   const hasSport = await _nflHasSportColumn(db);
   if (sport !== 'football' && !hasSport) return { available: false, days, sport, reason: 'no sales for this sport yet' };
   const sportSql = _sportRowsSql(sport);
-  const minGroup = sport === 'football' ? MOST_SOLD_MIN_GROUP : MOST_SOLD_MIN_GROUP_NEW_SPORT;
+  // A week holds a quarter of a month's sales: at 5 the 7-day football board
+  // had 12 tiles while the 30-day one had 420 cards to choose from (28 Nov).
+  // Every sport's week uses the lower bar.
+  const minGroup = sport === 'football' && days > 7 ? MOST_SOLD_MIN_GROUP : MOST_SOLD_MIN_GROUP_NEW_SPORT;
   const noOffer = await _noBestOfferSql(db) + sportSql;
 
   // The movers board's filters, split as the index splits them: cheap column
