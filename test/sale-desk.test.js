@@ -44,7 +44,7 @@ ins.run('anchor', iso(0), '2025 Topps Chrome Anchor #1', 10000, 'Anchor',
 
 // THE REPORTED CARD. Thirty sales of Jaxson Dart #306 whose titles say
 // Refractor, plus one that is really a Hyper and whose title does not say so —
-// the case no reader can reach. MOST_SOLD_MIN_GROUP is 25, so the honest
+// the case no reader can reach. MOST_SOLD_MIN_GROUP is 5, so the honest
 // Refractors clear the bar on their own and the board has a group to move.
 let n = 0;
 for (let i = 0; i < 30; i++) {
@@ -383,9 +383,8 @@ const dartRows = (b) => (b.mostSold || []).filter(r => /Jaxson Dart/.test(r.name
       r.status === 200 && r.body.applied === 12,
       `applied to ${r.body.applied}`);
 
-    // Checked on the card view rather than the board: twelve sales is below
-    // MOST_SOLD_MIN_GROUP, so this card cannot reach the board at all and an
-    // assertion there would be testing the threshold, not the answer.
+    // Checked on the card view rather than the board, so the assertion tests
+    // the answer and not whether this card clears MOST_SOLD_MIN_GROUP.
     const cv = await get(`/api/review/sales?key=${K}&player=Caleb%20Williams&cardNumber=1`);
     const fixed = (cv.sales || []).filter(x => x.override === 'Hyper');
     check('  ...and every one of them now reads as the answer',
