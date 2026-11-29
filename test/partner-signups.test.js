@@ -80,6 +80,18 @@ const DAY = 86400000;
     check('...landing with ref=share', page.includes('ref=share'));
   } finally { server.close(); }
 
+  // Leaderboard: real fans this month, paying members counted x3, voided ones not at all.
+  const L = [
+    { signup: 'a', member: 'a', cents: 15, at: '2026-12-03T00:00:00Z' },
+    { signup: 'b', member: 'b', cents: 15, at: '2026-12-04T00:00:00Z', reversedCents: 15 },
+    { member: 'm1', cents: 149, at: '2026-12-05T00:00:00Z' }, { member: 'm1', cents: 149, at: '2026-12-20T00:00:00Z' },
+    { signup: 'c', member: 'c', cents: 15, at: '2026-11-30T00:00:00Z' },
+  ];
+  check('leaderboard fans: earned sign-ups + 3 per paying member, this month only, voided ones out', S._partnerFans(L, '2026-12') === 4, String(S._partnerFans(L, '2026-12')));
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  check('the home strip shows Featured creators, even when nobody is live', /Featured creators/.test(appSrc) && /if \(!live\.length && !top\.length\)/.test(appSrc));
+  const ph = fs.readFileSync(path.join(ROOT, 'public', 'partners.html'), 'utf8');
+  check('the partners page shows the month\'s top partners', /id="lb"/.test(ph) && /\/api\/partners\/leaderboard/.test(ph));
   const app = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   check('a signed-in search reports a day of use, once a day', /function _partnerActiveDay\(\)/.test(app) && /async function performSearch\(query, opts = \{\}\) \{\n  _hideHomeContent\(\);\n  _partnerActiveDay\(\);/.test(app) && /'\/api\/partners\/active'/.test(app));
   const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');

@@ -164,6 +164,22 @@
       <div class="f"><h3>Your link, on screen</h3><p>Every viewer who scans your QR code and joins is yours for 12 months, tracked automatically.</p></div>
     </div>
 
+    <h2>Top partners this month</h2>
+    <p>Ranked by the real fans each partner brought this month: sign-ups that stuck, and members who joined a plan. The top 3 are featured on our home page, in front of collectors already looking up card prices.</p>
+    <ol class="lb" id="lb"><li class="fine">Loading&hellip;</li></ol>
+    <script>
+    (function () {
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      fetch('/api/partners/leaderboard').then(function (r) { return r.json(); }).then(function (d) {
+        var el = document.getElementById('lb'), rows = (d && d.leaders) || [];
+        el.innerHTML = rows.length ? rows.map(function (p, i) {
+          var name = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>' : esc(p.name);
+          return '<li>' + (i < 3 ? '&#11088; ' : '') + name + ' <span class="fine">&middot; ' + p.fans + ' fan' + (p.fans === 1 ? '' : 's') + '</span></li>';
+        }).join('') : '<li class="fine">No one yet this month. Your spot is open.</li>';
+      }).catch(function () {});
+    })();
+    </script>
+
     <h2>Questions</h2>
     <details><summary>Who can apply?</summary><p>Anyone who makes football card content or runs a card community: creators, breakers, Discord and forum owners, bloggers. You need a free Card Huddle account.</p></details>
     <details><summary>When do I get paid?</summary><p>Each commission is held for 30 days in case of a refund, then it's ready. Once you have $25 ready, it's sent to your PayPal.</p></details>
