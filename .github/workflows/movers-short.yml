@@ -7,9 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for d in 7 30; do
-            for s in football basketball baseball; do
-              curl -sS -m 90 "https://the-card-huddle.thecardhuddleoffical.workers.dev/api/sold-stats?days=$d&sport=$s" \
-                | jq -c --arg d "$d" --arg s "$s" '{days:$d, sport:$s, tiles:(.mostSold|length), cardsFound:.mostSoldBasis.cardsFound, refreshing, generatedAt}'
-            done
-          done
+          curl -sS -m 90 "https://the-card-huddle.thecardhuddleoffical.workers.dev/api/debug/auction-pilot" \
+            | jq -c '{lastTick: (.lastTick|{at,watched,resolved,errors,method}), byStatus, snipes, crossCheck: (.crossCheck|{matched,exact,exactPct,mismatches:(.mismatches[:5])}), weekLater}'
