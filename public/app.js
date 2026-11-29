@@ -7047,6 +7047,7 @@ async function acctPartnerLoad(scroll) {
       ${t.signupCents ? `<li><b>${_money(t.signupCents)} for every real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ${t.signupDays} different days in its first ${t.signupWindowDays}. Up to ${t.signupMonthlyCap} a month. Your own accounts, or several from one connection, don't count.</li>` : ''}
       <li>Earnings are held ${t.holdDays} days for refunds, then paid by PayPal each month once you have ${_money(t.minPayout)} or more.</li>
       <li>No earning from your own account, and no paid ads on the name The Card Huddle.</li>
+      <li><b>Sharing a price counts too:</b> search any card, tap Share, and the picture's link carries your code.</li>
     </ul>`;
   const p = d.partner;
   if (!p || p.status === 'declined') {
@@ -7065,6 +7066,7 @@ async function acctPartnerLoad(scroll) {
     box.innerHTML = `<p><b>Application received.</b> We'll look at it and get back to you here. Applied ${escHtml(new Date(p.appliedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}.</p>${terms}`;
   } else {
     const s = d.stats || {}, tt = d.totals || {};
+    try { const m = /[?&]ref=([^&]+)/.exec(d.link || ''); if (m) localStorage.setItem('chPartnerCode', decodeURIComponent(m[1])); } catch (_) {}
     const tile = (n, l) => `<div class="partner-tile"><b>${n}</b><span>${l}</span></div>`;
     box.innerHTML = `<p class="acct-muted">You're a partner. Share your link: everyone who joins through it is yours for ${t.months} months.</p>
       <div class="partner-link"><input readonly value="${escHtml(d.link)}" id="partner-link" aria-label="Your partner link"><button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerCopy(this)">Copy</button></div>
@@ -10717,7 +10719,9 @@ async function shareSearchResult() {
     const blob = await _buildPriceShareImage(query, stats);
     // A link that shows the picture when pasted (server.js /s/<id>), and
     // lands on this card's prices, counted as a share (ref=share).
-    const link = (await _sharePriceLink(blob, query, stats)) || `${location.origin}/?q=${encodeURIComponent(query)}&ref=share`;
+    let myRef = 'share';
+    try { myRef = localStorage.getItem('chPartnerCode') || 'share'; } catch (_) {}
+    const link = (await _sharePriceLink(blob, query, stats)) || `${location.origin}/?q=${encodeURIComponent(query)}&ref=${encodeURIComponent(myRef)}`;
     const text = `${query} — ${stats.isSold ? 'avg sold' : 'avg'} $${stats.avg.toFixed(2)} (${stats.count} ${stats.isSold ? 'recent sales' : 'listings'}). Check any card's value free: ${link}`;
     const file = new File([blob], 'card-price.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -10742,7 +10746,9 @@ async function shareSearchResult() {
 async function _sharePriceLink(blob, query, stats) {
   try {
     const dataUrl = await new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = bad; r.readAsDataURL(blob); });
-    const res = await fetch('/api/share', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    // Signed in: a partner's share link carries their code (server.js /api/share).
+    const tok = getSessionToken();
+    const res = await fetch('/api/share', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) },
       body: JSON.stringify({ q: query, avg: stats.avg, n: stats.count, sold: !!stats.isSold, dataUrl }) });
     const d = res.ok ? await safeJson(res) : null;
     return d && d.url ? d.url : null;
