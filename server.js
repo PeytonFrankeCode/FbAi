@@ -11546,6 +11546,10 @@ const AUCTION_PILOT_PER_TICK = 4;          // ~380 auctions a day at 96 ticks
 const AUCTION_PILOT_WAIT_MIN = 10;         // read the result this long after the end
 const AUCTION_PILOT_SINGLE_MAX = 8;        // single reads a tick if bulk is refused
 const AUCTION_PILOT_SPORTS = 'Football|Baseball|Basketball';
+// Auctions already at $30 or more (29 Nov): The Card API buys the day's
+// dearest sales first, so the cross-check found no overlap with a random
+// sample of $1-10 cards. These are also the cards the site cares most about.
+const AUCTION_PILOT_MIN_USD = 30;
 // Only success is remembered: a failure (a busy D1 at deploy time) is tried
 // again on the next tick rather than switching the pilot off for the life of
 // the isolate, which is what kept the first cron runs from storing anything.
@@ -11664,7 +11668,7 @@ async function _auctionPilotTick() {
   try {
     const r = await axios.get('https://api.ebay.com/buy/browse/v1/item_summary/search', {
       params: { category_ids: '261328', limit: 50, sort: 'endingSoonest',
-                filter: `buyingOptions:{AUCTION},itemEndDate:[..${_pilotIso(now + 15 * 60000)}]`,
+                filter: `buyingOptions:{AUCTION},itemEndDate:[..${_pilotIso(now + 15 * 60000)}],price:[${AUCTION_PILOT_MIN_USD}..],priceCurrency:USD`,
                 aspect_filter: `categoryId:261328,Sport:{${AUCTION_PILOT_SPORTS}}` },
       headers, timeout: 15000 });
     out.found = (r.data && r.data.itemSummaries || []).length;
