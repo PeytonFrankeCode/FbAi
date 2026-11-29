@@ -8,7 +8,6 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          curl -sS -m 60 -A 'Mozilla/5.0' "$B/" | grep -o 'app\.js[^"]*' | head -2
-          JS=$(curl -sS -m 60 -A 'Mozilla/5.0' "$B/" | grep -o '/app\.js[^"]*' | head -1)
-          curl -sS -m 60 -A 'Mozilla/5.0' "$B$JS" | grep -o '.\{60\}Affiliate.\{10\}' | head -3
-          echo "count: $(curl -sS -m 60 -A 'Mozilla/5.0' "$B$JS" | grep -o 'Affiliate' | wc -l)"
+          V=$(curl -sS -m 60 -A 'Mozilla/5.0' "$B/" | grep -o 'src="app\.js?v=[^"]*"' | head -1 | sed 's/src="//; s/"$//')
+          echo "script: $V"
+          echo "Affiliate count: $(curl -sS -m 60 -A 'Mozilla/5.0' "$B/$V" | grep -o "'/affiliate'" | wc -l)"
