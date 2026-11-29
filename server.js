@@ -11769,6 +11769,14 @@ async function _auctionPilotReport(db) {
     `SELECT COUNT(*) AS n, SUM(CASE WHEN week_price_cents = final_price_cents THEN 1 ELSE 0 END) AS same,
             SUM(CASE WHEN week_price_cents = -1 THEN 1 ELSE 0 END) AS gone
        FROM ${T} WHERE week_checked_at IS NOT NULL`))[0] || {};
+  // The last 24 hours, for "how many did we get in the last day?" (owner).
+  const dayAgo = new Date(Date.now() - 86400000).toISOString();
+  const last24h = (await one(
+    `SELECT COUNT(*) AS ended, SUM(CASE WHEN status = 'sold' THEN 1 ELSE 0 END) AS sold,
+            SUM(CASE WHEN status = 'unsold' THEN 1 ELSE 0 END) AS unsold,
+            SUM(CASE WHEN status = 'sold' THEN final_price_cents ELSE 0 END) AS sold_cents,
+            MAX(CASE WHEN status = 'sold' THEN final_price_cents END) AS top_cents
+       FROM ${T} WHERE end_at >= ? AND status IN ('sold', 'unsold', 'gone')`, dayAgo))[0] || {};
   const samples = await one(
     `SELECT legacy_id, title, pre_price_cents, final_price_cents, final_bids, end_at FROM ${T}
       WHERE status = 'sold' ORDER BY end_at DESC LIMIT 20`);
@@ -11777,6 +11785,8 @@ async function _auctionPilotReport(db) {
     generatedAt: new Date().toISOString(),
     lastTick: (await cacheGet(AUCTION_PILOT_LAST_KEY)) || _auctionPilotLast,
     byStatus,
+    last24h: { ended: last24h.ended || 0, sold: last24h.sold || 0, unsold: last24h.unsold || 0,
+               soldValue: usd(last24h.sold_cents || 0), topSale: usd(last24h.top_cents) },
     snipes: { sold: lift.n || 0, finalAbovePreEnd: lift.rose || 0,
               avgFinalOverPreEnd: lift.avg_ratio ? Math.round(lift.avg_ratio * 1000) / 1000 : null },
     crossCheck: { matched: cross.length, exact, exactPct: cross.length ? Math.round((exact / cross.length) * 1000) / 10 : null,
