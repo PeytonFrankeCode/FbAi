@@ -1860,10 +1860,18 @@ async function loadLiveNow() {
   let d;
   try { const r = await fetch('/api/partners/live-now'); if (!r.ok) return; d = await r.json(); } catch (_) { return; }
   const live = ((d && d.partners) || []).filter(p => p.live).slice(0, 8);
-  if (!live.length) { box.hidden = true; box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="live-now-head"><span class="live-dot" aria-hidden="true"></span>Live now<span class="live-now-sub">Card streams from our partners</span></div>
+  // Featured creators (partner leaderboard, top 3 this month), shown with the
+  // live streams or on their own when nobody is live.
+  const live2 = new Set(live.map(p => p.code));
+  const top = ((d && d.top) || []).filter(p => p.url && !live2.has(p.code));
+  if (!live.length && !top.length) { box.hidden = true; box.innerHTML = ''; return; }
+  const liveHtml = live.length ? `<div class="live-now-head"><span class="live-dot" aria-hidden="true"></span>Live now<span class="live-now-sub">Card streams from our partners</span></div>
     <div class="live-now-list">${live.map(p => `<a class="live-now-item" href="${escHtml(p.url)}" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') gtag('event', 'live_now_click', { partner: ${escHtml(JSON.stringify(p.code || ''))} })">
-      <span class="live-now-name">${escHtml(p.name)}</span><span class="live-now-plat">${escHtml(p.platformName || 'Live')}</span><span class="live-now-go">Watch &rsaquo;</span></a>`).join('')}</div>`;
+      <span class="live-now-name">${escHtml(p.name)}</span><span class="live-now-plat">${escHtml(p.platformName || 'Live')}</span><span class="live-now-go">Watch &rsaquo;</span></a>`).join('')}</div>` : '';
+  const topHtml = top.length ? `<div class="live-now-head${live.length ? ' live-now-head--more' : ''}">&#11088; Featured creators<span class="live-now-sub">Top partners this month &middot; <a href="/partners">become one</a></span></div>
+    <div class="live-now-list">${top.map(p => `<a class="live-now-item" href="${escHtml(p.url)}" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') gtag('event', 'featured_creator_click', { partner: ${escHtml(JSON.stringify(p.code || ''))} })">
+      <span class="live-now-name">${escHtml(p.name)}</span>${p.platformName ? `<span class="live-now-plat">${escHtml(p.platformName)}</span>` : ''}<span class="live-now-go">Visit &rsaquo;</span></a>`).join('')}</div>` : '';
+  box.innerHTML = liveHtml + topHtml;
   box.hidden = false;
 }
 setTimeout(loadLiveNow, 1200);

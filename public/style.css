@@ -11148,6 +11148,7 @@ body.oo-on > .oo-bg,body:has(#play-view:not(.hidden)) > .oo-bg{display:block}
 @keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 .45rem rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
 @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
 .live-now-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.live-now-head--more{margin-top:.75rem}
 .live-now-item{display:flex;align-items:center;gap:.5rem;padding:.45rem .7rem;border-radius:999px;border:1px solid var(--border-primary);background:var(--bg-primary);color:var(--text-primary);text-decoration:none;font-size:.85rem;max-width:100%}
 .live-now-item:hover{border-color:var(--accent);text-decoration:none}
 .live-now-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14rem}
