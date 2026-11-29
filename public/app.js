@@ -3554,8 +3554,22 @@ async function _quickPriceAlert(btn) {
 // opts.fallback = true means "sold data is unavailable for this user (no/bad
 // sold data is unavailable), so quietly search live For-Sale listings instead and show a
 // soft note" — never a dead-end error wall.
+// A signed-in member's search counts as a day of use toward the partner who
+// referred them (server.js, sign-up rewards). Once a day per browser; the
+// server ignores anyone who didn't join from a partner's link.
+function _partnerActiveDay() {
+  try {
+    const tok = getSessionToken();
+    if (!tok) return;
+    const day = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('chActiveDay') === day) return;
+    localStorage.setItem('chActiveDay', day);
+    fetch('/api/partners/active', { method: 'POST', headers: { Authorization: 'Bearer ' + tok }, keepalive: true }).catch(() => {});
+  } catch (_) { /* storage off: skip */ }
+}
 async function performSearch(query, opts = {}) {
   _hideHomeContent();
+  _partnerActiveDay();
   // Retries (the For Sale fallback) are the same lookup, not another one.
   if (!opts.fallback) _trackSearch(query, 'version');
   const seq = _beginSearch();
@@ -7030,6 +7044,7 @@ async function acctPartnerLoad(scroll) {
   const terms = `<ul class="partner-terms">
       <li><b>${pct}% of every payment</b> a member you refer makes, for their first ${t.months} months.</li>
       <li>Members come through your own link. Trials earn once they become paid.</li>
+      ${t.signupCents ? `<li><b>${_money(t.signupCents)} for every real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ${t.signupDays} different days in its first ${t.signupWindowDays}. Up to ${t.signupMonthlyCap} a month. Your own accounts, or several from one connection, don't count.</li>` : ''}
       <li>Earnings are held ${t.holdDays} days for refunds, then paid by PayPal each month once you have ${_money(t.minPayout)} or more.</li>
       <li>No earning from your own account, and no paid ads on the name The Card Huddle.</li>
     </ul>`;
@@ -7054,9 +7069,10 @@ async function acctPartnerLoad(scroll) {
     box.innerHTML = `<p class="acct-muted">You're a partner. Share your link: everyone who joins through it is yours for ${t.months} months.</p>
       <div class="partner-link"><input readonly value="${escHtml(d.link)}" id="partner-link" aria-label="Your partner link"><button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerCopy(this)">Copy</button></div>
       <div class="partner-tiles">${tile((s.visits || 0).toLocaleString(), 'Visits')}${tile(s.signups || 0, 'Sign-ups')}${tile(s.trials || 0, 'Trials')}${tile((s.paid || 0) + (s.converted || 0), 'Paying members')}</div>
+      ${d.signups ? `<div class="partner-tiles">${tile(d.signups.qualified || 0, 'Sign-ups earned')}${tile(d.signups.pending || 0, `Sign-ups on their way (${t.signupDays} days of use)`)}${tile(d.signups.notEligible || 0, 'Password sign-ups (no reward)')}</div>` : ''}
       <div class="partner-tiles">${tile(_money(tt.pending), `Pending (${t.holdDays}-day hold)`)}${tile(_money(tt.ready), 'Ready to pay')}${tile(_money(tt.paid), 'Paid to you')}</div>
       ${_partnerStreamHtml(d.streamInfo)}
-      ${(d.recent || []).length ? `<ul class="partner-recent">${d.recent.map(e => `<li><span>${escHtml(new Date(e.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))} &middot; ${escHtml(e.plan || 'plan')} payment</span><b>${e.reversed ? 'refunded' : '+' + _money(e.cents)}${e.paid ? ' &middot; paid' : ''}</b></li>`).join('')}</ul>` : '<p class="acct-muted">No earnings yet. They show here as your members pay.</p>'}
+      ${(d.recent || []).length ? `<ul class="partner-recent">${d.recent.map(e => `<li><span>${escHtml(new Date(e.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))} &middot; ${e.signup ? 'sign-up' : escHtml(e.plan || 'plan') + ' payment'}</span><b>${e.reversed ? 'refunded' : '+' + _money(e.cents)}${e.paid ? ' &middot; paid' : ''}</b></li>`).join('')}</ul>` : '<p class="acct-muted">No earnings yet. They show here as your members pay.</p>'}
       ${terms}`;
   }
   if (scroll) { const sec = document.getElementById('acct-partner'); if (sec) sec.scrollIntoView({ block: 'start' }); }

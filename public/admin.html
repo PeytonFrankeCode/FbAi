@@ -955,7 +955,7 @@
         const link = /^https?:\/\//.test(p.channel || '') ? `<a href="${escHtml(p.channel)}" target="_blank" rel="noopener">${escHtml(p.channel.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40))}</a>` : escHtml(p.channel || '');
         return `<tr><td><b>${escHtml(p.name || p.user)}</b><br><span style="color:var(--text-muted)">${escHtml(p.user)}${p.code ? ' &middot; ?ref=' + escHtml(p.code) : ''}<br>PayPal: ${escHtml(p.payout || '')}</span></td>
           <td>${escHtml(p.status)}</td><td>${link}<br><span style="color:var(--text-muted)">${escHtml(p.audience || '')}${p.why ? ' &middot; ' + escHtml(p.why) : ''}</span></td>
-          <td>${p.status === 'approved' ? (t.members || 0) : ''}</td><td>${p.status === 'approved' ? $$(t.ready) + (t.pending ? `<br><span style="color:var(--text-muted)">${$$(t.pending)} pending</span>` : '') : ''}</td><td>${act}${live}</td></tr>`;
+          <td>${p.status === 'approved' ? (t.members || 0) + (p.signups ? `<br><span style="color:var(--text-muted)">sign-ups: ${p.signups.qualified || 0} earned, ${p.signups.pending || 0} pending, ${p.signups.rejected || 0} blocked</span> <button type="button" onclick="partnerSignups('${escHtml(p.user)}')">See</button>` : '') : ''}</td><td>${p.status === 'approved' ? $$(t.ready) + (t.pending ? `<br><span style="color:var(--text-muted)">${$$(t.pending)} pending</span>` : '') : ''}</td><td>${act}${live}</td></tr>`;
       }).join('') : '<tr><td colspan="6" style="color:var(--text-muted)">No applications yet. Creators apply from My Account (or the footer link).</td></tr>';
     } catch (err) {
       rowsEl.innerHTML = `<tr><td colspan="6" style="color:var(--red)">Could not load partners: ${escHtml(err.message)}</td></tr>`;
@@ -978,6 +978,24 @@
     try { await artApi('/api/admin/partners/feature', { method: 'POST', body: JSON.stringify({ user, featured }) }); artEl('partner-msg').textContent = featured ? `${user} shows on Live now.` : `${user} is hidden from Live now.`; loadPartners(); }
     catch (err) { artEl('partner-msg').textContent = 'Not saved: ' + err.message; }
   }
+  // Sign-up rewards: a partner's sign-ups, with a Void for any that look farmed
+  // (many from one network, never used, made the same minute).
+  async function partnerSignups(user) {
+    const msg = artEl('partner-msg');
+    try {
+      const r = await artApi('/api/admin/partners/signups?user=' + encodeURIComponent(user));
+      const rows = r.signups || [];
+      msg.innerHTML = `<b>${escHtml(user)}'s sign-ups</b> (network = first letters of a hashed connection; the same one repeating is a warning sign)<br>` + (rows.length ? rows.map(x =>
+        `${escHtml(new Date(x.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))} &middot; ${escHtml(x.member)} &middot; ${escHtml(x.status)}${x.reason ? ' (' + escHtml(x.reason) + ')' : ''} &middot; ${x.days} day(s) used &middot; net ${escHtml(x.net || '-')}`
+        + (x.status === 'qualified' || x.status === 'pending' ? ` <button type="button" onclick="voidSignup('${escHtml(x.member)}', '${escHtml(user)}')">Void</button>` : '')).join('<br>') : 'None yet.');
+    } catch (err) { msg.textContent = 'Could not load sign-ups: ' + err.message; }
+  }
+  async function voidSignup(member, user) {
+    if (!confirm(`Void the sign-up reward for ${member}? The partner won't be paid for it.`)) return;
+    try { const r = await artApi('/api/admin/partners/void-signup', { method: 'POST', body: JSON.stringify({ member }) }); artEl('partner-msg').textContent = r.alreadyPaid ? `Marked void, but it was already paid out.` : `Voided ${member}.`; loadPartners(); partnerSignups(user); }
+    catch (err) { artEl('partner-msg').textContent = 'Not saved: ' + err.message; }
+  }
+  window.partnerSignups = partnerSignups; window.voidSignup = voidSignup;
   window.decidePartner = decidePartner; window.paidPartner = paidPartner; window.featurePartner = featurePartner;
   async function loadSubscribers() {
     const rowsEl = artEl('sub-rows');
