@@ -59,6 +59,12 @@ and a feature:
   back, no self-referral), paid by PayPal once $25 is ready. 15% of the price
   keeps every plan profitable even when a member uses all their AI credits;
   never more than 20%. It is a cost of growth, not a collector feature.
+  Sign-up rewards (owner, Nov 2026, "make it 15 cents and see how it goes"):
+  $0.15 per free account from the link, made with Google or Apple sign-in,
+  that searches on 3 separate days in its first 30; not the partner's own
+  network or a repeat network; up to 200 a month; same hold and payout; the
+  owner can void one in Admin. Never pay partners for ad views, clicks or
+  ad revenue, and never show them ad figures (AdSense terms).
 
 The plans stay optional: apart from Huddle AI, everything works the same
 without one.
