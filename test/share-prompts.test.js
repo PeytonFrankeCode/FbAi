@@ -63,7 +63,7 @@ const call = (p, { method = 'GET', body } = {}) => fetch(base + p, {
   check('the alert price is 10% under the typical sale, rounded', deal(38) === 34 && deal(140) === 125 && deal(480) === 430 && deal(2500) === 2250 && deal(0.5) === 0,
     [deal(38), deal(140), deal(480), deal(2500)].join(','));
   check('a sold search gets the one-tap alert next to Share', /if \(isSold && prices\.length >= 3\)/.test(app) && /createCardAlert\(query, 'below', under\)/.test(app));
-  check('sharing uploads the picture and shares the /s/ link', /_sharePriceLink\(blob, query, stats\)/.test(app) && /fetch\('\/api\/share'/.test(app) && /&ref=share/.test(app));
+  check('sharing uploads the picture and shares the /s/ link', /_sharePriceLink\(blob, query, stats\)/.test(app) && /fetch\('\/api\/share'/.test(app) && /localStorage\.getItem\('chPartnerCode'\) \|\| 'share'/.test(app) && /&ref=\$\{encodeURIComponent\(myRef\)\}/.test(app));
 
   const lp = read('scripts/build-landing-pages.js');
   check('every landing page offers the Monday email, shown only when email works', /return `\$\{DIGEST_BOX\}/.test(lp) && /fetch\('\/api\/digest\/status'\)/.test(lp) && /source:'landing'/.test(lp));

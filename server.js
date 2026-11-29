@@ -20306,9 +20306,17 @@ app.post('/api/share', async (req, res) => {
   if (bytes.length < 200 || bytes.length > SHARE_IMG_MAX) return res.status(413).json({ error: 'Image too large' });
   // A real PNG, not anything else wearing the name.
   if (!(bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47)) return res.status(400).json({ error: 'Not a PNG' });
-  const id = Buffer.from(await webCrypto.subtle.digest('SHA-256', bytes)).toString('hex').slice(0, 16);
+  // A partner's share carries their link (owner, Nov 2026: the partner
+  // program): its visits and sign-ups count for them, not as plain "share".
+  // Their code is part of the id, so the same picture shared by two people
+  // gives each their own link.
+  const sharer = getSessionUser(req);
+  const sp = sharer ? await _partnerGet(sharer) : null;
+  const ref = sp && sp.status === 'approved' && sp.code ? sp.code : '';
+  const tagged = ref ? new Uint8Array([...bytes, ...new TextEncoder().encode('|' + ref)]) : bytes;
+  const id = Buffer.from(await webCrypto.subtle.digest('SHA-256', tagged)).toString('hex').slice(0, 16);
   const num = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.round(Number(v) * 100) / 100 : null);
-  const rec = { q, avg: num(b.avg), n: Math.max(0, Math.min(99999, parseInt(b.n, 10) || 0)), sold: b.sold !== false, at: new Date().toISOString() };
+  const rec = { q, avg: num(b.avg), n: Math.max(0, Math.min(99999, parseInt(b.n, 10) || 0)), sold: b.sold !== false, at: new Date().toISOString(), ...(ref ? { ref } : {}) };
   try {
     const bucket = getPhotos();
     if (bucket) await bucket.put('share/' + id + '.png', bytes, { httpMetadata: { contentType: 'image/png', cacheControl: 'public, max-age=31536000, immutable' } });
@@ -20318,7 +20326,7 @@ app.post('/api/share', async (req, res) => {
     console.error('[share] store failed:', err && err.message);
     return res.status(500).json({ error: 'Could not save the share image' });
   }
-  res.json({ ok: true, id, url: `${DRIP_ORIGIN}/s/${id}` });
+  res.json({ ok: true, id, url: `${DRIP_ORIGIN}/s/${id}`, ...(ref ? { ref } : {}) });
 });
 app.get('/s/:file', async (req, res) => {
   const file = String(req.params.file || '');
@@ -20331,7 +20339,7 @@ app.get('/s/:file', async (req, res) => {
   const id = file;
   const rec = SHARE_ID.test(id) ? await recordGet(SHARE_KEY(id)) : null;
   if (!rec) return res.redirect(302, '/?ref=share');
-  const dest = `/?q=${encodeURIComponent(rec.q)}&ref=share`;
+  const dest = `/?q=${encodeURIComponent(rec.q)}&ref=${encodeURIComponent(rec.ref ? _partnerCode(rec.ref) || 'share' : 'share')}`;
   const price = rec.avg ? `$${rec.avg.toFixed(2).replace(/\.00$/, '')}` : '';
   const title = price ? `${rec.q}: ${price} ${rec.sold ? 'average sold price' : 'average price'}` : `${rec.q} prices`;
   const desc = rec.n ? `From ${rec.n} ${rec.sold ? 'recent eBay sales' : 'listings'}. Check any card's value free on The Card Huddle.` : 'Check any card\'s value free on The Card Huddle.';

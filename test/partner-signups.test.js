@@ -68,6 +68,16 @@ const DAY = 86400000;
     check('the owner can void a sign-up reward before it is paid', r.status === 200 && r.body.reversed === 15);
     r = await call('/api/partners/me', { token: tok, ip: '203.0.113.1' });
     check('...and it no longer counts', r.body.totals.pending === 0, JSON.stringify(r.body.totals));
+    // A partner's shared price picture carries their link.
+    const png = 'data:image/png;base64,' + Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.alloc(300, 7)]).toString('base64');
+    let sh = await call('/api/share', { method: 'POST', token: tok, body: { q: '2024 Prizm Bo Nix Silver', avg: 142, n: 12, dataUrl: png } });
+    check('a partner\'s share link is theirs', sh.status === 200 && sh.body.ref === code, JSON.stringify(sh.body));
+    let page = await fetch(base + '/s/' + sh.body.id).then(r => r.text());
+    check('...and opening it lands with their code, not ref=share', page.includes('ref=' + code) && !page.includes('ref=share'));
+    const plain = await call('/api/share', { method: 'POST', body: { q: '2024 Prizm Bo Nix Silver', avg: 142, n: 12, dataUrl: png } });
+    check('anyone else\'s share of the same picture gets its own link, counted as a share', plain.status === 200 && plain.body.id !== sh.body.id && !plain.body.ref);
+    page = await fetch(base + '/s/' + plain.body.id).then(r => r.text());
+    check('...landing with ref=share', page.includes('ref=share'));
   } finally { server.close(); }
 
   const app = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
