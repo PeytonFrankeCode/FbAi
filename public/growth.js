@@ -24,6 +24,10 @@
   // First named source wins for 30 days: the creator who brought someone in
   // keeps the credit if they come back later through a search.
   if (src && !stored()) { try { localStorage.setItem(KEY, JSON.stringify({ s: src, t: Date.now() })); } catch (_) {} }
+  // A 24-hour cookie of the link last clicked (owner, Nov 2026): someone who
+  // already has an account, clicks a partner's link and comes back within a
+  // day to buy a plan still credits that partner (server.js _checkoutRef).
+  if (src) { try { document.cookie = 'ch_ref=' + encodeURIComponent(src) + '; Max-Age=86400; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (_) {} }
   if (!src) {
     var h = '';
     try { h = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}

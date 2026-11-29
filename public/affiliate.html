@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affiliate Dashboard | The Card Huddle</title>
+  <meta name="description" content="Your Card Huddle partner link, stats and earnings." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#5ece99" />
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- The affiliate dashboard (owner, Nov 2026: "a tab under the account that
+       brings to a page that if approved shows all the stats ... better
+       stats"). Reads /api/partners/dashboard with the signed-in session. -->
+  <style>
+    :root{--bg:#0c0e14;--card:#161b28;--card-2:#1c2233;--text:#edf0f7;--muted:#9aa3b2;--accent:#5ece99;--accent-2:#3fae7d;--border:#2a3142;--ink:#06231a;--warn:#f0b429;--red:#ef6b6b}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(12,14,20,.92);backdrop-filter:blur(8px);z-index:5}
+    .hd img{height:34px;width:auto;display:block}
+    .hd a.back{font-weight:600;font-size:.9rem}
+    main{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}
+    h1{font-size:1.8rem;font-weight:800;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+    h2{font-size:1.15rem;font-weight:800;margin:2rem 0 .75rem}
+    .muted{color:var(--muted)}
+    .fine{color:var(--muted);font-size:.85rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem}
+    .link{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+    .link input{flex:1 1 260px;min-width:0;background:var(--card-2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.65rem .75rem;font:inherit;font-size:.95rem}
+    .btn{background:var(--accent);color:var(--ink);font-weight:800;padding:.65rem 1rem;border-radius:10px;border:0;cursor:pointer;font:inherit;font-weight:800}
+    .btn:hover{background:var(--accent-2)}
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+    .tile{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.8rem}
+    .tile b{display:block;font-size:1.45rem;font-weight:800;color:var(--accent);line-height:1.15}
+    .tile span{font-size:.8rem;color:var(--muted)}
+    .badge{display:inline-block;font-size:.75rem;font-weight:800;color:var(--ink);background:var(--warn);border-radius:999px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:middle}
+    .chart{width:100%;height:auto;display:block}
+    .legend{display:flex;gap:1rem;font-size:.8rem;color:var(--muted);margin-top:.4rem}
+    .legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--border)}
+    th{color:var(--muted);font-weight:600;font-size:.8rem}
+    td.r,th.r{text-align:right}
+    .st{font-size:.78rem;font-weight:700;border-radius:999px;padding:.1rem .5rem}
+    .st.hold{background:rgba(240,180,41,.15);color:var(--warn)}
+    .st.ready{background:rgba(94,206,153,.15);color:var(--accent)}
+    .st.paid{background:var(--card-2);color:var(--muted)}
+    .st.rev{background:rgba(239,107,107,.15);color:var(--red)}
+    ul.terms{margin:.25rem 0 0;padding-left:1.1rem;color:#c8cedb}
+    ul.terms li{margin:.3rem 0}
+    form .f{display:block;margin:.6rem 0}
+    form .f span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.25rem}
+    form input{width:100%;background:var(--card-2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.65rem .75rem;font:inherit}
+    .msg{margin-top:.6rem;font-size:.9rem}
+    .msg.err{color:var(--red)}
+    @media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)} h1{font-size:1.5rem} .hide-sm{display:none}}
+  </style>
+</head>
+<body>
+  <header class="hd">
+    <a href="/"><img src="/logo-dark.png" alt="The Card Huddle" /></a>
+    <a class="back" href="/">&lsaquo; Back to the site</a>
+  </header>
+  <main>
+    <h1>Affiliate dashboard</h1>
+    <div id="app"><p class="muted">Loading&hellip;</p></div>
+  </main>
+  <script>
+  (function () {
+    var app = document.getElementById('app');
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var money = function (c) { return '$' + ((Number(c) || 0) / 100).toFixed(2); };
+    var num = function (n) { return (Number(n) || 0).toLocaleString('en-US'); };
+    var day = function (iso) { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    var tok = null;
+    try { tok = localStorage.getItem('cardHuddleToken'); } catch (_) {}
+    if (!tok) {
+      app.innerHTML = '<div class="card"><p>Sign in to see your affiliate dashboard, or to apply to the partner program.</p><p><a class="btn" href="/">Sign in on The Card Huddle</a></p><p class="fine">New here? <a href="/partners">See how the partner program works</a>.</p></div>';
+      return;
+    }
+    var api = function (path, opts) {
+      opts = opts || {};
+      opts.headers = Object.assign({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, opts.headers || {});
+      return fetch(path, opts).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong.'); return d; }); });
+    };
+
+    function termsHtml(t) {
+      return '<ul class="terms">'
+        + '<li><b>' + Math.round(t.rate * 100) + '% of every payment</b> a member from your link makes, for their first ' + t.months + ' months.</li>'
+        + (t.signupCents ? '<li><b>' + money(t.signupCents) + ' per real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ' + t.signupDays + ' different days in its first ' + t.signupWindowDays + '. Up to ' + t.signupMonthlyCap + ' a month.</li>' : '')
+        + (t.cookieHours ? '<li><b>' + t.cookieHours + '-hour credit</b>: someone who clicks your link and comes back within ' + t.cookieHours + ' hours to buy a plan counts for you, even if they already had an account.</li>' : '')
+        + '<li>Sharing a card\'s price (Share on any search) uses your link automatically.</li>'
+        + '<li>Earnings are held ' + t.holdDays + ' days for refunds, then paid by PayPal once you have ' + money(t.minPayout) + ' ready.</li>'
+        + '<li>Your own accounts don\'t earn, and no paid ads on the name The Card Huddle.</li></ul>';
+    }
+
+    function chart(daily) {
+      var W = 900, H = 180, pad = 24, n = daily.length;
+      var max = Math.max(1, Math.max.apply(null, daily.map(function (d) { return d.visits; })));
+      var bw = (W - pad) / n;
+      var bars = daily.map(function (d, i) {
+        var h = Math.round((d.visits / max) * (H - 30));
+        var s = d.signups ? Math.max(3, Math.round((d.signups / max) * (H - 30))) : 0;
+        var x = pad + i * bw;
+        return '<rect x="' + (x + 2) + '" y="' + (H - 18 - h) + '" width="' + (bw - 4) + '" height="' + h + '" rx="3" fill="#2f6f55"><title>' + day(d.day) + ': ' + d.visits + ' visits, ' + d.signups + ' sign-ups</title></rect>'
+          + (s ? '<rect x="' + (x + bw * 0.3) + '" y="' + (H - 18 - s) + '" width="' + (bw * 0.4) + '" height="' + s + '" rx="2" fill="#5ece99"></rect>' : '')
+          + (i % 7 === 0 ? '<text x="' + (x + bw / 2) + '" y="' + (H - 4) + '" font-size="11" fill="#9aa3b2" text-anchor="middle">' + day(d.day) + '</text>' : '');
+      }).join('');
+      return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visits and sign-ups, last 30 days">'
+        + '<text x="0" y="12" font-size="11" fill="#9aa3b2">' + max + '</text>' + bars + '</svg>'
+        + '<div class="legend"><span><i style="background:#2f6f55"></i>Visits</span><span><i style="background:#5ece99"></i>Sign-ups</span></div>';
+    }
+
+    function applyForm(t, declined) {
+      app.innerHTML = '<div class="card"><p>Make card content, stream breaks or run a card community? Send your followers to The Card Huddle and earn.</p>' + termsHtml(t)
+        + (declined ? '<p class="msg err">Your last application wasn\'t approved' + (declined.note ? ': ' + esc(declined.note) : '') + '. You can apply again.</p>' : '')
+        + '<form id="f" novalidate>'
+        + '<label class="f"><span>Your name or channel name</span><input name="name" maxlength="80" required></label>'
+        + '<label class="f"><span>Where you post (YouTube, TikTok, Instagram, Whatnot link)</span><input name="channel" maxlength="300" required placeholder="https://"></label>'
+        + '<label class="f"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>'
+        + '<label class="f"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>'
+        + '<label class="f"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>'
+        + '<button class="btn" type="submit">Apply</button><div class="msg" id="m" role="status"></div></form>'
+        + '<p class="fine">More about the program: <a href="/partners">thecardhuddle.com/partners</a></p></div>';
+      document.getElementById('f').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(e.target), body = {};
+        fd.forEach(function (v, k) { body[k] = v; });
+        var m = document.getElementById('m');
+        api('/api/partners/apply', { method: 'POST', body: JSON.stringify(body) }).then(load).catch(function (err) { m.className = 'msg err'; m.textContent = err.message; });
+      });
+    }
+
+    function dashboard(d) {
+      var t = d.terms, s = d.stats || {}, tt = d.totals || {}, l = d.last30 || {}, su = d.signups || {}, mo = d.month || {};
+      var tile = function (v, label) { return '<div class="tile"><b>' + v + '</b><span>' + label + '</span></div>'; };
+      var rows = (d.earnings || []).map(function (e) {
+        var st = e.reversed ? '<span class="st rev">refunded</span>' : e.paid ? '<span class="st paid">paid</span>' : e.ready ? '<span class="st ready">ready</span>' : '<span class="st hold">on hold</span>';
+        return '<tr><td>' + day(e.at) + '</td><td>' + (e.kind === 'sign-up' ? 'Sign-up' : esc(e.plan ? e.plan.charAt(0).toUpperCase() + e.plan.slice(1) + ' plan' : 'Plan') + ' payment') + '</td><td>' + st + '</td><td class="r">' + money(e.cents) + '</td></tr>';
+      }).join('');
+      var pays = (d.payouts || []).map(function (p) { return '<li>' + day(p.at) + ': <b>' + money(p.cents) + '</b> sent by PayPal</li>'; }).join('');
+      var si = d.streamInfo || {};
+      app.innerHTML =
+        '<p class="muted">Welcome back' + (d.partner && d.partner.name ? ', ' + esc(d.partner.name) : '') + '. Share your link anywhere you talk cards.</p>'
+        + '<div class="link"><input readonly id="lnk" value="' + esc(d.link) + '" aria-label="Your partner link"><button class="btn" type="button" id="cp">Copy link</button></div>'
+
+        + '<h2>This month' + (mo.featured ? '<span class="badge">&#11088; Featured on the home page</span>' : '') + '</h2>'
+        + '<div class="tiles">' + tile(num(mo.fans), 'Real fans brought (paying members count 3x)') + tile(mo.rank ? '#' + mo.rank : '&ndash;', 'Leaderboard rank (top 3 are featured)')
+        + tile(num(su.qualified), 'Sign-ups earned (all time)') + tile(num(su.pending), 'Sign-ups on their way (' + t.signupDays + ' days of use)') + '</div>'
+
+        + '<h2>Last 30 days</h2>'
+        + '<div class="tiles">' + tile(num(l.visits), 'Visits from your link') + tile(num(l.signups), 'Sign-ups')
+        + tile(l.signupRate != null ? l.signupRate + '%' : '&ndash;', 'Visitors who signed up') + tile(num((l.trials || 0) + (l.paid || 0)), 'Trials and plans started') + '</div>'
+        + '<div class="card" style="margin-top:.75rem">' + chart(d.daily || []) + '</div>'
+
+        + '<h2>Earnings</h2>'
+        + '<div class="tiles">' + tile(money(tt.pending), 'On hold (' + t.holdDays + ' days)') + tile(money(tt.ready), 'Ready to pay' + (tt.ready >= t.minPayout ? '' : ' (paid at ' + money(t.minPayout) + ')'))
+        + tile(money(tt.paid), 'Paid to you') + tile(money(tt.earned), 'Earned in total') + '</div>'
+        + (rows ? '<div class="card" style="margin-top:.75rem;overflow-x:auto"><table><thead><tr><th>Date</th><th>For</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+                : '<p class="fine">No earnings yet. They show here as your sign-ups and members come in.</p>')
+        + (pays ? '<h2>Payouts</h2><ul class="terms">' + pays + '</ul>' : '')
+
+        + '<h2>All time</h2>'
+        + '<div class="tiles">' + tile(num(s.visits), 'Visits') + tile(num(s.signups), 'Sign-ups') + tile(num(s.trials), 'Trials') + tile(num((s.paid || 0) + (s.converted || 0)), 'Paying members') + '</div>'
+        + '<p class="fine">Sign-ups that earn nothing: ' + num(su.notEligible) + ' made with a password (rewards need Google or Apple sign-in), ' + num(su.rejected) + ' blocked (own or repeated connection), ' + num(su.expired) + ' not used enough in time.</p>'
+
+        + (si.overlayUrl ? '<h2>Streaming</h2><div class="card"><p>Your OBS / Streamlabs overlay (keep this link private):</p><div class="link"><input readonly value="' + esc(si.overlayUrl) + '" aria-label="Overlay link"></div><p class="fine">Set where you stream, go live on our home page, and pick the card your overlay shows in <a href="/?account=partner">My Account &rsaquo; Partner program</a>.</p></div>' : '')
+
+        + '<h2>How you earn</h2><div class="card">' + termsHtml(t) + '</div>';
+      document.getElementById('cp').addEventListener('click', function (e) {
+        var i = document.getElementById('lnk'), b = e.target;
+        (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function () { i.select(); document.execCommand && document.execCommand('copy'); });
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500);
+      });
+    }
+
+    function load() {
+      api('/api/partners/dashboard').then(function (d) {
+        var p = d.partner;
+        if (!p) return applyForm(d.terms);
+        if (p.status === 'declined') return applyForm(d.terms, p);
+        if (p.status === 'pending') {
+          app.innerHTML = '<div class="card"><p><b>Application received.</b> We\'ll review it and your dashboard will appear here once you\'re approved. Applied ' + day(p.appliedAt) + '.</p>' + termsHtml(d.terms) + '</div>';
+          return;
+        }
+        dashboard(d);
+      }).catch(function (err) {
+        app.innerHTML = '<div class="card"><p class="msg err">' + esc(err.message) + '</p>' + (/sign in/i.test(err.message) ? '<p><a class="btn" href="/">Sign in</a></p>' : '') + '</div>';
+      });
+    }
+    load();
+  })();
+  </script>
+</body>
+</html>
