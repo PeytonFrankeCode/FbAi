@@ -691,7 +691,7 @@ const HTML_PREFIXES = [/^\/sets\//, /^\/players\//, /^\/teams\//, /^\/news(\/|$)
 export const STATIC_PAGES = new Set([
   '_avatar-preview', 'about', 'admin', 'ai', 'admin-news', 'business', 'contact', 'diag', 'index',
   'insert-desk', 'methodology', 'overlay', 'parallel-desk', 'privacy', 'sale-desk',
-  'partners', 'sort-desk', 'terms', 'usage',
+  'partners', 'sort-desk', 'terms', 'usage', 'affiliate',
 ]);
 
 export function isKnownHtmlPath(pathname) {

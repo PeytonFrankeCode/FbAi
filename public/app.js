@@ -6870,6 +6870,7 @@ function toggleAuthDropdown() {
       ${item('openAccount()', '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', 'My Account')}
       ${item('showAlerts()', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>', 'Price Alerts', count(alertCount))}
       ${item("switchView('inventory')", '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>', 'My Collection', count(cardCount))}
+      ${item("location.href='/affiliate'", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', 'Affiliate')}
       ${item('openAccount(\'giveaways\')', '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>', 'Giveaways')}
       ${item('showSettings()', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>', 'Settings')}
     </div>
@@ -7076,7 +7077,7 @@ async function acctPartnerLoad(scroll) {
     const s = d.stats || {}, tt = d.totals || {};
     try { const m = /[?&]ref=([^&]+)/.exec(d.link || ''); if (m) localStorage.setItem('chPartnerCode', decodeURIComponent(m[1])); } catch (_) {}
     const tile = (n, l) => `<div class="partner-tile"><b>${n}</b><span>${l}</span></div>`;
-    box.innerHTML = `<p class="acct-muted">You're a partner. Share your link: everyone who joins through it is yours for ${t.months} months.</p>
+    box.innerHTML = `<p class="acct-muted">You're a partner. Share your link: everyone who joins through it is yours for ${t.months} months. <a href="/affiliate"><b>Open your affiliate dashboard &rsaquo;</b></a></p>
       <div class="partner-link"><input readonly value="${escHtml(d.link)}" id="partner-link" aria-label="Your partner link"><button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerCopy(this)">Copy</button></div>
       <div class="partner-tiles">${tile((s.visits || 0).toLocaleString(), 'Visits')}${tile(s.signups || 0, 'Sign-ups')}${tile(s.trials || 0, 'Trials')}${tile((s.paid || 0) + (s.converted || 0), 'Paying members')}</div>
       ${d.signups ? `<div class="partner-tiles">${tile(d.signups.qualified || 0, 'Sign-ups earned')}${tile(d.signups.pending || 0, `Sign-ups on their way (${t.signupDays} days of use)`)}${tile(d.signups.notEligible || 0, 'Password sign-ups (no reward)')}</div>` : ''}
@@ -20313,6 +20314,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(() => { if (!document.hidden) refreshAlertsBadge(); }, 5 * 60 * 1000);
   // The alert email's "Manage your alerts" link.
   try { if (new URLSearchParams(location.search).get('view') === 'alerts') setTimeout(showAlerts, 0); } catch (_) {}
+  // The affiliate dashboard's "My Account > Partner program" link.
+  try { const acc = new URLSearchParams(location.search).get('account'); if (acc === 'partner' && getSessionToken()) setTimeout(() => openAccount('partner'), 0); } catch (_) {}
 });
 
 // ===== Phone notifications for alerts (owner, Oct 2026) =====
