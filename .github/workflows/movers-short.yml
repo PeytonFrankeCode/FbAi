@@ -7,9 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for B in https://the-card-huddle.thecardhuddleoffical.workers.dev https://thecardhuddle.com; do
-            echo "== $B"
-            curl -sS -m 60 -A 'Mozilla/5.0' "$B/app.js" | grep -o "'Affiliate')" | head -1 || echo "no Affiliate in app.js"
-            curl -sS -m 60 -A 'Mozilla/5.0' -o /dev/null -w "affiliate page: %{http_code}\n" "$B/affiliate"
-            curl -sS -m 60 -A 'Mozilla/5.0' "$B/sw.js" | grep -o "VERSION = '[^']*'"
-          done
+          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
+          curl -sS -m 60 -A 'Mozilla/5.0' "$B/" | grep -o 'app\.js[^"]*' | head -2
+          JS=$(curl -sS -m 60 -A 'Mozilla/5.0' "$B/" | grep -o '/app\.js[^"]*' | head -1)
+          curl -sS -m 60 -A 'Mozilla/5.0' "$B$JS" | grep -o '.\{60\}Affiliate.\{10\}' | head -3
+          echo "count: $(curl -sS -m 60 -A 'Mozilla/5.0' "$B$JS" | grep -o 'Affiliate' | wc -l)"
