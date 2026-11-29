@@ -85,6 +85,7 @@ const S = require(path.join(ROOT, 'server.js'));
   check('the scorecard compares our sold prices with The Card API\'s for the same items', rep.crossCheck.matched === 2 && rep.crossCheck.exact === 1 && rep.crossCheck.exactPct === 50 && rep.crossCheck.passMark === 95, JSON.stringify(rep.crossCheck));
   check('...lists every mismatch with its eBay link', rep.crossCheck.mismatches[0].item === 'https://www.ebay.com/itm/222' && rep.crossCheck.mismatches[0].ours === 20 && rep.crossCheck.mismatches[0].cardApi === 21);
   check('...measures how often the final price beat the pre-end price', rep.snipes.sold === 2 && rep.snipes.finalAbovePreEnd === 1, JSON.stringify(rep.snipes));
+  check('...and counts the last 24 hours: ended, sold, their value and the top sale', rep.last24h && rep.last24h.ended === 4 && rep.last24h.sold === 2 && rep.last24h.soldValue === 132.5 && rep.last24h.topSale === 112.5, JSON.stringify(rep.last24h));
   check('...and gives 20 recent sales with links for a spot check', rep.spotCheck.length === 2 && /ebay\.com\/itm\//.test(rep.spotCheck[0].item));
 
   // A week later, the same items are read once more.
