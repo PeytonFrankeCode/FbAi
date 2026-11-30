@@ -134,8 +134,9 @@ PURGE = os.environ.get("CARDAPI_PURGE") == "1"
 ROSTER = os.environ.get("NFLCARDDB_ROSTER", "nflcarddb/config/nfl_players.txt")
 PAGE = 100
 VENDOR = "thecardapi"
-# A backup start (see main) skips a day already holding this many of our sales.
-BACKUP_SKIP_AT = 500
+# A start finding fewer rows than this left today stops (see main): the day's
+# run already spent them.
+ALLOWANCE_DONE_BELOW = 2000
 
 SPORTS = {"football", "baseball", "basketball"}
 NOT_A_SINGLE = re.compile(
@@ -249,6 +250,20 @@ def fetch(page: int) -> tuple[list[dict], int | None, int | None]:
         return (j.get("data") or [], (j.get("pagination") or {}).get("total"),
                 int(left) if left and left.lstrip("-").isdigit() else None)
     return [], None, None
+
+
+def allowance_left() -> int | None:
+    """Rows left in today's allowance (costs one row): 0 when the vendor says
+    the daily limit is reached, None when it doesn't say."""
+    try:
+        r = requests.get(f"{BASE}/sales", params={"date_from": DAY, "date_to": DAY, "limit": 1, "q": BRAND_QUERY},
+                         headers={"x-market-api-key": KEY}, timeout=60)
+    except requests.RequestException:
+        return None
+    if r.status_code == 429:
+        return 0
+    left = r.headers.get("x-ratelimit-remaining")
+    return int(left) if left and left.lstrip("-").isdigit() else None
 
 
 def day_total(floor: float) -> int | None:
@@ -806,19 +821,15 @@ def main() -> int:
         fix_stored()
         log("")
     # Only the day's first run collects. Every later start (another scheduled
-    # try, a backup start, a push to main) stops here: the vendor's allowance
-    # counter lags, so a second run on 28 Nov spent ~200 rows re-fetching
-    # sales already held, added none and failed.
+    # try, a backup start, a push to main) stops here. Asked of the vendor, not
+    # of what we hold: counting the day's stored sales skipped all of 29 Nov,
+    # because sales dated that day had already arrived with earlier runs. One
+    # row tells how much of today's allowance is left; nearly none means
+    # today's run already happened (a 429 means the same, and costs nothing).
     if PAID and not DRY_RUN and os.environ.get("CARDAPI_DAY") is None:
-        try:
-            ensure_tracking()
-            have = int((d1(f"SELECT COUNT(*) AS n FROM vendor_sales WHERE vendor = '{VENDOR}' AND sold_date = '{DAY}'")
-                        or [{"n": 0}])[0]["n"])
-        except Exception as e:  # noqa: BLE001 - a failed check just means collect
-            log(f"could not check {DAY} ({e}); collecting")
-            have = 0
-        if have >= BACKUP_SKIP_AT:
-            log(f"{DAY} already collected ({have:,} sales held); nothing to do")
+        left = allowance_left()
+        if left == 0 or (left is not None and left < ALLOWANCE_DONE_BELOW):
+            log(f"today's allowance already used ({left} rows left): today's collection already ran; nothing to do")
             return 0
     log(f"plan {PLAN}: up to {ROWS:,} rows"
         + ("" if PAID else " (free key: evaluation only, nothing will be uploaded)"))
