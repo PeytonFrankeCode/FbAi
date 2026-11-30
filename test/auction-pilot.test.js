@@ -43,9 +43,13 @@ const finals = {
   'v1|333|0': { itemId: 'v1|333|0', itemEndDate: end(7), currentBidPrice: { value: '5.00' }, bidCount: 0 },       // no bids: not a sale
   'v1|444|0': { itemId: 'v1|444|0', itemEndDate: end(8), currentBidPrice: { value: '61.00' }, bidCount: 6, reservePriceMet: false }, // reserve missed
 };
-let bulkRefused = false, bulkCalls = 0, singleCalls = 0;
+let bulkRefused = false, bulkCalls = 0, singleCalls = 0, quotaLeft = null;
 axios.post = async () => ({ data: { access_token: 't', expires_in: 7200 } });
 axios.get = async (url, opts = {}) => {
+  if (url.includes('/developer/analytics/v1_beta/rate_limit/')) {
+    if (quotaLeft == null) throw new Error('no reading');
+    return { data: { rateLimits: [{ apiName: 'Browse', resources: [{ name: 'buy.browse', rates: [{ remaining: quotaLeft, limit: 5000 }] }] }] } };
+  }
   if (url.endsWith('/item_summary/search')) return { data: { itemSummaries: live } };
   if (url.endsWith('/buy/browse/v1/item/')) {
     bulkCalls++;
@@ -107,6 +111,14 @@ const S = require(path.join(ROOT, 'server.js'));
   const src = require('fs').readFileSync(path.join(ROOT, 'server.js'), 'utf8');
   const ens = src.slice(src.indexOf('async function _ensureAuctionPilotTable'), src.indexOf('const _cents ='));
   check('a failed table check is tried again next tick, never remembered as off', /if \(_auctionPilotReady\) return true;/.test(ens) && !/_auctionPilotReady = false/.test(ens) && /skipped: 'no table', error: _auctionPilotTableError/.test(src));
+  // The quota guard: never spends the Browse calls kept back for live listings.
+  quotaLeft = 850;
+  r = await S.auctionPilotTick();
+  check('below the reserve kept for live listings, the pilot does nothing', r.skipped === 'quota reserve reached' && r.quotaLeft === 850, JSON.stringify(r));
+  quotaLeft = 4000;
+  r = await S.auctionPilotTick();
+  check('with quota to spare it takes its full budget (30 a tick)', r.budget === 71 && r.quotaLeft === 4000, JSON.stringify(r));
+  quotaLeft = null;
   process.env.AUCTION_PILOT = 'off';
   check('AUCTION_PILOT=off stops it', (await S.auctionPilotTick()).off === true);
   const rep2 = await S._auctionPilotReport(fakeD1);

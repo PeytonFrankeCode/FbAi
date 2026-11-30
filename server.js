@@ -11542,9 +11542,15 @@ const _soldStatsLastError = new Map();
 // exact). AUCTION_PILOT=off stops it. Cost: at most about 4 bulk and 9 Browse
 // calls a tick, under 1,000 of the day's ~3,900 spare Browse calls.
 const AUCTION_PILOT_TABLE = 'auction_pilot';
-const AUCTION_PILOT_PER_TICK = 4;          // ~380 auctions a day at 96 ticks
+// Ramped up 30 Nov (owner: "I don't like waiting"): 30 a tick is ~2,900 a
+// day, read one at a time. Still the test table; nothing reaches the site
+// until the cross-check passes. AUCTION_PILOT_PER_TICK overrides it.
+const AUCTION_PILOT_PER_TICK = Number(process.env.AUCTION_PILOT_PER_TICK) || 30;
+// Browse calls kept back for the site's own live listings: the pilot reads the
+// day's remaining quota each tick and never spends below this.
+const AUCTION_PILOT_RESERVE = 900;
 const AUCTION_PILOT_WAIT_MIN = 10;         // read the result this long after the end
-const AUCTION_PILOT_SINGLE_MAX = 8;        // single reads a tick if bulk is refused
+let AUCTION_PILOT_SINGLE_MAX = 40;          // single reads a tick if bulk is refused (lowered by the quota guard)
 const AUCTION_PILOT_SPORTS = 'Football|Baseball|Basketball';
 // Auctions already at $30 or more (29 Nov): The Card API buys the day's
 // dearest sales first, so the cross-check found no overlap with a random
@@ -11657,6 +11663,23 @@ async function _auctionPilotTick() {
   const headers = { Authorization: `Bearer ${token}`, 'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US' };
   const now = Date.now();
   const out = { watched: 0, resolved: 0, weekChecked: 0, errors: [] };
+  // The quota guard: how much of today's Browse allowance is left. The pilot
+  // spends only what is above the reserve, so live listings never run dry.
+  let budget = AUCTION_PILOT_PER_TICK + 41;
+  try {
+    const rl = await axios.get('https://api.ebay.com/developer/analytics/v1_beta/rate_limit/', {
+      params: { api_name: 'browse' }, headers: { Authorization: `Bearer ${token}` }, timeout: 15000 });
+    const res = ((rl.data && rl.data.rateLimits) || []).flatMap(a => a.resources || []).find(x => x.name === 'buy.browse');
+    const rate = res && (res.rates || [])[0];
+    if (rate && Number.isFinite(Number(rate.remaining))) {
+      out.quotaLeft = Number(rate.remaining);
+      budget = Math.max(0, Math.min(budget, out.quotaLeft - AUCTION_PILOT_RESERVE));
+    }
+  } catch (_) { budget = 10; /* no reading: a small tick */ }
+  out.budget = budget;
+  if (budget < 2) return { ...out, skipped: 'quota reserve reached' };
+  const perTick = Math.min(AUCTION_PILOT_PER_TICK, Math.floor((budget - 1) / 2));
+  AUCTION_PILOT_SINGLE_MAX = Math.max(1, Math.min(40, budget - 1 - perTick));
   const fail = (where, err) => {
     const st = err && err.response && err.response.status;
     const body = err && err.response && err.response.data ? JSON.stringify(err.response.data).slice(0, 200) : '';
@@ -11667,7 +11690,7 @@ async function _auctionPilotTick() {
   // first 50 so the sample is not only the very next to close.
   try {
     const r = await axios.get('https://api.ebay.com/buy/browse/v1/item_summary/search', {
-      params: { category_ids: '261328', limit: 50, sort: 'endingSoonest',
+      params: { category_ids: '261328', limit: 200, sort: 'endingSoonest',
                 filter: `buyingOptions:{AUCTION},itemEndDate:[..${_pilotIso(now + 15 * 60000)}],price:[${AUCTION_PILOT_MIN_USD}..],priceCurrency:USD`,
                 aspect_filter: `categoryId:261328,Sport:{${AUCTION_PILOT_SPORTS}}` },
       headers, timeout: 15000 });
@@ -11679,7 +11702,7 @@ async function _auctionPilotTick() {
     // Auctions that already have a bid first: those are the sales, and a
     // pilot of no-bid auctions proves nothing about reading a sold price.
     pool.sort((a, b) => ((Number(b.bidCount) || 0) > 0) - ((Number(a.bidCount) || 0) > 0));
-    for (const it of pool.slice(0, AUCTION_PILOT_PER_TICK)) {
+    for (const it of pool.slice(0, perTick)) {
       await db.prepare(
         `INSERT OR IGNORE INTO ${AUCTION_PILOT_TABLE} (item_id, legacy_id, title, end_at, pre_price_cents, pre_bids, seen_at, status)
          VALUES (?, ?, ?, ?, ?, ?, ?, 'watching')`).bind(
