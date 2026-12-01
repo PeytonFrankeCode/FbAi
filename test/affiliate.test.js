@@ -50,7 +50,7 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
   check('a ?ref= link sets a first-party cookie that lasts 24 hours', /document\.cookie = 'ch_ref=' \+ encodeURIComponent\(src\) \+ '; Max-Age=86400; Path=\/; SameSite=Lax'/.test(growth));
   const app = read('public/app.js');
   check('the account menu has an Affiliate tab that opens /affiliate', /item\("location\.href='\/affiliate'", [^\n]+'Affiliate'\)/.test(app));
-  check('...and My Account links to the dashboard', /Open your affiliate dashboard/.test(app));
+  check('...and My Account links to the affiliate page', /href="\/affiliate"/.test(app) && /Open your affiliate page/.test(app));
   const page = read('public/affiliate.html');
   check('the affiliate page reads the dashboard, offers the application, and is kept out of search', /\/api\/partners\/dashboard/.test(page) && /\/api\/partners\/apply/.test(page) && /name="robots" content="noindex/.test(page));
   check('...and is a served page', /'affiliate'/.test(read('worker.js')));
