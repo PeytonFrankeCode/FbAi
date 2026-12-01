@@ -7068,7 +7068,7 @@ async function acctPartnerLoad(scroll) {
         <label class="acct-field"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>
         <label class="acct-field"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>
         <label class="acct-field"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>
-        <label class="acct-check"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a></label>
+        <label class="acct-check"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, including the class action and jury trial waivers in section 10</label>
         <div class="acct-actions"><button type="submit" class="acct-btn">Apply</button></div>
         <div class="acct-msg" id="partner-msg" role="status"></div>
       </form>`;
@@ -7077,7 +7077,7 @@ async function acctPartnerLoad(scroll) {
   } else {
     const s = d.stats || {}, tt = d.totals || {};
     if (p.needsTerms) {
-      box.innerHTML = `<p><b>Please accept the Partner Program Terms.</b> We've published terms for the program; accept them to keep earning and to receive payouts.</p>
+      box.innerHTML = `<p><b>Please accept the Partner Program Terms.</b> We've published updated terms for the program. Accept them to keep earning; what you've already earned is paid either way.</p>
         <p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>
         <div class="acct-actions"><button type="button" class="acct-btn" onclick="acctPartnerAcceptTerms(${Number((d.terms || {}).termsVersion) || 1})">I agree to the terms</button></div>
         <div class="acct-msg" id="partner-msg" role="status"></div>`;
