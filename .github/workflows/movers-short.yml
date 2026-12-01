@@ -8,4 +8,4 @@ jobs:
     steps:
       - run: |
           curl -sS -m 90 "https://the-card-huddle.thecardhuddleoffical.workers.dev/api/debug/auction-pilot" \
-            | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck|{matched,exact,exactPct,mismatches:(.mismatches[:5])}), weekLater, lastTick: (.lastTick|{at,watched,resolved,errors})}'
+            | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck|{matched,exact,exactPct,mismatches:(.mismatches[:5])}), published, lastTick: (.lastTick|{at,watched,resolved,quotaLeft,budget,errors})}'
