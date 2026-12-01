@@ -675,7 +675,11 @@ def fix_stored() -> None:
         new, why = sport_of({}, title)
         if why == "other sport" and SOCCER_RE.search(title):
             drop.append(r["item_id"])
-        elif new and new != (r.get("sport") or ""):
+        # Only a sale stored with no sport is re-filed (1 Dec 2026: re-reading
+        # titles alone moved 100 basketball sales to football). A sale keeps the
+        # sport it was filed with at collection, when the vendor's own sport
+        # field was there too; set it right then, not by a later guess.
+        elif new and not (r.get("sport") or ""):
             refile.append((r, new))
     if drop:
         ids = ",".join(_sql_literal(x) for x in drop)
