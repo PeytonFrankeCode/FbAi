@@ -66,6 +66,17 @@ and a feature:
   owner can void one in Admin. Never pay partners for ad views, clicks or
   ad revenue, and never show them ad figures (AdSense terms).
 
+Sold data (owner, Nov 2026): eBay sales only. The Card API ($7/month,
+licensed; credit it, never present its data as our own collection) plus the
+auction watcher: the Worker follows $30+ auctions to their end through the
+Browse API and records the final winning bid. The owner chose to publish
+those sales knowing eBay's terms may not allow sold prices derived from the
+Browse API and that the site's API keys (live listings, EPN) are the risk.
+Ramped over two weeks (200 a day more, up to 3,000), gated on a 95% match with
+The Card API, tagged vendor 'auctionwatch' so AUCTION_PUBLISH=off stops it and
+CARDAPI_MODE=purge-auctionwatch removes it. Use only modern eBay APIs (Browse,
+OAuth); never the legacy Trading/Finding/Shopping APIs (retired by June 2027).
+
 The plans stay optional: apart from Huddle AI, everything works the same
 without one.
 

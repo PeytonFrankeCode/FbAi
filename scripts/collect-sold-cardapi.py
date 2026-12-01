@@ -570,14 +570,14 @@ def already_in_d1(ids: list[str]) -> set[str]:
     return have
 
 
-def insert_sql(rows: list[dict]) -> str:
+def insert_sql(rows: list[dict], vendor: str = VENDOR) -> str:
     cols = ", ".join(EXPORT_COLUMNS)
     out = []
     for i in range(0, len(rows), 50):
         chunk = rows[i:i + 50]
         values = ",\n  ".join("(" + ", ".join(_sql_literal(r.get(c)) for c in EXPORT_COLUMNS) + ")" for r in chunk)
         out.append(f"INSERT INTO sales ({cols}) VALUES\n  {values}\nON CONFLICT(item_id) DO NOTHING;")
-        track = ",\n  ".join(f"({_sql_literal(r['item_id'])}, '{VENDOR}', {_sql_literal(r.get('sold_date'))})" for r in chunk)
+        track = ",\n  ".join(f"({_sql_literal(r['item_id'])}, '{vendor}', {_sql_literal(r.get('sold_date'))})" for r in chunk)
         out.append(f"INSERT INTO vendor_sales (item_id, vendor, sold_date) VALUES\n  {track}\nON CONFLICT(item_id) DO NOTHING;")
     return "\n".join(out) + "\n"
 
@@ -787,6 +787,112 @@ def process_day() -> tuple[int, int, str]:
     return stats["rows"], added, stats["stopped"]
 
 
+# ---- Auction watcher sales to the site (owner, 30 Nov 2026: "B, but slowly
+# ramp it up over the course of 2 weeks") ----
+#
+# The Worker's auction pilot (server.js auctionPilotTick) reads each watched
+# auction's final winning bid after it ends, into D1's auction_pilot table.
+# This moves its sold ones into `sales`, read by the same title parser as
+# every other sale, so they appear on the site like any other.
+#   - The owner chose this knowing eBay may object to sold prices derived
+#     from the Browse API; their API keys (live listings, EPN links) are what
+#     is at stake. Every sale is tagged vendor 'auctionwatch' in vendor_sales,
+#     so AUCTION_PUBLISH=off stops it and CARDAPI_MODE=purge-auctionwatch
+#     removes every one.
+#   - Gate: nothing publishes until the pilot's prices match The Card API's
+#     for the same eBay items: 95% exact on 50+ matched sales.
+#   - Ramp: 200 on the first day of publishing, 200 more each day after, up
+#     to 3,000 (about two weeks); most expensive first, at most PER_CARD_DAY
+#     of one card a day.
+AUCTION_VENDOR = "auctionwatch"
+AUCTION_RAMP_STEP = 200
+AUCTION_RAMP_MAX = 3000
+AUCTION_GATE_MATCHES = 50
+AUCTION_GATE_EXACT = 0.95
+
+
+def auction_cross_check() -> tuple[int, int]:
+    rows = d1("SELECT COUNT(*) AS n, SUM(CASE WHEN p.final_price_cents = s.price_cents THEN 1 ELSE 0 END) AS exact "
+              "FROM auction_pilot p JOIN vendor_sales v ON v.item_id = p.legacy_id AND v.vendor = 'thecardapi' "
+              "JOIN sales s ON s.item_id = p.legacy_id WHERE p.status = 'sold'")
+    r = rows[0] if rows else {}
+    return int(r.get("n") or 0), int(r.get("exact") or 0)
+
+
+def publish_auctions(now: datetime | None = None) -> int:
+    now = now or datetime.now(timezone.utc)
+    if os.environ.get("AUCTION_PUBLISH", "").lower() == "off":
+        log("auction publishing is off (AUCTION_PUBLISH=off)")
+        return 0
+    for col in ("published_at TEXT", "publish_note TEXT", "image_url TEXT"):
+        try:
+            d1(f"ALTER TABLE auction_pilot ADD COLUMN {col}")
+        except Exception:  # noqa: BLE001 - already there
+            pass
+    matched, exact = auction_cross_check()
+    log(f"cross-check: {exact} of {matched} pilot sales match The Card API exactly")
+    if matched < AUCTION_GATE_MATCHES or exact < AUCTION_GATE_EXACT * matched:
+        log(f"waiting: publishing needs {AUCTION_GATE_EXACT:.0%} exact on {AUCTION_GATE_MATCHES}+ matched sales")
+        return 0
+    today = now.date().isoformat()
+    done_days = int((d1("SELECT COUNT(DISTINCT substr(published_at, 1, 10)) AS n FROM auction_pilot "
+                        f"WHERE publish_note = 'published' AND substr(published_at, 1, 10) < '{today}'") or [{"n": 0}])[0]["n"] or 0)
+    cap = min(AUCTION_RAMP_MAX, AUCTION_RAMP_STEP * (done_days + 1))
+    sent = int((d1("SELECT COUNT(*) AS n FROM auction_pilot WHERE publish_note = 'published' "
+                   f"AND substr(published_at, 1, 10) = '{today}'") or [{"n": 0}])[0]["n"] or 0)
+    room = cap - sent
+    log(f"ramp: day {done_days + 1}, up to {cap:,} today, {sent:,} already published, {max(0, room):,} to go")
+    if room <= 0:
+        return 0
+    since = (now - timedelta(days=3)).isoformat()
+    cand = d1("SELECT item_id, legacy_id, title, end_at, final_price_cents, final_bids, image_url FROM auction_pilot "
+              f"WHERE status = 'sold' AND published_at IS NULL AND end_at >= '{since}' "
+              f"ORDER BY final_price_cents DESC LIMIT {room * 2}")
+    sales: list[Sale] = []
+    skipped: dict[str, str] = {}
+    for c in cand:
+        title = str(c.get("title") or "")
+        sport, why = sport_of({}, title)
+        if not sport or NOT_A_SINGLE.search(title) or not c.get("final_price_cents") or not c.get("legacy_id"):
+            skipped[c["item_id"]] = why or "lot, sealed, reprint or no price"
+            continue
+        lid = str(c["legacy_id"])
+        sales.append(Sale(item_id=lid, title=title, price_cents=int(c["final_price_cents"]), currency="USD",
+                          shipping_cents=None, sold_date=str(c["end_at"])[:10], listing_format="auction",
+                          bids=c.get("final_bids") or None, best_offer=False,
+                          url=f"https://www.ebay.com/itm/{lid}", image_url=c.get("image_url") or None,
+                          query_id=AUCTION_VENDOR, sport=sport))
+    rows = parse_into_rows(sales, set()) if sales else []
+    rows, capped = cap_per_card(rows)
+    rows = sorted(rows, key=lambda r: r.get("price_cents") or 0, reverse=True)[:room]
+    have = already_in_d1([r["item_id"] for r in rows])
+    mine = [r for r in rows if r["item_id"] not in have]
+    if mine:
+        push_sql(CF_ACCOUNT, D1_ID, CF_TOKEN, insert_sql(mine, vendor=AUCTION_VENDOR))
+    stamp = now.isoformat()
+    by_legacy = {str(c.get("legacy_id")): c["item_id"] for c in cand}
+    published = {by_legacy[r["item_id"]] for r in mine if r["item_id"] in by_legacy}
+    marks = []
+    for c in cand:
+        iid = c["item_id"]
+        if iid in published:
+            note = "published"
+        elif iid in skipped:
+            note = "skipped: " + skipped[iid][:60]
+        elif str(c.get("legacy_id")) in have:
+            note = "already held"
+        else:
+            continue   # capped by the ramp or per-card rule: tried again tomorrow while recent
+        marks.append(f"UPDATE auction_pilot SET published_at = {_sql_literal(stamp)}, publish_note = {_sql_literal(note)} "
+                     f"WHERE item_id = {_sql_literal(iid)};")
+    if marks:
+        push_sql(CF_ACCOUNT, D1_ID, CF_TOKEN, "\n".join(marks) + "\n")
+    log(f"published {len(mine):,} auction sales ({len(have):,} already held, {len(skipped):,} not cards we show, {capped:,} over the per-card cap)")
+    for r in mine[:5]:
+        log(f"  top: ${(r.get('price_cents') or 0) / 100:,.2f}  {str(r.get('title') or '')[:80]}")
+    return len(mine)
+
+
 def main() -> int:
     global DAY, ROWS, MIN_PRICE
     log(f"# Nightly sold collection (The Card API), {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC")
@@ -799,6 +905,21 @@ def main() -> int:
     # for the morning, so the day two back has filled in as usual.
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run" and datetime.now(timezone.utc).hour < 11:
         log("backup start before 11:00 UTC: nothing to do yet")
+        return 0
+    mode = os.environ.get("CARDAPI_MODE", "")
+    if mode == "publish-auctions":
+        if DRY_RUN:
+            log("publish-auctions: dry run, nothing published")
+            return 0
+        ensure_tracking()
+        publish_auctions()
+        return 0
+    if mode == "purge-auctionwatch":
+        ensure_tracking()
+        push_sql(CF_ACCOUNT, D1_ID, CF_TOKEN,
+                 f"DELETE FROM sales WHERE item_id IN (SELECT item_id FROM vendor_sales WHERE vendor = '{AUCTION_VENDOR}');\n"
+                 f"DELETE FROM vendor_sales WHERE vendor = '{AUCTION_VENDOR}';\n")
+        log("purged every published auction-watcher sale")
         return 0
     if PURGE:
         ensure_tracking()

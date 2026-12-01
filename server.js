@@ -11584,6 +11584,11 @@ async function _ensureAuctionPilotTable(db) {
          week_checked_at   TEXT
        )`).run(), 3000);
     await _d1Retry(() => db.prepare(`CREATE INDEX IF NOT EXISTS auction_pilot_status ON ${AUCTION_PILOT_TABLE} (status, end_at)`).run(), 3000);
+    // Added for publishing to the site (30 Nov): the photo, and when and how
+    // the publish job (collect-sold-cardapi.py publish_auctions) handled it.
+    for (const col of ['image_url TEXT', 'published_at TEXT', 'publish_note TEXT']) {
+      try { await db.prepare(`ALTER TABLE ${AUCTION_PILOT_TABLE} ADD COLUMN ${col}`).run(); } catch (_) { /* already there */ }
+    }
     _auctionPilotReady = true;
   } catch (err) {
     console.error('[AuctionPilot] table unavailable:', err && err.message);
@@ -11704,11 +11709,12 @@ async function _auctionPilotTick() {
     pool.sort((a, b) => ((Number(b.bidCount) || 0) > 0) - ((Number(a.bidCount) || 0) > 0));
     for (const it of pool.slice(0, perTick)) {
       await db.prepare(
-        `INSERT OR IGNORE INTO ${AUCTION_PILOT_TABLE} (item_id, legacy_id, title, end_at, pre_price_cents, pre_bids, seen_at, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, 'watching')`).bind(
+        `INSERT OR IGNORE INTO ${AUCTION_PILOT_TABLE} (item_id, legacy_id, title, end_at, pre_price_cents, pre_bids, seen_at, status, image_url)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'watching', ?)`).bind(
         it.itemId, String(it.legacyItemId || (String(it.itemId).split('|')[1] || '')), String(it.title || '').slice(0, 200),
         it.itemEndDate, _cents((it.currentBidPrice && it.currentBidPrice.value) ?? (it.price && it.price.value)),
-        Number(it.bidCount) || 0, new Date(now).toISOString()).run();
+        Number(it.bidCount) || 0, new Date(now).toISOString(),
+        (it.image && it.image.imageUrl) || (it.thumbnailImages && it.thumbnailImages[0] && it.thumbnailImages[0].imageUrl) || null).run();
       out.watched++;
     }
   } catch (err) {
@@ -11784,9 +11790,13 @@ async function _auctionPilotReport(db) {
             AVG(CAST(final_price_cents AS REAL) / pre_price_cents) AS avg_ratio
        FROM ${T} WHERE status = 'sold' AND pre_price_cents > 0`))[0] || {};
   // The Card API holds some of the same auctions under their eBay item number.
+  // Only its sales (vendor_sales 'thecardapi'): once the pilot publishes, its
+  // own sales are in `sales` too and would match themselves.
   const cross = await one(
     `SELECT p.legacy_id, p.title, p.final_price_cents AS ours, s.price_cents AS theirs
-       FROM ${T} p JOIN sales s ON s.item_id = p.legacy_id WHERE p.status = 'sold' LIMIT 500`);
+       FROM ${T} p JOIN vendor_sales v ON v.item_id = p.legacy_id AND v.vendor = 'thecardapi'
+       JOIN sales s ON s.item_id = p.legacy_id WHERE p.status = 'sold' LIMIT 500`).catch(() => []);
+  const pub = await one(`SELECT publish_note AS note, COUNT(*) AS n FROM ${T} WHERE published_at IS NOT NULL GROUP BY publish_note`).catch(() => []);
   const exact = cross.filter(r => r.ours === r.theirs).length;
   const week = (await one(
     `SELECT COUNT(*) AS n, SUM(CASE WHEN week_price_cents = final_price_cents THEN 1 ELSE 0 END) AS same,
@@ -11816,6 +11826,7 @@ async function _auctionPilotReport(db) {
                   passMark: 95,
                   mismatches: cross.filter(r => r.ours !== r.theirs).slice(0, 15)
                     .map(r => ({ item: `https://www.ebay.com/itm/${r.legacy_id}`, title: r.title, ours: usd(r.ours), cardApi: usd(r.theirs) })) },
+    published: pub,
     weekLater: { checked: week.n || 0, samePrice: week.same || 0, noLongerAnswers: week.gone || 0 },
     spotCheck: samples.map(r => ({ item: `https://www.ebay.com/itm/${r.legacy_id}`, title: r.title,
                                    preEnd: usd(r.pre_price_cents), sold: usd(r.final_price_cents), bids: r.final_bids, ended: r.end_at })),
