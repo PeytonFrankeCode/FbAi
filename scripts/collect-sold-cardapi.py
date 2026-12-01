@@ -811,8 +811,13 @@ def process_day() -> tuple[int, int, str]:
 AUCTION_VENDOR = "auctionwatch"
 AUCTION_RAMP_STEP = 200
 AUCTION_RAMP_MAX = 3000
-AUCTION_GATE_MATCHES = 50
+# Lowered 1 Dec 2026 (owner: "let's lower the gate, can we get the sales
+# published to the website now?"): The Card API buys ~5-7% of a day's sales,
+# so 50 matches would have taken ~2 weeks. Publishing starts at 3 matches, all
+# exact; once 20+ are matched, under 95% exact pauses it on its own.
+AUCTION_GATE_MATCHES = 3
 AUCTION_GATE_EXACT = 0.95
+AUCTION_RECHECK_MATCHES = 20
 
 
 def auction_cross_check() -> tuple[int, int]:
@@ -835,8 +840,14 @@ def publish_auctions(now: datetime | None = None) -> int:
             pass
     matched, exact = auction_cross_check()
     log(f"cross-check: {exact} of {matched} pilot sales match The Card API exactly")
-    if matched < AUCTION_GATE_MATCHES or exact < AUCTION_GATE_EXACT * matched:
-        log(f"waiting: publishing needs {AUCTION_GATE_EXACT:.0%} exact on {AUCTION_GATE_MATCHES}+ matched sales")
+    if matched < AUCTION_GATE_MATCHES:
+        log(f"waiting: publishing needs {AUCTION_GATE_MATCHES}+ matched sales")
+        return 0
+    if matched < AUCTION_RECHECK_MATCHES and exact < matched:
+        log("paused: an early cross-check sale did not match exactly")
+        return 0
+    if exact < AUCTION_GATE_EXACT * matched:
+        log(f"paused: only {exact / matched:.0%} exact on {matched} matched sales (needs {AUCTION_GATE_EXACT:.0%})")
         return 0
     today = now.date().isoformat()
     done_days = int((d1("SELECT COUNT(DISTINCT substr(published_at, 1, 10)) AS n FROM auction_pilot "

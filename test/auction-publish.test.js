@@ -20,7 +20,7 @@ else {
 }
 const py = fs.readFileSync(path.join(ROOT, 'scripts', 'collect-sold-cardapi.py'), 'utf8');
 check('the ramp: 200 a day more, up to 3,000', /AUCTION_RAMP_STEP = 200/.test(py) && /AUCTION_RAMP_MAX = 3000/.test(py));
-check('the gate: 95% exact on 50+ sales matched against The Card API only', /AUCTION_GATE_MATCHES = 50/.test(py) && /AUCTION_GATE_EXACT = 0\.95/.test(py) && /v\.vendor = 'thecardapi'/.test(py));
+check('the gate: starts at 3 exact matches, then pauses itself under 95% exact once 20+ are matched (The Card API only)', /AUCTION_GATE_MATCHES = 3/.test(py) && /AUCTION_GATE_EXACT = 0\.95/.test(py) && /AUCTION_RECHECK_MATCHES = 20/.test(py) && /v\.vendor = 'thecardapi'/.test(py));
 check('every published sale is tagged so it can be removed', /insert_sql\(mine, vendor=AUCTION_VENDOR\)/.test(py) && /purge-auctionwatch/.test(py));
 const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'collect-sold-cardapi.yml'), 'utf8');
 check('the daily workflow runs it on main, with the off switch', /CARDAPI_MODE: publish-auctions/.test(wf) && /AUCTION_PUBLISH: \$\{\{ vars\.AUCTION_PUBLISH/.test(wf));
