@@ -1868,7 +1868,7 @@ async function loadLiveNow() {
   const liveHtml = live.length ? `<div class="live-now-head"><span class="live-dot" aria-hidden="true"></span>Live now<span class="live-now-sub">Card streams from our partners</span></div>
     <div class="live-now-list">${live.map(p => `<a class="live-now-item" href="${escHtml(p.url)}" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') gtag('event', 'live_now_click', { partner: ${escHtml(JSON.stringify(p.code || ''))} })">
       <span class="live-now-name">${escHtml(p.name)}</span><span class="live-now-plat">${escHtml(p.platformName || 'Live')}</span><span class="live-now-go">Watch &rsaquo;</span></a>`).join('')}</div>` : '';
-  const topHtml = top.length ? `<div class="live-now-head${live.length ? ' live-now-head--more' : ''}">&#11088; Featured creators<span class="live-now-sub">Top partners this month &middot; <a href="/partners">become one</a></span></div>
+  const topHtml = top.length ? `<div class="live-now-head${live.length ? ' live-now-head--more' : ''}">&#11088; Featured creators<span class="live-now-sub">Top partners this month &middot; <a href="/affiliate">become one</a></span></div>
     <div class="live-now-list">${top.map(p => `<a class="live-now-item" href="${escHtml(p.url)}" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') gtag('event', 'featured_creator_click', { partner: ${escHtml(JSON.stringify(p.code || ''))} })">
       <span class="live-now-name">${escHtml(p.name)}</span>${p.platformName ? `<span class="live-now-plat">${escHtml(p.platformName)}</span>` : ''}<span class="live-now-go">Visit &rsaquo;</span></a>`).join('')}</div>` : '';
   box.innerHTML = liveHtml + topHtml;
@@ -6782,6 +6782,7 @@ function setSessionToken(token) {
   if (token) localStorage.setItem('cardHuddleToken', token);
   else localStorage.removeItem('cardHuddleToken');
   if (token) _growthClaim(token);
+  if (token && _afterLoginUrl) { const to = _afterLoginUrl; _afterLoginUrl = null; setTimeout(() => { location.href = to; }, 600); }
 }
 // Growth (owner, Nov 2026): a new account claims the creator link or post its
 // browser first arrived from (growth.js). The server only counts an account
@@ -7057,8 +7058,15 @@ async function acctPartnerLoad(scroll) {
     <div class="acct-actions"><a class="acct-btn" href="/affiliate">${p && p.status === 'approved' ? 'Open your affiliate page' : p && p.status === 'pending' ? 'View your application' : 'Join the affiliate program'} &rsaquo;</a></div>`;
   if (scroll) location.href = '/affiliate';
 }
-// The footer's "Partner program" link: the account page, at the program.
-function openPartners() { location.href = '/affiliate'; }
+// The footer's "Partner program" link and ?partner=1: the affiliate page, at the
+// application (signing in first when needed).
+function openPartners() {
+  if (getSessionToken()) { location.href = '/affiliate#apply'; return; }
+  _afterLoginUrl = '/affiliate#apply';
+  showLogin();
+}
+// Where to go once the member signs in (the affiliate page's "Sign in to join").
+let _afterLoginUrl = null;
 
 function acctCountryChanged(c) {
   const sel = document.getElementById('acct-state');
