@@ -127,7 +127,7 @@
         + '<label class="f"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>'
         + '<label class="f"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>'
         + '<label class="f"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>'
-        + '<label class="chk"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a></label>'
+        + '<label class="chk"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, including the class action and jury trial waivers in section 10</label>'
         + '<button class="btn" type="submit">Apply</button><div class="msg" id="m" role="status"></div></form>'
         + '<p class="fine">More about the program: <a href="/partners">thecardhuddle.com/partners</a></p></div>';
       document.getElementById('f').addEventListener('submit', function (e) {
@@ -189,7 +189,7 @@
         if (!p) return applyForm(d.terms);
         if (p.status === 'declined') return applyForm(d.terms, p);
         if (p.needsTerms) {
-          app.innerHTML = '<div class="card"><p><b>Please accept the Partner Program Terms.</b> We\'ve published terms for the program. Accept them to keep earning and to receive payouts.</p>'
+          app.innerHTML = '<div class="card"><p><b>Please accept the Partner Program Terms.</b> We\'ve published updated terms for the program. Accept them to keep earning; what you\'ve already earned is paid either way.</p>'
             + '<p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>'
             + '<button class="btn" type="button" id="acc">I agree to the terms</button><div class="msg" id="m" role="status"></div></div>';
           document.getElementById('acc').addEventListener('click', function () {

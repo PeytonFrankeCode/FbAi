@@ -19789,9 +19789,10 @@ const PARTNER_HOLD_DAYS = 30;
 const PARTNER_MIN_PAYOUT = 2500;              // cents
 // The Partner Program Terms (public/partner-terms.html; owner, Dec 2026:
 // "make the partner terms and conditions to protect us from lawsuits"). A
-// partner accepts the current version to apply, and before any payout;
-// raising this asks every partner to accept again.
-const PARTNER_TERMS_VERSION = 1;
+// partner accepts the current version to apply; raising this asks every
+// partner to accept again. Never a condition of being paid for earnings
+// already made (terms section 4.5): Admin only warns.
+const PARTNER_TERMS_VERSION = 2;
 const _partnerTermsOk = (p) => !!(p && Number(p.termsVersion) >= PARTNER_TERMS_VERSION);
 const PARTNER_KEY = (u) => `partner:${u}`;
 const PARTNER_CODE_KEY = (c) => `partner:code:${c}`;
@@ -20324,7 +20325,6 @@ app.post('/api/admin/partners/paid', async (req, res) => {
   if (!isAdminReq(req)) return res.status(401).json({ error: 'Unauthorized' });
   const u = String((req.body || {}).user || ''), p = await _partnerGet(u);
   if (!p) return res.status(404).json({ error: 'No such partner.' });
-  if (!_partnerTermsOk(p)) return res.status(400).json({ error: `${u} hasn't accepted the current Partner Program Terms yet. They'll see a prompt on their affiliate page; pay once they accept.` });
   const ledger = await _partnerLedger(u), now = Date.now(), at = new Date(now).toISOString();
   let cents = 0;
   for (const e of ledger) {
