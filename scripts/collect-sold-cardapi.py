@@ -59,7 +59,29 @@ import requests
 
 from nflcarddb import db as store
 from nflcarddb.api_export import EXPORT_COLUMNS, _iter_rows_to_export, _sql_literal
-from nflcarddb.d1_http import push_sql, run_sql
+from nflcarddb.d1_http import push_sql as _push_sql, run_sql as _run_sql
+
+
+# Cloudflare's API answers 429 when a token sends too many requests in a few
+# minutes (1 Dec 2026: the fix pass on a push to main used the window up, and
+# the auction publish step after it failed on its first call). Every D1 call
+# here waits and tries again, up to about five minutes, before giving up.
+def _cf_retry(fn):
+    def call(*a, **kw):
+        waits = (20, 40, 80, 160)
+        for i in range(len(waits) + 1):
+            try:
+                return fn(*a, **kw)
+            except Exception as e:  # noqa: BLE001 - only 429s are retried
+                if i == len(waits) or "429" not in str(e) + str(getattr(e, "__cause__", "")):
+                    raise
+                print(f"  Cloudflare said too many requests (429); waiting {waits[i]}s", flush=True)
+                time.sleep(waits[i])
+    return call
+
+
+push_sql = _cf_retry(_push_sql)
+run_sql = _cf_retry(_run_sql)
 from nflcarddb.models import Sale
 from nflcarddb.parse_title import PARSER_VERSION, load_roster, parse_title
 from nflcarddb.sport import sport_from_title
