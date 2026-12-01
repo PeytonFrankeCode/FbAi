@@ -98,6 +98,19 @@ jobs:
           # under its current rules (sport, photos) before collecting.
           CARDAPI_FIX: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && '1' || '' }}
           CARDAPI_REPLAY_DIR: ${{ steps.replay.outputs.run != '' && 'replay' || '' }}
+      # The auction watcher's confirmed sales onto the site (owner, 30 Nov
+      # 2026): gated on the cross-check, ramped 200 a day more up to 3,000.
+      # Repo variable AUCTION_PUBLISH=off stops it.
+      - name: Publish auction watcher sales
+        if: always() && github.ref == 'refs/heads/main'
+        run: python scripts/collect-sold-cardapi.py
+        env:
+          CARD_API_KEY: ${{ secrets.CARD_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CARDAPI_PLAN: ${{ vars.CARDAPI_PLAN || 'starter' }}
+          CARDAPI_MODE: publish-auctions
+          AUCTION_PUBLISH: ${{ vars.AUCTION_PUBLISH || '' }}
       # Every page this run fetched, kept 30 days, so its sales can be replayed.
       - name: Save the fetched sales
         if: always() && hashFiles('raw/*.jsonl') != ''

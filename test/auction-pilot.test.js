@@ -25,6 +25,7 @@ const stmt = (q, b = []) => ({
 });
 const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(s => s.run())), exec: async (q) => sql.exec(q) };
 sql.exec(`CREATE TABLE sales (item_id TEXT PRIMARY KEY, price_cents INTEGER, title TEXT)`);
+sql.exec(`CREATE TABLE vendor_sales (item_id TEXT PRIMARY KEY, vendor TEXT, sold_date TEXT)`);
 
 // eBay: three auctions about to end, then their results.
 let clock = Date.parse('2026-11-28T12:00:00Z');
@@ -85,6 +86,11 @@ const S = require(path.join(ROOT, 'server.js'));
   // The cross-check against The Card API's eBay sales of the same item numbers.
   sql.prepare('INSERT INTO sales VALUES (?,?,?)').run('111', 11250, 'x');
   sql.prepare('INSERT INTO sales VALUES (?,?,?)').run('222', 2100, 'x');
+  sql.prepare('INSERT INTO vendor_sales VALUES (?,?,?)').run('111', 'thecardapi', '2026-11-28');
+  sql.prepare('INSERT INTO vendor_sales VALUES (?,?,?)').run('222', 'thecardapi', '2026-11-28');
+  // A pilot sale already published to the site must not count as a match with itself.
+  sql.prepare('INSERT INTO sales VALUES (?,?,?)').run('444', 6100, 'x');
+  sql.prepare('INSERT INTO vendor_sales VALUES (?,?,?)').run('444', 'auctionwatch', '2026-11-28');
   const rep = await S._auctionPilotReport(fakeD1);
   check('the scorecard compares our sold prices with The Card API\'s for the same items', rep.crossCheck.matched === 2 && rep.crossCheck.exact === 1 && rep.crossCheck.exactPct === 50 && rep.crossCheck.passMark === 95, JSON.stringify(rep.crossCheck));
   check('...lists every mismatch with its eBay link', rep.crossCheck.mismatches[0].item === 'https://www.ebay.com/itm/222' && rep.crossCheck.mismatches[0].ours === 20 && rep.crossCheck.mismatches[0].cardApi === 21);
