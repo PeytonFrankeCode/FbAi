@@ -3,17 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Affiliate Program | The Card Huddle</title>
-  <meta name="description" content="Your Card Huddle partner link, stats and earnings." />
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Affiliate Program: Earn 15% for 12 Months | The Card Huddle</title>
+  <meta name="description" content="Join The Card Huddle affiliate program: card creators earn 15% of every payment their members make for 12 months, plus 15 cents per real sign-up. Free to join, paid by PayPal, live stats." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://thecardhuddle.com/affiliate" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Card Huddle" />
+  <meta property="og:title" content="Get paid to share The Card Huddle: 15% for 12 months" />
+  <meta property="og:description" content="Card creators earn 15% of every payment their members make for a full year, plus 15 cents per real sign-up. Free to join." />
+  <meta property="og:url" content="https://thecardhuddle.com/affiliate" />
+  <meta property="og:image" content="https://thecardhuddle.com/og-partners.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#5ece99" />
   <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- The affiliate dashboard (owner, Nov 2026: "a tab under the account that
-       brings to a page that if approved shows all the stats ... better
-       stats"). Reads /api/partners/dashboard with the signed-in session. -->
+  <!-- The affiliate program's one page (owner, Dec 2026: "more like ebay
+       partner program ... advertise why you should join", like /business).
+       Visitors and members who aren't partners see the program: what it pays,
+       how it works, the tools, the leaderboard, questions, and a Join button
+       (the application form itself once signed in). Approved partners see
+       their dashboard from /api/partners/dashboard. /partners redirects here. -->
   <style>
     :root{--bg:#0c0e14;--card:#161b28;--card-2:#1c2233;--text:#edf0f7;--muted:#9aa3b2;--accent:#5ece99;--accent-2:#3fae7d;--border:#2a3142;--ink:#06231a;--warn:#f0b429;--red:#ef6b6b}
     *{box-sizing:border-box}
@@ -68,31 +80,260 @@
     .msg.ok{color:var(--accent)}
     h3{font-size:1rem;font-weight:800;margin:1.1rem 0 .3rem}
     h3:first-child{margin-top:0}
+    .hd nav{display:flex;gap:1.1rem;font-size:.9rem;font-weight:600}
+    .hd nav a{color:var(--muted)}
+    .hd nav a:hover{color:var(--text);text-decoration:none}
+    .hd-r{display:flex;align-items:center;gap:.9rem}
+    .hd-cta{font-weight:700;border:1px solid var(--accent);color:var(--accent);padding:.45rem .9rem;border-radius:8px;font-size:.9rem;white-space:nowrap}
+    .hd-cta:hover{background:var(--accent);color:var(--ink);text-decoration:none}
+    .hd-link{font-weight:600;font-size:.9rem;color:var(--text);white-space:nowrap}
+    .lp-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;padding:2.5rem 0 2rem}
+    .lp-kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:rgba(94,206,153,.1);border:1px solid rgba(94,206,153,.3);padding:.25rem .6rem;border-radius:999px}
+    .lp-h1{font-size:2.7rem;line-height:1.08;font-weight:800;margin:.9rem 0;letter-spacing:-.02em}
+    .lp-lede{color:#c8cedb;font-size:1.1rem;margin:0 0 1.4rem}
+    .lp-acts{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .btn.lp-big{display:inline-block;padding:.85rem 1.35rem;font-size:1.02rem;border-radius:12px}
+    .btn.lp-big:hover{text-decoration:none}
+    .lp-ghost{color:var(--text);font-weight:600}
+    .lp-calc{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.3rem;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .lp-calc-h{font-weight:800;margin-bottom:.8rem}
+    .lp-calc label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin:.2rem 0 .45rem}
+    .lp-calc label b{color:var(--accent)}
+    .lp-calc input[type=range]{width:100%;accent-color:var(--accent);margin:0 0 .9rem}
+    .lp-calc select{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.6rem;font:inherit;margin:0 0 .9rem}
+    .lp-out{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+    .lp-out div{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:.8rem}
+    .lp-out small{display:block;color:var(--muted);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .lp-out strong{display:block;font-size:1.7rem;font-weight:800;color:var(--accent);margin-top:.15rem}
+    .lp-stats{list-style:none;margin:.5rem 0 0;padding:1rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;background:var(--card);border:1px solid var(--border);border-radius:16px}
+    .lp-stats li{text-align:center}
+    .lp-stats b{display:block;font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1.1}
+    .lp-stats span{font-size:.8rem;color:var(--muted)}
+    .lp-h2{font-size:1.6rem;font-weight:800;margin:3rem 0 1rem;letter-spacing:-.01em}
+    .lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .lp-f{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem}
+    .lp-f h3{margin:.45rem 0 .35rem;font-size:1.02rem}
+    .lp-f p{margin:0;color:var(--muted);font-size:.92rem}
+    .lp-num{display:inline-flex;width:1.9rem;height:1.9rem;border-radius:50%;background:rgba(94,206,153,.14);border:1px solid rgba(94,206,153,.4);color:var(--accent);font-weight:800;align-items:center;justify-content:center}
+    .lp-ico{font-size:1.35rem}
+    .lp-tablewrap{overflow-x:auto}
+    .lp-table{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:.95rem}
+    .lp-table th,.lp-table td{padding:.7rem .9rem}
+    .lp-table th{text-transform:uppercase;letter-spacing:.05em}
+    .lp-table td:last-child,.lp-table th:last-child{text-align:right}
+    .lp-table td b{color:var(--accent)}
+    .lp-tools{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+    .lp-mock{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1rem;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .lp-mock-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:.7rem;flex-wrap:wrap}
+    .lp-pill{background:var(--warn);color:var(--ink);border-radius:999px;padding:.1rem .5rem;font-size:.7rem}
+    .lp-mock-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+    .lp-mock-tiles div{background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:.55rem .65rem}
+    .lp-mock-tiles b{display:block;color:var(--accent);font-size:1.2rem;font-weight:800}
+    .lp-mock-tiles span{font-size:.75rem;color:var(--muted)}
+    .lp-mock-chart{width:100%;height:auto;margin-top:.8rem;display:block}
+    .lp-checks{list-style:none;margin:0;padding:0}
+    .lp-checks li{padding:.45rem 0 .45rem 1.6rem;position:relative;color:#c8cedb}
+    .lp-checks li::before{content:'\2713';position:absolute;left:0;color:var(--accent);font-weight:800}
+    .lp-checks b{color:var(--text)}
+    .lp-lb{padding-left:1.4rem;margin:.5rem 0}
+    .lp-lb li{padding:.25rem 0}
+    details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem;margin:.6rem 0}
+    summary{cursor:pointer;font-weight:600}
+    details p{color:#c8cedb;margin:.6rem 0 0}
+    .lp-band{margin:3rem 0 0;background:linear-gradient(135deg,rgba(94,206,153,.16),rgba(94,206,153,.04));border:1px solid rgba(94,206,153,.35);border-radius:18px;padding:2rem;text-align:center;scroll-margin-top:80px}
+    .lp-band .lp-h2{margin:0 0 .5rem}
+    #apply-box{max-width:560px;margin:0 auto;text-align:left}
+    #apply-box>.btn,#apply-box>.fine{display:block;text-align:center}
+    #apply-box>.btn{width:max-content;margin:0 auto}
+    .ft{border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;padding:1.5rem 1.25rem;text-align:center}
+    @media (max-width:860px){
+      .hd nav{display:none}
+      .lp-hero,.lp-tools{grid-template-columns:1fr;gap:1.75rem;padding-top:1.5rem}
+      .lp-h1{font-size:2.05rem}
+      .lp-grid{grid-template-columns:1fr}
+      .lp-stats{grid-template-columns:repeat(2,1fr)}
+      .lp-stats li:last-child{grid-column:1/-1}
+      .lp-band{padding:1.5rem 1rem}
+    }
     @media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)} h1{font-size:1.5rem} .hide-sm{display:none}}
   </style>
 </head>
 <body>
   <header class="hd">
     <a href="/"><img src="/logo-dark.png" alt="The Card Huddle" /></a>
-    <a class="back" href="/">&lsaquo; Back to the site</a>
+    <nav aria-label="Affiliate program"><a href="#how">How it works</a><a href="#earn">Earnings</a><a href="#tools">Tools</a><a href="#faq">Questions</a></nav>
+    <div class="hd-r"><a class="hd-link" id="hd-signin" href="/?partner=1">Sign in</a><a class="hd-cta" id="hd-cta" href="#apply" data-join>Join now</a></div>
   </header>
   <main>
-    <h1>Affiliate program</h1>
-    <div id="app"><p class="muted">Loading&hellip;</p></div>
+  <section id="landing">
+    <div class="lp-hero">
+      <div>
+        <span class="lp-kicker">The Card Huddle Affiliate Program</span>
+        <h1 class="lp-h1">Talk cards? Get paid for it.</h1>
+        <p class="lp-lede">Share your link. When someone joins a plan from it, you earn <b>15% of every payment they make for their first 12 months</b>. Not one payout: every month, for a year. Plus 15&cent; for every real follower who signs up free.</p>
+        <div class="lp-acts"><a class="btn lp-big" href="#apply" data-join>Join now, it's free</a><a class="lp-ghost" href="#how">How it works &darr;</a></div>
+        <p class="fine">No fees, no minimum audience. Approved by hand, usually within a few days. Paid by PayPal.</p>
+      </div>
+      <div class="lp-calc" aria-label="Earnings calculator">
+        <div class="lp-calc-h">Estimate what you'd earn</div>
+        <label for="members">Members who join from your link <b id="mv">20</b></label>
+        <input id="members" type="range" min="1" max="200" value="20" />
+        <label for="plan">Their plan</label>
+        <select id="plan">
+          <option value="4.99">Rookie, $4.99/month</option>
+          <option value="9.99" selected>Veteran, $9.99/month</option>
+          <option value="19.99">Hall of Fame, $19.99/month</option>
+          <option value="1.99">Ad-free, $1.99/month</option>
+        </select>
+        <label for="signups">Free sign-ups a month <b id="sv">50</b></label>
+        <input id="signups" type="range" min="0" max="200" value="50" />
+        <div class="lp-out">
+          <div><small>You earn a month</small><strong id="mo">$0</strong></div>
+          <div><small>Over 12 months</small><strong id="yr">$0</strong></div>
+        </div>
+        <p class="fine">Assumes every member stays the full year and each sign-up uses the site on 3 different days. Members who cancel stop earning.</p>
+      </div>
+    </div>
+
+    <ul class="lp-stats">
+      <li><b>15%</b><span>of every payment, for 12 months</span></li>
+      <li><b>15&cent;</b><span>per real free sign-up</span></li>
+      <li><b>24 hr</b><span>credit after someone clicks your link</span></li>
+      <li><b>$25</b><span>PayPal payout minimum</span></li>
+      <li><b>$0</b><span>to join, ever</span></li>
+    </ul>
+
+    <h2 class="lp-h2" id="how">How it works</h2>
+    <div class="lp-grid">
+      <div class="lp-f"><span class="lp-num">1</span><h3>Join</h3><p>Sign in with your free Card Huddle account and tell us where you post: YouTube, TikTok, Instagram, Whatnot, a Discord, a blog. Any size is welcome.</p></div>
+      <div class="lp-f"><span class="lp-num">2</span><h3>Share your link</h3><p>Once you're approved you get your own link. Put it in your bio, your video descriptions and your break streams. Sharing any card's price uses it automatically.</p></div>
+      <div class="lp-f"><span class="lp-num">3</span><h3>Get paid</h3><p>Every paid invoice from your members earns you 15%, and every real sign-up 15&cent;. Your dashboard shows it all live, and PayPal pays you once $25 is ready.</p></div>
+    </div>
+
+    <h2 class="lp-h2" id="earn">What you earn per member</h2>
+    <div class="lp-tablewrap"><table class="lp-table">
+      <thead><tr><th>Plan</th><th>Price</th><th>You earn a month</th><th>Over 12 months</th></tr></thead>
+      <tbody>
+        <tr><td>Rookie</td><td>$4.99/mo</td><td>$0.75</td><td><b>$8.98</b></td></tr>
+        <tr><td>Veteran</td><td>$9.99/mo</td><td>$1.50</td><td><b>$17.98</b></td></tr>
+        <tr><td>Hall of Fame</td><td>$19.99/mo</td><td>$3.00</td><td><b>$35.98</b></td></tr>
+        <tr><td>Ad-free</td><td>$1.99/mo</td><td>$0.30</td><td><b>$3.58</b></td></tr>
+        <tr><td>Ad-free yearly</td><td>$16.99/yr</td><td>&mdash;</td><td><b>$2.55</b></td></tr>
+        <tr><td>Free sign-up</td><td>Free</td><td>&mdash;</td><td><b>$0.15</b> once</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Monthly and yearly plans both count: every payment in a member's first 12 months earns you 15%. A free sign-up counts when it's made with Google or Apple sign-in and searches on 3 different days in its first 30 (up to 200 a month).</p>
+
+    <h2 class="lp-h2" id="tools">Your partner dashboard</h2>
+    <div class="lp-tools">
+      <div class="lp-mock" aria-label="Example partner dashboard">
+        <div class="lp-mock-h"><span>Example dashboard</span><span class="lp-pill">&#11088; Featured on the home page</span></div>
+        <div class="lp-mock-tiles">
+          <div><b>1,284</b><span>Visits, 30 days</span></div>
+          <div><b>96</b><span>Sign-ups</span></div>
+          <div><b>7.5%</b><span>Visitors who signed up</span></div>
+          <div><b>$61.40</b><span>Ready to pay</span></div>
+        </div>
+        <svg class="lp-mock-chart" viewBox="0 0 300 70" aria-hidden="true">
+          <g fill="#2f6f55"><rect x="4" y="40" width="14" height="26" rx="2"/><rect x="24" y="30" width="14" height="36" rx="2"/><rect x="44" y="44" width="14" height="22" rx="2"/><rect x="64" y="22" width="14" height="44" rx="2"/><rect x="84" y="34" width="14" height="32" rx="2"/><rect x="104" y="12" width="14" height="54" rx="2"/><rect x="124" y="26" width="14" height="40" rx="2"/><rect x="144" y="38" width="14" height="28" rx="2"/><rect x="164" y="18" width="14" height="48" rx="2"/><rect x="184" y="8" width="14" height="58" rx="2"/><rect x="204" y="24" width="14" height="42" rx="2"/><rect x="224" y="30" width="14" height="36" rx="2"/><rect x="244" y="14" width="14" height="52" rx="2"/><rect x="264" y="4" width="14" height="62" rx="2"/><rect x="284" y="20" width="14" height="46" rx="2"/></g>
+          <g fill="#5ece99"><rect x="8" y="58" width="6" height="8" rx="1"/><rect x="68" y="54" width="6" height="12" rx="1"/><rect x="108" y="50" width="6" height="16" rx="1"/><rect x="188" y="48" width="6" height="18" rx="1"/><rect x="268" y="46" width="6" height="20" rx="1"/></g>
+        </svg>
+      </div>
+      <ul class="lp-checks">
+        <li><b>Live stats:</b> visits, sign-ups, trials and paying members from your link, day by day.</li>
+        <li><b>Every earning itemised:</b> on hold, ready, paid or refunded, so you always know what's coming.</li>
+        <li><b>A monthly leaderboard:</b> the top 3 partners are featured on our home page.</li>
+        <li><b>One link everywhere:</b> your link, plus every card's Share button, credits you automatically.</li>
+        <li><b>24-hour credit:</b> someone who clicks your link and buys a plan within a day still counts for you.</li>
+      </ul>
+    </div>
+
+    <h2 class="lp-h2">Built for streamers and breakers</h2>
+    <div class="lp-grid">
+      <div class="lp-f"><span class="lp-ico">&#128308;</span><h3>Live now on our home page</h3><p>Add where you stream and you're shown in the Live now spot on our home page whenever you're live, in front of collectors already looking up card prices.</p></div>
+      <div class="lp-f"><span class="lp-ico">&#127909;</span><h3>A free stream overlay</h3><p>Add it to OBS or Streamlabs: real sold prices for the card you're showing, this week's top sales, and a QR code of your link.</p></div>
+      <div class="lp-f"><span class="lp-ico">&#128241;</span><h3>Your link, on screen</h3><p>Every viewer who scans your QR code and joins is yours for 12 months, tracked automatically.</p></div>
+    </div>
+
+    <h2 class="lp-h2">Why your audience will actually use it</h2>
+    <div class="lp-grid">
+      <div class="lp-f"><h3>Free at the core</h3><p>Real eBay sold prices, charts, checklists, alerts and collection tracking are free for everyone. Your followers get value from your link without paying a cent.</p></div>
+      <div class="lp-f"><h3>Huddle AI is the upgrade</h3><p>Ask what a card is worth, whether to grade it, or how a player is moving, and get answers built from real sales.</p></div>
+      <div class="lp-f"><h3>A 7-day free trial</h3><p>Your followers can try Huddle AI free for a week. When they stay on, you start earning.</p></div>
+    </div>
+
+    <h2 class="lp-h2">Top partners this month</h2>
+    <p class="muted">Ranked by the real fans each partner brought this month: sign-ups that stuck, plus members who joined a plan (each counts 3).</p>
+    <ol class="lp-lb" id="lb"><li class="fine">Loading&hellip;</li></ol>
+
+    <h2 class="lp-h2" id="faq">Questions</h2>
+    <details><summary>Who can join?</summary><p>Anyone who makes sports card content or runs a card community: creators, breakers, streamers, Discord and forum owners, bloggers. You need a free Card Huddle account. There's no minimum follower count.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Joining is free and stays free. The site is free for your followers too; only Huddle AI and ad-free plans are paid, and that's what you earn from.</p></details>
+    <details><summary>When do I get paid?</summary><p>Each earning is held for 30 days in case of a refund, then it's ready. Once you have $25 ready, it's sent to your PayPal.</p></details>
+    <details><summary>How long does a member count for me?</summary><p>12 months from the day they first join from your link. Every payment they make in that year earns you 15%, monthly or yearly.</p></details>
+    <details><summary>What doesn't count?</summary><p>Refunded payments and your own accounts. For sign-up rewards, accounts made with a password (rather than Google or Apple), several accounts from one connection, and accounts that are never used don't earn.</p></details>
+    <details><summary>Can I run ads with your name?</summary><p>No paid search ads on the name The Card Huddle. Everything else (videos, posts, streams, bios, newsletters) is welcome. The full rules are in the <a href="/partner-terms">Partner Program Terms</a>.</p></details>
+    <details><summary>Where do I see my numbers?</summary><p>Right here. Once you're approved, this page becomes your dashboard: your link, visits, sign-ups, earnings and payouts.</p></details>
+
+    <div class="lp-band" id="apply">
+      <h2 class="lp-h2">Your audience already asks what their cards are worth</h2>
+      <p class="lp-lede">Send them somewhere that answers, and earn 15% for a year.</p>
+      <div id="apply-box">
+        <a class="btn lp-big" href="/?partner=1">Sign in to join</a>
+        <p class="fine">New to The Card Huddle? The same button makes your free account first.</p>
+      </div>
+    </div>
+  </section>
+
+    <section id="dash" hidden>
+      <h1>Your affiliate dashboard</h1>
+      <div id="app"><p class="muted">Loading&hellip;</p></div>
+      <p class="fine" style="margin-top:2rem"><a href="/affiliate?overview=1">See the program page</a></p>
+    </section>
   </main>
+  <footer class="ft">
+    <a href="/">The Card Huddle</a> &bull; <a href="/partner-terms">Partner Program Terms</a> &bull; <a href="/about.html">About</a> &bull; <a href="/privacy.html">Privacy</a> &bull; <a href="/terms.html">Terms</a> &bull; <a href="/contact.html">Contact</a>
+  </footer>
   <script>
   (function () {
-    var app = document.getElementById('app');
+    var app = document.getElementById('app'), box = document.getElementById('apply-box');
+    var landing = document.getElementById('landing'), dash = document.getElementById('dash');
+    var cta = document.getElementById('hd-cta'), signin = document.getElementById('hd-signin');
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var money = function (c) { return '$' + ((Number(c) || 0) / 100).toFixed(2); };
     var num = function (n) { return (Number(n) || 0).toLocaleString('en-US'); };
     var day = function (iso) { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    var overview = /[?&]overview=1/.test(location.search);
+
+    // The calculator: 15% of the plan for each member, plus 15 cents a sign-up.
+    (function () {
+      var m = document.getElementById('members'), pl = document.getElementById('plan'), su = document.getElementById('signups');
+      var fmt = function (n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+      function upd() {
+        var mo = (+m.value) * (+pl.value) * 0.15 + (+su.value) * 0.15;
+        document.getElementById('mv').textContent = m.value; document.getElementById('sv').textContent = su.value;
+        document.getElementById('mo').textContent = fmt(mo); document.getElementById('yr').textContent = fmt(mo * 12);
+      }
+      m.addEventListener('input', upd); su.addEventListener('input', upd); pl.addEventListener('change', upd); upd();
+    })();
+    // The monthly leaderboard (public).
+    fetch('/api/partners/leaderboard').then(function (r) { return r.json(); }).then(function (d) {
+      var el = document.getElementById('lb'), rows = (d && d.leaders) || [];
+      el.innerHTML = rows.length ? rows.map(function (p, i) {
+        var name = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>' : esc(p.name);
+        return '<li>' + (i < 3 ? '&#11088; ' : '') + name + ' <span class="fine">&middot; ' + p.fans + ' fan' + (p.fans === 1 ? '' : 's') + '</span></li>';
+      }).join('') : '<li class="fine">No one yet this month. Your spot is open.</li>';
+    }).catch(function () { document.getElementById('lb').innerHTML = '<li class="fine">No one yet this month. Your spot is open.</li>'; });
+
+    function showLanding() { landing.hidden = false; dash.hidden = true; }
+    function showDash() {
+      landing.hidden = true; dash.hidden = false;
+      signin.hidden = true; cta.textContent = 'Share your link'; cta.removeAttribute('data-join'); cta.href = '#lnk';
+    }
     var tok = null;
     try { tok = localStorage.getItem('cardHuddleToken'); } catch (_) {}
-    if (!tok) {
-      app.innerHTML = '<div class="card"><p>Sign in to see your affiliate dashboard, or to apply to the partner program.</p><p><a class="btn" href="/">Sign in on The Card Huddle</a></p><p class="fine">New here? <a href="/partners">See how the partner program works</a>.</p></div>';
-      return;
-    }
+    if (!tok) return;  // Signed out: the program page, and "Sign in to join".
+    signin.hidden = true;
     var api = function (path, opts) {
       opts = opts || {};
       opts.headers = Object.assign({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, opts.headers || {});
@@ -128,7 +369,8 @@
     }
 
     function applyForm(t, declined) {
-      app.innerHTML = '<div class="card"><p>Make card content, stream breaks or run a card community? Send your followers to The Card Huddle and earn.</p>' + termsHtml(t)
+      showLanding();
+      box.innerHTML = '<div class="card"><p><b>Apply in two minutes.</b> Tell us where you post and where to pay you. We review every application by hand, usually within a few days.</p>'
         + (declined ? '<p class="msg err">Your last application wasn\'t approved' + (declined.note ? ': ' + esc(declined.note) : '') + '. You can apply again.</p>' : '')
         + '<form id="f" novalidate>'
         + '<label class="f"><span>Your name or channel name</span><input name="name" maxlength="80" required></label>'
@@ -136,16 +378,15 @@
         + '<label class="f"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>'
         + '<label class="f"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>'
         + '<label class="f"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>'
-        + '<label class="chk"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, including the class action and jury trial waivers in section 10</label>'
-        + '<button class="btn" type="submit">Apply</button><div class="msg" id="m" role="status"></div></form>'
-        + '<p class="fine">More about the program: <a href="/partners">thecardhuddle.com/partners</a></p></div>';
+        + '<label class="chk"><input type="checkbox" name="agreeTerms"><span>I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, including the class action and jury trial waivers in section 10</span></label>'
+        + '<button class="btn" type="submit">Apply</button><div class="msg" id="m" role="status"></div></form></div>';
       document.getElementById('f').addEventListener('submit', function (e) {
         e.preventDefault();
         var fd = new FormData(e.target), body = {};
         fd.forEach(function (v, k) { body[k] = v; });
         body.agreeTerms = !!e.target.elements.agreeTerms.checked;
         var m = document.getElementById('m');
-        api('/api/partners/apply', { method: 'POST', body: JSON.stringify(body) }).then(load).catch(function (err) { m.className = 'msg err'; m.textContent = err.message; });
+        api('/api/partners/apply', { method: 'POST', body: JSON.stringify(body) }).then(function () { return load(); }).catch(function (err) { m.className = 'msg err'; m.textContent = err.message; });
       });
     }
 
@@ -242,28 +483,37 @@
         var p = d.partner;
         if (!p) return applyForm(d.terms);
         if (p.status === 'declined') return applyForm(d.terms, p);
+        if (p.status === 'pending') {
+          showLanding();
+          cta.textContent = 'Application sent';
+          box.innerHTML = '<div class="card"><p><b>Application received.</b> We\'ll review it and this page becomes your dashboard once you\'re approved. Applied ' + day(p.appliedAt) + '.</p></div>';
+          if (quiet === true) return;
+          if (location.hash === '#apply') box.scrollIntoView({ block: 'center' });
+          return;
+        }
+        if (overview) { showLanding(); cta.textContent = 'Your dashboard'; cta.removeAttribute('data-join'); cta.href = '/affiliate';
+          box.innerHTML = '<a class="btn lp-big" href="/affiliate">Open your dashboard</a><p class="fine">You\'re already a partner.</p>'; return; }
+        showDash();
         if (p.needsTerms) {
           app.innerHTML = '<div class="card"><p><b>Please accept the Partner Program Terms.</b> We\'ve published updated terms for the program. Accept them to keep earning; what you\'ve already earned is paid either way.</p>'
             + '<p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>'
             + '<button class="btn" type="button" id="acc">I agree to the terms</button><div class="msg" id="m" role="status"></div></div>';
           document.getElementById('acc').addEventListener('click', function () {
-            api('/api/partners/accept-terms', { method: 'POST', body: JSON.stringify({ version: d.terms.termsVersion }) }).then(load)
+            api('/api/partners/accept-terms', { method: 'POST', body: JSON.stringify({ version: d.terms.termsVersion }) }).then(function () { return load(); })
               .catch(function (err) { var m = document.getElementById('m'); m.className = 'msg err'; m.textContent = err.message; });
           });
           return;
         }
-        if (p.status === 'pending') {
-          app.innerHTML = '<div class="card"><p><b>Application received.</b> We\'ll review it and your dashboard will appear here once you\'re approved. Applied ' + day(p.appliedAt) + '.</p>' + termsHtml(d.terms) + '</div>';
-          return;
-        }
         dashboard(d);
-        if (quiet) window.scrollTo(0, y);
+        if (quiet === true) window.scrollTo(0, y);
       }).catch(function (err) {
-        app.innerHTML = '<div class="card"><p class="msg err">' + esc(err.message) + '</p>' + (/sign in/i.test(err.message) ? '<p><a class="btn" href="/">Sign in</a></p>' : '') + '</div>';
+        if (/sign in/i.test(err.message)) { signin.hidden = false; return; }  // Expired session: the signed-out page.
+        box.innerHTML = '<div class="card"><p class="msg err">' + esc(err.message) + '</p></div>';
       });
     }
     load();
   })();
   </script>
+  <script src="/growth.js" defer></script>
 </body>
 </html>

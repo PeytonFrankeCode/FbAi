@@ -52,7 +52,7 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
   check('the account menu has an Affiliate tab that opens /affiliate', /item\("location\.href='\/affiliate'", [^\n]+'Affiliate'\)/.test(app));
   check('...and My Account links to the affiliate page', /href="\/affiliate"/.test(app) && /Open your affiliate page/.test(app));
   const page = read('public/affiliate.html');
-  check('the affiliate page reads the dashboard, offers the application, and is kept out of search', /\/api\/partners\/dashboard/.test(page) && /\/api\/partners\/apply/.test(page) && /name="robots" content="noindex/.test(page));
+  check('the affiliate page reads the dashboard, offers the application, and is open to search (it is the program page)', /\/api\/partners\/dashboard/.test(page) && /\/api\/partners\/apply/.test(page) && /name="robots" content="index, follow"/.test(page) && /rel="canonical" href="https:\/\/thecardhuddle\.com\/affiliate"/.test(page));
   check('...and is a served page', /'affiliate'/.test(read('worker.js')));
   check('the privacy policy explains the cookie', /ch_ref/.test(read('public/privacy.html')) && /24 hours/.test(read('public/privacy.html')));
   check('the plan checkout uses the 24-hour credit', /await _checkoutRef\(req, username\)/.test(read('server.js')));
