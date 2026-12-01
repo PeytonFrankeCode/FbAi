@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Affiliate Dashboard | The Card Huddle</title>
+  <title>Affiliate Program | The Card Huddle</title>
   <meta name="description" content="Your Card Huddle partner link, stats and earnings." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#5ece99" />
@@ -59,6 +59,15 @@
     .msg.err{color:var(--red)}
     .chk{display:flex;gap:.5rem;align-items:flex-start;margin:.8rem 0;font-size:.9rem;color:#c8cedb}
     .chk input{width:auto;margin-top:.25rem}
+    .row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+    .row select,.row input{flex:1 1 200px;min-width:0;background:var(--card-2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.6rem .7rem;font:inherit}
+    .row select{flex:0 1 160px}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .live-on{color:var(--red);font-weight:700;font-size:.9rem;margin-left:.5rem}
+    .msg.ok{color:var(--accent)}
+    h3{font-size:1rem;font-weight:800;margin:1.1rem 0 .3rem}
+    h3:first-child{margin-top:0}
     @media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)} h1{font-size:1.5rem} .hide-sm{display:none}}
   </style>
 </head>
@@ -68,7 +77,7 @@
     <a class="back" href="/">&lsaquo; Back to the site</a>
   </header>
   <main>
-    <h1>Affiliate dashboard</h1>
+    <h1>Affiliate program</h1>
     <div id="app"><p class="muted">Loading&hellip;</p></div>
   </main>
   <script>
@@ -140,6 +149,53 @@
       });
     }
 
+    // Streaming (owner, Dec 2026: the affiliate program on its own page):
+    // where they stream, the "I'm live" switch for the home page's Live now
+    // strip, their OBS overlay link, and the card the overlay shows.
+    function streamHtml(si) {
+      var plats = si.platforms || {}, st = si.stream || {};
+      var opts = Object.keys(plats).map(function (k) { return '<option value="' + esc(k) + '"' + (st.platform === k ? ' selected' : '') + '>' + esc(plats[k]) + '</option>'; }).join('');
+      var live = si.live
+        ? '<button class="btn ghost" type="button" data-live="0">End live</button><span class="live-on">&#9679; You\'re live on the home page' + (si.liveUntil ? ' until ' + new Date(si.liveUntil).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '') + '</span>'
+        : '<button class="btn" type="button" data-live="1"' + (st.url ? '' : ' disabled title="Add where you stream first"') + '>I\'m live now</button>';
+      return '<h2>Streaming</h2><div class="card">'
+        + '<h3>Your stream</h3><p class="fine">Add where you stream and you\'ll show in the <b>Live now</b> spot on our home page whenever you\'re live.' + (si.featured ? '' : ' <b>Your card is hidden from the strip right now.</b>') + '</p>'
+        + '<form class="row" id="sf"><select name="platform" aria-label="Where you stream"><option value="">Platform</option>' + opts + '</select>'
+        + '<input name="url" maxlength="300" placeholder="https:// link to your stream or channel" value="' + esc(st.url || '') + '" aria-label="Stream link"><button class="btn" type="submit">Save</button></form>'
+        + '<div class="row">' + live + '</div>'
+        + (si.overlayUrl
+          ? '<h3>Stream overlay</h3><p class="fine">A free overlay for your stream: real sold prices for the card you\'re showing, this week\'s top sales, and a QR code of your link. While it\'s open you show as live automatically.</p>'
+            + '<div class="link"><input readonly id="ovl" value="' + esc(si.overlayUrl) + '" aria-label="Your overlay link"><button class="btn" type="button" data-copy="ovl">Copy</button></div>'
+            + '<p class="fine">In OBS or Streamlabs: <b>Sources</b> &rarr; <b>+</b> &rarr; <b>Browser</b>, paste the link, width <b>1920</b>, height <b>1080</b>. Keep it private: it marks you live.</p>'
+            + '<form class="row" id="cf"><input name="q" maxlength="120" placeholder="Card on screen, e.g. 2024 Prizm Bo Nix Silver" value="' + esc(si.overlayCard || '') + '" aria-label="Card to show on your overlay"><button class="btn" type="submit">Show</button>'
+            + (si.overlayCard ? '<button class="btn ghost" type="button" id="cclr">Clear</button>' : '') + '</form>'
+          : '<p class="fine">Save where you stream to get your free stream overlay.</p>')
+        + '<div class="msg" id="sm" role="status"></div></div>';
+    }
+    function streamPost(path, body) {
+      var m = document.getElementById('sm');
+      api(path, { method: 'POST', body: JSON.stringify(body) }).then(function () {
+        return load(true);
+      }).then(function () {
+        var m2 = document.getElementById('sm'); if (m2) { m2.className = 'msg ok'; m2.textContent = 'Saved.'; }
+      }).catch(function (err) { if (m) { m.className = 'msg err'; m.textContent = err.message; } });
+    }
+    function copyBtn(b) {
+      var i = document.getElementById(b.getAttribute('data-copy')), label = b.textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function () { i.select(); document.execCommand && document.execCommand('copy'); });
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500);
+    }
+    function wireStream() {
+      var sf = document.getElementById('sf');
+      if (sf) sf.addEventListener('submit', function (e) { e.preventDefault(); var f = new FormData(sf); streamPost('/api/partners/stream', { platform: String(f.get('platform') || ''), url: String(f.get('url') || '').trim() }); });
+      var cf = document.getElementById('cf');
+      if (cf) cf.addEventListener('submit', function (e) { e.preventDefault(); streamPost('/api/partners/overlay-card', { q: String(new FormData(cf).get('q') || '').trim() }); });
+      var clr = document.getElementById('cclr');
+      if (clr) clr.addEventListener('click', function () { streamPost('/api/partners/overlay-card', { q: '' }); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-live]'), function (b) { b.addEventListener('click', function () { streamPost('/api/partners/live', { on: b.getAttribute('data-live') === '1' }); }); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) { b.addEventListener('click', function () { copyBtn(b); }); });
+    }
+
     function dashboard(d) {
       var t = d.terms, s = d.stats || {}, tt = d.totals || {}, l = d.last30 || {}, su = d.signups || {}, mo = d.month || {};
       var tile = function (v, label) { return '<div class="tile"><b>' + v + '</b><span>' + label + '</span></div>'; };
@@ -151,7 +207,7 @@
       var si = d.streamInfo || {};
       app.innerHTML =
         '<p class="muted">Welcome back' + (d.partner && d.partner.name ? ', ' + esc(d.partner.name) : '') + '. Share your link anywhere you talk cards.</p>'
-        + '<div class="link"><input readonly id="lnk" value="' + esc(d.link) + '" aria-label="Your partner link"><button class="btn" type="button" id="cp">Copy link</button></div>'
+        + '<div class="link"><input readonly id="lnk" value="' + esc(d.link) + '" aria-label="Your partner link"><button class="btn" type="button" id="cp" data-copy="lnk">Copy link</button></div>'
 
         + '<h2>This month' + (mo.featured ? '<span class="badge">&#11088; Featured on the home page</span>' : '') + '</h2>'
         + '<div class="tiles">' + tile(num(mo.fans), 'Real fans brought (paying members count 3x)') + tile(mo.rank ? '#' + mo.rank : '&ndash;', 'Leaderboard rank (top 3 are featured)')
@@ -173,18 +229,16 @@
         + '<div class="tiles">' + tile(num(s.visits), 'Visits') + tile(num(s.signups), 'Sign-ups') + tile(num(s.trials), 'Trials') + tile(num((s.paid || 0) + (s.converted || 0)), 'Paying members') + '</div>'
         + '<p class="fine">Sign-ups that earn nothing: ' + num(su.notEligible) + ' made with a password (rewards need Google or Apple sign-in), ' + num(su.rejected) + ' blocked (own or repeated connection), ' + num(su.expired) + ' not used enough in time.</p>'
 
-        + (si.overlayUrl ? '<h2>Streaming</h2><div class="card"><p>Your OBS / Streamlabs overlay (keep this link private):</p><div class="link"><input readonly value="' + esc(si.overlayUrl) + '" aria-label="Overlay link"></div><p class="fine">Set where you stream, go live on our home page, and pick the card your overlay shows in <a href="/?account=partner">My Account &rsaquo; Partner program</a>.</p></div>' : '')
+        + streamHtml(si)
 
         + '<h2>How you earn</h2><div class="card">' + termsHtml(t) + '</div>';
-      document.getElementById('cp').addEventListener('click', function (e) {
-        var i = document.getElementById('lnk'), b = e.target;
-        (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function () { i.select(); document.execCommand && document.execCommand('copy'); });
-        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500);
-      });
+      document.getElementById('cp').addEventListener('click', function (e) { copyBtn(e.target); });
+      wireStream();
     }
 
-    function load() {
-      api('/api/partners/dashboard').then(function (d) {
+    function load(quiet) {
+      var y = window.scrollY;
+      return api('/api/partners/dashboard').then(function (d) {
         var p = d.partner;
         if (!p) return applyForm(d.terms);
         if (p.status === 'declined') return applyForm(d.terms, p);
@@ -203,6 +257,7 @@
           return;
         }
         dashboard(d);
+        if (quiet) window.scrollTo(0, y);
       }).catch(function (err) {
         app.innerHTML = '<div class="card"><p class="msg err">' + esc(err.message) + '</p>' + (/sign in/i.test(err.message) ? '<p><a class="btn" href="/">Sign in</a></p>' : '') + '</div>';
       });

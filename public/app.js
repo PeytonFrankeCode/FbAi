@@ -7041,135 +7041,24 @@ function _renderAccount() {
 // ---- Partner program (owner, Nov 2026) ----
 // Creators apply; the owner approves. A partner earns 15% of every payment a
 // member they referred makes in their first 12 months (server.js partners).
-const _money = (c) => '$' + ((Number(c) || 0) / 100).toFixed(2);
+// The program lives on its own page, /affiliate (owner, Dec 2026): applying,
+// the link, stats, earnings and the stream controls. My Account only points
+// there, with one line saying where the member stands.
 async function acctPartnerLoad(scroll) {
   const box = document.getElementById('acct-partner-body');
   if (!box) return;
-  let d;
-  try { const r = await authFetch('/api/partners/me'); d = await r.json(); if (!r.ok) throw new Error(d.error || 'Could not load.'); }
-  catch (err) { box.innerHTML = `<p class="acct-muted">${escHtml(err.message || 'Could not load the partner program.')}</p>`; return; }
-  const t = d.terms || { rate: 0.15, months: 12, holdDays: 30, minPayout: 2500 };
-  const pct = Math.round(t.rate * 100);
-  const terms = `<ul class="partner-terms">
-      <li><b>${pct}% of every payment</b> a member you refer makes, for their first ${t.months} months.</li>
-      <li>Members come through your own link. Trials earn once they become paid.</li>
-      ${t.signupCents ? `<li><b>${_money(t.signupCents)} for every real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ${t.signupDays} different days in its first ${t.signupWindowDays}. Up to ${t.signupMonthlyCap} a month. Your own accounts, or several from one connection, don't count.</li>` : ''}
-      <li>Earnings are held ${t.holdDays} days for refunds, then paid by PayPal each month once you have ${_money(t.minPayout)} or more.</li>
-      <li>No earning from your own account, and no paid ads on the name The Card Huddle.</li>
-      <li><b>Sharing a price counts too:</b> search any card, tap Share, and the picture's link carries your code.</li>
-    </ul>`;
-  const p = d.partner;
-  if (!p || p.status === 'declined') {
-    box.innerHTML = `<p class="acct-muted">Make card content? Send your followers to The Card Huddle and earn from every member who joins.</p>${terms}
-      ${p && p.status === 'declined' ? `<p class="acct-msg acct-msg--err">Your last application wasn't approved${p.note ? ': ' + escHtml(p.note) : ''}. You can apply again.</p>` : ''}
-      <form class="acct-address" id="partner-form" onsubmit="event.preventDefault(); acctPartnerApply(this)" novalidate>
-        <label class="acct-field"><span>Your name or channel name</span><input name="name" maxlength="80" required></label>
-        <label class="acct-field"><span>Where you post (YouTube, TikTok, Instagram link)</span><input name="channel" maxlength="300" required placeholder="https://"></label>
-        <label class="acct-field"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>
-        <label class="acct-field"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>
-        <label class="acct-field"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>
-        <label class="acct-check"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, including the class action and jury trial waivers in section 10</label>
-        <div class="acct-actions"><button type="submit" class="acct-btn">Apply</button></div>
-        <div class="acct-msg" id="partner-msg" role="status"></div>
-      </form>`;
-  } else if (p.status === 'pending') {
-    box.innerHTML = `<p><b>Application received.</b> We'll look at it and get back to you here. Applied ${escHtml(new Date(p.appliedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}.</p>${terms}`;
-  } else {
-    const s = d.stats || {}, tt = d.totals || {};
-    if (p.needsTerms) {
-      box.innerHTML = `<p><b>Please accept the Partner Program Terms.</b> We've published updated terms for the program. Accept them to keep earning; what you've already earned is paid either way.</p>
-        <p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>
-        <div class="acct-actions"><button type="button" class="acct-btn" onclick="acctPartnerAcceptTerms(${Number((d.terms || {}).termsVersion) || 1})">I agree to the terms</button></div>
-        <div class="acct-msg" id="partner-msg" role="status"></div>`;
-      return;
-    }
-    try { const m = /[?&]ref=([^&]+)/.exec(d.link || ''); if (m) localStorage.setItem('chPartnerCode', decodeURIComponent(m[1])); } catch (_) {}
-    const tile = (n, l) => `<div class="partner-tile"><b>${n}</b><span>${l}</span></div>`;
-    box.innerHTML = `<p class="acct-muted">You're a partner. Share your link: everyone who joins through it is yours for ${t.months} months. <a href="/affiliate"><b>Open your affiliate dashboard &rsaquo;</b></a></p>
-      <div class="partner-link"><input readonly value="${escHtml(d.link)}" id="partner-link" aria-label="Your partner link"><button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerCopy(this)">Copy</button></div>
-      <div class="partner-tiles">${tile((s.visits || 0).toLocaleString(), 'Visits')}${tile(s.signups || 0, 'Sign-ups')}${tile(s.trials || 0, 'Trials')}${tile((s.paid || 0) + (s.converted || 0), 'Paying members')}</div>
-      ${d.signups ? `<div class="partner-tiles">${tile(d.signups.qualified || 0, 'Sign-ups earned')}${tile(d.signups.pending || 0, `Sign-ups on their way (${t.signupDays} days of use)`)}${tile(d.signups.notEligible || 0, 'Password sign-ups (no reward)')}</div>` : ''}
-      <div class="partner-tiles">${tile(_money(tt.pending), `Pending (${t.holdDays}-day hold)`)}${tile(_money(tt.ready), 'Ready to pay')}${tile(_money(tt.paid), 'Paid to you')}</div>
-      ${_partnerStreamHtml(d.streamInfo)}
-      ${(d.recent || []).length ? `<ul class="partner-recent">${d.recent.map(e => `<li><span>${escHtml(new Date(e.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))} &middot; ${e.signup ? 'sign-up' : escHtml(e.plan || 'plan') + ' payment'}</span><b>${e.reversed ? 'refunded' : '+' + _money(e.cents)}${e.paid ? ' &middot; paid' : ''}</b></li>`).join('')}</ul>` : '<p class="acct-muted">No earnings yet. They show here as your members pay.</p>'}
-      ${terms}`;
-  }
-  if (scroll) { const sec = document.getElementById('acct-partner'); if (sec) sec.scrollIntoView({ block: 'start' }); }
-}
-// Live now + stream overlay (owner, Nov 2026): where they stream, an
-// "I'm live" switch for the home page's Live now strip, their OBS overlay
-// link, and the card the overlay shows.
-function _partnerStreamHtml(si) {
-  if (!si) return '';
-  const plats = si.platforms || {};
-  const st = si.stream || {};
-  const opts = Object.keys(plats).map(k => `<option value="${k}"${st.platform === k ? ' selected' : ''}>${escHtml(plats[k])}</option>`).join('');
-  const liveBtn = si.live
-    ? `<button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerLive(false)">End live</button> <span class="partner-live-on">&#9679; You're live on the home page${si.liveUntil ? ' until ' + escHtml(new Date(si.liveUntil).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })) : ''}</span>`
-    : `<button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerLive(true)"${st.url ? '' : ' disabled'}>I'm live now</button>`;
-  return `<div class="partner-stream">
-      <h4>Your stream</h4>
-      <p class="acct-muted">Add where you stream and you'll show in the <b>Live now</b> spot on our home page whenever you're live.${si.featured ? '' : ' <b>Your card is hidden from the strip right now.</b>'}</p>
-      <form class="partner-stream-form" onsubmit="event.preventDefault(); acctPartnerStream(this)">
-        <select name="platform" aria-label="Where you stream"><option value="">Platform</option>${opts}</select>
-        <input name="url" maxlength="300" placeholder="https:// link to your stream or channel" value="${escHtml(st.url || '')}" aria-label="Stream link">
-        <button type="submit" class="acct-btn acct-btn--small">Save</button>
-      </form>
-      <div class="partner-live">${liveBtn}</div>
-      <h4>Stream overlay</h4>
-      <p class="acct-muted">A free overlay for your stream: real sold prices for the card you're showing, this week's top sales, and a QR code of your link. While it's open you show as live automatically.</p>
-      ${si.overlayUrl ? `<div class="partner-link"><input readonly value="${escHtml(si.overlayUrl)}" id="partner-overlay-link" aria-label="Your overlay link"><button type="button" class="acct-btn acct-btn--small" onclick="acctPartnerCopy(this, 'partner-overlay-link')">Copy</button></div>
-      <p class="acct-muted partner-howto">In OBS or Streamlabs: <b>Sources</b> &rarr; <b>+</b> &rarr; <b>Browser</b>, paste the link, width <b>1920</b>, height <b>1080</b>. Keep it private: it marks you live.</p>
-      <form class="partner-stream-form" onsubmit="event.preventDefault(); acctPartnerCard(this)">
-        <input name="q" maxlength="120" placeholder="Card on screen, e.g. 2024 Prizm Bo Nix Silver" value="${escHtml(si.overlayCard || '')}" aria-label="Card to show on your overlay">
-        <button type="submit" class="acct-btn acct-btn--small">Show</button>
-        ${si.overlayCard ? '<button type="button" class="acct-btn acct-btn--small acct-btn--ghost" onclick="acctPartnerCard(null)">Clear</button>' : ''}
-      </form>
-      <div class="acct-msg" id="partner-stream-msg" role="status"></div>` : ''}
-    </div>`;
-}
-async function _partnerPost(path, body) {
-  const msg = document.getElementById('partner-stream-msg');
-  try {
-    const r = await authFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Could not save.');
-    await acctPartnerLoad(false);
-    const m = document.getElementById('partner-stream-msg');
-    if (m) { m.textContent = 'Saved.'; m.className = 'acct-msg acct-msg--ok'; }
-  } catch (err) { if (msg) { msg.textContent = err.message; msg.className = 'acct-msg acct-msg--err'; } else alert(err.message); }
-}
-function acctPartnerStream(form) { const f = new FormData(form); _partnerPost('/api/partners/stream', { platform: String(f.get('platform') || ''), url: String(f.get('url') || '').trim() }); }
-function acctPartnerLive(on) { _partnerPost('/api/partners/live', { on: !!on }); }
-function acctPartnerCard(form) { _partnerPost('/api/partners/overlay-card', { q: form ? String(new FormData(form).get('q') || '').trim() : '' }); }
-
-async function acctPartnerAcceptTerms(version) {
-  try {
-    const r = await authFetch('/api/partners/accept-terms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version }) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Could not save.');
-    acctPartnerLoad(false);
-  } catch (err) { const m = document.getElementById('partner-msg'); if (m) { m.textContent = err.message; m.className = 'acct-msg acct-msg--err'; } }
-}
-async function acctPartnerApply(form) {
-  const f = new FormData(form), body = Object.fromEntries([...f.entries()].map(([k, v]) => [k, String(v).trim()]));
-  body.agreeTerms = !!(form.elements.agreeTerms && form.elements.agreeTerms.checked);
-  const msg = document.getElementById('partner-msg');
-  try {
-    const r = await authFetch('/api/partners/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Could not apply.');
-    acctPartnerLoad(false);
-  } catch (err) { if (msg) { msg.textContent = err.message; msg.className = 'acct-msg acct-msg--err'; } }
-}
-function acctPartnerCopy(btn, id) {
-  const i = document.getElementById(id || 'partner-link');
-  if (!i) return;
-  (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => { btn.textContent = 'Copied'; }).catch(() => { i.select(); document.execCommand && document.execCommand('copy'); btn.textContent = 'Copied'; });
-  setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  let p = null;
+  try { const r = await authFetch('/api/partners/me'); const d = await r.json(); if (r.ok) p = d.partner || null; } catch (_) {}
+  const line = !p || p.status === 'declined' ? 'Make card content? Send your followers to The Card Huddle and earn from every member who joins.'
+    : p.status === 'pending' ? 'Your application is in. We\'ll review it and your dashboard opens on the affiliate page once you\'re approved.'
+    : p.needsTerms ? '<b>Please accept the updated Partner Program Terms</b> on the affiliate page to keep earning.'
+    : 'You\'re a partner. Your link, stats, earnings and stream tools are on your affiliate page.';
+  box.innerHTML = `<p class="acct-muted">${line}</p>
+    <div class="acct-actions"><a class="acct-btn" href="/affiliate">${p && p.status === 'approved' ? 'Open your affiliate page' : p && p.status === 'pending' ? 'View your application' : 'Join the affiliate program'} &rsaquo;</a></div>`;
+  if (scroll) location.href = '/affiliate';
 }
 // The footer's "Partner program" link: the account page, at the program.
-function openPartners() { if (!getSessionToken()) { showLogin(); return; } openAccount('partner'); }
+function openPartners() { location.href = '/affiliate'; }
 
 function acctCountryChanged(c) {
   const sel = document.getElementById('acct-state');
@@ -20332,7 +20221,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // The alert email's "Manage your alerts" link.
   try { if (new URLSearchParams(location.search).get('view') === 'alerts') setTimeout(showAlerts, 0); } catch (_) {}
   // The affiliate dashboard's "My Account > Partner program" link.
-  try { const acc = new URLSearchParams(location.search).get('account'); if (acc === 'partner' && getSessionToken()) setTimeout(() => openAccount('partner'), 0); } catch (_) {}
+  try { const acc = new URLSearchParams(location.search).get('account'); if (acc === 'partner') location.replace('/affiliate'); } catch (_) {}
 });
 
 // ===== Phone notifications for alerts (owner, Oct 2026) =====

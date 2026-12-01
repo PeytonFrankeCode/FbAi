@@ -65,7 +65,7 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
   check('...show the version the server asks for', new RegExp(`Version ${S.PARTNER_TERMS_VERSION} `).test(page));
   check('the page is served', /'partner-terms'/.test(fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8')));
   const app = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8'), aff = fs.readFileSync(path.join(ROOT, 'public', 'affiliate.html'), 'utf8');
-  check('both application forms have the terms checkbox', /name="agreeTerms"/.test(app) && /name="agreeTerms"/.test(aff) && /class action and jury trial waivers/.test(app) && /class action and jury trial waivers/.test(aff) && /\/partner-terms/.test(app) && /\/partner-terms/.test(aff));
+  check('the application form (on /affiliate, the only one) has the terms checkbox', /name="agreeTerms"/.test(aff) && /class action and jury trial waivers/.test(aff) && /\/partner-terms/.test(aff) && !/name="agreeTerms"/.test(app));
   console.log(failures ? `\n${failures} partner-terms check(s) failed` : '\nall partner-terms checks passed');
   process.exit(failures ? 1 : 0);
 })();
