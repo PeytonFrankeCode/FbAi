@@ -65,6 +65,18 @@ and a feature:
   network or a repeat network; up to 200 a month; same hold and payout; the
   owner can void one in Admin. Never pay partners for ad views, clicks or
   ad revenue, and never show them ad figures (AdSense terms).
+  Qualified visitor rewards (owner, Dec 2026): $0.30 per 100 qualified
+  visitors ($3 per 1,000), up to 5,000 a month. A qualified visitor is a
+  person from the partner's link whose first search passes reCAPTCHA (0.5+),
+  classed as a person by the Worker (not a bot or datacentre), on a network
+  not counted for any partner in 30 days and not the partner's own; needs
+  Partner Terms v3. It is a fixed rate per real visitor, never tied to ads
+  being shown or clicked and never moved with ad earnings; that is what
+  keeps it within AdSense rules. Partner Terms section 6 spells out invalid
+  traffic (bots, click farms, paid-to-click, pop-unders, VPN farms, asking
+  for ad clicks) and what happens; keep it that clear. Owner can pause a
+  partner's visitor rewards and void unpaid ones in Admin;
+  `PARTNER_VISITS=off` stops it for everyone.
 
 Sold data (owner, Nov 2026): eBay sales only. The Card API ($7/month,
 licensed; credit it, never present its data as our own collection) plus the

@@ -955,7 +955,8 @@
         const link = /^https?:\/\//.test(p.channel || '') ? `<a href="${escHtml(p.channel)}" target="_blank" rel="noopener">${escHtml(p.channel.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40))}</a>` : escHtml(p.channel || '');
         return `<tr><td><b>${escHtml(p.name || p.user)}</b><br><span style="color:var(--text-muted)">${escHtml(p.user)}${p.code ? ' &middot; ?ref=' + escHtml(p.code) : ''}<br>PayPal: ${escHtml(p.payout || '')}<br>${p.needsTerms ? '<b style="color:var(--red)">Current terms not accepted</b> (earned amounts are still paid; new activity is under the current terms once they continue)' : 'Terms v' + (p.termsVersion || '?') + ' accepted ' + escHtml(String(p.termsAcceptedAt || '').slice(0, 10))}</span></td>
           <td>${escHtml(p.status)}</td><td>${link}<br><span style="color:var(--text-muted)">${escHtml(p.audience || '')}${p.why ? ' &middot; ' + escHtml(p.why) : ''}</span></td>
-          <td>${p.status === 'approved' ? (t.members || 0) + (p.signups ? `<br><span style="color:var(--text-muted)">sign-ups: ${p.signups.qualified || 0} earned, ${p.signups.pending || 0} pending, ${p.signups.rejected || 0} blocked</span> <button type="button" onclick="partnerSignups('${escHtml(p.user)}')">See</button>` : '') : ''}</td><td>${p.status === 'approved' ? $$(t.ready) + (t.pending ? `<br><span style="color:var(--text-muted)">${$$(t.pending)} pending</span>` : '') : ''}</td><td>${act}${live}</td></tr>`;
+          <td>${p.status === 'approved' ? (t.members || 0) + (p.signups ? `<br><span style="color:var(--text-muted)">sign-ups: ${p.signups.qualified || 0} earned, ${p.signups.pending || 0} pending, ${p.signups.rejected || 0} blocked</span> <button type="button" onclick="partnerSignups('${escHtml(p.user)}')">See</button>` : '')
+            + (p.visitors ? `<br><span style="color:var(--text-muted)">visitors this month: ${p.visitors.counted || 0} counted${p.visitors.capped ? ' (+' + p.visitors.capped + ' over the cap)' : ''}; not counted: ${p.visitors.repeats || 0} repeat network, ${p.visitors.own || 0} own network, ${p.visitors.low || 0} bot or low score${p.visitsOff ? ' &middot; <b style="color:var(--red)">paused</b>' : ''}</span> <button type="button" onclick="partnerVisits('${escHtml(p.user)}', ${!p.visitsOff})">${p.visitsOff ? 'Resume visitor rewards' : 'Pause visitor rewards'}</button> <button type="button" onclick="partnerVisits('${escHtml(p.user)}', true, true)">Void unpaid visitor earnings</button>` : '') : ''}</td><td>${p.status === 'approved' ? $$(t.ready) + (t.pending ? `<br><span style="color:var(--text-muted)">${$$(t.pending)} pending</span>` : '') : ''}</td><td>${act}${live}</td></tr>`;
       }).join('') : '<tr><td colspan="6" style="color:var(--text-muted)">No applications yet. Creators apply from My Account (or the footer link).</td></tr>';
     } catch (err) {
       rowsEl.innerHTML = `<tr><td colspan="6" style="color:var(--red)">Could not load partners: ${escHtml(err.message)}</td></tr>`;
@@ -995,6 +996,18 @@
     try { const r = await artApi('/api/admin/partners/void-signup', { method: 'POST', body: JSON.stringify({ member }) }); artEl('partner-msg').textContent = r.alreadyPaid ? `Marked void, but it was already paid out.` : `Voided ${member}.`; loadPartners(); partnerSignups(user); }
     catch (err) { artEl('partner-msg').textContent = 'Not saved: ' + err.message; }
   }
+  // Visitor rewards: pause a partner whose traffic looks invalid (lots of
+  // "bot or low score" or "repeat network" next to few counted), and void what
+  // it earned that hasn't been paid (Partner Program Terms 6.6).
+  async function partnerVisits(user, off, voidUnpaid) {
+    if (voidUnpaid && !confirm(`Pause ${user}'s visitor rewards and void every unpaid visitor earning? Use this for suspected bot or fake traffic.`)) return;
+    try {
+      const r = await artApi('/api/admin/partners/visits', { method: 'POST', body: JSON.stringify({ user, off, voidUnpaid: !!voidUnpaid }) });
+      artEl('partner-msg').textContent = `${user}: visitor rewards ${r.visitsOff ? 'paused' : 'on'}${voidUnpaid ? `, voided $${(r.voided / 100).toFixed(2)} unpaid` : ''}.`;
+      loadPartners();
+    } catch (err) { artEl('partner-msg').textContent = 'Not saved: ' + err.message; }
+  }
+  window.partnerVisits = partnerVisits;
   window.partnerSignups = partnerSignups; window.voidSignup = voidSignup;
   window.decidePartner = decidePartner; window.paidPartner = paidPartner; window.featurePartner = featurePartner;
   async function loadSubscribers() {

@@ -1347,6 +1347,14 @@ export default {
       // Set here because only the Worker sees what kind of visitor this is;
       // a header the caller sent themselves is dropped first.
       let apiRequest = request;
+      // Partner visitor rewards (server.js partnerVisitCheck) count only a
+      // search the tally takes for a person. Set here, as only the Worker
+      // knows; a header the caller sent is replaced.
+      if (url.pathname === '/api/search') {
+        const h = new Headers(request.headers);
+        h.set('x-visitor-kind', String(visitorKind || ''));
+        apiRequest = new Request(request.url, { method: request.method, headers: h });
+      }
       if (url.pathname === '/api/game/next') {
         const h = new Headers(request.headers);
         h.delete('x-game-uncounted');
