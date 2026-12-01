@@ -11163,3 +11163,5 @@ body.oo-on > .oo-bg,body:has(#play-view:not(.hidden)) > .oo-bg{display:block}
 .partner-live-on{color:#e5484d;font-weight:700;font-size:.85rem}
 .partner-howto{font-size:.8rem}
 .acct-btn--ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border-primary)}
+.acct-check{display:flex;gap:.5rem;align-items:flex-start;margin:.6rem 0;font-size:.88rem;color:var(--text-secondary)}
+.acct-check input{margin-top:.2rem}

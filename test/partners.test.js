@@ -25,11 +25,11 @@ const DAY = 86400000;
   try {
     const stamp = Date.now().toString(36), maker = 'creator' + stamp;
     const tok = (await call('/api/auth/register', { method: 'POST', body: { username: maker, password: 'secret123' } })).body.token;
-    check('applying needs an account', (await call('/api/partners/apply', { method: 'POST', body: { name: 'x', channel: 'y', payout: 'a@b.co' } })).status === 401);
+    check('applying needs an account', (await call('/api/partners/apply', { method: 'POST', body: { name: 'x', channel: 'y', payout: 'a@b.co', agreeTerms: true } })).status === 401);
     check('...a name, where they post, and a PayPal email', (await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Card Guy', channel: 'https://youtube.com/@cardguy' } })).status === 400);
-    let r = await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Card Guy', channel: 'https://youtube.com/@cardguy', audience: '5k', payout: 'cardguy@example.com' } });
+    let r = await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Card Guy', channel: 'https://youtube.com/@cardguy', audience: '5k', payout: 'cardguy@example.com', agreeTerms: true } });
     check('an application goes in as pending', r.status === 200 && r.body.partner.status === 'pending');
-    check('...and cannot be sent twice', (await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Card Guy', channel: 'x', payout: 'cardguy@example.com' } })).status === 409);
+    check('...and cannot be sent twice', (await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Card Guy', channel: 'x', payout: 'cardguy@example.com', agreeTerms: true } })).status === 409);
     r = await call('/api/partners/me', { token: tok });
     check('the account page shows it pending, with the terms (15%, 12 months, 30-day hold, $25)', r.body.partner.status === 'pending' && r.body.terms.rate === 0.15 && r.body.terms.months === 12 && r.body.terms.holdDays === 30 && r.body.terms.minPayout === 2500 && !r.body.link);
     check('the admin list is admin only', (await call('/api/admin/partners')).status === 401);

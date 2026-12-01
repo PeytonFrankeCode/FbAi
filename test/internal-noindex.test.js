@@ -12,7 +12,7 @@ const PUBLIC_PAGES = new Set(['index.html', 'about.html', 'contact.html',
   // Huddle AI: the public page for the one paid plan (owner, Nov 2026).
   'ai.html',
   // Partner program: the public page creators share (owner, Nov 2026).
-  'partners.html']);
+  'partners.html', 'partner-terms.html']);
 
 let failures = 0;
 for (const f of fs.readdirSync(PUB).filter(f => f.endsWith('.html'))) {
