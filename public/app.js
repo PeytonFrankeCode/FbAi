@@ -7068,6 +7068,7 @@ async function acctPartnerLoad(scroll) {
         <label class="acct-field"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>
         <label class="acct-field"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>
         <label class="acct-field"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>
+        <label class="acct-check"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a></label>
         <div class="acct-actions"><button type="submit" class="acct-btn">Apply</button></div>
         <div class="acct-msg" id="partner-msg" role="status"></div>
       </form>`;
@@ -7075,6 +7076,13 @@ async function acctPartnerLoad(scroll) {
     box.innerHTML = `<p><b>Application received.</b> We'll look at it and get back to you here. Applied ${escHtml(new Date(p.appliedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}.</p>${terms}`;
   } else {
     const s = d.stats || {}, tt = d.totals || {};
+    if (p.needsTerms) {
+      box.innerHTML = `<p><b>Please accept the Partner Program Terms.</b> We've published terms for the program; accept them to keep earning and to receive payouts.</p>
+        <p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>
+        <div class="acct-actions"><button type="button" class="acct-btn" onclick="acctPartnerAcceptTerms(${Number((d.terms || {}).termsVersion) || 1})">I agree to the terms</button></div>
+        <div class="acct-msg" id="partner-msg" role="status"></div>`;
+      return;
+    }
     try { const m = /[?&]ref=([^&]+)/.exec(d.link || ''); if (m) localStorage.setItem('chPartnerCode', decodeURIComponent(m[1])); } catch (_) {}
     const tile = (n, l) => `<div class="partner-tile"><b>${n}</b><span>${l}</span></div>`;
     box.innerHTML = `<p class="acct-muted">You're a partner. Share your link: everyone who joins through it is yours for ${t.months} months. <a href="/affiliate"><b>Open your affiliate dashboard &rsaquo;</b></a></p>
@@ -7135,8 +7143,17 @@ function acctPartnerStream(form) { const f = new FormData(form); _partnerPost('/
 function acctPartnerLive(on) { _partnerPost('/api/partners/live', { on: !!on }); }
 function acctPartnerCard(form) { _partnerPost('/api/partners/overlay-card', { q: form ? String(new FormData(form).get('q') || '').trim() : '' }); }
 
+async function acctPartnerAcceptTerms(version) {
+  try {
+    const r = await authFetch('/api/partners/accept-terms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Could not save.');
+    acctPartnerLoad(false);
+  } catch (err) { const m = document.getElementById('partner-msg'); if (m) { m.textContent = err.message; m.className = 'acct-msg acct-msg--err'; } }
+}
 async function acctPartnerApply(form) {
   const f = new FormData(form), body = Object.fromEntries([...f.entries()].map(([k, v]) => [k, String(v).trim()]));
+  body.agreeTerms = !!(form.elements.agreeTerms && form.elements.agreeTerms.checked);
   const msg = document.getElementById('partner-msg');
   try {
     const r = await authFetch('/api/partners/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

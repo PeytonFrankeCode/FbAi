@@ -27,7 +27,7 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
     const tok = (await call('/api/auth/register', { method: 'POST', body: { username: maker, password: 'secret123' } })).body.token;
     let r = await call('/api/partners/dashboard', { token: tok });
     check('someone not in the program gets the terms (with the 24-hour credit) to apply', r.status === 200 && r.body.partner === null && r.body.terms.cookieHours === 24 && r.body.terms.rate === 0.15);
-    await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Aff', channel: 'https://youtube.com/@aff', payout: 'a@example.com' } });
+    await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Aff', channel: 'https://youtube.com/@aff', payout: 'a@example.com', agreeTerms: true } });
     r = await call('/api/partners/dashboard', { token: tok });
     check('...then sees the application pending, no stats yet', r.body.partner.status === 'pending' && !r.body.daily);
     await call('/api/admin/partners/decide', { method: 'POST', admin: true, body: { user: maker, approve: true, code } });

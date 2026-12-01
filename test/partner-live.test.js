@@ -26,7 +26,7 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
     const stamp = Date.now().toString(36), maker = 'streamer' + stamp, code = 'breaks' + stamp;
     const tok = (await call('/api/auth/register', { method: 'POST', body: { username: maker, password: 'secret123' } })).body.token;
     check('stream settings are for approved partners only', (await call('/api/partners/stream', { method: 'POST', token: tok, body: { platform: 'whatnot', url: 'https://whatnot.com/user/x' } })).status === 403);
-    await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Big Breaks', channel: 'https://whatnot.com/user/bigbreaks', payout: 'bb@example.com' } });
+    await call('/api/partners/apply', { method: 'POST', token: tok, body: { name: 'Big Breaks', channel: 'https://whatnot.com/user/bigbreaks', payout: 'bb@example.com', agreeTerms: true } });
     await call('/api/admin/partners/decide', { method: 'POST', admin: true, body: { user: maker, approve: true, code } });
 
     let r = await call('/api/partners/me', { token: tok });

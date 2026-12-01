@@ -57,6 +57,8 @@
     form input{width:100%;background:var(--card-2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.65rem .75rem;font:inherit}
     .msg{margin-top:.6rem;font-size:.9rem}
     .msg.err{color:var(--red)}
+    .chk{display:flex;gap:.5rem;align-items:flex-start;margin:.8rem 0;font-size:.9rem;color:#c8cedb}
+    .chk input{width:auto;margin-top:.25rem}
     @media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)} h1{font-size:1.5rem} .hide-sm{display:none}}
   </style>
 </head>
@@ -95,7 +97,8 @@
         + (t.cookieHours ? '<li><b>' + t.cookieHours + '-hour credit</b>: someone who clicks your link and comes back within ' + t.cookieHours + ' hours to buy a plan counts for you, even if they already had an account.</li>' : '')
         + '<li>Sharing a card\'s price (Share on any search) uses your link automatically.</li>'
         + '<li>Earnings are held ' + t.holdDays + ' days for refunds, then paid by PayPal once you have ' + money(t.minPayout) + ' ready.</li>'
-        + '<li>Your own accounts don\'t earn, and no paid ads on the name The Card Huddle.</li></ul>';
+        + '<li>Your own accounts don\'t earn, and no paid ads on the name The Card Huddle.</li>'
+        + '<li>Full rules: <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>.</li></ul>';
     }
 
     function chart(daily) {
@@ -124,12 +127,14 @@
         + '<label class="f"><span>About how many followers?</span><input name="audience" maxlength="80" placeholder="e.g. 2,500 on TikTok"></label>'
         + '<label class="f"><span>PayPal email to be paid at</span><input name="payout" type="email" maxlength="200" required></label>'
         + '<label class="f"><span>Anything else? (optional)</span><input name="why" maxlength="1000"></label>'
+        + '<label class="chk"><input type="checkbox" name="agreeTerms"> I have read and agree to the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a></label>'
         + '<button class="btn" type="submit">Apply</button><div class="msg" id="m" role="status"></div></form>'
         + '<p class="fine">More about the program: <a href="/partners">thecardhuddle.com/partners</a></p></div>';
       document.getElementById('f').addEventListener('submit', function (e) {
         e.preventDefault();
         var fd = new FormData(e.target), body = {};
         fd.forEach(function (v, k) { body[k] = v; });
+        body.agreeTerms = !!e.target.elements.agreeTerms.checked;
         var m = document.getElementById('m');
         api('/api/partners/apply', { method: 'POST', body: JSON.stringify(body) }).then(load).catch(function (err) { m.className = 'msg err'; m.textContent = err.message; });
       });
@@ -183,6 +188,16 @@
         var p = d.partner;
         if (!p) return applyForm(d.terms);
         if (p.status === 'declined') return applyForm(d.terms, p);
+        if (p.needsTerms) {
+          app.innerHTML = '<div class="card"><p><b>Please accept the Partner Program Terms.</b> We\'ve published terms for the program. Accept them to keep earning and to receive payouts.</p>'
+            + '<p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>'
+            + '<button class="btn" type="button" id="acc">I agree to the terms</button><div class="msg" id="m" role="status"></div></div>';
+          document.getElementById('acc').addEventListener('click', function () {
+            api('/api/partners/accept-terms', { method: 'POST', body: JSON.stringify({ version: d.terms.termsVersion }) }).then(load)
+              .catch(function (err) { var m = document.getElementById('m'); m.className = 'msg err'; m.textContent = err.message; });
+          });
+          return;
+        }
         if (p.status === 'pending') {
           app.innerHTML = '<div class="card"><p><b>Application received.</b> We\'ll review it and your dashboard will appear here once you\'re approved. Applied ' + day(p.appliedAt) + '.</p>' + termsHtml(d.terms) + '</div>';
           return;
