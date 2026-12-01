@@ -72,8 +72,8 @@ auction watcher: the Worker follows $30+ auctions to their end through the
 Browse API and records the final winning bid. The owner chose to publish
 those sales knowing eBay's terms may not allow sold prices derived from the
 Browse API and that the site's API keys (live listings, EPN) are the risk.
-Ramped over two weeks (200 a day more, up to 3,000), gated on a 95% match with
-The Card API, tagged vendor 'auctionwatch' so AUCTION_PUBLISH=off stops it and
+Ramped over two weeks (200 a day more, up to 3,000), gated on The Card API's prices
+(starts at 3 exact matches; pauses itself under 95% exact once 20+ match), tagged vendor 'auctionwatch' so AUCTION_PUBLISH=off stops it and
 CARDAPI_MODE=purge-auctionwatch removes it. Use only modern eBay APIs (Browse,
 OAuth); never the legacy Trading/Finding/Shopping APIs (retired by June 2027).
 

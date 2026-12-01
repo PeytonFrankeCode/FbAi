@@ -40,7 +40,7 @@ for i in range(60):
                (f"v1|{lid}|0", lid, title, "2026-12-01T20:00:00Z", "sold", 5000 + i * 100, 4))
 db.commit()
 m.ensure_tracking()
-check("nothing publishes before the cross-check has 50 matches", m.publish_auctions(now) == 0)
+check("nothing publishes before the cross-check has its first matches", m.publish_auctions(now) == 0)
 # The Card API holds 50 of the same items at the same price.
 for i in range(50):
     lid = str(900000 + i)
@@ -63,4 +63,8 @@ check("a second run the same day publishes nothing new", m.publish_auctions(now)
 os.environ["AUCTION_PUBLISH"] = "off"
 check("AUCTION_PUBLISH=off stops it", m.publish_auctions(now) == 0)
 del os.environ["AUCTION_PUBLISH"]
+db.execute("UPDATE sales SET price_cents = price_cents + 1 WHERE item_id IN ('900000','900001','900002')")
+db.execute("UPDATE auction_pilot SET published_at = NULL, publish_note = NULL")
+db.commit()
+check("with 3 of 50 matches wrong (94%), it pauses itself", m.publish_auctions(now) == 0)
 print("RESULT", "FAIL" if fails else "OK")
