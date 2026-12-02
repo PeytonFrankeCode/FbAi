@@ -1,11 +1,10 @@
-name: Live site check (one-off, never merge)
+name: movers-short
 on:
   push:
-    branches: ['run/movers-short']
+    branches: [run/movers-short]
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sS -m 90 "https://the-card-huddle.thecardhuddleoffical.workers.dev/api/debug/auction-pilot" \
-            | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck|{matched,exact,exactPct,mismatches:(.mismatches[:5])}), published, lastTick: (.lastTick|{at,watched,resolved,quotaLeft,budget,errors})}'
+          curl -s --max-time 60 https://the-card-huddle.thecardhuddleoffical.workers.dev/api/debug/auction-pilot | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck|{matched, exact}), published, lastTick}'
