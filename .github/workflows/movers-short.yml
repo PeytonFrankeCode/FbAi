@@ -8,9 +8,8 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          for s in basketball baseball; do
-            echo "== roster $s"; curl -s --max-time 120 "$B/api/player-search?all=1&sport=$s" | jq -c '{available, n: (.players|length), top: [.players[:15][] | "\(.player) \(.sales)"]}'
+          sleep 330
+          for q in "player=Victor%20Wembanyama&sport=basketball" "player=LeBron%20James&sport=basketball" "player=Shohei%20Ohtani&sport=baseball"; do
+            echo "== index $q"; curl -s --max-time 120 "$B/api/player-index?days=30&$q" | jq -c '{available, reason, points: (.series // [] | length), changePct, error}'
+            sleep 20
           done
-          echo "== wemb"; curl -s --max-time 120 "$B/api/player-search?q=wemb&sport=basketball" | jq -c '[.players[] | "\(.player) \(.sales)"]'
-          echo "== cards wemb"; curl -s --max-time 120 "$B/api/player-cards?player=victor%20wembanyama&sport=basketball" | jq -c '[.cards[] | "\(.query) \(.sales)"]'
-          echo "== index wemb"; curl -s --max-time 120 "$B/api/player-index?days=30&player=Victor%20Wembanyama&sport=basketball" | jq -c '{available, reason, points: (.series // [] | length), changePct}'
