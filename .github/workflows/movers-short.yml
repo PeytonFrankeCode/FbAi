@@ -7,4 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -s --max-time 60 https://the-card-huddle.thecardhuddleoffical.workers.dev/api/debug/auction-pilot | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck|{matched, exact}), published, lastTick}'
+          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
+          for s in basketball baseball; do
+            echo "== $s basket 30d"; curl -s --max-time 90 "$B/api/market-basket?days=30&sport=$s" | jq -c '{available, reason, n: (.cards // .items // [] | length), players: ([(.cards // .items // [])[] | .player] | unique | .[:15])}'
+          done
+          for q in "player=LeBron%20James&sport=basketball" "player=Victor%20Wembanyama&sport=basketball" "player=Shohei%20Ohtani&sport=baseball" "player=Aaron%20Judge&sport=baseball"; do
+            echo "== index $q"; curl -s --max-time 90 "$B/api/player-index?days=30&$q" | jq -c '{available, reason, points: (.series // [] | length), cards: .cards, sales: .sales, change: .change}'
+          done
