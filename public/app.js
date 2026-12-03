@@ -871,9 +871,9 @@ let _ssTimer = null;
 const _ssCards = new Map();
 
 function _ssPlayerCards(name) {
-  const k = name.toLowerCase();
+  const k = name.toLowerCase() + _mkSportQ();
   if (!_ssCards.has(k)) {
-    _ssCards.set(k, fetch('/api/player-cards?player=' + encodeURIComponent(name)).then(safeJson)
+    _ssCards.set(k, fetch('/api/player-cards?player=' + encodeURIComponent(name) + _mkSportQ()).then(safeJson)
       .then(d => (d && d.available && Array.isArray(d.cards) ? d.cards : []))
       .catch(() => { _ssCards.delete(k); return []; }));
   }
@@ -8351,8 +8351,9 @@ function _applyMarketSport() {
   const sport = SPORTS[id];
   const football = _isMarketSport(id);
   view.classList.toggle('market-other-sport', !football);
-  // The player search reads football's roster, so it is football's alone.
-  view.classList.toggle('market-no-search', id !== 'football');
+  // Every market sport has its own player roster (owner, Dec 2026), so the
+  // player search is on for each.
+  view.classList.toggle('market-no-search', !football);
   soon.classList.toggle('hidden', football);
   const sub = document.getElementById('market-sub');
   if (sub) sub.textContent = `How the ${sport.label.toLowerCase()}-card market is moving, from the sales we track.`;
@@ -8816,17 +8817,20 @@ function _mkHideSuggest() {
 // The roster of searchable players, fetched once and filtered here, so typing
 // is instant instead of one round trip per pause. The server's own search is
 // the fallback if the roster cannot be had.
-let _mkRosterP = null;
+// One roster per sport (owner, Dec 2026: player markets for basketball and
+// baseball), for the Market tab and the main search's player suggestions.
+const _mkRosters = new Map();
 let _mkRosterReady = false;
 function _mkRoster() {
-  if (!_mkRosterP) {
-    _mkRosterP = fetch('/api/player-search?all=1').then(safeJson).catch(() => null).then(d => {
+  const sq = _mkSportQ();
+  if (!_mkRosters.has(sq)) {
+    _mkRosters.set(sq, fetch('/api/player-search?all=1' + sq).then(safeJson).catch(() => null).then(d => {
       const list = d && d.available && Array.isArray(d.players) && d.players.length ? d.players : null;
-      if (!list) _mkRosterP = null; else _mkRosterReady = true;
+      if (!list) _mkRosters.delete(sq); else _mkRosterReady = true;
       return list;
-    });
+    }));
   }
-  return _mkRosterP;
+  return _mkRosters.get(sq);
 }
 
 // The same ranking the server uses: substring match, names that START with the
@@ -8854,7 +8858,7 @@ async function _mkFetchSuggest(q) {
     players = _mkFilterRoster(roster, q);
   } else {
     try {
-      const res = await fetch(`/api/player-search?q=${encodeURIComponent(q)}`);
+      const res = await fetch(`/api/player-search?q=${encodeURIComponent(q)}${_mkSportQ()}`);
       const data = await safeJson(res);
       players = (data && data.players) || [];
     } catch (_) { players = []; }

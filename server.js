@@ -10410,9 +10410,12 @@ const PLAYER_LIST_WINDOW_DAYS = 220;
 
 // Cached roster of players with enough recent activity to be worth offering.
 // Built once per PLAYER_LIST_TTL and filtered in JS, so typing in the search
-// box never runs a LIKE scan over the sales table.
-async function _playerRoster(db) {
-  const cached = await cacheGet('playerroster:v1');
+// box never runs a LIKE scan over the sales table. One per sport (owner, Dec
+// 2026: "open up individual players markets for basketball and baseball");
+// football keeps its old key.
+async function _playerRoster(db, sport = 'football') {
+  const rosterKey = 'playerroster:v1' + _ssSport(sport);
+  const cached = await cacheGet(rosterKey);
   if (cached) return cached;
   const since = _mkIso(_mkDay(new Date().toISOString()) - PLAYER_LIST_WINDOW_DAYS);
   await _nflHasSportColumn(db);
@@ -10420,13 +10423,13 @@ async function _playerRoster(db) {
     `SELECT player, COUNT(*) AS n
        FROM sales
       WHERE player IS NOT NULL AND player != ''
-        AND confidence >= ? AND sold_date >= ?${_footballSql()}
+        AND confidence >= ? AND sold_date >= ?${_sportRowsSql(sport)}
       GROUP BY player
       ORDER BY n DESC
       LIMIT ?`
   ).bind(NFLDB_MIN_CONFIDENCE, since, PLAYER_LIST_MAX).all();
   const list = ((rows && rows.results) || []).map(r => ({ player: r.player, sales: r.n }));
-  if (list.length) cachePut('playerroster:v1', list, PLAYER_LIST_TTL);
+  if (list.length) cachePut(rosterKey, list, PLAYER_LIST_TTL);
   return list;
 }
 
@@ -10436,7 +10439,8 @@ app.get('/api/player-search', async (req, res) => {
   const db = getNflDb();
   if (!db) return res.json({ available: false, players: [] });
   try {
-    const roster = await _playerRoster(db);
+    const sport = _marketSport(req);
+    const roster = await _playerRoster(db, sport);
     // The whole roster, once, so the page can filter as you type without a
     // round trip per keystroke. It is at most PLAYER_LIST_MAX names and changes
     // every few hours, so the browser may keep it for a while.
@@ -10475,10 +10479,11 @@ app.get('/api/player-cards', async (req, res) => {
   const db = getNflDb();
   if (!db || !want) return res.json({ available: false, cards: [] });
   try {
-    const roster = await _playerRoster(db);
+    const sport = _marketSport(req);
+    const roster = await _playerRoster(db, sport);
     const hit = roster.find(p => p.player.toLowerCase() === want);
     if (!hit) return res.json({ available: true, player: null, cards: [] });
-    const key = 'playercards:v1:' + want;
+    const key = 'playercards:v1:' + want + _ssSport(sport);
     let cards = await cacheGet(key);
     if (!cards) {
       const since = _mkIso(_mkDay(new Date().toISOString()) - PLAYER_CARDS_DAYS);
@@ -10488,7 +10493,7 @@ app.get('/api/player-cards', async (req, res) => {
            FROM sales
           WHERE player = ? AND confidence >= ? AND sold_date >= ? AND price_cents IS NOT NULL
             AND year IS NOT NULL AND COALESCE(TRIM(set_name), '') <> ''
-            AND COALESCE(TRIM(card_number), '') <> ''${_footballSql()}
+            AND COALESCE(TRIM(card_number), '') <> ''${_sportRowsSql(sport)}
           GROUP BY year, set_name, card_number
           ORDER BY n DESC
           LIMIT ?`
