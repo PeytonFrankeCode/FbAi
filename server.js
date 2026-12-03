@@ -10427,7 +10427,10 @@ function _sportListNorm(s) {
     .replace(/[^a-z' .-]/g, ' ').replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[.']/g, '')
     .replace(/[-\s]+/g, ' ').trim();
 }
-const PLAYER_VARIANTS_MAX = 40;     // stored names read per player (D1 binds 100)
+// Stored names read per player, busiest first. The chart's query binds them
+// three times (_rsiBaseBinds) and D1 allows 100 parameters: 3 x (25 + 1) + 6 = 84.
+// At 40, Wembanyama's chart failed live (3 Dec 2026).
+const PLAYER_VARIANTS_MAX = 25;
 function _listPlayerIn(name, known) {
   const w = _sportListNorm(name).split(' ').filter(Boolean);
   for (let i = 0; i < w.length; i++) {
@@ -10465,7 +10468,7 @@ async function _playerVariants(db, sport, player) {
   return hit && hit.variants && hit.variants.length ? hit.variants : [player];
 }
 async function _playerRoster(db, sport = 'football') {
-  const rosterKey = 'playerroster:v3' + _ssSport(sport);
+  const rosterKey = 'playerroster:v4' + _ssSport(sport);
   const cached = await cacheGet(rosterKey);
   if (cached) return cached;
   const since = _mkIso(_mkDay(new Date().toISOString()) - PLAYER_LIST_WINDOW_DAYS);
@@ -10590,7 +10593,7 @@ async function _playerIndexCached(db, days, player, sport = 'football') {
   // v8: base cards by checklist, outlier card-days set aside.
   // v11: a pooled, market-blended reading for players too thin for the measured one.
   // v12: slabs only, two sales a card and a window.
-  return await _marketCached(`playerindex:v12:${PLAYER_SLABS_ONLY ? 'slabs' : 'graded'}:${MARKET_CALC_SIG}:${days}:${String(player).toLowerCase()}${_ssSport(sport)}${sport !== 'football' ? ':grouped' : ''}`,
+  return await _marketCached(`playerindex:v12:${PLAYER_SLABS_ONLY ? 'slabs' : 'graded'}:${MARKET_CALC_SIG}:${days}:${String(player).toLowerCase()}${_ssSport(sport)}${sport !== 'football' ? ':grouped2' : ''}`,
     () => _computePlayerIndex(db, days, player, sport));
 }
 
