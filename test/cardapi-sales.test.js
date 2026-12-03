@@ -66,11 +66,17 @@ try {
     'm = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)',
     'print(m.to_sale({"platform": "Fanatics Collect", "id": "9", "title": "2024 Panini Prizm Bo Nix Silver PSA 10", "price": 500, "sold_at": "2026-11-20"})[1])',
     'print(m.is_ebay({"platform": "eBay"}), m.is_ebay({"platform": "goldin"}))',
-  ].join('\n')], { encoding: 'utf8', env: { ...process.env, CARD_API_KEY: '' }, timeout: 60000 }).trim();
+    'print(m.list_player("2023 Prizm Victor Wembanyama Spurs Silver PSA 10", "basketball"), "|", m.list_player("Ken Griffey Jr 1989 Upper Deck RC", "baseball"), "|", m.list_player("2023 Basketball City Moment", "basketball"))',
+  ].join('\n')], { encoding: 'utf8', env: { ...process.env, CARD_API_KEY: '' }, timeout: 120000 }).trim();
 } catch (e) { pyOut = 'python failed: ' + String(e.stderr || e.message).slice(-300); }
 // Deploy's runner has no NflCardDB installed (the collector's own workflow
 // does): there the source checks above stand in for this one.
 if (/No module named '?nflcarddb|python3: not found|ENOENT/.test(pyOut)) console.log('SKIP  the collector really drops a Fanatics sale (NflCardDB is not installed here)');
-else check('the collector really drops a Fanatics sale as "not eBay"', /^not eBay\nTrue False$/.test(pyOut), pyOut);
+else {
+  check('the collector really drops a Fanatics sale as "not eBay"', /^not eBay\nTrue False\n/.test(pyOut), pyOut);
+  // Owner, Dec 2026: "it should just be the players".
+  check('basketball and baseball sales are stored under the list\'s player, as the checklists spell it', /\nVictor Wembanyama \| Ken Griffey Jr\. \| None$/.test(pyOut), pyOut);
+}
+check('...at collection and, once, for the sales already stored', /r\["player"\] = list_player\(/.test(py) && /UPDATE sales SET player = /.test(py));
 console.log(failures ? `\n${failures} cardapi check(s) failed` : '\nall cardapi checks passed');
 process.exit(failures ? 1 : 0);
