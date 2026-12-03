@@ -82,7 +82,7 @@ const names = (r) => (r.players || []).map(p => p.player).sort().join(', ');
   check('...ranked by sales', bb.players[0].player === 'Shohei Ohtani');
   const q = await call('/api/player-search?q=wemb&sport=basketball');
   check('typing a name searches that sport', names(q) === 'Victor Wembanyama', names(q));
-  check('each sport has its own roster cache key', store.has('playerroster:v3') && store.has('playerroster:v3:basketball') && store.has('playerroster:v3:baseball'));
+  check('each sport has its own roster cache key', store.has('playerroster:v4') && store.has('playerroster:v4:basketball') && store.has('playerroster:v4:baseball'));
   const cards = await call('/api/player-cards?player=' + encodeURIComponent('shohei ohtani') + '&sport=baseball');
   check('a baseball player\'s top cards come back as searches', cards.player === 'Shohei Ohtani' && (cards.cards || [])[0] && /Topps Chrome Shohei Ohtani #17/.test(cards.cards[0].query), JSON.stringify(cards.cards));
   const wc = await call('/api/player-cards?player=' + encodeURIComponent('victor wembanyama') + '&sport=basketball');
@@ -92,6 +92,9 @@ const names = (r) => (r.players || []).map(p => p.player).sort().join(', ');
   const wrong = await call('/api/player-cards?player=' + encodeURIComponent('shohei ohtani'));
   check('...but not under football', wrong.player === null);
 
+  const srv = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+  const vmax = +((srv.match(/const PLAYER_VARIANTS_MAX = (\d+)/) || [])[1]);
+  check('a player\'s stored names fit D1\'s 100 parameters in the chart query (bound three times)', vmax > 0 && 3 * (vmax + 1) + 6 <= 100, String(vmax));
   const appSrc = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
   check('the Market tab\'s player search is on for every market sport', /view\.classList\.toggle\('market-no-search', !football\)/.test(appSrc));
   check('the roster is fetched per sport', /fetch\('\/api\/player-search\?all=1' \+ sq\)/.test(appSrc) && /\/api\/player-cards\?player=' \+ encodeURIComponent\(name\) \+ _mkSportQ\(\)/.test(appSrc));
