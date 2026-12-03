@@ -10413,8 +10413,19 @@ const PLAYER_LIST_WINDOW_DAYS = 220;
 // box never runs a LIKE scan over the sales table. One per sport (owner, Dec
 // 2026: "open up individual players markets for basketball and baseball");
 // football keeps its old key.
+//
+// Basketball and baseball keep only the names on that sport's player list
+// (sport-players.json): their stored player came from the
+// NFL parser and carried stray words ("Victor Wembanyama Spurs", "Basketball",
+// "City"; owner, Dec 2026: "it should just be the players"). The collector now
+// stores the list's name; this keeps the roster clean whatever is stored.
+function _sportListNorm(s) {
+  return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z' .-]/g, ' ').replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[.']/g, '')
+    .replace(/[-\s]+/g, ' ').trim();
+}
 async function _playerRoster(db, sport = 'football') {
-  const rosterKey = 'playerroster:v1' + _ssSport(sport);
+  const rosterKey = 'playerroster:v2' + _ssSport(sport);
   const cached = await cacheGet(rosterKey);
   if (cached) return cached;
   const since = _mkIso(_mkDay(new Date().toISOString()) - PLAYER_LIST_WINDOW_DAYS);
@@ -10428,7 +10439,13 @@ async function _playerRoster(db, sport = 'football') {
       ORDER BY n DESC
       LIMIT ?`
   ).bind(NFLDB_MIN_CONFIDENCE, since, PLAYER_LIST_MAX).all();
-  const list = ((rows && rows.results) || []).map(r => ({ player: r.player, sales: r.n }));
+  let list = ((rows && rows.results) || []).map(r => ({ player: r.player, sales: r.n }));
+  if (sport !== 'football') {
+    const known = new Set(((await _loadJson('sport-players.json').catch(() => ({}))) || {})[sport] || []);
+    // A stored name is only kept when it IS a list name, not one with words
+    // after it: the chart and top cards read sales by the exact stored name.
+    list = known.size ? list.filter(p => known.has(_sportListNorm(p.player))) : [];
+  }
   if (list.length) cachePut(rosterKey, list, PLAYER_LIST_TTL);
   return list;
 }

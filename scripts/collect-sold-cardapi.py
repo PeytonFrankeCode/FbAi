@@ -375,6 +375,63 @@ def _names() -> dict[str, set[str]]:
     return _NAMES
 
 
+# The player a basketball or baseball sale is stored under. NflCardDB's parser
+# reads titles against the NFL roster, so for these sports it kept whatever
+# words sat next to the name: "Victor Wembanyama Spurs", "Basketball", "City"
+# (owner, 3 Dec 2026: "it should just be the players"). The name comes from the
+# sport's list instead, spelled as the site's checklists spell it.
+CHECKLISTS = Path(__file__).resolve().parent.parent / "public" / "data"
+_SPELLED: dict[str, dict[str, str]] = {}
+
+
+def _list_norm(name: str) -> str:
+    """build-sport-players.js's norm(): accents off, suffixes and apostrophes
+    dropped, so a key matches the list's entries."""
+    import unicodedata
+    s = "".join(c for c in unicodedata.normalize("NFKD", str(name or "")) if not unicodedata.combining(c)).lower()
+    s = re.sub(r"[^a-z' .-]", " ", s)
+    s = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", s)
+    s = re.sub(r"[.']", "", s)
+    return re.sub(r"[-\s]+", " ", s).strip()
+
+
+def _spelled(sport: str) -> dict[str, str]:
+    """List key -> the checklists' most common spelling of that player."""
+    if sport not in _SPELLED:
+        import json
+        from collections import Counter
+        seen: dict[str, Counter] = {}
+        for f in sorted((CHECKLISTS / f"checklists-{sport}").glob("*.json")):
+            if f.name == "index.json":
+                continue
+            try:
+                doc = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for s in doc.get("sets") or []:
+                for c in s.get("cards") or []:
+                    for one in re.split(r"\s*/\s*|\s+&\s+|,\s*", str(c.get("player") or "")):
+                        one = re.sub(r"\s+", " ", one).strip()
+                        if one:
+                            seen.setdefault(_list_norm(one), Counter())[one] += 1
+        _SPELLED[sport] = {k: c.most_common(1)[0][0] for k, c in seen.items()}
+    return _SPELLED[sport]
+
+
+def list_player(title: str, sport: str) -> str | None:
+    """The first player of `sport`'s list the title names (three words before
+    two, so "Ken Griffey Jr" is not read as someone else), as the checklists
+    spell it; None when it names none."""
+    names = _names().get(sport) or set()
+    words = _list_norm(title).split()
+    for i in range(len(words)):
+        for n in (3, 2):
+            key = " ".join(words[i:i + n])
+            if len(words) - i >= n and key in names:
+                return _spelled(sport).get(key) or key.title()
+    return None
+
+
 def _player_sport(title: str) -> str | None:
     """The one sport whose player list names someone in the title, or None
     when no list does or two sports claim the same name."""
@@ -566,6 +623,8 @@ def parse_into_rows(sales: list[Sale], confirmed_offers: set[str]) -> list[dict]
     for r in rows:
         if r["item_id"] in confirmed_offers:
             r["offer_known"] = 1
+        if r.get("sport") in ("basketball", "baseball"):
+            r["player"] = list_player(r.get("title") or "", r["sport"]) or r.get("player")
     return rows
 
 
@@ -676,7 +735,7 @@ def fix_stored() -> None:
     """One pass over the Card API sales already stored: re-file any whose
     sport the current rules read differently (drop soccer), and give photo-
     less ones a photo of the same card. Runs when this script changes."""
-    rows = d1("SELECT s.item_id, s.title, s.sport, s.price_cents, s.shipping_cents, s.currency, s.sold_date, "
+    rows = d1("SELECT s.item_id, s.title, s.sport, s.player, s.price_cents, s.shipping_cents, s.currency, s.sold_date, "
               "s.listing_format, s.bids, s.best_offer, s.image_url, s.offer_known FROM sales s "
               f"JOIN vendor_sales v ON v.item_id = s.item_id WHERE v.vendor = '{VENDOR}'")
     log(f"fix: {len(rows):,} stored Card API sales")
@@ -725,6 +784,23 @@ def fix_stored() -> None:
             k = f"{r.get('sport') or '?'}->{new}"
             moves[k] = moves.get(k, 0) + 1
         log(f"fix: re-filed {moves}")
+    # Basketball and baseball sales stored under the NFL parser's reading of
+    # the player ("Victor Wembanyama Spurs", "Basketball"): the list's name.
+    renamed: dict[str, list[str]] = {}
+    for r in rows:
+        if r.get("sport") in ("basketball", "baseball") and r["item_id"] not in drop:
+            name = list_player(str(r.get("title") or ""), r["sport"])
+            if name and name != r.get("player"):
+                renamed.setdefault(name, []).append(r["item_id"])
+    sets = []
+    for name, ids in renamed.items():
+        for i in range(0, len(ids), 400):
+            lit = ",".join(_sql_literal(x) for x in ids[i:i + 400])
+            sets.append(f"UPDATE sales SET player = {_sql_literal(name)} WHERE item_id IN ({lit});")
+    for i in range(0, len(sets), 100):
+        push_sql(CF_ACCOUNT, D1_ID, CF_TOKEN, "\n".join(sets[i:i + 100]) + "\n")
+    log(f"fix: {sum(len(v) for v in renamed.values()):,} basketball and baseball sales given the list's "
+        f"player name ({len(renamed):,} players)")
     # Soccer stored as football by any collector, recent first, in batches so
     # one statement never scans the whole table (D1 overloads, Nov 2026).
     like = " OR ".join(f"title LIKE {_sql_literal(w)}" for w in SOCCER_SQL_WORDS)

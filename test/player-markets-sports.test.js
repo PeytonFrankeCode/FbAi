@@ -33,6 +33,12 @@ add('Victor Wembanyama', 'Prizm', '136', 'basketball', 40);
 add('LeBron James', 'Select', '1', 'basketball', 25);
 add('Shohei Ohtani', 'Topps Chrome', '17', 'baseball', 35);
 add('Aaron Judge', 'Topps', '99', 'baseball', 15);
+// What the NFL parser stored for basketball before the collector used the
+// list's names (owner, Dec 2026: "it should just be the players").
+add('Victor Wembanyama Spurs', 'Prizm', '136', 'basketball', 30);
+add('Basketball', 'Hoops', '5', 'basketball', 30);
+add('City', 'Select', '7', 'basketball', 20);
+add('Ken Griffey Jr.', 'Upper Deck', '1', 'baseball', 5);
 
 const d1 = {
   prepare(sql) {
@@ -67,13 +73,13 @@ const names = (r) => (r.players || []).map(p => p.player).sort().join(', ');
   const fb = await call('/api/player-search?all=1');
   check('football\'s roster is football\'s players only', names(fb) === 'Bo Nix, CJ Stroud', names(fb));
   const bk = await call('/api/player-search?all=1&sport=basketball');
-  check('basketball has its own roster', names(bk) === 'LeBron James, Victor Wembanyama', names(bk));
+  check('basketball has its own roster, players only (no "Spurs", "Basketball" or "City")', names(bk) === 'LeBron James, Victor Wembanyama', names(bk));
   const bb = await call('/api/player-search?all=1&sport=baseball');
-  check('baseball has its own roster', names(bb) === 'Aaron Judge, Shohei Ohtani', names(bb));
+  check('baseball has its own roster (a "Jr." still matches the list)', names(bb) === 'Aaron Judge, Ken Griffey Jr., Shohei Ohtani', names(bb));
   check('...ranked by sales', bb.players[0].player === 'Shohei Ohtani');
   const q = await call('/api/player-search?q=wemb&sport=basketball');
   check('typing a name searches that sport', names(q) === 'Victor Wembanyama', names(q));
-  check('football\'s cache key is unchanged; the others get their own', store.has('playerroster:v1') && store.has('playerroster:v1:basketball') && store.has('playerroster:v1:baseball'));
+  check('each sport has its own roster cache key', store.has('playerroster:v2') && store.has('playerroster:v2:basketball') && store.has('playerroster:v2:baseball'));
   const cards = await call('/api/player-cards?player=' + encodeURIComponent('shohei ohtani') + '&sport=baseball');
   check('a baseball player\'s top cards come back as searches', cards.player === 'Shohei Ohtani' && (cards.cards || [])[0] && /Topps Chrome Shohei Ohtani #17/.test(cards.cards[0].query), JSON.stringify(cards.cards));
   const wrong = await call('/api/player-cards?player=' + encodeURIComponent('shohei ohtani'));
