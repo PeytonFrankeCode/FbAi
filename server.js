@@ -10414,18 +10414,58 @@ const PLAYER_LIST_WINDOW_DAYS = 220;
 // 2026: "open up individual players markets for basketball and baseball");
 // football keeps its old key.
 //
-// Basketball and baseball keep only the names on that sport's player list
-// (sport-players.json): their stored player came from the
-// NFL parser and carried stray words ("Victor Wembanyama Spurs", "Basketball",
-// "City"; owner, Dec 2026: "it should just be the players"). The collector now
-// stores the list's name; this keeps the roster clean whatever is stored.
+// Basketball and baseball list only players on that sport's list
+// (sport-players.json). Their stored player came from the NFL parser and
+// carried stray words ("Victor Wembanyama Spurs", "Basketball", "City"; owner,
+// Dec 2026: "it should just be the players"). Each stored name is filed under
+// the list player it names, so Wembanyama's "Spurs" sales count as his; a name
+// naming no list player is dropped. The stored names behind a player are kept
+// (`variants`) so his chart and top cards read all of them. The Card API
+// collector stores the list's name now, but other collectors still do not.
 function _sportListNorm(s) {
   return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z' .-]/g, ' ').replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[.']/g, '')
     .replace(/[-\s]+/g, ' ').trim();
 }
+const PLAYER_VARIANTS_MAX = 40;     // stored names read per player (D1 binds 100)
+function _listPlayerIn(name, known) {
+  const w = _sportListNorm(name).split(' ').filter(Boolean);
+  for (let i = 0; i < w.length; i++) {
+    for (const n of [3, 2]) {
+      if (i + n > w.length) continue;
+      const k = w.slice(i, i + n).join(' ');
+      if (known.has(k)) return k;
+    }
+  }
+  return null;
+}
+function _groupSportRoster(list, known) {
+  const by = new Map();
+  for (const p of list) {
+    const k = _listPlayerIn(p.player, known);
+    if (!k) continue;
+    const g = by.get(k) || { player: null, sales: 0, variants: [], exact: 0 };
+    g.sales += p.sales;
+    g.variants.push(p.player);
+    // Spelled as the busiest stored name that is exactly the player.
+    if (_sportListNorm(p.player) === k && p.sales > g.exact) { g.player = p.player; g.exact = p.sales; }
+    by.set(k, g);
+  }
+  return [...by.entries()].map(([k, g]) => ({
+    player: g.player || k.replace(/\b[a-z]/g, c => c.toUpperCase()),
+    sales: g.sales,
+    variants: g.variants.slice(0, PLAYER_VARIANTS_MAX),
+  })).sort((a, b) => b.sales - a.sales);
+}
+// The stored names to read for a player: football's is the name itself.
+async function _playerVariants(db, sport, player) {
+  if (sport === 'football') return [player];
+  const want = _sportListNorm(player);
+  const hit = (await _playerRoster(db, sport)).find(p => _sportListNorm(p.player) === want);
+  return hit && hit.variants && hit.variants.length ? hit.variants : [player];
+}
 async function _playerRoster(db, sport = 'football') {
-  const rosterKey = 'playerroster:v2' + _ssSport(sport);
+  const rosterKey = 'playerroster:v3' + _ssSport(sport);
   const cached = await cacheGet(rosterKey);
   if (cached) return cached;
   const since = _mkIso(_mkDay(new Date().toISOString()) - PLAYER_LIST_WINDOW_DAYS);
@@ -10438,13 +10478,11 @@ async function _playerRoster(db, sport = 'football') {
       GROUP BY player
       ORDER BY n DESC
       LIMIT ?`
-  ).bind(NFLDB_MIN_CONFIDENCE, since, PLAYER_LIST_MAX).all();
+  ).bind(NFLDB_MIN_CONFIDENCE, since, sport === 'football' ? PLAYER_LIST_MAX : PLAYER_LIST_MAX * 4).all();
   let list = ((rows && rows.results) || []).map(r => ({ player: r.player, sales: r.n }));
   if (sport !== 'football') {
     const known = new Set(((await _loadJson('sport-players.json').catch(() => ({}))) || {})[sport] || []);
-    // A stored name is only kept when it IS a list name, not one with words
-    // after it: the chart and top cards read sales by the exact stored name.
-    list = known.size ? list.filter(p => known.has(_sportListNorm(p.player))) : [];
+    list = known.size ? _groupSportRoster(list, known).slice(0, PLAYER_LIST_MAX) : [];
   }
   if (list.length) cachePut(rosterKey, list, PLAYER_LIST_TTL);
   return list;
@@ -10463,7 +10501,7 @@ app.get('/api/player-search', async (req, res) => {
     // every few hours, so the browser may keep it for a while.
     if (req.query.all === '1') {
       res.setHeader('Cache-Control', 'private, max-age=3600');
-      return res.json({ available: true, players: roster });
+      return res.json({ available: true, players: roster.map(p => ({ player: p.player, sales: p.sales })) });
     }
     // Substring, not prefix — people search "Nix" as often as "Bo".
     // Names that START with the query rank first, since that's the stronger
@@ -10474,7 +10512,7 @@ app.get('/api/player-search', async (req, res) => {
       const bp = b.player.toLowerCase().startsWith(q) ? 0 : 1;
       return ap !== bp ? ap - bp : b.sales - a.sales;
     });
-    res.json({ available: true, players: hits.slice(0, 12) });
+    res.json({ available: true, players: hits.slice(0, 12).map(p => ({ player: p.player, sales: p.sales })) });
   } catch (err) {
     console.error('[PlayerSearch]', err && err.message);
     res.json({ available: false, players: [] });
@@ -10498,7 +10536,8 @@ app.get('/api/player-cards', async (req, res) => {
   try {
     const sport = _marketSport(req);
     const roster = await _playerRoster(db, sport);
-    const hit = roster.find(p => p.player.toLowerCase() === want);
+    const hit = roster.find(p => p.player.toLowerCase() === want)
+      || (sport !== 'football' ? roster.find(p => _sportListNorm(p.player) === _sportListNorm(want)) : null);
     if (!hit) return res.json({ available: true, player: null, cards: [] });
     const key = 'playercards:v1:' + want + _ssSport(sport);
     let cards = await cacheGet(key);
@@ -10508,14 +10547,15 @@ app.get('/api/player-cards', async (req, res) => {
       const rows = await db.prepare(
         `SELECT year, set_name, card_number, MAX(player) AS player, COUNT(*) AS n
            FROM sales
-          WHERE player = ? AND confidence >= ? AND sold_date >= ? AND price_cents IS NOT NULL
+          WHERE player IN (${(hit.variants || [hit.player]).map(() => '?').join(', ')}) AND confidence >= ? AND sold_date >= ? AND price_cents IS NOT NULL
             AND year IS NOT NULL AND COALESCE(TRIM(set_name), '') <> ''
             AND COALESCE(TRIM(card_number), '') <> ''${_sportRowsSql(sport)}
           GROUP BY year, set_name, card_number
           ORDER BY n DESC
           LIMIT ?`
-      ).bind(hit.player, NFLDB_MIN_CONFIDENCE, since, PLAYER_CARDS_MAX).all();
-      cards = ((rows && rows.results) || []).map(r => ({ query: _playerCardQuery(r), sales: r.n }));
+      ).bind(...(hit.variants || [hit.player]), NFLDB_MIN_CONFIDENCE, since, PLAYER_CARDS_MAX).all();
+      // Named as the roster names the player, not as one stored variant did.
+      cards = ((rows && rows.results) || []).map(r => ({ query: _playerCardQuery({ ...r, player: hit.player }), sales: r.n }));
       cachePut(key, cards, PLAYER_CARDS_TTL);
     }
     res.setHeader('Cache-Control', 'private, max-age=3600');
@@ -10550,7 +10590,7 @@ async function _playerIndexCached(db, days, player, sport = 'football') {
   // v8: base cards by checklist, outlier card-days set aside.
   // v11: a pooled, market-blended reading for players too thin for the measured one.
   // v12: slabs only, two sales a card and a window.
-  return await _marketCached(`playerindex:v12:${PLAYER_SLABS_ONLY ? 'slabs' : 'graded'}:${MARKET_CALC_SIG}:${days}:${String(player).toLowerCase()}${_ssSport(sport)}`,
+  return await _marketCached(`playerindex:v12:${PLAYER_SLABS_ONLY ? 'slabs' : 'graded'}:${MARKET_CALC_SIG}:${days}:${String(player).toLowerCase()}${_ssSport(sport)}${sport !== 'football' ? ':grouped' : ''}`,
     () => _computePlayerIndex(db, days, player, sport));
 }
 
@@ -10656,6 +10696,8 @@ function _playerTrendLookback(days) { return days + _playerTrendWindow(days) * (
 // the card budget counts parallels: 80 series.
 const PLAYER_TREND_CARDS = 80;
 async function _playerTrendQuery(db, throughIso, days, player, sport = 'football') {
+  // One stored name, or several (a basketball or baseball player's variants).
+  const names = Array.isArray(player) ? player : [player];
   const noOffer = await _noBestOfferSql(db);
   // Only this span is read: nothing here pairs a sale with an earlier one.
   // Passing the span start as the look-back empties the pre-period pass.
@@ -10665,11 +10707,11 @@ async function _playerTrendQuery(db, throughIso, days, player, sport = 'football
   const CARD = `${_cardKeySql(P)} || '|' || ${RSI_PAR_KEY_SQL}`;
   return db.prepare(
     `WITH ${_rsiBaseCtes({ PLAYER: P, CARD, P, JOIN: '', ALIAS_FILTER: '', noOffer,
-                          extraWhere: ' AND player = ? AND confidence >= ?',
+                          extraWhere: ` AND player IN (${names.map(() => '?').join(', ')}) AND confidence >= ?`,
                           perPlayer: PLAYER_TREND_CARDS, slabsOnly: PLAYER_SLABS_ONLY, graded: !PLAYER_SLABS_ONLY, parallels: true, sport })}
      SELECT card, sold_date, s, c FROM base WHERE sold_date > ? ORDER BY sold_date`
   ).bind(..._rsiBaseBinds({ periodIso, sinceIso: periodIso, throughIso,
-                            extraBinds: [player, NFLDB_MIN_CONFIDENCE] }), periodIso);
+                            extraBinds: [...names, NFLDB_MIN_CONFIDENCE] }), periodIso);
 }
 
 function _playerTrendPayload(rows, throughIso, days, player, historyFrom = null, opts = {}) {
@@ -10981,9 +11023,10 @@ async function _computePlayerIndex(db, days, player, sport = 'football') {
     // Anchored to this player's newest sale rather than the market's, so a
     // player who stopped selling three weeks ago says so instead of being
     // scored against windows that are empty for them.
+    const names = await _playerVariants(db, sport, player);
     const newest = await db.prepare(
-      'SELECT MAX(sold_date) AS d, MIN(sold_date) AS first FROM sales WHERE player = ? AND confidence >= ? AND price_cents IS NOT NULL'
-    ).bind(player, NFLDB_MIN_CONFIDENCE).first();
+      `SELECT MAX(sold_date) AS d, MIN(sold_date) AS first FROM sales WHERE player IN (${names.map(() => '?').join(', ')}) AND confidence >= ? AND price_cents IS NOT NULL`
+    ).bind(...names, NFLDB_MIN_CONFIDENCE).first();
     if (!newest || !newest.d) {
       return { available: false, days, player, reason: 'no sales for this player' };
     }
@@ -10992,7 +11035,7 @@ async function _computePlayerIndex(db, days, player, sport = 'football') {
     // The same cards as the market's basket for this player (base, raw, no
     // best offers, their busiest ten), measured as a price level rather than
     // a chain of moves — see _playerTrendPayload for why.
-    const rows = await (await _playerTrendQuery(db, throughIso, days, player, sport)).all();
+    const rows = await (await _playerTrendQuery(db, throughIso, days, names, sport)).all();
     // Only the player's base cards, by the checklist (see _basketBaseOnly):
     // Jaxson Dart's Optic #11 is his Uptown case hit, and its $300-500 sales
     // on thin days read as his whole market quadrupling overnight.
