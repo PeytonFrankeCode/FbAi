@@ -8,14 +8,7 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-          for u in / /robots.txt /sitemap.xml /sets/2015-leaf-clear-football/ /players/jerome-ford/ /players/patrick-mahomes/ /teams/ /basketball /news/; do
-            echo "== $u"
-            curl -s -A "$UA" -o /tmp/b -D /tmp/h -w "status %{http_code} time %{time_total}s size %{size_download}\n" --max-time 30 "https://thecardhuddle.com$u"
-            grep -iE "^(location|x-robots-tag|cache-control|content-type|cf-cache-status):" /tmp/h | tr -d '\r'
-            grep -oiE '<title>[^<]{0,90}|<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>' /tmp/b | head -3
-            echo "text chars: $(sed 's/<script.*<\/script>//g; s/<[^>]*>//g' /tmp/b | tr -s ' \n' | wc -c)"
+          for p in bo-nix patrick-mahomes-ii; do
+            curl -s -A "$UA" "https://thecardhuddle.com/players/$p/" -o /tmp/p
+            echo "== $p years: $(grep -o 'id="y[0-9]*"' /tmp/p | tr -d 'id="y' | tr '\n' ' ') allkings: $(grep -o '#AK-[0-9]* All Kings' /tmp/p | head -1) robots: $(grep -o '<meta name="robots"[^>]*>' /tmp/p)"
           done
-          echo "== sitemap count"; curl -s -A "$UA" https://thecardhuddle.com/sitemap.xml | grep -c "<loc>"
-          echo "== www"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.thecardhuddle.com/
-          echo "== http"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://thecardhuddle.com/
-          echo "== workers.dev"; curl -s -D - -o /dev/null https://the-card-huddle.thecardhuddleoffical.workers.dev/ | grep -iE "^(HTTP|x-robots|location)"
