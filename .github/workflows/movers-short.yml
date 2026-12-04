@@ -8,9 +8,8 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-          for p in bo-nix patrick-mahomes-ii; do
-            curl -s -A "$UA" "https://thecardhuddle.com/players/$p/" -o /tmp/p
-            echo "== $p"
-            grep -o '<h3>[^<]*</h3>' /tmp/p | sed 's/<[^>]*>//g'
-            grep -o '<p class="lp-price-qa">[^<]*' /tmp/p | sed 's/<[^>]*>//g' | cut -c1-300
+          for p in bo-nix patrick-mahomes-ii jaxson-dart josh-allen; do
+            curl -s -A "$UA" -D /tmp/h "https://thecardhuddle.com/players/$p/?v=$RANDOM" -o /tmp/p
+            echo "== $p cache=$(grep -i cf-cache-status /tmp/h | tr -d '\r') prices=$(grep -c 'id="sold-prices"' /tmp/p) qa=$(grep -c 'lp-price-qa' /tmp/p) title=$(grep -o '<title>[^<]*' /tmp/p)"
+            grep -o '<p class="lp-price-qa">[^<]*' /tmp/p | sed 's/<[^>]*>//g' | cut -c1-320
           done
