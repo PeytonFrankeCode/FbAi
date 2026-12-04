@@ -23130,13 +23130,13 @@ async function _buildPriceBlocks() {
   // straight after a bucket's 45 days, so it costs only the older slices.
   const end = new Date(Date.now() + 86400000).toISOString().slice(0, 10); // tomorrow: today's sales are in
   let cardGroups = 0, cardCount = 0, wideSkipped = null;
-  const readSlices = async (cards, bucket, from, to, cap) => {
+  const readSlices = async (cards, bucket, from, to, cap, days = PRICE_BLOCK_SLICE_DAYS, waitMs = 1500) => {
     let added = 0;
     for (let lo = from; lo < to;) {
       if (cap && added > cap) throw new Error(`over ${cap} card-and-price groups in a bucket`);
-      const hi = new Date(Math.min(Date.parse(lo) + PRICE_BLOCK_SLICE_DAYS * 86400000, Date.parse(to)))
+      const hi = new Date(Math.min(Date.parse(lo) + days * 86400000, Date.parse(to)))
         .toISOString().slice(0, 10);
-      const rows = await _d1Retry(() => db.prepare(SLICE).bind(lo, hi, PRICE_BLOCK_BUCKETS, bucket).all(), 1500);
+      const rows = await _d1Retry(() => db.prepare(SLICE).bind(lo, hi, PRICE_BLOCK_BUCKETS, bucket).all(), waitMs);
       added += _priceMergeSlice(cards, rows);
       lo = hi;
     }
@@ -23167,7 +23167,10 @@ async function _buildPriceBlocks() {
     }
     if (wideOn) {
       try {
-        cardGroups += await readSlices(cards, bucket, wideSince, since, PRICE_BLOCK_MAX_GROUPS);
+        // One day at a time, with a longer pause before a retry: August to
+        // October held 45,000-55,000-sale days, and 3-day slices of them
+        // came back "overloaded" on the first live run (Dec 2026).
+        cardGroups += await readSlices(cards, bucket, wideSince, since, PRICE_BLOCK_MAX_GROUPS, 1, 4000);
         addRows([wideSet, widePlayer], _priceCardRows(cards.values(), hasImg));
       } catch (err) {
         wideOn = false;
