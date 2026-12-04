@@ -8,5 +8,4 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== pb"; curl -s --max-time 60 "$B/api/debug/price-blocks" | jq -c 'del(.sample) | del(.samples)' | cut -c1-1500
-          echo "== keys"; curl -s --max-time 60 "$B/api/debug/price-blocks" | jq -c '[.. | objects | keys] | add | unique' | cut -c1-600
+          for p in collection-health auction-count id-volume; do echo "== $p"; curl -s --max-time 90 "$B/api/debug/$p" | cut -c1-2500; echo; done
