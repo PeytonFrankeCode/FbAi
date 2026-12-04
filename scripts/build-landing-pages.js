@@ -286,6 +286,9 @@ let S = SPORT_CONFIGS[0];
 // reachable via the "search all in the app" CTA.
 const CARD_CAP = 1000;          // set pages
 const PLAYER_CARD_CAP = 300;    // player pages
+const PLAYER_NEWEST_SHARE = 100; // of those, the newest year's first claim (what's searched)
+const PLAYER_ROOKIE_SHARE = 80;  // the rookie year's
+const PLAYER_YEAR_SHARE = 40;    // and each other year's, newest first
 const PARALLEL_CAP = 40;
 const JSONLD_ITEM_CAP = 50;
 
@@ -1085,9 +1088,27 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
   // Every year, with its count, even past the cap: the years not listed here
   // open in the live tool.
   const yearCount = (y) => [...byYear.get(y).values()].reduce((n, x) => n + x.cards.length, 0);
+  // The cap shared across years (Dec 2026). Rookie year first had a veteran's
+  // rookie year fill all 300 slots: Mahomes' page listed 2017 alone, Bo Nix's
+  // 2024 alone, and searches for this year's cards ("bo nix all kings") went
+  // from 399 impressions a fortnight in August to none. The rookie year gets
+  // up to PLAYER_ROOKIE_SHARE, the newest year up to PLAYER_NEWEST_SHARE, the
+  // years before it up to PLAYER_YEAR_SHARE each, and what's left goes back to
+  // the years in the same order.
+  const alloc = new Map(sortedYears.map(y => [y, 0]));
+  const newestYear = Math.max(...sortedYears);
   let budget = PLAYER_CARD_CAP;
-  const shownYears = new Set();
-  for (const y of sortedYears) { if (budget <= 0) break; shownYears.add(y); budget -= yearCount(y); }
+  for (const y of sortedYears) {
+    const share = y === minYear ? PLAYER_ROOKIE_SHARE : y === newestYear ? PLAYER_NEWEST_SHARE : PLAYER_YEAR_SHARE;
+    const want = Math.min(yearCount(y), share, budget);
+    alloc.set(y, want); budget -= want;
+  }
+  for (const y of sortedYears) {
+    if (budget <= 0) break;
+    const more = Math.min(yearCount(y) - alloc.get(y), budget);
+    alloc.set(y, alloc.get(y) + more); budget -= more;
+  }
+  const shownYears = new Set(sortedYears.filter(y => alloc.get(y) > 0));
   if (sortedYears.length > 1) {
     html += `    <nav class="lp-yearnav" aria-label="Years"><strong>Years:</strong> ${[...sortedYears].sort((a, b) => a - b).map(y => {
       const label = `${y ? esc(S.yearLabel(y)) : 'Other'}${y === minYear ? ' (rookie)' : ''} <span class="lp-count">${yearCount(y)}</span>`;
@@ -1096,15 +1117,32 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
   }
   let rendered = 0, truncated = false;
   for (const y of sortedYears) {
-    if (truncated) break;
+    if (!shownYears.has(y)) { truncated = true; continue; }
     const setsMap = byYear.get(y);
     const setList = [...setsMap.values()].sort((a, b) => a.name.localeCompare(b.name));
+    // A year cut short takes its cards a set at a time, in turn, so every set
+    // (and its inserts) shows some rather than the first sets showing all.
+    const take = new Map(setList.map(st => [st, 0]));
+    for (let left = alloc.get(y), any = true; left > 0 && any;) {
+      any = false;
+      for (const st of setList) {
+        if (left > 0 && take.get(st) < st.cards.length) { take.set(st, take.get(st) + 1); left--; any = true; }
+      }
+    }
     html += `    <section class="lp-subset" id="y${y}">\n      <h2>${y ? esc(S.yearLabel(y)) + ' ' : ''}${esc(p.name)} ${y === minYear ? 'Rookie ' : ''}Cards</h2>\n`;
     for (const set of setList) {
-      if (truncated) break;
-      html += `      <h3 class="lp-setrow"><a href="${S.base}/sets/${set.cards[0].setId}/">${esc(set.name)}</a> <span class="lp-count">${set.cards.length}</span></h3>\n      <ul class="lp-cards">\n`;
-      for (const c of set.cards) {
-        if (rendered >= PLAYER_CARD_CAP) { truncated = true; break; }
+      const n = take.get(set);
+      if (n < set.cards.length) truncated = true;
+      // A set with no slot left still gets its row and link.
+      html += `      <h3 class="lp-setrow"><a href="${S.base}/sets/${set.cards[0].setId}/">${esc(set.name)}</a> <span class="lp-count">${set.cards.length}</span></h3>\n`;
+      if (!n) continue;
+      html += `      <ul class="lp-cards">\n`;
+      // Cut short, a set shows its base card, then its inserts and
+      // autographs ("All Kings" is what people search for), and the base
+      // variations ("Base - Golden Mirror Variations") last.
+      const rank = (c) => (/^base( set)?$/i.test(c.subset || '') ? 0 : /^base\b/i.test(c.subset || '') ? 2 : 1);
+      const ordered = n < set.cards.length ? [...set.cards].sort((a, b) => rank(a) - rank(b)) : set.cards;
+      for (const c of ordered.slice(0, n)) {
         const num = c.number != null ? `#${esc(c.number)} ` : '';
         const par = c.parallels ? ` <span class="lp-team">${c.parallels} parallels</span>` : '';
         const q = [p.name, c.year, c.brand].filter(Boolean).join(' ');
