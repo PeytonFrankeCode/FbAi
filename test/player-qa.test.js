@@ -22,6 +22,13 @@ check('a player page answers what his cards sell for, from his own sales',
   /What are Bo Nix's cards selling for\?/.test(html) && /median Bo Nix card sold for \$24\.50/.test(html)
   && /most-traded card is the 2024 Panini Prizm #309, at a \$35\.00 median over 40 sales/.test(html)
   && /Silver PSA 10 sells highest, at \$185/.test(html));
+const lower = core.render(core.summarise({ sales: 90, cards: 20, median: 3969, low: 300, high: 90000 }, [
+  { label: '2024 prizm #347', sales: 78, median: 3250 },
+  { label: '2024 topps chrome #', sales: 30, median: 21900 },
+  { label: '2024 donruss optic #209', sales: 20, median: 9000 },
+]), { noun: 'Jayden Daniels', from: 'Oct 20', to: 'Dec 3', kind: 'player' });
+check('...names cards capitalised, and never one without a number (live, Dec 2026)',
+  /most-traded card is the 2024 Prizm #347/.test(lower) && /the 2024 Donruss Optic #209 sells highest, at \$90/.test(lower) && !/Chrome #(?!\d)/i.test(lower.match(/lp-price-qa">[^<]*/)[0]));
 check('...a set page does not', !/selling for/.test(core.render(sum, { noun: '2024 Panini Prizm' })));
 check('...and the Worker says which kind of page it fills', /kind: key\.split\(':'\)\[0\]/.test(fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8')));
 
