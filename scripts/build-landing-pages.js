@@ -556,6 +556,110 @@ function playerFacts(p, rookieYear) {
   if (topBrands.length) out.push(`Most of his cards come from ${list(topBrands)}${teams.length ? `, and he appears for the ${list(teams)}` : ''}.`);
   return out.join(' ');
 }
+// Questions collectors search, answered from this player's own checklist
+// (owner, Dec 2026). The templated FAQ came off in October because every page
+// said the same four things with the name swapped in, which AdSense counts as
+// scaled content. These answers are the player's actual cards: his rookie
+// cards by set and number, his newest releases and inserts, his rarest
+// parallels. A question with nothing specific to say is left out, so no page
+// carries a filler answer. Search Console (Aug vs Nov 2026) showed these are
+// the searches the player pages lost: "jaxson dart rookie card value",
+// "bo nix all kings", "aaron rodgers rarest card".
+// The products collectors know best first, so an answer names Prizm and
+// Optic before a box-set variation.
+const QA_PRODUCTS = ['prizm', 'donruss optic', 'topps chrome', 'topps flagship', 'select', 'mosaic', 'donruss',
+  'contenders', 'national treasures', 'flawless', 'immaculate', 'phoenix', 'absolute', 'spectra', 'origins', 'certified',
+  'prestige', 'score', 'topps', 'bowman chrome', 'bowman'];
+const qaRank = (c) => { const n = c.setName.toLowerCase(); const i = QA_PRODUCTS.findIndex(w => n.includes(w)); return i < 0 ? 99 : i; };
+// Parallels and box variations some checklists file as their own subsets.
+const QA_NOT_A_CARD = /\(|^base - |aspirations|status|parallel|variation|premium|box set|factory set|\bdeca\b|wave|stat line|jersey number|\bba panini\b/i;
+// College and draft products come before a player's NFL rookie cards.
+const QA_COLLEGE = /university|collegiate|college|draft picks|\bbowman u\b|\bonit\b|nil\b/i;
+// A college card names a college team (or comes from a college product); a
+// card for an NFL team is a pro card whatever the product is called.
+const qaCollege = (c) => (c.team ? !canonicalTeam(c.team) : false) || QA_COLLEGE.test(c.setName) || /prospect/i.test(c.subset || '');
+const possessive = (name) => esc(name) + (/s$/i.test(name) ? "'" : "'s");
+function cardRef(c) {
+  const num = c.number != null && c.number !== '' ? ` #${c.number}` : '';
+  const sub = c.subset && !/^base( set)?$/i.test(c.subset) ? ` ${c.subset}` : '';
+  return `${c.setName.replace(/ (Football|Basketball|Baseball)$/i, '')}${sub}${num}`;
+}
+function playerQA(p, classYear) {
+  let rookieYear = classYear;
+  const list = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const qa = [];
+  const byKey = (cs) => { const seen = new Set(); return cs.filter(c => { const k = cardRef(c); return !seen.has(k) && seen.add(k); }); };
+  // Rookie cards: the first year with pro (not college) cards, its base
+  // cards, the best-known products first.
+  const proYears = p.cards.filter(c => c.year && c.category === 'base' && !qaCollege(c)).map(c => c.year);
+  if (proYears.length) {
+    const first = Math.min(...proYears);
+    if (!rookieYear || first >= rookieYear) rookieYear = first;
+  } else {
+    // A college prospect: no pro cards yet, which is the answer people want.
+    const college = byKey(p.cards.filter(c => qaCollege(c) && !QA_NOT_A_CARD.test(c.subset || ''))
+      .sort((a, b) => (a.category === 'base' ? 0 : 1) - (b.category === 'base' ? 0 : 1) || (a.year || 0) - (b.year || 0)));
+    if (college.length) {
+      qa.push([`Does ${esc(p.name)} have rookie cards yet?`,
+        `Not yet. His cards so far are college cards, including the ${list(college.slice(0, 6).map(c => esc(cardRef(c))))}. `
+        + `His rookie cards arrive with the NFL products of his first season, and this page lists them as they are released.`]);
+    }
+    rookieYear = null;
+  }
+  if (rookieYear) {
+    const yr = p.cards.filter(c => c.year === rookieYear && !qaCollege(c));
+    const base = byKey(yr.filter(c => (c.category === 'base' || /^(base( set)?|rookies?|rookie ticket|rated rookies?)$/i.test(c.subset || ''))
+        && c.number != null && !QA_NOT_A_CARD.test(c.subset || '')))
+      .sort((a, b) => qaRank(a) - qaRank(b) || a.setName.localeCompare(b.setName));
+    const autos = yr.filter(c => c.category === 'autograph').length;
+    if (base.length) {
+      const shown = base.slice(0, 8).map(c => esc(cardRef(c)));
+      qa.push([`What are ${possessive(p.name)} rookie cards?`,
+        `His rookie year is ${esc(S.yearLabel(rookieYear))}. His rookie cards include the ${list(shown)}`
+        + `${base.length > 8 ? `, among ${fmtN(base.length)} base rookie cards that year` : ''}.`
+        + `${autos ? ` That year also has ${plural(autos, 'rookie autograph')}.` : ''}`]);
+    }
+  }
+  // Newest cards: the latest year's cards by set and number, the base cards
+  // of the best-known products first, then its inserts.
+  const newest = Math.max(...p.cards.map(c => c.year || 0));
+  if (newest && newest !== rookieYear) {
+    const yr = p.cards.filter(c => c.year === newest && !qaCollege(c) && !QA_NOT_A_CARD.test(c.subset || ''));
+    const base = byKey(yr.filter(c => c.category === 'base')).sort((a, b) => qaRank(a) - qaRank(b));
+    const inserts = byKey(yr.filter(c => c.category !== 'base')).sort((a, b) => qaRank(a) - qaRank(b));
+    const refs = [...base.slice(0, 4), ...inserts.slice(0, 4)].slice(0, 7).map(c => esc(cardRef(c)));
+    const products = new Set(yr.map(c => c.setId)).size;
+    if (refs.length) {
+      const current = newest >= new Date().getFullYear() - 1;
+      qa.push([`What are ${possessive(p.name)} newest cards?`,
+        `His ${current ? 'newest' : 'most recent'} cards are from ${esc(S.yearLabel(newest))}: the ${list(refs)}`
+        + `${yr.length > refs.length ? `, among ${plural(byKey(yr).length, 'card')} in ${plural(products, 'product')} that year` : ''}.`]);
+    }
+  }
+  // Rarest: his one-of-one parallels, where most of them are, and the one
+  // card of his with the most 1/1 versions.
+  const ones = new Map();
+  let total = 0, best = null;
+  for (const c of p.cards) {
+    const n = (c.oneOfOne || 0) + (c.printRun === 1 ? 1 : 0);
+    if (!n) continue;
+    total += n;
+    const k = `${c.year} ${c.setName.replace(/^\d{4}(-\d{2})? /, '').replace(/ (Football|Basketball|Baseball)$/i, '')}`;
+    ones.set(k, (ones.get(k) || 0) + n);
+    if (!QA_NOT_A_CARD.test(c.subset || '') && (!best || n > best.n || (n === best.n && qaRank(c) < qaRank(best.c)))) best = { c, n };
+  }
+  if (total) {
+    const top = [...ones.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(k));
+    qa.push([`What are ${possessive(p.name)} rarest cards?`, total === 1 && best
+      ? `His only one-of-one in the checklists is a 1/1 parallel of the ${esc(cardRef(best.c))}.`
+      : `The checklists list ${plural(total, 'one-of-one parallel')} for him${top.length > 1 ? `, the most in ${list(top)}` : ` in ${top[0]}`}.`
+        + `${best ? ` The card with the most of them is the ${esc(cardRef(best.c))}${best.n > 1 ? `, with ${best.n} different 1/1 versions` : ''}.` : ''}`]);
+  }
+  if (!qa.length) return '';
+  let html = `    <section class="lp-qa">\n      <h2>${esc(p.name)} card questions</h2>\n`;
+  for (const [q, a] of qa) html += `      <h3>${q}</h3>\n      <p>${a}</p>\n`;
+  return html + `    </section>\n`;
+}
 function setFacts(cl) {
   const byCat = { base: 0, insert: 0, autograph: 0, memorabilia: 0 };
   const players = new Map();
@@ -1156,6 +1260,7 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
   if (truncated) {
     html += `    <p class="lp-truncate">Showing ${rendered.toLocaleString()} of ${p.cards.length.toLocaleString()} cards. <a href="${prefillHref(p.name)}">Search all ${esc(p.name)} cards in the live tool &rarr;</a></p>\n`;
   }
+  html += playerQA(p, minYear);
   // Where a reader goes next (owner, Oct 2026): the rest of the rookie class,
   // the current teammates, then others from the same set. Each list leaves
   // out names an earlier one already gave.
@@ -1435,6 +1540,9 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 .lp-team{color:var(--muted);font-size:.82rem}
 .lp-truncate{margin:1.5rem 0;padding:.9rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:.95rem}
 .lp-related{border-top:1px solid var(--border);margin-top:2.25rem;padding-top:1rem}
+.lp-qa{border-top:1px solid var(--border);margin-top:2.25rem;padding-top:1rem}
+.lp-qa h3{font-size:1rem;margin:1.1rem 0 .35rem}
+.lp-qa p,.lp-price-qa{color:#c8cedb;line-height:1.6;margin:0}
 .lp-related-list{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .lp-related-list a{display:inline-block;background:var(--card);border:1px solid var(--border);padding:.4rem .75rem;border-radius:8px;font-size:.88rem;color:#c8cedb}
 .lp-related-list a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}

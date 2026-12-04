@@ -630,6 +630,7 @@ class PriceSlotFiller {
     const html = this.render(summary, {
       // A page priced from the longer window carries its own dates.
       noun: summary.noun, from: summary.from || this.blocks.from, to: summary.to || this.blocks.to,
+      kind: key.split(':')[0],
     });
     if (html) { el.setInnerContent(html, { html: true }); this.filled++; }
   }
