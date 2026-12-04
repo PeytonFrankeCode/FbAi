@@ -8,12 +8,6 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== build"; curl -s --max-time 900 "$B/api/debug/price-blocks?build=1" | jq -c 'del(.sample) | del(.samples)' | cut -c1-2500
-          sleep 20
+          echo "== marker"; curl -s --max-time 60 "$B/api/debug/price-blocks" | jq -c '.. | objects | select(has("state"))' | head -3
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          for s in bo-nix patrick-mahomes-ii jayden-daniels; do
-            h=$(curl -s -A "$UA" "https://thecardhuddle.com/players/$s/")
-            echo "== $s sold-prices=$(echo "$h" | grep -c 'id="sold-prices"') qa=$(echo "$h" | grep -c 'lp-price-qa')"
-            echo "$h" | grep -o '<title>[^<]*' | head -1
-            echo "$h" | grep -o '<p class="lp-price-qa">[^<]*' | head -1 | cut -c1-400
-          done
+          for s in bo-nix jayden-daniels; do echo "== $s"; curl -s -A "$UA" "https://thecardhuddle.com/players/$s/?v=$RANDOM" | grep -o '<p class="lp-price-qa">[^<]*' | cut -c1-400; done
