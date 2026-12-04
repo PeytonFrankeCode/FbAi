@@ -7,5 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: {matched: .crossCheck.matched, exact: .crossCheck.exact}, published, lastTick}'
+          UA="Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          for u in / /robots.txt /sitemap.xml /sets/2015-leaf-clear-football/ /players/jerome-ford/ /players/patrick-mahomes/ /teams/ /basketball /news/; do
+            echo "== $u"
+            curl -s -A "$UA" -o /tmp/b -D /tmp/h -w "status %{http_code} time %{time_total}s size %{size_download}\n" --max-time 30 "https://thecardhuddle.com$u"
+            grep -iE "^(location|x-robots-tag|cache-control|content-type|cf-cache-status):" /tmp/h | tr -d '\r'
+            grep -oiE '<title>[^<]{0,90}|<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>' /tmp/b | head -3
+            echo "text chars: $(sed 's/<script.*<\/script>//g; s/<[^>]*>//g' /tmp/b | tr -s ' \n' | wc -c)"
+          done
+          echo "== sitemap count"; curl -s -A "$UA" https://thecardhuddle.com/sitemap.xml | grep -c "<loc>"
+          echo "== www"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.thecardhuddle.com/
+          echo "== http"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://thecardhuddle.com/
+          echo "== workers.dev"; curl -s -D - -o /dev/null https://the-card-huddle.thecardhuddleoffical.workers.dev/ | grep -iE "^(HTTP|x-robots|location)"
