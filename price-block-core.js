@@ -216,10 +216,15 @@ function render(summary, opts) {
   // sales (owner, Dec 2026): the median, his most-traded card and the
   // priciest of his busiest cards. Numbers only this page has, so it never
   // reads as the same paragraph with a name swapped in.
-  if (o.kind === 'player' && summary.top.length) {
+  // Only cards with a number are named (a "2024 Topps Chrome #" says
+  // nothing), and the stored lowercase keys are capitalised for the sentence.
+  const named = o.kind === 'player' ? summary.top.filter(c => /#\s*\S/.test(c.label || '')) : [];
+  if (named.length) {
     const who = esc(noun) + (/s$/i.test(noun) ? "'" : "'s");
-    const busiest = summary.top[0];
-    const priciest = summary.top.reduce((a, b) => (b.median > a.median ? b : a), summary.top[0]);
+    const cap = (c) => ({ ...c, label: String(c.label).replace(/(^|\s)([a-z])/g, (m, sp, ch) => sp + ch.toUpperCase()) });
+    const busiest = cap(named[0]);
+    const top = named.reduce((a, b) => (b.median > a.median ? b : a), named[0]);
+    const priciest = top === named[0] ? busiest : cap(top);
     html += `  <h3>What are ${who} cards selling for?</h3>\n  <p class="lp-price-qa">`;
     html += `Across ${summary.sales.toLocaleString('en-US')} eBay sales (${dates}), the median ${esc(noun)} card sold for ${esc(money(summary.median))}. `;
     html += `His most-traded card is the ${esc(busiest.label)}, at a ${esc(money(busiest.median))} median over ${busiest.sales.toLocaleString('en-US')} sales`;
