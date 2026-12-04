@@ -10,5 +10,7 @@ jobs:
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
           for p in bo-nix patrick-mahomes-ii; do
             curl -s -A "$UA" "https://thecardhuddle.com/players/$p/" -o /tmp/p
-            echo "== $p years: $(grep -o 'id="y[0-9]*"' /tmp/p | tr -d 'id="y' | tr '\n' ' ') allkings: $(grep -o '#AK-[0-9]* All Kings' /tmp/p | head -1) robots: $(grep -o '<meta name="robots"[^>]*>' /tmp/p)"
+            echo "== $p"
+            grep -o '<h3>[^<]*</h3>' /tmp/p | sed 's/<[^>]*>//g'
+            grep -o '<p class="lp-price-qa">[^<]*' /tmp/p | sed 's/<[^>]*>//g' | cut -c1-300
           done
