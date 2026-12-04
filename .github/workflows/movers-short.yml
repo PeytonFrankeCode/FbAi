@@ -8,8 +8,4 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          sleep 5
-          for q in "player=Victor%20Wembanyama&sport=basketball" "player=LeBron%20James&sport=basketball" "player=Shohei%20Ohtani&sport=baseball"; do
-            echo "== index $q"; curl -s --max-time 120 "$B/api/player-index?days=30&$q" | jq -c '{available, reason, points: (.series // [] | length), changePct, error}'
-            sleep 20
-          done
+          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: {matched: .crossCheck.matched, exact: .crossCheck.exact}, published, lastTick}'
