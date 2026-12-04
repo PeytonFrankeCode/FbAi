@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          UA="Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
           for u in / /robots.txt /sitemap.xml /sets/2015-leaf-clear-football/ /players/jerome-ford/ /players/patrick-mahomes/ /teams/ /basketball /news/; do
             echo "== $u"
             curl -s -A "$UA" -o /tmp/b -D /tmp/h -w "status %{http_code} time %{time_total}s size %{size_download}\n" --max-time 30 "https://thecardhuddle.com$u"
