@@ -212,6 +212,23 @@ function render(summary, opts) {
     html += `Shop current ${esc(noun)} listings on eBay &#8599;</a></p>\n`;
   }
 
+  // A player's page answers "what are his cards selling for" from his own
+  // sales (owner, Dec 2026): the median, his most-traded card and the
+  // priciest of his busiest cards. Numbers only this page has, so it never
+  // reads as the same paragraph with a name swapped in.
+  if (o.kind === 'player' && summary.top.length) {
+    const who = esc(noun) + (/s$/i.test(noun) ? "'" : "'s");
+    const busiest = summary.top[0];
+    const priciest = summary.top.reduce((a, b) => (b.median > a.median ? b : a), summary.top[0]);
+    html += `  <h3>What are ${who} cards selling for?</h3>\n  <p class="lp-price-qa">`;
+    html += `Across ${summary.sales.toLocaleString('en-US')} eBay sales (${dates}), the median ${esc(noun)} card sold for ${esc(money(summary.median))}. `;
+    html += `His most-traded card is the ${esc(busiest.label)}, at a ${esc(money(busiest.median))} median over ${busiest.sales.toLocaleString('en-US')} sales`;
+    html += priciest !== busiest
+      ? `; of his most-traded cards, the ${esc(priciest.label)} sells highest, at ${esc(money(priciest.median))}.`
+      : '.';
+    html += `</p>\n`;
+  }
+
   // The honesty line. These are mixed conditions — a raw base card and a PSA
   // 10 of the same card are both in here — and saying so is the difference
   // between a price guide and a misleading one.
