@@ -22883,8 +22883,10 @@ const PRICE_BLOCKS_KEY = 'priceblocks:v1';
 const PRICE_BLOCKS_TTL = 172800;   // two days: survives a missed cron
 const PRICE_BLOCK_WINDOW_DAYS = 45;
 const PRICE_BLOCK_WIDE_DAYS = 120;
-// The 45-day pass, in ms, past which the 120-day one is not tried that day.
-const PRICE_BLOCK_WIDE_MAX_MAIN_MS = 8000;
+// How long the build may have run, in ms, before the 120-day pass is left
+// out for the rest of that day's buckets (Dec 2026: the build is now many
+// small queries, so this is a time budget rather than one query's length).
+const PRICE_BLOCK_WIDE_MAX_MAIN_MS = 90000;
 
 // Records that a build was tried, separately from whether it worked.
 //
@@ -22950,6 +22952,72 @@ function _attributionFor(attribution, productId) {
     byProduct.set(productId, map);
   }
   return map;
+}
+
+// The price-block build reads sales in slices of this many days (Dec 2026).
+const PRICE_BLOCK_SLICE_DAYS = 3;
+// Cards are split into this many buckets, read one bucket at a time.
+const PRICE_BLOCK_BUCKETS = 4;
+// Card-and-price groups the 120-day pass adds to one bucket before it stops,
+// rather than risk the Worker's memory; the 45-day prices ship without it.
+const PRICE_BLOCK_MAX_GROUPS = 250000;
+
+// eBay photo URLs share their start and end; held without them, a 45-day
+// window's photos take a fraction of the Worker's memory.
+const _PB_IMG = /^https:\/\/i\.ebayimg\.com\/images\/g\/([^/]+)\/s-l(\d+)\.(jpg|webp|png)$/;
+const _pbImgPack = (u) => { const m = u && _PB_IMG.exec(u); return m ? `~${m[1]}|${m[2]}|${m[3]}` : (u || null); };
+const _pbImgUnpack = (v) => {
+  if (!v || v[0] !== '~') return v || null;
+  const [id, size, ext] = v.slice(1).split('|');
+  return `https://i.ebayimg.com/images/g/${id}/s-l${size}.${ext}`;
+};
+
+// Adds one slice's rows to the running cards: one entry per card (year, set,
+// player, number), each with a count and a photo per price.
+function _priceMergeSlice(cards, rows) {
+  let added = 0;
+  for (const r of (rows && rows.results) || []) {
+    const k = `${r.y}\u0001${r.s}\u0001${r.p}\u0001${r.n}`;
+    let card = cards.get(k);
+    if (!card) { cards.set(k, card = { y: r.y, s: r.s, p: r.p, n: r.n, pr: {} }); }
+    const pc = Number(r.pc), c = Number(r.c) || 0;
+    const img = r.img ? _pbImgPack(r.img) : null;
+    const cur = card.pr[pc];
+    if (cur) {
+      cur[0] += c;
+      if (r.img && (!cur[1] || r.img < _pbImgUnpack(cur[1]))) cur[1] = img;
+    } else {
+      card.pr[pc] = [c, img];
+      added++;
+    }
+  }
+  return added;
+}
+
+// The card rows for the set and the player pages, in the shape the window
+// query returned ({ g, label, sales, median, img }). Every row there was one
+// card, so each card's median is worked out once and goes to both. It is the
+// one the query chose: prices in order, the first whose running count
+// reaches (n + 1) / 2 in integer division, with the photo from a real sale
+// at that price.
+function _priceCardRows(cards, hasImg) {
+  const setRows = [], playerRows = [];
+  for (const card of cards) {
+    const prices = Object.keys(card.pr).map(Number).sort((a, b) => a - b);
+    let n = 0;
+    for (const pc of prices) n += card.pr[pc][0];
+    const half = Math.floor((n + 1) / 2);
+    let cum = 0;
+    for (const pc of prices) {
+      cum += card.pr[pc][0];
+      if (cum < half) continue;
+      const extra = hasImg ? { img: _pbImgUnpack(card.pr[pc][1]) } : {};
+      setRows.push({ g: `${card.y}|${card.s}`, label: `${card.p} #${card.n}`, sales: n, median: pc, ...extra });
+      if (card.p) playerRows.push({ g: card.p, label: `${card.y} ${card.s} #${card.n}`, sales: n, median: pc, ...extra });
+      break;
+    }
+  }
+  return { setCards: { results: setRows }, playerCards: { results: playerRows } };
 }
 
 async function _buildPriceBlocks() {
@@ -23025,42 +23093,14 @@ async function _buildPriceBlocks() {
   // the block renders exactly as it does today.
   const hasImg = await _nflHasImageColumn(db).catch(() => false);
 
-  // Shaped like the market queries ("WHY IT IS SHAPED LIKE THIS" there), and
-  // for the same reason (Oct 2026). The first form cleaned the card key for
-  // every sale, and SQLite evaluated each cleaned expression in the SELECT,
-  // in both window PARTITIONs and in the WHERE: some six times a sale. At
-  // ~55,000 sales a day a 45-day window is 2.5M sales, and every build from
-  // Oct 24 on came back "D1 DB exceeded its CPU time limit and was reset",
-  // so the 2-day map expired and the pages lost their prices. On 2.5M
-  // synthetic sales: 86s before, 11s now, the same medians row for row.
-  //
-  //   raw     the filters, then identical sales (same card, same price)
-  //           folded into one row with a count. MATERIALIZED: computed once.
-  //   base    the cleaned keys, once per raw row rather than six times a sale.
-  //   ranked  the median by running count. Position (n + 1) / 2 is the row
-  //           the old ROW_NUMBER picked, so it is the same median; the photo
-  //           is from a real sale at that price.
-  const cardAgg = (groupCols, labelCols) => `
-    WITH raw AS MATERIALIZED (
-      SELECT year, set_name, player, card_number, price_cents, COUNT(*) AS c${hasImg ? ', MIN(image_url) AS img' : ''}
-        FROM sales
-       WHERE sold_date >= ? AND ${WHERE}
-       GROUP BY year, set_name, player, card_number, price_cents
-    ),
-    base AS MATERIALIZED (
-      SELECT ${groupCols} AS g, ${labelCols} AS label, price_cents, c${hasImg ? ', img' : ''} FROM raw
-    ),
-    ranked AS (
-      SELECT g, label, price_cents, c${hasImg ? ', img' : ''},
-             SUM(c) OVER (PARTITION BY g, label ORDER BY price_cents ROWS UNBOUNDED PRECEDING) AS cum,
-             SUM(c) OVER (PARTITION BY g, label) AS n
-        FROM base WHERE g <> '' AND label <> ''
-    )
-    SELECT g, label, n AS sales, price_cents AS median${hasImg ? ', img' : ''}
-      FROM ranked WHERE cum - c < (n + 1) / 2 AND cum >= (n + 1) / 2`;
-  const SET_G = `${Y} || '|' || ${S}`, SET_L = `${P} || ' #' || ${CARDNO}`;
-  const PLAYER_L = `${Y} || ' ' || ${S} || ' #' || ${CARDNO}`;
   const SPAN = `SELECT MIN(sold_date) AS first, MAX(sold_date) AS last FROM sales WHERE ${WHERE} AND sold_date >= ?`;
+  // One slice of the window: identical sales (same card, same price) folded
+  // into a count, keys cleaned once per group rather than once per sale.
+  const SLICE = `SELECT y, s, p, n, pc, COUNT(*) AS c${hasImg ? ', MIN(img) AS img' : ''}
+      FROM (SELECT ${Y} AS y, ${S} AS s, ${P} AS p, ${CARDNO} AS n, price_cents AS pc${hasImg ? ', image_url AS img' : ''}
+              FROM sales WHERE sold_date >= ? AND sold_date < ? AND ${WHERE})
+     WHERE (length(y) + length(s) + length(p) + length(n)) % ? = ?
+     GROUP BY y, s, p, n, pc`;
 
   // A page that misses the bar on the last 45 days gets a second look over
   // the last 120 (owner, Oct 2026). Plenty of real players and sets trade
@@ -23074,30 +23114,81 @@ async function _buildPriceBlocks() {
   const wideSince = new Date(Date.now() - PRICE_BLOCK_WIDE_DAYS * 86400000).toISOString().slice(0, 10);
   let setCards, playerCards, span, wideSet, widePlayer, wideSpan;
   const t0 = Date.now();
-  try {
-    setCards = await db.prepare(cardAgg(SET_G, SET_L)).bind(since).all();
-    playerCards = await db.prepare(cardAgg(P, PLAYER_L)).bind(since).all();
-    span = await db.prepare(SPAN).bind(since).first();
-  } catch (err) {
-    return failed(`query-failed: ${err && err.message}`);
-  }
-  // The 120-day window holds nearly three times the sales. When the 45-day
-  // pass was already slow, the longer one would run into D1's CPU limit, and
-  // a query over it resets the database for the whole site, so it is left
-  // out that day rather than tried.
-  const mainMs = Date.now() - t0;
-  if (mainMs > PRICE_BLOCK_WIDE_MAX_MAIN_MS) {
-    console.error(`[prices] 120-day pass skipped: the 45-day pass took ${mainMs}ms`);
-  } else {
-    try {
-      wideSet = await db.prepare(cardAgg(SET_G, SET_L)).bind(wideSince).all();
-      widePlayer = await db.prepare(cardAgg(P, PLAYER_L)).bind(wideSince).all();
-      wideSpan = await db.prepare(SPAN).bind(wideSince).first();
-    } catch (err) {
-      // The longer look is a bonus: without it the 45-day pages still ship.
-      console.error('[prices] 120-day pass skipped:', err && err.message);
-      wideSet = widePlayer = wideSpan = undefined;
+  // Read in slices, a share of the cards at a time, and the medians worked
+  // out here (Dec 2026). The two one-shot window queries over 45 days stopped
+  // fitting D1's budget once the window took in late October's 45,000-sale
+  // days: every build from late November came back "D1 DB is overloaded. Too
+  // many resources consumed within a 10 second window", the map expired, and
+  // no page had prices (or the ad under them).
+  //
+  // Now each query is a few days of one bucket of cards, retried once if D1
+  // is busy, and small enough never to hit that limit. Every set-page row and
+  // every player-page row is one card, and a card is always in the same
+  // bucket, so a bucket's medians are final when its slices are read; holding
+  // a quarter of the cards at a time keeps the Worker well inside its memory.
+  // The 120-day window is the same cards plus their 75 older days, read
+  // straight after a bucket's 45 days, so it costs only the older slices.
+  const end = new Date(Date.now() + 86400000).toISOString().slice(0, 10); // tomorrow: today's sales are in
+  let cardGroups = 0, cardCount = 0, wideSkipped = null;
+  const readSlices = async (cards, bucket, from, to, cap) => {
+    let added = 0;
+    for (let lo = from; lo < to;) {
+      if (cap && added > cap) throw new Error(`over ${cap} card-and-price groups in a bucket`);
+      const hi = new Date(Math.min(Date.parse(lo) + PRICE_BLOCK_SLICE_DAYS * 86400000, Date.parse(to)))
+        .toISOString().slice(0, 10);
+      const rows = await _d1Retry(() => db.prepare(SLICE).bind(lo, hi, PRICE_BLOCK_BUCKETS, bucket).all(), 1500);
+      added += _priceMergeSlice(cards, rows);
+      lo = hi;
     }
+    return added;
+  };
+  setCards = { results: [] }; playerCards = { results: [] };
+  let wideOn = true;
+  wideSet = { results: [] }; widePlayer = { results: [] };
+  const addRows = (into, from) => {
+    for (const r of from.setCards.results) into[0].results.push(r);
+    for (const r of from.playerCards.results) into[1].results.push(r);
+  };
+  for (let bucket = 0; bucket < PRICE_BLOCK_BUCKETS; bucket++) {
+    let cards = new Map();
+    try {
+      cardGroups += await readSlices(cards, bucket, since, end);
+    } catch (err) {
+      return failed(`query-failed: ${err && err.message}`);
+    }
+    addRows([setCards, playerCards], _priceCardRows(cards.values(), hasImg));
+    cardCount += cards.size;
+    // The longer look is a bonus: on a slow day, or one where it would not
+    // fit, it is left out and the 45-day pages still ship.
+    const ms = Date.now() - t0;
+    if (wideOn && ms > PRICE_BLOCK_WIDE_MAX_MAIN_MS) {
+      wideOn = false;
+      wideSkipped = `the build had run ${ms}ms by bucket ${bucket}`;
+    }
+    if (wideOn) {
+      try {
+        cardGroups += await readSlices(cards, bucket, wideSince, since, PRICE_BLOCK_MAX_GROUPS);
+        addRows([wideSet, widePlayer], _priceCardRows(cards.values(), hasImg));
+      } catch (err) {
+        wideOn = false;
+        wideSkipped = (err && err.message) || 'failed';
+      }
+    }
+    cards.clear();
+    cards = null;
+  }
+  try {
+    span = await _d1Retry(() => db.prepare(SPAN).bind(since).first(), 1500);
+    if (wideOn) wideSpan = await _d1Retry(() => db.prepare(SPAN).bind(wideSince).first(), 1500);
+  } catch (err) {
+    if (!span) return failed(`query-failed: ${err && err.message}`);
+    wideOn = false;
+    wideSkipped = (err && err.message) || 'failed';
+  }
+  const mainMs = Date.now() - t0;
+  if (!wideOn) {
+    console.error('[prices] 120-day pass skipped:', wideSkipped);
+    wideSet = widePlayer = wideSpan = undefined;
   }
   let attribution = null;
   try { attribution = await _loadJson('subsets/attribution.json'); }
@@ -23230,7 +23321,7 @@ async function _buildPriceBlocks() {
   }
   const bytes = JSON.stringify(payload).length;
   console.log(`[prices] ${kept} pages priced (${widened} from the 120-day window), ${(bytes / 1024).toFixed(0)} KB, window ${payload.from}..${payload.to}`);
-  await mark('ok', { pages: kept, widened, bytes, groups: pages.size });
+  await mark('ok', { pages: kept, widened, bytes, groups: pages.size, cards: cardCount, cardGroups, mainMs, totalMs: Date.now() - t0, wideSkipped });
   return { ok: true, pages: kept, widened, bytes, from: payload.from, to: payload.to, changed };
 }
 
