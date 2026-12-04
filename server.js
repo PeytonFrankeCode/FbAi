@@ -22960,7 +22960,9 @@ const PRICE_BLOCK_SLICE_DAYS = 3;
 const PRICE_BLOCK_BUCKETS = 4;
 // Card-and-price groups the 120-day pass adds to one bucket before it stops,
 // rather than risk the Worker's memory; the 45-day prices ship without it.
-const PRICE_BLOCK_MAX_GROUPS = 250000;
+// 60,000 (Dec 2026): at 250,000 the first run reaching August's 55,000-sale
+// days was killed by the Worker's 128 MB limit before it could record why.
+const PRICE_BLOCK_MAX_GROUPS = 60000;
 
 // eBay photo URLs share their start and end; held without them, a 45-day
 // window's photos take a fraction of the Worker's memory.
