@@ -8,5 +8,6 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck | {matched, exact} ), published, lastTick}' | cut -c1-2000
-          echo "== pb"; curl -s --max-time 60 "$B/api/debug/price-blocks" | jq -c '.. | objects | select(has("state"))' | head -2
+          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c 'del(.sample, .samples) | {map: (.map | if . then {from, to, pages: (.pages // .count)} else . end), lastAttempt, available}' | cut -c1-800
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          echo "== bo-nix $(curl -s -A "$UA" "https://thecardhuddle.com/players/bo-nix/?v=$RANDOM" | grep -c 'id="sold-prices"')"
