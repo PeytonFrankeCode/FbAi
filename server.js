@@ -22886,7 +22886,7 @@ const PRICE_BLOCK_WIDE_DAYS = 120;
 // How long the build may have run, in ms, before the 120-day pass is left
 // out for the rest of that day's buckets (Dec 2026: the build is now many
 // small queries, so this is a time budget rather than one query's length).
-const PRICE_BLOCK_WIDE_MAX_MAIN_MS = 90000;
+const PRICE_BLOCK_WIDE_MAX_MAIN_MS = 300000;
 
 // Records that a build was tried, separately from whether it worked.
 //
@@ -23132,25 +23132,19 @@ async function _buildPriceBlocks() {
   // straight after a bucket's 45 days, so it costs only the older slices.
   const end = new Date(Date.now() + 86400000).toISOString().slice(0, 10); // tomorrow: today's sales are in
   let cardGroups = 0, cardCount = 0, wideSkipped = null;
-  const readSlices = async (cards, bucket, from, to, cap, days = PRICE_BLOCK_SLICE_DAYS, waitMs = 1500) => {
+  const readSlices = async (cards, bucket, from, to, cap, days = PRICE_BLOCK_SLICE_DAYS, waitMs = 1500, keep = null) => {
     let added = 0;
     for (let lo = from; lo < to;) {
       if (cap && added > cap) throw new Error(`over ${cap} card-and-price groups in a bucket`);
       const hi = new Date(Math.min(Date.parse(lo) + days * 86400000, Date.parse(to)))
         .toISOString().slice(0, 10);
       const rows = await _d1Retry(() => db.prepare(SLICE).bind(lo, hi, PRICE_BLOCK_BUCKETS, bucket).all(), waitMs);
-      added += _priceMergeSlice(cards, rows);
+      added += _priceMergeSlice(cards, keep ? { results: ((rows && rows.results) || []).filter(keep) } : rows);
       lo = hi;
     }
     return added;
   };
   setCards = { results: [] }; playerCards = { results: [] };
-  let wideOn = true;
-  wideSet = { results: [] }; widePlayer = { results: [] };
-  const addRows = (into, from) => {
-    for (const r of from.setCards.results) into[0].results.push(r);
-    for (const r of from.playerCards.results) into[1].results.push(r);
-  };
   for (let bucket = 0; bucket < PRICE_BLOCK_BUCKETS; bucket++) {
     let cards = new Map();
     try {
@@ -23158,43 +23152,19 @@ async function _buildPriceBlocks() {
     } catch (err) {
       return failed(`query-failed: ${err && err.message}`);
     }
-    addRows([setCards, playerCards], _priceCardRows(cards.values(), hasImg));
+    const rows = _priceCardRows(cards.values(), hasImg);
+    for (const r of rows.setCards.results) setCards.results.push(r);
+    for (const r of rows.playerCards.results) playerCards.results.push(r);
     cardCount += cards.size;
-    // The longer look is a bonus: on a slow day, or one where it would not
-    // fit, it is left out and the 45-day pages still ship.
-    const ms = Date.now() - t0;
-    if (wideOn && ms > PRICE_BLOCK_WIDE_MAX_MAIN_MS) {
-      wideOn = false;
-      wideSkipped = `the build had run ${ms}ms by bucket ${bucket}`;
-    }
-    if (wideOn) {
-      try {
-        // One day at a time, with a longer pause before a retry: August to
-        // October held 45,000-55,000-sale days, and 3-day slices of them
-        // came back "overloaded" on the first live run (Dec 2026).
-        cardGroups += await readSlices(cards, bucket, wideSince, since, PRICE_BLOCK_MAX_GROUPS, 1, 4000);
-        addRows([wideSet, widePlayer], _priceCardRows(cards.values(), hasImg));
-      } catch (err) {
-        wideOn = false;
-        wideSkipped = (err && err.message) || 'failed';
-      }
-    }
     cards.clear();
     cards = null;
   }
   try {
     span = await _d1Retry(() => db.prepare(SPAN).bind(since).first(), 1500);
-    if (wideOn) wideSpan = await _d1Retry(() => db.prepare(SPAN).bind(wideSince).first(), 1500);
   } catch (err) {
-    if (!span) return failed(`query-failed: ${err && err.message}`);
-    wideOn = false;
-    wideSkipped = (err && err.message) || 'failed';
+    return failed(`query-failed: ${err && err.message}`);
   }
   const mainMs = Date.now() - t0;
-  if (!wideOn) {
-    console.error('[prices] 120-day pass skipped:', wideSkipped);
-    wideSet = widePlayer = wideSpan = undefined;
-  }
   let attribution = null;
   try { attribution = await _loadJson('subsets/attribution.json'); }
   catch (err) { console.error('[prices] subset attribution unavailable:', err && err.message); }
@@ -23299,6 +23269,60 @@ async function _buildPriceBlocks() {
   const primary = priceAll(fold(setCards, playerCards));
   const out = primary.out;
   let kept = Object.keys(out).length, widened = 0;
+
+  // The 120-day look-back, only for the pages the 45 days left unpriced
+  // (Dec 2026). Holding every card from August to October, when days had
+  // 45,000-55,000 sales, killed the Worker on memory; keeping only the cards
+  // of slow-selling pages holds a small fraction. It reads the whole 120 days
+  // for those cards (the 45 days again, then the older days one at a time).
+  const setWanted = new Map(), playerWanted = new Map();
+  const wanted = (r) => {
+    const sk = `${r.y}|${r.s}`;
+    let w = setWanted.get(sk);
+    if (w === undefined) {
+      const page = matchSale(setIndex, r.y, r.s);
+      w = !!page && !out[priceKeyFor('set', page.id)];
+      setWanted.set(sk, w);
+    }
+    if (w) return true;
+    let pw = playerWanted.get(r.p);
+    if (pw === undefined) {
+      const page = r.p ? matchPlayer(playerIndex, r.p) : null;
+      pw = !!page && !out[priceKeyFor('player', page.slug)];
+      playerWanted.set(r.p, pw);
+    }
+    return pw;
+  };
+  wideSet = { results: [] }; widePlayer = { results: [] };
+  let wideOn = true, wideCards = 0;
+  for (let bucket = 0; wideOn && bucket < PRICE_BLOCK_BUCKETS; bucket++) {
+    const ms = Date.now() - t0;
+    if (ms > PRICE_BLOCK_WIDE_MAX_MAIN_MS) { wideOn = false; wideSkipped = `the build had run ${ms}ms by bucket ${bucket}`; break; }
+    let cards = new Map();
+    try {
+      cardGroups += await readSlices(cards, bucket, since, end, PRICE_BLOCK_MAX_GROUPS, PRICE_BLOCK_SLICE_DAYS, 1500, wanted);
+      // One day at a time, with a longer pause before a retry: 3-day slices
+      // of the August to October days came back "overloaded" (Dec 2026).
+      cardGroups += await readSlices(cards, bucket, wideSince, since, PRICE_BLOCK_MAX_GROUPS, 1, 4000, wanted);
+      const rows = _priceCardRows(cards.values(), hasImg);
+      for (const r of rows.setCards.results) wideSet.results.push(r);
+      for (const r of rows.playerCards.results) widePlayer.results.push(r);
+      wideCards += cards.size;
+    } catch (err) {
+      wideOn = false;
+      wideSkipped = (err && err.message) || 'failed';
+    }
+    cards.clear();
+    cards = null;
+  }
+  if (wideOn) {
+    try { wideSpan = await _d1Retry(() => db.prepare(SPAN).bind(wideSince).first(), 1500); }
+    catch (err) { wideOn = false; wideSkipped = (err && err.message) || 'failed'; }
+  }
+  if (!wideOn) {
+    console.error('[prices] 120-day pass skipped:', wideSkipped);
+    wideSet = widePlayer = wideSpan = undefined;
+  }
   if (wideSet && widePlayer) {
     const wide = priceAll(fold(wideSet, widePlayer), (wideSpan && wideSpan.first) || wideSince, (wideSpan && wideSpan.last) || '');
     for (const [key, summary] of Object.entries(wide.out)) {
@@ -23326,7 +23350,7 @@ async function _buildPriceBlocks() {
   }
   const bytes = JSON.stringify(payload).length;
   console.log(`[prices] ${kept} pages priced (${widened} from the 120-day window), ${(bytes / 1024).toFixed(0)} KB, window ${payload.from}..${payload.to}`);
-  await mark('ok', { pages: kept, widened, bytes, groups: pages.size, cards: cardCount, cardGroups, mainMs, totalMs: Date.now() - t0, wideSkipped });
+  await mark('ok', { pages: kept, widened, bytes, groups: pages.size, cards: cardCount, wideCards, cardGroups, mainMs, totalMs: Date.now() - t0, wideSkipped });
   return { ok: true, pages: kept, widened, bytes, from: payload.from, to: payload.to, changed };
 }
 
