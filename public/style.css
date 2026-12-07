@@ -9111,6 +9111,68 @@ body.tour-open { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+/* Our Story leads the home page text (owner, Dec 2026): bigger, bolder type,
+   with the pricing explanation folded underneath. */
+.about-story h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+.about-section .about-story p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  margin: 0 0 0.9rem;
+}
+.about-section .about-story .about-story-lead {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.about-verse {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+.about-verse cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.about-section .about-story .about-sign {
+  margin-top: 1.2rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.about-sign span {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.about-method {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-primary);
+}
+.about-method summary {
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.about-method[open] summary { margin-bottom: 0.6rem; }
 .about-closing {
   margin-top: 1.6rem;
   padding-top: 1.1rem;
@@ -10310,6 +10372,9 @@ html.install-open { overflow: hidden; }
 /* The how-it-works text under the home page: smaller, calmer type. */
 .mobile-layout .about-section { margin-top: 2rem; }
 .mobile-layout .about-section h2 { font-size: 1.05rem; }
+.mobile-layout .about-section .about-story h2 { font-size: 1.5rem; }
+.mobile-layout .about-section .about-story p { font-size: 0.98rem; color: var(--text-primary); }
+.mobile-layout .about-section .about-story .about-story-lead { font-size: 1.1rem; }
 .mobile-layout .about-section h3 { font-size: 0.88rem; }
 .mobile-layout .about-section p { font-size: 0.88rem; line-height: 1.65; color: var(--text-secondary); }
 
