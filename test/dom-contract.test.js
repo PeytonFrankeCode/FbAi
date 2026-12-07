@@ -150,13 +150,13 @@ check('  ...which is what the Search subtab strip depends on',
 // Search home (Oct 2026): the logo goes home, a search puts the market panel
 // away (and "back to search" brings it back), and the box offers typeahead.
 {
-  check('the logo links to the home page', /<a href="\/" class="header-logo-link"[^>]*><img src="logo(-dark)?(-h160\.webp|\.png)"/.test(html));
+  check('the logo links to the home page', /<a href="\/" class="header-logo-link"[^>]*><img src="logo(-dark)?(-h160\.webp|\.png)(\?v=\d+)?"/.test(html));
   // The logo for the background it sits on (Oct 2026): logo.png's charcoal
   // vanished on the dark theme. Dark places carry logo-dark.png, the light
   // theme's green header logo-on-green.png, and light places logo.png.
   check('  ...in a version made for each background',
-    /class="header-logo logo-for-dark"/.test(html) && /src="logo-on-green(-h160\.webp|\.png)"[^>]*class="header-logo logo-for-light"/.test(html)
-    && /src="logo-dark\.png"[^>]*class="footer-logo-img logo-for-dark"/.test(html) && /src="logo\.png"[^>]*class="footer-logo-img logo-for-light"/.test(html)
+    /class="header-logo logo-for-dark"/.test(html) && /src="logo-on-green(-h160\.webp|\.png)(\?v=\d+)?"[^>]*class="header-logo logo-for-light"/.test(html)
+    && /src="logo-dark\.png(\?v=\d+)?"[^>]*class="footer-logo-img logo-for-dark"/.test(html) && /src="logo\.png(\?v=\d+)?"[^>]*class="footer-logo-img logo-for-light"/.test(html)
     && ['logo-dark.png', 'logo-on-green.png'].every(f => fs.existsSync(path.join(__dirname, '..', 'public', f))));
   const hide = app.slice(app.indexOf('function _hideHomeContent('), app.indexOf('function _hideHomeContent(') + 400);
   check('every search hides the market panel, and going back shows it',
@@ -339,7 +339,7 @@ check('the Pick-a-card dropdowns shrink to their columns instead of overlapping'
     /updateAuthButton\(\);\n[^\n]*\n[^\n]*\nif \(getSessionToken\(\) && getCurrentUser\(\)\) _refreshAdFreePlan\(\);/.test(app));
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'manifest.json'), 'utf8'));
   check('  ...and the app icons carry a version, so phones fetch the padded ones',
-    /href="\/apple-touch-icon\.png\?v=2"/.test(html) && man.icons.every(i => /\?v=2$/.test(i.src)));
+    /href="\/apple-touch-icon\.png\?v=\d+"/.test(html) && man.icons.every(i => /\?v=\d+$/.test(i.src)));
 }
 
 // ---- Chart.js off the critical path (Oct 2026) -----------------------------
