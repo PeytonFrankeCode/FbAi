@@ -11882,9 +11882,18 @@ async function _auctionPilotReport(db) {
   const samples = await one(
     `SELECT legacy_id, title, pre_price_cents, final_price_cents, final_bids, end_at FROM ${T}
       WHERE status = 'sold' ORDER BY end_at DESC LIMIT 20`);
+  // The biggest sales of the last two days, with what became of them: a
+  // six-figure final bid is either a real grail or a bid that will never be
+  // paid, and it is published first (Dec 2026).
+  const topSales = await one(
+    `SELECT legacy_id, title, final_price_cents, pre_price_cents, final_bids, end_at, publish_note FROM ${T}
+      WHERE status = 'sold' AND end_at >= ? ORDER BY final_price_cents DESC LIMIT 8`,
+    new Date(Date.now() - 2 * 86400000).toISOString()).catch(() => []);
   const usd = (c) => (c == null ? null : Math.round(c) / 100);
   return {
     generatedAt: new Date().toISOString(),
+    topSales: topSales.map(r => ({ id: r.legacy_id, title: r.title, final: usd(r.final_price_cents),
+                                   preEnd: usd(r.pre_price_cents), bids: r.final_bids, end: r.end_at, note: r.publish_note })),
     lastTick: (await cacheGet(AUCTION_PILOT_LAST_KEY)) || _auctionPilotLast,
     byStatus,
     last24h: { ended: last24h.ended || 0, sold: last24h.sold || 0, unsold: last24h.unsold || 0,
