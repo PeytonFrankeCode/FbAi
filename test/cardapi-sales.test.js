@@ -46,6 +46,8 @@ check('the chosen sport is final: set on the card before it is stored, so the pa
 const ninja = fs.readFileSync(path.join(ROOT, 'scripts', 'collect-sold-ninja.py'), 'utf8');
 check('soccer is kept out of football: the OpenWeb Ninja collector drops it, and the fix pass sweeps what any collector stored', /SOCCER\.search/.test(ninja) && /SOCCER_SQL_WORDS/.test(py) && /removed from football/.test(py));
 check('the collection has backup starts (other workflows finishing), which wait until 11:00 UTC', /workflow_run:\s+workflows: \["Collect sold sales \(nightly\)"/.test(wf) && /GITHUB_EVENT_NAME"\) == "workflow_run" and datetime\.now\(timezone\.utc\)\.hour < 11/.test(py));
+check('...but auction publishing, which spends no Card API rows, runs on every start, before that rule (Dec 2026)',
+  py.indexOf('if mode == "publish-auctions":') > 0 && py.indexOf('if mode == "publish-auctions":') < py.indexOf('backup start before 11:00 UTC'));
 check('only the day\'s first run collects: a later start asks the vendor how much of today\'s allowance is left and stops when it is nearly gone', /left = allowance_left\(\)/.test(py) && /if left == 0 or \(left is not None and left < ALLOWANCE_DONE_BELOW\):/.test(py) && /ALLOWANCE_DONE_BELOW = 2000/.test(py) && !/BACKUP_SKIP_AT/.test(py));
 check('the fix pass only files a sale that has no sport; it never moves one between sports on a title guess', /elif new and not \(r\.get\("sport"\) or ""\):/.test(py));
 check('every D1 call waits and retries when Cloudflare answers 429', /push_sql = _cf_retry\(_push_sql\)/.test(py) && /run_sql = _cf_retry\(_run_sql\)/.test(py) && /waits = \(20, 40, 80, 160\)/.test(py));

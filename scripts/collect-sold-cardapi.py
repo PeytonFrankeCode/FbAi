@@ -1014,11 +1014,10 @@ def main() -> int:
     if missing:
         log(f"FAILED: missing secret(s): {', '.join(missing)}")
         return 2
-    # A backup start (another workflow finishing, see the workflow file) waits
-    # for the morning, so the day two back has filled in as usual.
-    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run" and datetime.now(timezone.utc).hour < 11:
-        log("backup start before 11:00 UTC: nothing to do yet")
-        return 0
+    # Publishing the auction watcher's sales spends none of The Card API's
+    # rows, so it runs on every start, backups included (Dec 2026). It used to
+    # sit behind the 11:00 rule below, and with GitHub starting this
+    # workflow's schedule some 16 hours late, sales waited most of a day.
     mode = os.environ.get("CARDAPI_MODE", "")
     if mode == "publish-auctions":
         if DRY_RUN:
@@ -1026,6 +1025,11 @@ def main() -> int:
             return 0
         ensure_tracking()
         publish_auctions()
+        return 0
+    # A backup start (another workflow finishing, see the workflow file) waits
+    # for the morning, so the day two back has filled in as usual.
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run" and datetime.now(timezone.utc).hour < 11:
+        log("backup start before 11:00 UTC: nothing to do yet")
         return 0
     if mode == "purge-auctionwatch":
         ensure_tracking()
