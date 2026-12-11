@@ -6,42 +6,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/checkout@v4
-        with:
-          repository: PeytonFrankeCode/NflCardDB
-          path: nflcarddb
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -q ./nflcarddb requests
-      - name: Diagnose auction publishing (read-only)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CARD_API_KEY: x
-        run: |
-          python - <<'PY'
-          import importlib.util, sys
-          from datetime import datetime, timezone, timedelta
-          spec = importlib.util.spec_from_file_location("c", "scripts/collect-sold-cardapi.py"); c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
-          now = datetime.now(timezone.utc); since = (now - timedelta(days=3)).isoformat()
-          cand = c.d1("SELECT item_id, legacy_id, title, end_at, final_price_cents, final_bids, image_url FROM auction_pilot WHERE status = 'sold' AND published_at IS NULL AND end_at >= '%s' ORDER BY final_price_cents DESC LIMIT 4000" % since)
-          print("== cand", len(cand))
-          sales, skipped = [], {}
-          for x in cand:
-              t = str(x.get("title") or ""); sport, why = c.sport_of({}, t)
-              if not sport or c.NOT_A_SINGLE.search(t) or not x.get("final_price_cents") or not x.get("legacy_id"):
-                  skipped[x["item_id"]] = why; continue
-              sales.append(c.Sale(item_id=str(x["legacy_id"]), title=t, price_cents=int(x["final_price_cents"]), currency="USD", shipping_cents=None, sold_date=str(x["end_at"])[:10], listing_format="auction", bids=x.get("final_bids") or None, best_offer=False, url="https://www.ebay.com/itm/%s" % x["legacy_id"], image_url=x.get("image_url") or None, query_id=c.AUCTION_VENDOR, sport=sport))
-          print("== sales", len(sales), "skipped", len(skipped), list(skipped.values())[:5])
-          rows = c.parse_into_rows(sales, set()) if sales else []
-          print("== rows", len(rows))
-          rows2, capped = c.cap_per_card(rows)
-          print("== capped", len(rows2), capped)
-          have = c.already_in_d1([r["item_id"] for r in rows2])
-          print("== have", len(have), "of", len(rows2))
-          print("== sample row", rows2[:1])
-          PY
+      - run: |
+          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
+          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample)), top: [.topSales[]? | {final, title: .title[0:60], note}][0:3]}' | cut -c1-2000
+          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c "{pages: .map.pages}"
