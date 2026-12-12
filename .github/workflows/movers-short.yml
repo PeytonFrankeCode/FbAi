@@ -10,3 +10,4 @@ jobs:
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
           echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample)), top: [.topSales[]? | {final, title: .title[0:60], note}][0:3]}' | cut -c1-2000
           echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c "{pages: .map.pages}"
+# 1797076405
