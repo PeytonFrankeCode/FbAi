@@ -42,6 +42,13 @@ const check = (label, ok, detail) => {
   const listed = Object.keys(PAGES).filter(p => isEarner(p) && fs.existsSync(path.join(__dirname, '..', 'public', p, 'index.html')));
   const missing = listed.filter(p => !sm.includes(`<loc>https://thecardhuddle.com${p}</loc>`));
   check('  ...and the build puts every earner that has a page into the sitemap', sm && listed.length > 400 && !missing.length, missing.slice(0, 5).join(' '));
+  // A change to every player page has to reach the sitemap, or Google is told
+  // the pages last changed whenever their checklists did (Dec 2026: most said
+  // September after the Dec 4 player-page fixes).
+  const bsrc = require('fs').readFileSync(path.join(__dirname, '..', 'scripts', 'build-landing-pages.js'), 'utf8');
+  const rebuilt = (bsrc.match(/const PLAYER_PAGE_REBUILT = '(\d{4}-\d{2}-\d{2})'/) || [])[1];
+  check('player pages carry the date their page was last rebuilt as a lastmod floor',
+    rebuilt && /players\/\$\{p\.slug\}\/`[\s\S]{0,160}PLAYER_PAGE_REBUILT/.test(bsrc), rebuilt || 'PLAYER_PAGE_REBUILT missing');
   console.log(failures ? `\n${failures} check(s) failed` : '\nall page-prune checks passed');
   process.exit(failures ? 1 : 0);
 })();

@@ -177,6 +177,15 @@ function fileLastmod(fileName) {
   } catch { return TODAY; }
 }
 
+// The last time the player page itself was rebuilt differently, not its
+// checklists. A page's lastmod follows its checklists' commit dates, so a
+// change to how every player page is put together moved none of them: the
+// Dec 4, 2026 fixes (current years listed, not only the rookie year; sold
+// prices; the player Q&A) left most player pages telling Google they last
+// changed in September, so it had no reason to come back. Move this date
+// forward whenever a change alters what every player page shows.
+const PLAYER_PAGE_REBUILT = '2026-12-04';
+
 // Newest of a set of dates, for pages that aggregate several checklists.
 function newestDate(dates) {
   let best = null;
@@ -1652,7 +1661,7 @@ function buildSitemap(list, players, teams, years, subsetIndex) {
   for (const p of players) {
     if (!isIndexed('player', p.slug)) { skipped++; continue; }
     push(`${SITE}${S.base}/players/${p.slug}/`, '0.6', 'weekly',
-      newestDate([...p.setIds].map(id => setDate.get(id))));
+      newestDate([...[...p.setIds].map(id => setDate.get(id)), PLAYER_PAGE_REBUILT]));
   }
   for (const t of teams) {
     push(`${SITE}${S.base}/teams/${t.slug}/`, '0.7', 'weekly',
