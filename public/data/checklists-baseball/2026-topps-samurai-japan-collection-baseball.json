@@ -1,0 +1,61 @@
+{
+  "id": "2026-topps-samurai-japan-collection-baseball",
+  "name": "2026 Topps Samurai Japan Collection Baseball",
+  "year": 2026,
+  "brand": "Topps Samurai Japan Collection",
+  "sport": "Baseball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "championship-memories",
+      "name": "Championship Memories",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "CM-1",
+          "player": "Ichiro",
+          "team": "Bats .364 in Samurai Japan's 1st title run",
+          "note": "2006"
+        },
+        {
+          "number": "CM-2",
+          "player": "Sadaharu Oh",
+          "team": "Guides Samurai Japan to 1st championship",
+          "note": "2006"
+        },
+        {
+          "number": "CM-4",
+          "player": "Ichiro",
+          "team": "2-run game-winning single secures 2nd title",
+          "note": "2009"
+        },
+        {
+          "number": "CM-5",
+          "player": "Yu Darvish",
+          "team": "Earns win in championship as Samurai Japan defends title",
+          "note": "2009"
+        },
+        {
+          "number": "CM-7",
+          "player": "Masataka Yoshida",
+          "team": "Pivotal game-tying HR in semifinals triumph",
+          "note": "2023"
+        },
+        {
+          "number": "CM-8",
+          "player": "Munetaka Murakami",
+          "team": "Walk-off double sends to final",
+          "note": "2023"
+        },
+        {
+          "number": "CM-9",
+          "player": "Shohei Ohtani",
+          "team": "Heroic strikeout secures 3rd World Baseball Classic title",
+          "note": "2023"
+        }
+      ]
+    }
+  ]
+}

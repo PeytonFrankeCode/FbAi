@@ -1,0 +1,1794 @@
+{
+  "id": "2026-topps-black-white-baseball",
+  "name": "2026 Topps Black & White Baseball",
+  "year": 2026,
+  "brand": "Topps Black & White",
+  "sport": "Baseball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base",
+      "name": "Base",
+      "category": "base",
+      "totalCards": 120,
+      "parallels": [
+        {
+          "name": "Film Strip",
+          "printRun": null
+        },
+        {
+          "name": "Green",
+          "printRun": null
+        },
+        {
+          "name": "Yellow",
+          "printRun": null
+        },
+        {
+          "name": "Negative",
+          "printRun": null
+        },
+        {
+          "name": "Blue",
+          "printRun": null
+        },
+        {
+          "name": "Purple",
+          "printRun": null
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "Orange",
+          "printRun": null
+        },
+        {
+          "name": "Full Color",
+          "printRun": null
+        },
+        {
+          "name": "1 Shohei Ohtani",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "3",
+          "player": "Bryce Harper",
+          "team": ""
+        },
+        {
+          "number": "4",
+          "player": "José Ramírez",
+          "team": ""
+        },
+        {
+          "number": "5",
+          "player": "Jackson Merrill",
+          "team": ""
+        },
+        {
+          "number": "6",
+          "player": "Salvador Perez",
+          "team": ""
+        },
+        {
+          "number": "7",
+          "player": "Chase Burns",
+          "team": ""
+        },
+        {
+          "number": "8",
+          "player": "CJ Abrams",
+          "team": ""
+        },
+        {
+          "number": "9",
+          "player": "Fernando Tatis Jr.",
+          "team": ""
+        },
+        {
+          "number": "10",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "11",
+          "player": "Cody Bellinger",
+          "team": ""
+        },
+        {
+          "number": "12",
+          "player": "Alex Bregman",
+          "team": ""
+        },
+        {
+          "number": "13",
+          "player": "Yoshinobu Yamamoto",
+          "team": ""
+        },
+        {
+          "number": "14",
+          "player": "Bubba Chandler",
+          "team": ""
+        },
+        {
+          "number": "15",
+          "player": "Paul Skenes",
+          "team": ""
+        },
+        {
+          "number": "16",
+          "player": "Kevin McGonigle",
+          "team": ""
+        },
+        {
+          "number": "17",
+          "player": "Vladimir Guerrero Jr",
+          "team": ""
+        },
+        {
+          "number": "18",
+          "player": "Jonah Tong",
+          "team": ""
+        },
+        {
+          "number": "19",
+          "player": "Hideo Nomo",
+          "team": ""
+        },
+        {
+          "number": "20",
+          "player": "Kyle Teel",
+          "team": ""
+        },
+        {
+          "number": "22",
+          "player": "Carlos Beltrán",
+          "team": ""
+        },
+        {
+          "number": "23",
+          "player": "Jordan Walker",
+          "team": ""
+        },
+        {
+          "number": "24",
+          "player": "Sal Stewart",
+          "team": ""
+        },
+        {
+          "number": "25",
+          "player": "Connelly Early",
+          "team": ""
+        },
+        {
+          "number": "26",
+          "player": "Nolan McLean",
+          "team": ""
+        },
+        {
+          "number": "27",
+          "player": "Chase DeLauter",
+          "team": ""
+        },
+        {
+          "number": "28",
+          "player": "Payton Tolle",
+          "team": ""
+        },
+        {
+          "number": "29",
+          "player": "Colson Montgomery",
+          "team": ""
+        },
+        {
+          "number": "30",
+          "player": "Tom Glavine",
+          "team": ""
+        },
+        {
+          "number": "31",
+          "player": "Freddie Freeman",
+          "team": ""
+        },
+        {
+          "number": "32",
+          "player": "Ronald Acuña Jr.",
+          "team": ""
+        },
+        {
+          "number": "33",
+          "player": "Jose Altuve",
+          "team": ""
+        },
+        {
+          "number": "34",
+          "player": "Kyle Karros",
+          "team": ""
+        },
+        {
+          "number": "35",
+          "player": "Trey Yesavage",
+          "team": ""
+        },
+        {
+          "number": "36",
+          "player": "Carson Williams",
+          "team": ""
+        },
+        {
+          "number": "37",
+          "player": "Elly De La Cruz",
+          "team": ""
+        },
+        {
+          "number": "38",
+          "player": "Marcelo Mayer",
+          "team": ""
+        },
+        {
+          "number": "39",
+          "player": "Brandon Sproat",
+          "team": ""
+        },
+        {
+          "number": "40",
+          "player": "Manny Machado",
+          "team": ""
+        },
+        {
+          "number": "41",
+          "player": "Gary Sheffield",
+          "team": ""
+        },
+        {
+          "number": "42",
+          "player": "Matt Olson",
+          "team": ""
+        },
+        {
+          "number": "43",
+          "player": "Juan Soto",
+          "team": ""
+        },
+        {
+          "number": "44",
+          "player": "Alex Rodriguez",
+          "team": ""
+        },
+        {
+          "number": "45",
+          "player": "Chase Utley",
+          "team": ""
+        },
+        {
+          "number": "46",
+          "player": "Junior Caminero",
+          "team": ""
+        },
+        {
+          "number": "47",
+          "player": "Mike Trout",
+          "team": ""
+        },
+        {
+          "number": "48",
+          "player": "Reggie Jackson",
+          "team": ""
+        },
+        {
+          "number": "49",
+          "player": "Edgar Martinez",
+          "team": ""
+        },
+        {
+          "number": "50",
+          "player": "Justin Crawford",
+          "team": ""
+        },
+        {
+          "number": "51",
+          "player": "Carson Benge",
+          "team": ""
+        },
+        {
+          "number": "52",
+          "player": "David Ortiz",
+          "team": ""
+        },
+        {
+          "number": "53",
+          "player": "Zack Wheeler",
+          "team": ""
+        },
+        {
+          "number": "54",
+          "player": "Jac Caglianone",
+          "team": ""
+        },
+        {
+          "number": "55",
+          "player": "Jeff Kent",
+          "team": ""
+        },
+        {
+          "number": "56",
+          "player": "Shea Langeliers",
+          "team": ""
+        },
+        {
+          "number": "57",
+          "player": "Andruw Jones",
+          "team": ""
+        },
+        {
+          "number": "58",
+          "player": "Albert Pujols",
+          "team": ""
+        },
+        {
+          "number": "60",
+          "player": "Tatsuya Imai",
+          "team": ""
+        },
+        {
+          "number": "61",
+          "player": "Carter Jensen",
+          "team": ""
+        },
+        {
+          "number": "62",
+          "player": "Gunnar Henderson",
+          "team": ""
+        },
+        {
+          "number": "63",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "65",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "66",
+          "player": "Francisco Lindor",
+          "team": ""
+        },
+        {
+          "number": "67",
+          "player": "Chipper Jones",
+          "team": ""
+        },
+        {
+          "number": "68",
+          "player": "Rafael Devers",
+          "team": ""
+        },
+        {
+          "number": "69",
+          "player": "Cole Young",
+          "team": ""
+        },
+        {
+          "number": "70",
+          "player": "Pedro Martínez",
+          "team": ""
+        },
+        {
+          "number": "71",
+          "player": "Owen Caissie",
+          "team": ""
+        },
+        {
+          "number": "72",
+          "player": "Travis Bazzana",
+          "team": ""
+        },
+        {
+          "number": "73",
+          "player": "Roger Clemens",
+          "team": ""
+        },
+        {
+          "number": "74",
+          "player": "Nolan Ryan",
+          "team": ""
+        },
+        {
+          "number": "75",
+          "player": "Nolan Arenado",
+          "team": ""
+        },
+        {
+          "number": "76",
+          "player": "Nick Kurtz",
+          "team": ""
+        },
+        {
+          "number": "77",
+          "player": "Kyle Schwarber",
+          "team": ""
+        },
+        {
+          "number": "78",
+          "player": "Joe Mauer",
+          "team": ""
+        },
+        {
+          "number": "79",
+          "player": "Bobby Witt Jr.",
+          "team": ""
+        },
+        {
+          "number": "80",
+          "player": "Harold Baines",
+          "team": ""
+        },
+        {
+          "number": "81",
+          "player": "Jackson Holliday",
+          "team": ""
+        },
+        {
+          "number": "82",
+          "player": "Derek Jeter",
+          "team": ""
+        },
+        {
+          "number": "83",
+          "player": "Julio Rodríguez",
+          "team": ""
+        },
+        {
+          "number": "84",
+          "player": "Dave Winfield",
+          "team": ""
+        },
+        {
+          "number": "85",
+          "player": "Yordan Alvarez",
+          "team": ""
+        },
+        {
+          "number": "86",
+          "player": "Oneil Cruz",
+          "team": ""
+        },
+        {
+          "number": "87",
+          "player": "Hideki Matsui",
+          "team": ""
+        },
+        {
+          "number": "88",
+          "player": "Ichiro",
+          "team": ""
+        },
+        {
+          "number": "89",
+          "player": "Ken Griffey Jr.",
+          "team": ""
+        },
+        {
+          "number": "90",
+          "player": "Mookie Betts",
+          "team": ""
+        },
+        {
+          "number": "91",
+          "player": "Byron Buxton",
+          "team": ""
+        },
+        {
+          "number": "92",
+          "player": "Barry Bonds",
+          "team": ""
+        },
+        {
+          "number": "93",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "94",
+          "player": "Corbin Carroll",
+          "team": ""
+        },
+        {
+          "number": "95",
+          "player": "Andy Pages",
+          "team": ""
+        },
+        {
+          "number": "96",
+          "player": "Jacob DeGrom",
+          "team": ""
+        },
+        {
+          "number": "97",
+          "player": "Pete Alonso",
+          "team": ""
+        },
+        {
+          "number": "98",
+          "player": "Kazuma Okamoto",
+          "team": ""
+        },
+        {
+          "number": "99",
+          "player": "Tony Gwynn",
+          "team": ""
+        },
+        {
+          "number": "100",
+          "player": "Jackson Chourio",
+          "team": ""
+        },
+        {
+          "number": "101",
+          "player": "Noah Schultz",
+          "team": ""
+        },
+        {
+          "number": "102",
+          "player": "Ben Rice",
+          "team": ""
+        },
+        {
+          "number": "103",
+          "player": "Cal Raleigh",
+          "team": ""
+        },
+        {
+          "number": "104",
+          "player": "Jeremiah Jackson",
+          "team": ""
+        },
+        {
+          "number": "105",
+          "player": "Drake Baldwin",
+          "team": ""
+        },
+        {
+          "number": "106",
+          "player": "CC Sabathia",
+          "team": ""
+        },
+        {
+          "number": "107",
+          "player": "Samuel Basallo",
+          "team": ""
+        },
+        {
+          "number": "108",
+          "player": "Roman Anthony",
+          "team": ""
+        },
+        {
+          "number": "109",
+          "player": "Konnor Griffin",
+          "team": ""
+        },
+        {
+          "number": "110",
+          "player": "Wyatt Langford",
+          "team": ""
+        },
+        {
+          "number": "111",
+          "player": "Evan Longoria",
+          "team": ""
+        },
+        {
+          "number": "112",
+          "player": "Mason Miller",
+          "team": ""
+        },
+        {
+          "number": "113",
+          "player": "Roki Sasaki",
+          "team": ""
+        },
+        {
+          "number": "114",
+          "player": "Shota Imanaga",
+          "team": ""
+        },
+        {
+          "number": "115",
+          "player": "Manny Ramirez",
+          "team": ""
+        },
+        {
+          "number": "116",
+          "player": "Seiya Suziki",
+          "team": ""
+        },
+        {
+          "number": "117",
+          "player": "Chris Sale",
+          "team": ""
+        },
+        {
+          "number": "118",
+          "player": "James Wood",
+          "team": ""
+        },
+        {
+          "number": "119",
+          "player": "Jacob Wilson",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "base-image-variations-sp",
+      "name": "Base Image Variations SP",
+      "category": "base",
+      "totalCards": 20,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SP-2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "SP-3",
+          "player": "Bryce Harper",
+          "team": ""
+        },
+        {
+          "number": "SP-10",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "SP-15",
+          "player": "Paul Skenes",
+          "team": ""
+        },
+        {
+          "number": "SP-16",
+          "player": "Kevin McGonigle",
+          "team": ""
+        },
+        {
+          "number": "SP-24",
+          "player": "Sal Stewart",
+          "team": ""
+        },
+        {
+          "number": "SP-37",
+          "player": "Elly De La Cruz",
+          "team": ""
+        },
+        {
+          "number": "SP-43",
+          "player": "Juan Soto",
+          "team": ""
+        },
+        {
+          "number": "SP-58",
+          "player": "Albert Pujols",
+          "team": ""
+        },
+        {
+          "number": "SP-63",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "SP-76",
+          "player": "Nick Kurtz",
+          "team": ""
+        },
+        {
+          "number": "SP-78",
+          "player": "Joe Mauer",
+          "team": ""
+        },
+        {
+          "number": "SP-79",
+          "player": "Bobby Witt Jr.",
+          "team": ""
+        },
+        {
+          "number": "SP-80",
+          "player": "Harold Baines",
+          "team": ""
+        },
+        {
+          "number": "SP-86",
+          "player": "Oneil Cruz",
+          "team": ""
+        },
+        {
+          "number": "SP-93",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "SP-99",
+          "player": "Tony Gwynn",
+          "team": ""
+        },
+        {
+          "number": "SP-112",
+          "player": "Mason Miller",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "base-image-variations-ssp",
+      "name": "Base Image Variations SSP",
+      "category": "base",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SSP-2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "SSP-13",
+          "player": "Yoshinobu Yamamoto",
+          "team": ""
+        },
+        {
+          "number": "SSP-46",
+          "player": "Junior Caminero",
+          "team": ""
+        },
+        {
+          "number": "SSP-47",
+          "player": "Mike Trout",
+          "team": ""
+        },
+        {
+          "number": "SSP-63",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "SSP-65",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "SSP-89",
+          "player": "Ken Griffey Jr.",
+          "team": ""
+        },
+        {
+          "number": "SSP-109",
+          "player": "Konnor Griffin",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "base-sticker-autographs",
+      "name": "Base Sticker Autographs",
+      "category": "autograph",
+      "totalCards": 70,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "5",
+          "player": "Jackson Merrill",
+          "team": ""
+        },
+        {
+          "number": "7",
+          "player": "Chase Burns",
+          "team": ""
+        },
+        {
+          "number": "10",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "13",
+          "player": "Yoshinobu Yamamoto",
+          "team": ""
+        },
+        {
+          "number": "14",
+          "player": "Bubba Chandler",
+          "team": ""
+        },
+        {
+          "number": "15",
+          "player": "Paul Skenes",
+          "team": ""
+        },
+        {
+          "number": "16",
+          "player": "Kevin McGonigle",
+          "team": ""
+        },
+        {
+          "number": "17",
+          "player": "Vladimir Guerrero Jr",
+          "team": ""
+        },
+        {
+          "number": "18",
+          "player": "Jonah Tong",
+          "team": ""
+        },
+        {
+          "number": "19",
+          "player": "Hideo Nomo",
+          "team": ""
+        },
+        {
+          "number": "20",
+          "player": "Kyle Teel",
+          "team": ""
+        },
+        {
+          "number": "22",
+          "player": "Carlos Beltrán",
+          "team": ""
+        },
+        {
+          "number": "24",
+          "player": "Sal Stewart",
+          "team": ""
+        },
+        {
+          "number": "25",
+          "player": "Connelly Early",
+          "team": ""
+        },
+        {
+          "number": "26",
+          "player": "Nolan McLean",
+          "team": ""
+        },
+        {
+          "number": "27",
+          "player": "Chase DeLauter",
+          "team": ""
+        },
+        {
+          "number": "28",
+          "player": "Payton Tolle",
+          "team": ""
+        },
+        {
+          "number": "29",
+          "player": "Colson Montgomery",
+          "team": ""
+        },
+        {
+          "number": "31",
+          "player": "Freddie Freeman",
+          "team": ""
+        },
+        {
+          "number": "32",
+          "player": "Ronald Acuña Jr.",
+          "team": ""
+        },
+        {
+          "number": "34",
+          "player": "Kyle Karros",
+          "team": ""
+        },
+        {
+          "number": "35",
+          "player": "Trey Yesavage",
+          "team": ""
+        },
+        {
+          "number": "36",
+          "player": "Carson Williams",
+          "team": ""
+        },
+        {
+          "number": "37",
+          "player": "Elly De La Cruz",
+          "team": ""
+        },
+        {
+          "number": "39",
+          "player": "Brandon Sproat",
+          "team": ""
+        },
+        {
+          "number": "43",
+          "player": "Juan Soto",
+          "team": ""
+        },
+        {
+          "number": "44",
+          "player": "Alex Rodriguez",
+          "team": ""
+        },
+        {
+          "number": "46",
+          "player": "Junior Caminero",
+          "team": ""
+        },
+        {
+          "number": "47",
+          "player": "Mike Trout",
+          "team": ""
+        },
+        {
+          "number": "48",
+          "player": "Reggie Jackson",
+          "team": ""
+        },
+        {
+          "number": "49",
+          "player": "Edgar Martinez",
+          "team": ""
+        },
+        {
+          "number": "51",
+          "player": "Carson Benge",
+          "team": ""
+        },
+        {
+          "number": "52",
+          "player": "David Ortiz",
+          "team": ""
+        },
+        {
+          "number": "54",
+          "player": "Jac Caglianone",
+          "team": ""
+        },
+        {
+          "number": "57",
+          "player": "Andruw Jones",
+          "team": ""
+        },
+        {
+          "number": "58",
+          "player": "Albert Pujols",
+          "team": ""
+        },
+        {
+          "number": "60",
+          "player": "Tatsuya Imai",
+          "team": ""
+        },
+        {
+          "number": "62",
+          "player": "Gunnar Henderson",
+          "team": ""
+        },
+        {
+          "number": "63",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "65",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "66",
+          "player": "Francisco Lindor",
+          "team": ""
+        },
+        {
+          "number": "67",
+          "player": "Chipper Jones",
+          "team": ""
+        },
+        {
+          "number": "70",
+          "player": "Pedro Martínez",
+          "team": ""
+        },
+        {
+          "number": "71",
+          "player": "Owen Caissie",
+          "team": ""
+        },
+        {
+          "number": "72",
+          "player": "Travis Bazzana",
+          "team": ""
+        },
+        {
+          "number": "73",
+          "player": "Roger Clemens",
+          "team": ""
+        },
+        {
+          "number": "74",
+          "player": "Nolan Ryan",
+          "team": ""
+        },
+        {
+          "number": "79",
+          "player": "Bobby Witt Jr.",
+          "team": ""
+        },
+        {
+          "number": "82",
+          "player": "Derek Jeter",
+          "team": ""
+        },
+        {
+          "number": "87",
+          "player": "Hideki Matsui",
+          "team": ""
+        },
+        {
+          "number": "88",
+          "player": "Ichiro",
+          "team": ""
+        },
+        {
+          "number": "89",
+          "player": "Ken Griffey Jr.",
+          "team": ""
+        },
+        {
+          "number": "90",
+          "player": "Mookie Betts",
+          "team": ""
+        },
+        {
+          "number": "92",
+          "player": "Barry Bonds",
+          "team": ""
+        },
+        {
+          "number": "93",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "94",
+          "player": "Corbin Carroll",
+          "team": ""
+        },
+        {
+          "number": "97",
+          "player": "Pete Alonso",
+          "team": ""
+        },
+        {
+          "number": "100",
+          "player": "Jackson Chourio",
+          "team": ""
+        },
+        {
+          "number": "102",
+          "player": "Ben Rice",
+          "team": ""
+        },
+        {
+          "number": "105",
+          "player": "Drake Baldwin",
+          "team": ""
+        },
+        {
+          "number": "106",
+          "player": "CC Sabathia",
+          "team": ""
+        },
+        {
+          "number": "107",
+          "player": "Samuel Basallo",
+          "team": ""
+        },
+        {
+          "number": "111",
+          "player": "Evan Longoria",
+          "team": ""
+        },
+        {
+          "number": "113",
+          "player": "Roki Sasaki",
+          "team": ""
+        },
+        {
+          "number": "114",
+          "player": "Shota Imanaga",
+          "team": ""
+        },
+        {
+          "number": "115",
+          "player": "Manny Ramirez",
+          "team": ""
+        },
+        {
+          "number": "117",
+          "player": "Chris Sale",
+          "team": ""
+        },
+        {
+          "number": "118",
+          "player": "James Wood",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "depth-of-field",
+      "name": "Depth of Field",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Purple",
+          "printRun": null
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "Orange",
+          "printRun": null
+        },
+        {
+          "name": "Full Color",
+          "printRun": null
+        },
+        {
+          "name": "DF-1 Shohei Ohtani",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "DF-2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "DF-3",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "DF-4",
+          "player": "Paul Skenes",
+          "team": ""
+        },
+        {
+          "number": "DF-5",
+          "player": "Kevin McGonigle",
+          "team": ""
+        },
+        {
+          "number": "DF-7",
+          "player": "Juan Soto",
+          "team": ""
+        },
+        {
+          "number": "DF-8",
+          "player": "Jac Caglianone",
+          "team": ""
+        },
+        {
+          "number": "DF-9",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "DF-10",
+          "player": "Joe Mauer",
+          "team": ""
+        },
+        {
+          "number": "DF-11",
+          "player": "Bobby Witt Jr.",
+          "team": ""
+        },
+        {
+          "number": "DF-12",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "DF-13",
+          "player": "Nolan McLean",
+          "team": ""
+        },
+        {
+          "number": "DF-14",
+          "player": "Konnor Griffin",
+          "team": ""
+        },
+        {
+          "number": "DF-15",
+          "player": "James Wood",
+          "team": ""
+        },
+        {
+          "number": "DF-16",
+          "player": "Manny Ramirez",
+          "team": ""
+        },
+        {
+          "number": "DF-17",
+          "player": "Jackson Holliday",
+          "team": ""
+        },
+        {
+          "number": "DF-18",
+          "player": "Julio Rodríguez",
+          "team": ""
+        },
+        {
+          "number": "DF-19",
+          "player": "Chase DeLauter",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "developmental",
+      "name": "Developmental",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [
+        {
+          "name": "Purple",
+          "printRun": null
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "Orange",
+          "printRun": null
+        },
+        {
+          "name": "Full Color",
+          "printRun": null
+        },
+        {
+          "name": "DV-1 Owen Caissie",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "DV-2",
+          "player": "Chase DeLauter",
+          "team": ""
+        },
+        {
+          "number": "DV-3",
+          "player": "Brandon Sproat",
+          "team": ""
+        },
+        {
+          "number": "DV-4",
+          "player": "Jeremiah Jackson",
+          "team": ""
+        },
+        {
+          "number": "DV-5",
+          "player": "Sal Stewart",
+          "team": ""
+        },
+        {
+          "number": "DV-6",
+          "player": "Carson Williams",
+          "team": ""
+        },
+        {
+          "number": "DV-7",
+          "player": "Payton Tolle",
+          "team": ""
+        },
+        {
+          "number": "DV-8",
+          "player": "Noah Schultz",
+          "team": ""
+        },
+        {
+          "number": "DV-9",
+          "player": "Roman Anthony",
+          "team": ""
+        },
+        {
+          "number": "DV-10",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "DV-11",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "DV-12",
+          "player": "Cole Young",
+          "team": ""
+        },
+        {
+          "number": "DV-13",
+          "player": "Colson Montgomery",
+          "team": ""
+        },
+        {
+          "number": "DV-14",
+          "player": "Connelly Early",
+          "team": ""
+        },
+        {
+          "number": "DV-15",
+          "player": "Kevin McGonigle",
+          "team": ""
+        },
+        {
+          "number": "DV-16",
+          "player": "Nolan McLean",
+          "team": ""
+        },
+        {
+          "number": "DV-17",
+          "player": "Trey Yesavage",
+          "team": ""
+        },
+        {
+          "number": "DV-18",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "DV-19",
+          "player": "Justin Crawford",
+          "team": ""
+        },
+        {
+          "number": "DV-20",
+          "player": "Carson Benge",
+          "team": ""
+        },
+        {
+          "number": "DV-21",
+          "player": "Travis Bazzana",
+          "team": ""
+        },
+        {
+          "number": "DV-22",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "DV-23",
+          "player": "Konnor Griffin",
+          "team": ""
+        },
+        {
+          "number": "DV-24",
+          "player": "Jac Caglianone",
+          "team": ""
+        },
+        {
+          "number": "DV-25",
+          "player": "Carter Jensen",
+          "team": ""
+        },
+        {
+          "number": "DV-26",
+          "player": "Kazuma Okamoto",
+          "team": ""
+        },
+        {
+          "number": "DV-27",
+          "player": "Samuel Basallo",
+          "team": ""
+        },
+        {
+          "number": "DV-28",
+          "player": "Bubba Chandler",
+          "team": ""
+        },
+        {
+          "number": "DV-29",
+          "player": "Tatsuya Imai",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "flashpoint",
+      "name": "Flashpoint",
+      "category": "insert",
+      "totalCards": 5,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "FP-2",
+          "player": "Bryce Harper",
+          "team": ""
+        },
+        {
+          "number": "FP-4",
+          "player": "Mike Trout",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "frame-rate",
+      "name": "Frame Rate",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Purple",
+          "printRun": null
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "Orange",
+          "printRun": null
+        },
+        {
+          "name": "Full Color",
+          "printRun": null
+        },
+        {
+          "name": "FR-1 Jacob Misiorowski",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "FR-2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "FR-3",
+          "player": "Jackson Merrill",
+          "team": ""
+        },
+        {
+          "number": "FR-4",
+          "player": "Kevin McGonigle",
+          "team": ""
+        },
+        {
+          "number": "FR-5",
+          "player": "Elly De La Cruz",
+          "team": ""
+        },
+        {
+          "number": "FR-6",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "FR-7",
+          "player": "Pedro Martínez",
+          "team": ""
+        },
+        {
+          "number": "FR-8",
+          "player": "Derek Jeter",
+          "team": ""
+        },
+        {
+          "number": "FR-9",
+          "player": "Mason Miller",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "golden-hour",
+      "name": "Golden Hour",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "GH-2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "GH-3",
+          "player": "Yoshinobu Yamamoto",
+          "team": ""
+        },
+        {
+          "number": "GH-4",
+          "player": "Vladimir Guerrero Jr.",
+          "team": ""
+        },
+        {
+          "number": "GH-5",
+          "player": "Nolan McLean",
+          "team": ""
+        },
+        {
+          "number": "GH-6",
+          "player": "Munetaka Murakami",
+          "team": ""
+        },
+        {
+          "number": "GH-7",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "GH-8",
+          "player": "Nolan Ryan",
+          "team": ""
+        },
+        {
+          "number": "GH-9",
+          "player": "Manny Ramirez",
+          "team": ""
+        },
+        {
+          "number": "GH-10",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "GH-11",
+          "player": "Corbin Carroll",
+          "team": ""
+        },
+        {
+          "number": "GH-12",
+          "player": "CC Sabathia",
+          "team": ""
+        },
+        {
+          "number": "GH-13",
+          "player": "Konnor Griffin",
+          "team": ""
+        },
+        {
+          "number": "GH-14",
+          "player": "Mason Miller",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "prized-portraits",
+      "name": "Prized Portraits",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "PP-2",
+          "player": "Aaron Judge",
+          "team": ""
+        },
+        {
+          "number": "PP-3",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "PP-4",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "PP-5",
+          "player": "Derek Jeter",
+          "team": ""
+        },
+        {
+          "number": "PP-6",
+          "player": "Mike Trout",
+          "team": ""
+        },
+        {
+          "number": "PP-7",
+          "player": "Vladimir Guerrero Jr.",
+          "team": ""
+        },
+        {
+          "number": "PP-8",
+          "player": "Kyle Schwarber",
+          "team": ""
+        },
+        {
+          "number": "PP-9",
+          "player": "CC Sabathia",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "shutter-speed",
+      "name": "Shutter Speed",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Purple",
+          "printRun": null
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "Orange",
+          "printRun": null
+        },
+        {
+          "name": "Full Color",
+          "printRun": null
+        },
+        {
+          "name": "SS-1 Bryce Harper",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "SS-2",
+          "player": "JJ Wetherholt",
+          "team": ""
+        },
+        {
+          "number": "SS-3",
+          "player": "Yoshinobu Yamamoto",
+          "team": ""
+        },
+        {
+          "number": "SS-4",
+          "player": "Elly De La Cruz",
+          "team": ""
+        },
+        {
+          "number": "SS-5",
+          "player": "Sal Stewart",
+          "team": ""
+        },
+        {
+          "number": "SS-6",
+          "player": "Chase Utley",
+          "team": ""
+        },
+        {
+          "number": "SS-7",
+          "player": "Junior Caminero",
+          "team": ""
+        },
+        {
+          "number": "SS-8",
+          "player": "Cam Schlittler",
+          "team": ""
+        },
+        {
+          "number": "SS-9",
+          "player": "Travis Bazzana",
+          "team": ""
+        },
+        {
+          "number": "SS-10",
+          "player": "Nick Kurtz",
+          "team": ""
+        },
+        {
+          "number": "SS-11",
+          "player": "Joe Mauer",
+          "team": ""
+        },
+        {
+          "number": "SS-12",
+          "player": "Ken Griffey Jr.",
+          "team": ""
+        },
+        {
+          "number": "SS-13",
+          "player": "Jacob Misiorowski",
+          "team": ""
+        },
+        {
+          "number": "SS-14",
+          "player": "Ben Rice",
+          "team": ""
+        }
+      ]
+    },
+    {
+      "id": "vintage-vantage",
+      "name": "Vintage Vantage",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Orange",
+          "printRun": null
+        },
+        {
+          "name": "Black",
+          "printRun": null
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "Full Color",
+          "printRun": null
+        },
+        {
+          "name": "VV-1 Hideo Nomo",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "VV-2",
+          "player": "Tom Glavine",
+          "team": ""
+        },
+        {
+          "number": "VV-3",
+          "player": "Alex Rodriguez",
+          "team": ""
+        },
+        {
+          "number": "VV-4",
+          "player": "Chase Utley",
+          "team": ""
+        },
+        {
+          "number": "VV-5",
+          "player": "Reggie Jackson",
+          "team": ""
+        },
+        {
+          "number": "VV-6",
+          "player": "David Ortiz",
+          "team": ""
+        },
+        {
+          "number": "VV-7",
+          "player": "Albert Pujols",
+          "team": ""
+        },
+        {
+          "number": "VV-8",
+          "player": "Chipper Jones",
+          "team": ""
+        },
+        {
+          "number": "VV-9",
+          "player": "Roger Clemens",
+          "team": ""
+        }
+      ]
+    }
+  ]
+}

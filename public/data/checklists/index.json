@@ -346,10 +346,29 @@
       "year": 2026,
       "brand": "Panini Absolute",
       "sport": "Football",
-      "setCount": 0,
-      "totalCards": 0,
-      "unreleased": true,
-      "note": "Checklist not released yet — it will be added here as soon as the publisher releases it."
+      "setCount": 9,
+      "totalCards": 408,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
+      "id": "2026-panini-absolute-football",
+      "name": "2026 Panini Absolute Football",
+      "year": 2026,
+      "brand": "Panini Absolute",
+      "sport": "Football",
+      "setCount": 39,
+      "totalCards": 1393,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
+      "id": "2026-panini-mangaverse-football",
+      "name": "2026 Panini Mangaverse Football",
+      "year": 2026,
+      "brand": "Panini Mangaverse",
+      "sport": "Football",
+      "setCount": 14,
+      "totalCards": 454,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2026-panini-obsidian-football",
@@ -417,7 +436,7 @@
       "brand": "Topps London Games",
       "sport": "Football",
       "setCount": 5,
-      "totalCards": 506,
+      "totalCards": 507,
       "note": "London Games exclusive parallels. The 1991 Topps Chrome and 1991 Topps Chrome Rookies card lists are the same as 2026 Topps Flagship; refractor print runs were not published. Base Lenticular London (1:360 packs) is listed as a Base parallel."
     },
     {
@@ -428,6 +447,16 @@
       "sport": "Football",
       "setCount": 20,
       "totalCards": 636,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
+      "id": "2026-topps-stadium-club-football",
+      "name": "2026 Topps Stadium Club Football",
+      "year": 2026,
+      "brand": "Topps Stadium Club",
+      "sport": "Football",
+      "setCount": 35,
+      "totalCards": 1330,
       "note": "Built from the published checklist at checklistinsider.com."
     },
     {
