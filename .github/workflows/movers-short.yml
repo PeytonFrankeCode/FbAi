@@ -8,5 +8,4 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, crossCheck: (.crossCheck | {matched, exact}), published: ([.published[] | select(.note=="published")][0].n), lastTick: (.lastTick | del(.sample)), top: [.topSales[]? | {final, title: .title[0:60]}][0:2]}' | cut -c1-1500
-          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: .map, attempt: ([.. | objects | select(has("state"))][0])}' | cut -c1-700
+          echo "== build"; curl -s --max-time 600 "$B/api/debug/price-blocks?build=1" | jq -c '{ran: (.ranNow | del(.changed)), map: (.map | del(.sample)), attempt: .lastAttempt}' | cut -c1-1500
