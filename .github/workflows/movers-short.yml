@@ -8,11 +8,8 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          for u in https://thecardhuddle.com/ https://thecardhuddle.com/players/bo-nix/ https://thecardhuddle.com/sitemap.xml https://thecardhuddle.com/robots.txt https://the-card-huddle.thecardhuddleoffical.workers.dev/players/bo-nix/; do
-            curl -s -A "$UA" -D h.txt -o p.html -w "$u -> %{http_code}\n" "$u"; grep -iE "^(cf-mitigated|server|cf-ray):" h.txt | tr '\n' ' '; echo
-          done
-          curl -s -A "$UA" -o p.html https://the-card-huddle.thecardhuddleoffical.workers.dev/players/bo-nix/
-          grep -oE '<title>[^<]*' p.html | head -1
-          grep -oE '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>' p.html | head -2
-          echo "years: $(grep -oE '\b20(1[0-9]|2[0-6]) [A-Z][a-z]+' p.html | cut -c1-4 | sort | uniq -c | tr '\n' ' ')"
-          echo "words: $(sed 's/<[^>]*>/ /g' p.html | wc -w)"
+          curl -s -A "$UA" https://thecardhuddle.com/sitemap.xml > s.xml
+          echo "locs $(grep -c '<loc>' s.xml) bytes $(wc -c < s.xml)"; head -c 600 s.xml; echo
+          echo "lastmods:"; grep -oE '<lastmod>[^<]*' s.xml | cut -c10-19 | sort | uniq -c | sort -rn | head -8
+          echo "players: $(grep -c '/players/' s.xml)"; grep -A2 'players/bo-nix/' s.xml | head -4
+          for x in $(grep -oE '<loc>[^<]*sitemap[^<]*' s.xml | cut -c6- | head -5); do echo "== $x"; curl -s -A "$UA" "$x" > c.xml; echo "locs $(grep -c '<loc>' c.xml)"; grep -oE '<lastmod>[^<]*' c.xml | cut -c10-19 | sort | uniq -c | sort -rn | head -5; done
