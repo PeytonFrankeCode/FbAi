@@ -7,15 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in https://thecardhuddle.com/players/bo-nix/ https://thecardhuddle.com/players/patrick-mahomes/ https://thecardhuddle.com/players/caleb-downs/ https://thecardhuddle.com/sets/2025-panini-prizm-football/; do
-            echo "== $u"
-            curl -s -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" -o p.html -w "code %{http_code} time %{time_total} size %{size_download}\n" "$u"
-            grep -oE '<title>[^<]*' p.html | head -1
-            grep -oE '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>' p.html | head -2
-            grep -oE '<meta name="description"[^>]*>' p.html | cut -c1-250
-            echo "years: $(grep -oE '\b20(1[0-9]|2[0-6]) [A-Z][a-z]+' p.html | cut -c1-4 | sort | uniq -c | tr '\n' ' ')"
-            echo "h2: $(grep -oE '<h2[^>]*>[^<]*' p.html | sed 's/<h2[^>]*>//' | head -8 | tr '\n' '|')"
-            echo "words: $(sed 's/<[^>]*>/ /g' p.html | wc -w)  price-block: $(grep -c 'price-block\|Median Sale' p.html)  just-a-moment: $(grep -c 'Just a moment' p.html)"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for u in https://thecardhuddle.com/ https://thecardhuddle.com/players/bo-nix/ https://thecardhuddle.com/sitemap.xml https://thecardhuddle.com/robots.txt https://the-card-huddle.thecardhuddleoffical.workers.dev/players/bo-nix/; do
+            curl -s -A "$UA" -D h.txt -o p.html -w "$u -> %{http_code}\n" "$u"; grep -iE "^(cf-mitigated|server|cf-ray):" h.txt | tr '\n' ' '; echo
           done
-          echo "== sitemap"; curl -s https://thecardhuddle.com/sitemap.xml | grep -c '<loc>'; curl -s https://thecardhuddle.com/sitemap.xml | grep -oE '<lastmod>[^<]*' | sort | uniq -c | sort -rn | head -3
-          echo "== robots"; curl -s https://thecardhuddle.com/robots.txt | head -15
+          curl -s -A "$UA" -o p.html https://the-card-huddle.thecardhuddleoffical.workers.dev/players/bo-nix/
+          grep -oE '<title>[^<]*' p.html | head -1
+          grep -oE '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>' p.html | head -2
+          echo "years: $(grep -oE '\b20(1[0-9]|2[0-6]) [A-Z][a-z]+' p.html | cut -c1-4 | sort | uniq -c | tr '\n' ' ')"
+          echo "words: $(sed 's/<[^>]*>/ /g' p.html | wc -w)"
