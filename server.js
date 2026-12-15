@@ -22916,11 +22916,19 @@ const PRICE_BLOCKS_RETRY_SECONDS = 21600;
 // Should the cron build the map right now, outside the daily schedule?
 //
 // Only when there is no usable map AND nothing has tried recently. The daily
-// 04:xx run does not consult this at all — it is scheduled, not reactive.
+// 13:xx run does not consult this at all — it is scheduled, not reactive.
+//
+// A map older than PRICE_BLOCKS_STALE_MS counts as missing too: it means the
+// daily build did not land (Dec 14, 2026: the 13:xx build never wrote, and the
+// two-day map would have expired the next day with nothing behind it). The
+// attempt marker still gates it, so a broken build is retried every six hours,
+// not every tick.
+const PRICE_BLOCKS_STALE_MS = 26 * 3600 * 1000;
 async function priceBlocksMissing() {
   try {
     const cur = await cacheGet(PRICE_BLOCKS_KEY);
-    if (cur && cur.pages && Object.keys(cur.pages).length) return false;
+    const fresh = cur && cur.built && (Date.now() - Date.parse(cur.built)) < PRICE_BLOCKS_STALE_MS;
+    if (cur && cur.pages && Object.keys(cur.pages).length && (fresh || !cur.built)) return false;
     // No map. Has something already tried and failed inside the window?
     const tried = await cacheGet(PRICE_BLOCKS_ATTEMPT_KEY);
     if (tried) return false;
