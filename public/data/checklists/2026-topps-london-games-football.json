@@ -2622,7 +2622,7 @@
       "id": "base-lenticular-london-2",
       "name": "Base Lenticular London",
       "category": "base",
-      "totalCards": 5,
+      "totalCards": 6,
       "parallels": [],
       "cards": [
         {
@@ -2653,6 +2653,12 @@
           "player": "Lamar Jackson",
           "team": "Baltimore Ravens",
           "note": "London Eye"
+        },
+        {
+          "number": "LL-5",
+          "player": "Bo Nix",
+          "team": "Denver Broncos",
+          "note": "London Tower Bridge"
         }
       ]
     }

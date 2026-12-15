@@ -1,0 +1,3135 @@
+{
+  "id": "2026-27-classics-euroleague-basketball",
+  "name": "2026-27 Donruss Classics EuroLeague Basketball",
+  "year": 2026,
+  "brand": "Donruss Classics EuroLeague",
+  "sport": "Basketball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base",
+      "name": "Base",
+      "category": "base",
+      "totalCards": 200,
+      "parallels": [
+        {
+          "name": "Timeless Tributes Holo",
+          "printRun": null
+        },
+        {
+          "name": "Timeless Tributes Red",
+          "printRun": 199
+        },
+        {
+          "name": "Timeless Tributes Purple",
+          "printRun": 149
+        },
+        {
+          "name": "Timeless Tributes Pink Laser",
+          "printRun": 125
+        },
+        {
+          "name": "Timeless Tributes Orange Laser",
+          "printRun": 99
+        },
+        {
+          "name": "Timeless Tributes Blue Laser",
+          "printRun": 75
+        },
+        {
+          "name": "Timeless Tributes Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Timeless Tributes Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Timeless Tributes Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Timeless Tributes Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Fragiskos Alvertis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "2",
+          "player": "Mirsad Turkcan",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "3",
+          "player": "Zeljko Obradovic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "4",
+          "player": "Ricky Rubio",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "5",
+          "player": "Xavi Pascual",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "6",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "7",
+          "player": "Georgios Bartzokas",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "8",
+          "player": "Gregor Fucka",
+          "team": "Virtus Roma"
+        },
+        {
+          "number": "9",
+          "player": "DeJuan Collins",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "10",
+          "player": "Pablo Laso",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "11",
+          "player": "Luis Scola",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "12",
+          "player": "Michalis Kakiouzis",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "13",
+          "player": "JR Holden",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "14",
+          "player": "David Andersen",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "15",
+          "player": "Matjaz Smodis",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "16",
+          "player": "Cory Higgins",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "17",
+          "player": "Igor Rakocevic",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "18",
+          "player": "Paulius Jankunas",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "19",
+          "player": "Pini Gershon",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "20",
+          "player": "Dusan Ivkovic",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "21",
+          "player": "David Blatt",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "22",
+          "player": "Dejan Tomasevic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "23",
+          "player": "Ergin Ataman",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "24",
+          "player": "Chus Mateo",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "25",
+          "player": "Milos Teodosic",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "26",
+          "player": "Dusko Vujosevic",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "27",
+          "player": "Chris Singleton",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "28",
+          "player": "Carlos Arroyo",
+          "team": "Galatasaray"
+        },
+        {
+          "number": "29",
+          "player": "Victor Khryapa",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "30",
+          "player": "Andres Nocioni",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "31",
+          "player": "Felipe Reyes",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "32",
+          "player": "Ettore Messina",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "33",
+          "player": "Ekpe Udoh",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "34",
+          "player": "Adam Hanga",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "35",
+          "player": "Nikos Zisis",
+          "team": "Mens Sana Siena"
+        },
+        {
+          "number": "36",
+          "player": "James Gist",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "37",
+          "player": "Ante Tomic",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "38",
+          "player": "Andrey Vorontsevich",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "39",
+          "player": "Jaycee Carroll",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "40",
+          "player": "Arturas Milaknis",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "41",
+          "player": "Antonis Fotsis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "42",
+          "player": "Marcelinho Huertas",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "43",
+          "player": "Kostas Tsartsaris",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "44",
+          "player": "Krunoslav Simon",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "45",
+          "player": "Gianluca Basile",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "46",
+          "player": "Erazem Lorbek",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "47",
+          "player": "Fernando San Emeterio",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "48",
+          "player": "KC Rivers",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "49",
+          "player": "Sofoklis Schortsanitis",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "50",
+          "player": "Derrick Sharp",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "51",
+          "player": "Pablo Prigioni",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "52",
+          "player": "David Blu",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "53",
+          "player": "Marcus Brown",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "54",
+          "player": "Drew Nicholas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "55",
+          "player": "Roger Grimau",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "56",
+          "player": "Pero Antic",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "57",
+          "player": "Jorge Garbajosa",
+          "team": "Unicaja Malaga"
+        },
+        {
+          "number": "58",
+          "player": "Tiago Splitter",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "59",
+          "player": "Keith Langford",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "60",
+          "player": "Terrell McIntyre",
+          "team": "Mens Sana Siena"
+        },
+        {
+          "number": "61",
+          "player": "Marko Jaric",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "62",
+          "player": "Jaka Lakovic",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "63",
+          "player": "Arvydas Macijauskas",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "64",
+          "player": "Nikola Pekovic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "65",
+          "player": "Sani Becirovic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "66",
+          "player": "Ioannis Bourousis",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "67",
+          "player": "Devin Smith",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "68",
+          "player": "Nenad Krstic",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "69",
+          "player": "Pete Mickeal",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "70",
+          "player": "Nikos Hatzivrettas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "71",
+          "player": "Stratos Perperoglou",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "72",
+          "player": "Louis Bullock",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "73",
+          "player": "Gustavo Ayon",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "74",
+          "player": "Denis Marconato",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "75",
+          "player": "Tanoka Beard",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "76",
+          "player": "Tibor Pleiss",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "77",
+          "player": "Alex Tyus",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "78",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "79",
+          "player": "Martin Hermannsson",
+          "team": "ALBA Berlin"
+        },
+        {
+          "number": "80",
+          "player": "Sergio Scariolo",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "81",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "82",
+          "player": "Luigi Datome",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "83",
+          "player": "Victor Claver",
+          "team": "Valencia Basket"
+        },
+        {
+          "number": "84",
+          "player": "Bojan Dubljevic",
+          "team": "Valencia Basket"
+        },
+        {
+          "number": "85",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "86",
+          "player": "Ksistof Lavrinovic",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "87",
+          "player": "Jonas Maciulis",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "88",
+          "player": "Linas Kleiza",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "89",
+          "player": "Darjus Lavrinovic",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "90",
+          "player": "David Vanterpool",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "91",
+          "player": "Milos Vujanic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "92",
+          "player": "Lazaros Papadopoulos",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "93",
+          "player": "Dusko Savanovic",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "94",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "95",
+          "player": "Andrea Bargnani",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "96",
+          "player": "Anthony Randolph",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "97",
+          "player": "Bostjan Nachbar",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "98",
+          "player": "Pau Gasol",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "99",
+          "player": "Dimos Dikoudis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "100",
+          "player": "Bo McCalebb",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "101",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "102",
+          "player": "Josh Childress",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "103",
+          "player": "Victor Wembanyama",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "104",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "105",
+          "player": "Neoklis Avdalas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "106",
+          "player": "Deni Avdija",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "107",
+          "player": "Danilo Gallinari",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "108",
+          "player": "Marco Belinelli",
+          "team": "Virtus Bologna"
+        },
+        {
+          "number": "109",
+          "player": "Ergin Ataman",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "110",
+          "player": "Zaccharie Risacher",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "111",
+          "player": "Goran Dragic",
+          "team": "Cedevita Olimpija Ljubljana"
+        },
+        {
+          "number": "112",
+          "player": "Guerschon Yabusele",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "113",
+          "player": "Nikola Topic",
+          "team": "Crvena Zvezda Meridianbet Belgrade"
+        },
+        {
+          "number": "114",
+          "player": "Amar'e Stoudemire",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "115",
+          "player": "Miikka Muurinen",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "116",
+          "player": "Domantas Sabonis",
+          "team": "Unicaja Malaga"
+        },
+        {
+          "number": "117",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "118",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "119",
+          "player": "Pedro Martinez",
+          "team": "Valencia Basket"
+        },
+        {
+          "number": "120",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "121",
+          "player": "Fabien Causeur",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "122",
+          "player": "Stephane Lasme",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "123",
+          "player": "Lukas Lekavicius",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "124",
+          "player": "Ioannis Papapetrou",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "125",
+          "player": "Brandon Davies",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "126",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "127",
+          "player": "Kevin Pangos",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "128",
+          "player": "Joe Ingles",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "129",
+          "player": "Ramunas Siskauskas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "130",
+          "player": "Nemanja Bjelica",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "131",
+          "player": "Simone Fontecchio",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "132",
+          "player": "Louis Olinde",
+          "team": "ALBA Berlin"
+        },
+        {
+          "number": "133",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "134",
+          "player": "Dario Saric",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "135",
+          "player": "Sergio Rodriguez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "136",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "137",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "138",
+          "player": "Mirza Teletovic",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "139",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "140",
+          "player": "Tyrese Rice",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "141",
+          "player": "Zaza Pachulia",
+          "team": "Galatasaray"
+        },
+        {
+          "number": "142",
+          "player": "Ersan Ilyasova",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "143",
+          "player": "Thanasis Antetokounmpo",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "144",
+          "player": "Alex Abrines",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "145",
+          "player": "Omri Casspi",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "146",
+          "player": "Marco Popovic",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "147",
+          "player": "Willie Solomon",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "148",
+          "player": "Billy Baron",
+          "team": "Zenit Saint Petersburg"
+        },
+        {
+          "number": "149",
+          "player": "Romain Sato",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "150",
+          "player": "Vladimir Micov",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "151",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "152",
+          "player": "Sergio Llull",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "153",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "154",
+          "player": "Ramunas Siskauskas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "155",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "156",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "157",
+          "player": "Vasilije Micic",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "158",
+          "player": "Sergio Rodriguez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "159",
+          "player": "Mike James",
+          "team": "AS Monaco"
+        },
+        {
+          "number": "160",
+          "player": "Anthony Parker",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "161",
+          "player": "Dejan Bodiroga",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "162",
+          "player": "Walter Tavares",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "163",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "164",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "165",
+          "player": "Milos Teodosic",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "166",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "167",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "168",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "169",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "170",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "171",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "172",
+          "player": "Kostas Sloukas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "173",
+          "player": "Manu Ginobili",
+          "team": "Virtus Bologna"
+        },
+        {
+          "number": "174",
+          "player": "Shane Larkin",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "175",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "176",
+          "player": "Kendrick Nunn",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "177",
+          "player": "Andrei Kirilenko",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "178",
+          "player": "Sasha Vezenkov",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "179",
+          "player": "Nikola Mirotic",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "180",
+          "player": "Nemanja Bjelica",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "181",
+          "player": "Jan Vesely",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "182",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "183",
+          "player": "Ricky Rubio",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "184",
+          "player": "Kostas Sloukas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "185",
+          "player": "Thomas Walkup",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "186",
+          "player": "Alex Abrines",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "187",
+          "player": "Walter Tavares",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "188",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "189",
+          "player": "Sergio Llull",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "190",
+          "player": "Vasilije Micic",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "191",
+          "player": "Andres Nocioni",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "192",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "193",
+          "player": "Tyrese Rice",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "194",
+          "player": "Nigel Hayes-Davis",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "195",
+          "player": "Evan Fournier",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "196",
+          "player": "Will Clyburn",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "197",
+          "player": "Danilo Gallinari",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "198",
+          "player": "Bryant Dunston",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "199",
+          "player": "Ekpe Udoh",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "200",
+          "player": "Alexey Shved",
+          "team": "Khimki Moscow Region"
+        }
+      ]
+    },
+    {
+      "id": "base-variations",
+      "name": "Base Variations",
+      "category": "base",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "11",
+          "player": "Luis Scola",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "14",
+          "player": "David Andersen",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "16",
+          "player": "Cory Higgins",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "17",
+          "player": "Igor Rakocevic",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "30",
+          "player": "Andres Nocioni",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "35",
+          "player": "Nikos Zisis",
+          "team": "Mens Sana Siena"
+        },
+        {
+          "number": "45",
+          "player": "Gianluca Basile",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "47",
+          "player": "Fernando San Emeterio",
+          "team": "Valencia Basket"
+        },
+        {
+          "number": "49",
+          "player": "Sofoklis Schortsanitis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "51",
+          "player": "Pablo Prigioni",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "56",
+          "player": "Pero Antic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "57",
+          "player": "Jorge Garbajosa",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "64",
+          "player": "Nikola Pekovic",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "66",
+          "player": "Ioannis Bourousis",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "78",
+          "player": "Kyle Hines",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "82",
+          "player": "Luigi Datome",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "85",
+          "player": "Nikola Vujcic",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "87",
+          "player": "Jonas Maciulis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "94",
+          "player": "Bogdan Bogdanovic",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "100",
+          "player": "Bo McCalebb",
+          "team": "Mens Sana Siena"
+        },
+        {
+          "number": "101",
+          "player": "Vassilis Spanoulis",
+          "team": "AS Monaco"
+        },
+        {
+          "number": "126",
+          "player": "Saras Jasikevicius",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "129",
+          "player": "Ramunas Siskauskas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "135",
+          "player": "Sergio Rodriguez",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "140",
+          "player": "Tyrese Rice",
+          "team": "Panathinaikos AKTOR Athens"
+        }
+      ]
+    },
+    {
+      "id": "base-autographs",
+      "name": "Base Autographs",
+      "category": "autograph",
+      "totalCards": 107,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Fragiskos Alvertis",
+          "team": "Panathinaikos AKTOR Athens /15"
+        },
+        {
+          "number": "6",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "8",
+          "player": "Gregor Fucka",
+          "team": "Virtus Roma /25"
+        },
+        {
+          "number": "11",
+          "player": "Luis Scola",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /10"
+        },
+        {
+          "number": "14",
+          "player": "David Andersen",
+          "team": "CSKA Moscow /1"
+        },
+        {
+          "number": "15",
+          "player": "Matjaz Smodis",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "17",
+          "player": "Igor Rakocevic",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /25"
+        },
+        {
+          "number": "18",
+          "player": "Paulius Jankunas",
+          "team": "Zalgiris Kaunas /25"
+        },
+        {
+          "number": "22",
+          "player": "Dejan Tomasevic",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "28",
+          "player": "Carlos Arroyo",
+          "team": "Galatasaray /25"
+        },
+        {
+          "number": "29",
+          "player": "Victor Khryapa",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "30",
+          "player": "Andres Nocioni",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "31",
+          "player": "Felipe Reyes",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "35",
+          "player": "Nikos Zisis",
+          "team": "Mens Sana Siena /25"
+        },
+        {
+          "number": "37",
+          "player": "Ante Tomic",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "38",
+          "player": "Andrey Vorontsevich",
+          "team": "CSKA Moscow /1"
+        },
+        {
+          "number": "39",
+          "player": "Jaycee Carroll",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "40",
+          "player": "Arturas Milaknis",
+          "team": "Zalgiris Kaunas /25"
+        },
+        {
+          "number": "41",
+          "player": "Antonis Fotsis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "42",
+          "player": "Marcelinho Huertas",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "43",
+          "player": "Kostas Tsartsaris",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "44",
+          "player": "Krunoslav Simon",
+          "team": "Anadolu Efes Istanbul /25"
+        },
+        {
+          "number": "45",
+          "player": "Gianluca Basile",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "49",
+          "player": "Sofoklis Schortsanitis",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "50",
+          "player": "Derrick Sharp",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "51",
+          "player": "Pablo Prigioni",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /25"
+        },
+        {
+          "number": "54",
+          "player": "Drew Nicholas",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "55",
+          "player": "Roger Grimau",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "57",
+          "player": "Jorge Garbajosa",
+          "team": "Unicaja Malaga /25"
+        },
+        {
+          "number": "62",
+          "player": "Jaka Lakovic",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "64",
+          "player": "Nikola Pekovic",
+          "team": "Panathinaikos AKTOR Athens /1"
+        },
+        {
+          "number": "65",
+          "player": "Sani Becirovic",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "66",
+          "player": "Ioannis Bourousis",
+          "team": "Real Madrid /1"
+        },
+        {
+          "number": "68",
+          "player": "Nenad Krstic",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "69",
+          "player": "Pete Mickeal",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "71",
+          "player": "Stratos Perperoglou",
+          "team": "Olympiacos Piraeus /25"
+        },
+        {
+          "number": "72",
+          "player": "Louis Bullock",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "73",
+          "player": "Gustavo Ayon",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "74",
+          "player": "Denis Marconato",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "77",
+          "player": "Alex Tyus",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "78",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "79",
+          "player": "Martin Hermannsson",
+          "team": "ALBA Berlin /25"
+        },
+        {
+          "number": "81",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens /1"
+        },
+        {
+          "number": "82",
+          "player": "Luigi Datome",
+          "team": "Armani Olimpia Milan /25"
+        },
+        {
+          "number": "83",
+          "player": "Victor Claver",
+          "team": "Valencia Basket /25"
+        },
+        {
+          "number": "85",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "86",
+          "player": "Ksistof Lavrinovic",
+          "team": "Zalgiris Kaunas /25"
+        },
+        {
+          "number": "87",
+          "player": "Jonas Maciulis",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "89",
+          "player": "Darjus Lavrinovic",
+          "team": "Zalgiris Kaunas /25"
+        },
+        {
+          "number": "90",
+          "player": "David Vanterpool",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "91",
+          "player": "Milos Vujanic",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "92",
+          "player": "Lazaros Papadopoulos",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "93",
+          "player": "Dusko Savanovic",
+          "team": "Anadolu Efes Istanbul /25"
+        },
+        {
+          "number": "94",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul /1"
+        },
+        {
+          "number": "95",
+          "player": "Andrea Bargnani",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /25"
+        },
+        {
+          "number": "96",
+          "player": "Anthony Randolph",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "97",
+          "player": "Bostjan Nachbar",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "98",
+          "player": "Pau Gasol",
+          "team": "FC Barcelona /1"
+        },
+        {
+          "number": "99",
+          "player": "Dimos Dikoudis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "101",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus /1"
+        },
+        {
+          "number": "105",
+          "player": "Neoklis Avdalas",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "108",
+          "player": "Marco Belinelli",
+          "team": "Virtus Bologna /25"
+        },
+        {
+          "number": "111",
+          "player": "Goran Dragic",
+          "team": "Cedevita Olimpija Ljubljana /1"
+        },
+        {
+          "number": "112",
+          "player": "Guerschon Yabusele",
+          "team": "Real Madrid /10"
+        },
+        {
+          "number": "116",
+          "player": "Domantas Sabonis",
+          "team": "Unicaja Malaga /1"
+        },
+        {
+          "number": "117",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "118",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "120",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "123",
+          "player": "Lukas Lekavicius",
+          "team": "Zalgiris Kaunas /25"
+        },
+        {
+          "number": "125",
+          "player": "Brandon Davies",
+          "team": "FC Barcelona /1"
+        },
+        {
+          "number": "126",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "127",
+          "player": "Kevin Pangos",
+          "team": "Zalgiris Kaunas /25"
+        },
+        {
+          "number": "130",
+          "player": "Nemanja Bjelica",
+          "team": "Fenerbahce Istanbul /25"
+        },
+        {
+          "number": "133",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "134",
+          "player": "Dario Saric",
+          "team": "Anadolu Efes Istanbul /25"
+        },
+        {
+          "number": "136",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "137",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus /1"
+        },
+        {
+          "number": "139",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "140",
+          "player": "Tyrese Rice",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "141",
+          "player": "Zaza Pachulia",
+          "team": "Galatasaray /25"
+        },
+        {
+          "number": "148",
+          "player": "Billy Baron",
+          "team": "Zenit Saint Petersburg /25"
+        },
+        {
+          "number": "151",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus /1"
+        },
+        {
+          "number": "153",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "155",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "156",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "160",
+          "player": "Anthony Parker",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "161",
+          "player": "Dejan Bodiroga",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "163",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus /10"
+        },
+        {
+          "number": "166",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "167",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "169",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "170",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul /25"
+        },
+        {
+          "number": "171",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "172",
+          "player": "Kostas Sloukas",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "173",
+          "player": "Manu Ginobili",
+          "team": "Virtus Bologna /25"
+        },
+        {
+          "number": "175",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "177",
+          "player": "Andrei Kirilenko",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "179",
+          "player": "Nikola Mirotic",
+          "team": "FC Barcelona /1"
+        },
+        {
+          "number": "180",
+          "player": "Nemanja Bjelica",
+          "team": "Fenerbahce Istanbul /25"
+        },
+        {
+          "number": "182",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "183",
+          "player": "Ricky Rubio",
+          "team": "FC Barcelona /1"
+        },
+        {
+          "number": "185",
+          "player": "Thomas Walkup",
+          "team": "Olympiacos Piraeus /10"
+        },
+        {
+          "number": "188",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "191",
+          "player": "Andres Nocioni",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "192",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "193",
+          "player": "Tyrese Rice",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "195",
+          "player": "Evan Fournier",
+          "team": "Olympiacos Piraeus /25"
+        }
+      ]
+    },
+    {
+      "id": "all-decade-honors-autographs",
+      "name": "All-Decade Honors Autographs",
+      "category": "autograph",
+      "totalCards": 6,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul /1"
+        },
+        {
+          "number": "2",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "3",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "5",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "7",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "8",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus /1"
+        }
+      ]
+    },
+    {
+      "id": "blast-from-the-past-autographs",
+      "name": "Blast from the Past Autographs",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "4",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul /1"
+        },
+        {
+          "number": "5",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "8",
+          "player": "Neoklis Avdalas",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "10",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "13",
+          "player": "Nick Calathes",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "16",
+          "player": "Tornike Shengelia",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /25"
+        },
+        {
+          "number": "19",
+          "player": "Guerschon Yabusele",
+          "team": "Real Madrid /10"
+        },
+        {
+          "number": "26",
+          "player": "Stratos Perperoglou",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "29",
+          "player": "Ricky Rubio",
+          "team": "FC Barcelona /1"
+        },
+        {
+          "number": "30",
+          "player": "Yam Madar",
+          "team": "Partizan Mozzart Bet Belgrade /25"
+        }
+      ]
+    },
+    {
+      "id": "classic-greats-autographs",
+      "name": "Classic Greats Autographs",
+      "category": "autograph",
+      "totalCards": 22,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "4",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "5",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul /1"
+        },
+        {
+          "number": "8",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "9",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "11",
+          "player": "Marco Belinelli",
+          "team": "Virtus Bologna /25"
+        },
+        {
+          "number": "12",
+          "player": "Fragiskos Alvertis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "15",
+          "player": "Andrei Kirilenko",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "18",
+          "player": "Sofoklis Schortsanitis",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "19",
+          "player": "Antonis Fotsis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "20",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus /1"
+        },
+        {
+          "number": "21",
+          "player": "Kostas Tsartsaris",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "23",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "24",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv /25"
+        },
+        {
+          "number": "25",
+          "player": "Stratos Perperoglou",
+          "team": "Olympiacos Piraeus /25"
+        },
+        {
+          "number": "26",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "29",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "30",
+          "player": "Felipe Reyes",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "31",
+          "player": "Luis Scola",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /1"
+        },
+        {
+          "number": "32",
+          "player": "Ioannis Bourousis",
+          "team": "Real Madrid /25"
+        },
+        {
+          "number": "34",
+          "player": "Pablo Prigioni",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /25"
+        },
+        {
+          "number": "35",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow /25"
+        }
+      ]
+    },
+    {
+      "id": "classic-moments-autographs",
+      "name": "Classic Moments Autographs",
+      "category": "autograph",
+      "totalCards": 9,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "2",
+          "player": "Saras Jasikevicius",
+          "team": "Fenerbahce Istanbul /25"
+        },
+        {
+          "number": "3",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus /1"
+        },
+        {
+          "number": "4",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona /25"
+        },
+        {
+          "number": "6",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "8",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul /1"
+        },
+        {
+          "number": "9",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "10",
+          "player": "Codi Miller-McIntyre",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /1"
+        },
+        {
+          "number": "13",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow /25"
+        },
+        {
+          "number": "14",
+          "player": "Luis Scola",
+          "team": "Kosner Baskonia Vitoria-Gasteiz /1"
+        }
+      ]
+    },
+    {
+      "id": "classic-rivalry-autographs",
+      "name": "Classic Rivalry Autographs",
+      "category": "autograph",
+      "totalCards": 4,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "2",
+          "player": "Kyle Hines/Mike Batiste",
+          "team": "Olympiacos Piraeus/Panathinaikos AKTOR Athens /25"
+        },
+        {
+          "number": "6",
+          "player": "Georgios Printezis/Antonis Fotsis",
+          "team": "Olympiacos Piraeus/Panathinaikos AKTOR Athens /10"
+        },
+        {
+          "number": "7",
+          "player": "Rudy Fernandez/Ramunas Siskauskas",
+          "team": "Real Madrid/CSKA Moscow /25"
+        },
+        {
+          "number": "8",
+          "player": "Sofoklis Schortsanitis/Nenad Krstic",
+          "team": "Maccabi Rapyd Tel Aviv/CSKA Moscow /25"
+        }
+      ]
+    },
+    {
+      "id": "significant-signatures",
+      "name": "Significant Signatures",
+      "category": "autograph",
+      "totalCards": 49,
+      "parallels": [
+        {
+          "name": "Base Auto",
+          "printRun": null
+        },
+        {
+          "name": "Orange Laser",
+          "printRun": 99
+        },
+        {
+          "name": "Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Guerschon Yabusele",
+          "team": "Real Madrid /99",
+          "note": "no base"
+        },
+        {
+          "number": "2",
+          "player": "Carlos Arroyo",
+          "team": "Galatasaray"
+        },
+        {
+          "number": "3",
+          "player": "Mirza Teletovic",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "4",
+          "player": "Zaza Pachulia",
+          "team": "Galatasaray"
+        },
+        {
+          "number": "5",
+          "player": "Frank Kaminsky",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "6",
+          "player": "Dusko Savanovic",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "7",
+          "player": "Nikos Zisis",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "8",
+          "player": "Dejan Bodiroga",
+          "team": "Virtus Roma"
+        },
+        {
+          "number": "9",
+          "player": "Andres Nocioni",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "10",
+          "player": "Miikka Muurinen",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "11",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "12",
+          "player": "Martin Hermannsson",
+          "team": "ALBA Berlin"
+        },
+        {
+          "number": "13",
+          "player": "Neoklis Avdalas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "14",
+          "player": "Krunoslav Simon",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "15",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "16",
+          "player": "Billy Baron",
+          "team": "Zenit Saint Petersburg"
+        },
+        {
+          "number": "17",
+          "player": "Denis Marconato",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "18",
+          "player": "Joffrey Lauvergne",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "19",
+          "player": "Jonas Maciulis",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "20",
+          "player": "Khalifa Koumadje",
+          "team": "ALBA Berlin"
+        },
+        {
+          "number": "21",
+          "player": "Ksistof Lavrinovic",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "22",
+          "player": "Louis Bullock",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "23",
+          "player": "Luka Mitrovic",
+          "team": "Crvena Zvezda Meridianbet Belgrade"
+        },
+        {
+          "number": "25",
+          "player": "Marcelinho Huertas",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "26",
+          "player": "Matjaz Smodis",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "27",
+          "player": "Drew Nicholas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "28",
+          "player": "Milos Vujanic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "29",
+          "player": "Dimos Dikoudis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "30",
+          "player": "Paulius Jankunas",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "31",
+          "player": "Pete Mickeal",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "32",
+          "player": "James Gist",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "33",
+          "player": "Sani Becirovic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "34",
+          "player": "Jaycee Carroll",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "35",
+          "player": "Victor Claver",
+          "team": "Valencia Basket"
+        },
+        {
+          "number": "36",
+          "player": "Bostjan Nachbar",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "37",
+          "player": "Antonis Fotsis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "38",
+          "player": "Yam Madar",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "39",
+          "player": "Darjus Lavrinovic",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "40",
+          "player": "Luigi Datome",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "41",
+          "player": "Dejan Tomasevic",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "42",
+          "player": "Gianluca Basile",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "43",
+          "player": "Gregor Fucka",
+          "team": "Virtus Roma"
+        },
+        {
+          "number": "44",
+          "player": "Derrick Sharp",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "45",
+          "player": "Igor Rakocevic",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "46",
+          "player": "Jaka Lakovic",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "47",
+          "player": "David Vanterpool",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "48",
+          "player": "Arturas Milaknis",
+          "team": "Zalgiris Kaunas"
+        },
+        {
+          "number": "49",
+          "player": "Victor Khryapa",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "50",
+          "player": "Roger Grimau",
+          "team": "FC Barcelona"
+        }
+      ]
+    },
+    {
+      "id": "all-decade-honors",
+      "name": "All-Decade Honors",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Holo",
+          "printRun": null
+        },
+        {
+          "name": "Blue Laser",
+          "printRun": 75
+        },
+        {
+          "name": "Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "2",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "3",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "4",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "5",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "6",
+          "player": "Sergio Llull",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "7",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "8",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "9",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "10",
+          "player": "Milos Teodosic",
+          "team": "CSKA Moscow"
+        }
+      ]
+    },
+    {
+      "id": "blast-from-the-past",
+      "name": "Blast from the Past",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [
+        {
+          "name": "Holo",
+          "printRun": null
+        },
+        {
+          "name": "Blue Laser",
+          "printRun": 75
+        },
+        {
+          "name": "Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Victor Wembanyama",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "2",
+          "player": "Deni Avdija",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "3",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "4",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "5",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "6",
+          "player": "Pau Gasol",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "7",
+          "player": "Miikka Muurinen",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "8",
+          "player": "Neoklis Avdalas",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "9",
+          "player": "Vasilije Micic",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "10",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "11",
+          "player": "Kostas Sloukas",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "12",
+          "player": "Nikola Mirotic",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "13",
+          "player": "Nick Calathes",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "14",
+          "player": "TJ Shorts",
+          "team": "Paris Basketball"
+        },
+        {
+          "number": "15",
+          "player": "Nikola Topic",
+          "team": "Crvena Zvezda Meridianbet Belgrade"
+        },
+        {
+          "number": "16",
+          "player": "Tornike Shengelia",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "17",
+          "player": "Jan Vesely",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "18",
+          "player": "Bojan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "19",
+          "player": "Guerschon Yabusele",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "20",
+          "player": "Zaccharie Risacher",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "21",
+          "player": "Mike James",
+          "team": "AS Monaco"
+        },
+        {
+          "number": "22",
+          "player": "Shane Larkin",
+          "team": "Anadolu Efes Istanbul"
+        },
+        {
+          "number": "23",
+          "player": "Kostas Sloukas",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "24",
+          "player": "Sergio Rodriguez",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "25",
+          "player": "Jean Montero",
+          "team": "Valencia Basket"
+        },
+        {
+          "number": "26",
+          "player": "Stratos Perperoglou",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "27",
+          "player": "Andrei Kirilenko",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "28",
+          "player": "Danilo Gallinari",
+          "team": "Armani Olimpia Milan"
+        },
+        {
+          "number": "29",
+          "player": "Ricky Rubio",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "30",
+          "player": "Yam Madar",
+          "team": "Partizan Mozzart Bet Belgrade"
+        }
+      ]
+    },
+    {
+      "id": "classic-greats",
+      "name": "Classic Greats",
+      "category": "insert",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Holo",
+          "printRun": null
+        },
+        {
+          "name": "Blue Laser",
+          "printRun": 75
+        },
+        {
+          "name": "Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "2",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "3",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "4",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "5",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "6",
+          "player": "Victor Wembanyama",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "7",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "8",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "9",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "10",
+          "player": "Ricky Rubio",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "11",
+          "player": "Marco Belinelli",
+          "team": "Virtus Bologna"
+        },
+        {
+          "number": "12",
+          "player": "Fragiskos Alvertis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "13",
+          "player": "Sergio Llull",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "14",
+          "player": "Pau Gasol",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "15",
+          "player": "Andrei Kirilenko",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "16",
+          "player": "Tiago Splitter",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "17",
+          "player": "Mirsad Turkcan",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "18",
+          "player": "Sofoklis Schortsanitis",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "19",
+          "player": "Antonis Fotsis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "20",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "21",
+          "player": "Kostas Tsartsaris",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "22",
+          "player": "Ramunas Siskauskas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "23",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "24",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "25",
+          "player": "Stratos Perperoglou",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "26",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "27",
+          "player": "Milos Teodosic",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "28",
+          "player": "Deni Avdija",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "29",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "30",
+          "player": "Felipe Reyes",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "31",
+          "player": "Luis Scola",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "32",
+          "player": "Ioannis Bourousis",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "33",
+          "player": "Ekpe Udoh",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "34",
+          "player": "Pablo Prigioni",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "35",
+          "player": "Trajan Langdon",
+          "team": "CSKA Moscow"
+        }
+      ]
+    },
+    {
+      "id": "classic-moments",
+      "name": "Classic Moments",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Holo",
+          "printRun": null
+        },
+        {
+          "name": "Blue Laser",
+          "printRun": 75
+        },
+        {
+          "name": "Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "2",
+          "player": "Saras Jasikevicius",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "3",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "4",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "5",
+          "player": "Nigel Hayes-Davis",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "6",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "7",
+          "player": "Victor Wembanyama",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "8",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "9",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "10",
+          "player": "Codi Miller-McIntyre",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "11",
+          "player": "Andreas Obst",
+          "team": "FC Bayern Munich"
+        },
+        {
+          "number": "12",
+          "player": "Mike James",
+          "team": "AS Monaco"
+        },
+        {
+          "number": "13",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "14",
+          "player": "Luis Scola",
+          "team": "Kosner Baskonia Vitoria-Gasteiz"
+        },
+        {
+          "number": "15",
+          "player": "Pau Gasol",
+          "team": "FC Barcelona"
+        }
+      ]
+    },
+    {
+      "id": "classic-rivalry",
+      "name": "Classic Rivalry",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Holo",
+          "printRun": null
+        },
+        {
+          "name": "Blue Laser",
+          "printRun": 75
+        },
+        {
+          "name": "Jade",
+          "printRun": 49
+        },
+        {
+          "name": "Orange Black",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Sergio Rodriguez/Ante Tomic",
+          "team": "Real Madrid/FC Barcelona"
+        },
+        {
+          "number": "2",
+          "player": "Kyle Hines/Mike Batiste",
+          "team": "Olympiacos Piraeus/Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "3",
+          "player": "Nick Calathes/Vassilis Spanoulis",
+          "team": "Panathinaikos AKTOR Athens/Olympiacos Piraeus"
+        },
+        {
+          "number": "4",
+          "player": "Bogdan Bogdanovic/Luka Doncic",
+          "team": "Fenerbahce Istanbul/Real Madrid"
+        },
+        {
+          "number": "5",
+          "player": "Luka Doncic/Vassilis Spanoulis",
+          "team": "Real Madrid/Olympiacos Piraeus"
+        },
+        {
+          "number": "6",
+          "player": "Antonis Fotsis/Georgios Printezis",
+          "team": "Panathinaikos AKTOR Athens/Olympiacos Piraeus"
+        },
+        {
+          "number": "7",
+          "player": "Rudy Fernandez/Ramunas Siskauskas",
+          "team": "Real Madrid/CSKA Moscow"
+        },
+        {
+          "number": "8",
+          "player": "Sofoklis Schortsanitis/Nenad Krstic",
+          "team": "Maccabi Rapyd Tel Aviv/CSKA Moscow"
+        },
+        {
+          "number": "9",
+          "player": "Milos Teodosic/Kevin Punter",
+          "team": "Crvena Zvezda Meridianbet Belgrade/Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "10",
+          "player": "Saras Jasikevicius/Vassilis Spanoulis",
+          "team": "Fenerbahce Istanbul/AS Monaco"
+        }
+      ]
+    },
+    {
+      "id": "names-of-the-game",
+      "name": "Names of the Game",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Luka Doncic",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "2",
+          "player": "Victor Wembanyama",
+          "team": "LDLC ASVEL Villeurbanne"
+        },
+        {
+          "number": "3",
+          "player": "Vassilis Spanoulis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "4",
+          "player": "Dimitris Diamantidis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "5",
+          "player": "Pau Gasol",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "6",
+          "player": "Theodoros Papaloukas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "7",
+          "player": "Hugo Gonzalez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "8",
+          "player": "Mike Batiste",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "9",
+          "player": "Georgios Printezis",
+          "team": "Olympiacos Piraeus"
+        },
+        {
+          "number": "10",
+          "player": "Juan Carlos Navarro",
+          "team": "FC Barcelona"
+        },
+        {
+          "number": "11",
+          "player": "Bogdan Bogdanovic",
+          "team": "Fenerbahce Istanbul"
+        },
+        {
+          "number": "12",
+          "player": "Miikka Muurinen",
+          "team": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "number": "13",
+          "player": "Rudy Fernandez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "14",
+          "player": "Saras Jasikevicius",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "15",
+          "player": "Deni Avdija",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "16",
+          "player": "Kyle Hines",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "17",
+          "player": "Fragiskos Alvertis",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "18",
+          "player": "Sergio Rodriguez",
+          "team": "Real Madrid"
+        },
+        {
+          "number": "19",
+          "player": "Andrei Kirilenko",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "20",
+          "player": "Sofoklis Schortsanitis",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "21",
+          "player": "Nikola Vujcic",
+          "team": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "number": "22",
+          "player": "Ramunas Siskauskas",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "23",
+          "player": "Kostas Tsartsaris",
+          "team": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "number": "24",
+          "player": "Nando De Colo",
+          "team": "CSKA Moscow"
+        },
+        {
+          "number": "25",
+          "player": "Antonis Fotsis",
+          "team": "Panathinaikos AKTOR Athens"
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,1347 @@
-{"id":"2025-26-topps-x-bob-ross-the-joy-of-basketball","name":"2025-26 Topps X Bob Ross The Joy of Basketball","year":2025,"brand":"Topps","sport":"Basketball","unreleased":true,"note":"Checklist not released yet: it will be added as soon as the publisher releases it.","sets":[]}
+{
+  "id": "2025-26-topps-x-bob-ross-the-joy-of-basketball",
+  "name": "2025-26 Topps X Bob Ross The Joy of Basketball",
+  "year": 2025,
+  "brand": "Topps",
+  "sport": "Basketball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base",
+      "name": "Base",
+      "category": "base",
+      "totalCards": 105,
+      "parallels": [
+        {
+          "name": "Easel",
+          "printRun": null
+        },
+        {
+          "name": "Paint Splatter",
+          "printRun": 99
+        },
+        {
+          "name": "Sap Green",
+          "printRun": 75
+        },
+        {
+          "name": "Prussian Blue",
+          "printRun": 50
+        },
+        {
+          "name": "Indian Yellow",
+          "printRun": 25
+        },
+        {
+          "name": "Alizarin Crimson",
+          "printRun": 10
+        },
+        {
+          "name": "Bright Red",
+          "printRun": 5
+        },
+        {
+          "name": "Midnight Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "2",
+          "player": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "3",
+          "player": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "4",
+          "player": "Russell Westbrook",
+          "team": "Sacramento Kings"
+        },
+        {
+          "number": "5",
+          "player": "Chet Holmgren",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "6",
+          "player": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "7",
+          "player": "Anthony Edwards",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "8",
+          "player": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "number": "9",
+          "player": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "number": "10",
+          "player": "LeBron James",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "11",
+          "player": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "12",
+          "player": "Jaylen Brown",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "13",
+          "player": "Kevin Durant",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "14",
+          "player": "James Harden",
+          "team": "Cleveland Cavaliers"
+        },
+        {
+          "number": "15",
+          "player": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "number": "16",
+          "player": "OG Anunoby",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "17",
+          "player": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "18",
+          "player": "Kawhi Leonard",
+          "team": "Los Angeles Clippers"
+        },
+        {
+          "number": "19",
+          "player": "Giannis Antetokounmpo",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "20",
+          "player": "Alex Sarr",
+          "team": "Washington Wizards"
+        },
+        {
+          "number": "21",
+          "player": "Tyrese Haliburton",
+          "team": "Indiana Pacers"
+        },
+        {
+          "number": "22",
+          "player": "Franz Wagner",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "23",
+          "player": "Paolo Banchero",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "24",
+          "player": "Lauri Markkanen",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "25",
+          "player": "Jalen Brunson",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "26",
+          "player": "Chris Webber",
+          "team": "Sacramento Kings"
+        },
+        {
+          "number": "27",
+          "player": "Bam Adebayo",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "28",
+          "player": "Jalen Johnson",
+          "team": "Atlanta Hawks"
+        },
+        {
+          "number": "29",
+          "player": "Stephon Castle",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "30",
+          "player": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "31",
+          "player": "Donovan Mitchell",
+          "team": "Cleveland Cavaliers"
+        },
+        {
+          "number": "32",
+          "player": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "33",
+          "player": "Jalen Williams",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "34",
+          "player": "Josh Giddey",
+          "team": "Chicago Bulls"
+        },
+        {
+          "number": "35",
+          "player": "Trae Young",
+          "team": "Washington Wizards"
+        },
+        {
+          "number": "36",
+          "player": "Amen Thompson",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "37",
+          "player": "LaMelo Ball",
+          "team": "Charlotte Hornets"
+        },
+        {
+          "number": "38",
+          "player": "Klay Thompson",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "39",
+          "player": "Brandon Miller",
+          "team": "Charlotte Hornets"
+        },
+        {
+          "number": "40",
+          "player": "Ja Morant",
+          "team": "Memphis Grizzlies"
+        },
+        {
+          "number": "41",
+          "player": "Austin Reaves",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "42",
+          "player": "Rui Hachimura",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "43",
+          "player": "Joel Embiid",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "44",
+          "player": "Josh Hart",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "45",
+          "player": "Blake Griffin",
+          "team": "Los Angeles Clippers"
+        },
+        {
+          "number": "46",
+          "player": "Paul George",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "47",
+          "player": "Pascal Siakam",
+          "team": "Indiana Pacers"
+        },
+        {
+          "number": "48",
+          "player": "Tyler Herro",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "49",
+          "player": "Devin Booker",
+          "team": "Phoenix Suns"
+        },
+        {
+          "number": "50",
+          "player": "Scottie Barnes",
+          "team": "Toronto Raptors"
+        },
+        {
+          "number": "51",
+          "player": "Jimmy Butler III",
+          "team": "Golden State Warriors"
+        },
+        {
+          "number": "52",
+          "player": "Zion Williamson",
+          "team": "New Orleans Pelicans"
+        },
+        {
+          "number": "53",
+          "player": "Cooper Flagg",
+          "team": "Dallas Mavericks",
+          "rookie": true
+        },
+        {
+          "number": "54",
+          "player": "Kon Knueppel",
+          "team": "Charlotte Hornets",
+          "rookie": true
+        },
+        {
+          "number": "55",
+          "player": "Cedric Coward",
+          "team": "Memphis Grizzlies",
+          "rookie": true
+        },
+        {
+          "number": "56",
+          "player": "Egor Dёmin",
+          "team": "Brooklyn Nets",
+          "rookie": true
+        },
+        {
+          "number": "57",
+          "player": "Kasparas Jakučionis",
+          "team": "Miami Heat",
+          "rookie": true
+        },
+        {
+          "number": "58",
+          "player": "Maxime Raynaud",
+          "team": "Sacramento Kings",
+          "rookie": true
+        },
+        {
+          "number": "59",
+          "player": "Derik Queen",
+          "team": "New Orleans Pelicans",
+          "rookie": true
+        },
+        {
+          "number": "60",
+          "player": "Ace Bailey",
+          "team": "Utah Jazz",
+          "rookie": true
+        },
+        {
+          "number": "61",
+          "player": "Dylan Harper",
+          "team": "San Antonio Spurs",
+          "rookie": true
+        },
+        {
+          "number": "62",
+          "player": "Yang Hansen",
+          "team": "Portland Trail Blazers",
+          "rookie": true
+        },
+        {
+          "number": "63",
+          "player": "Ryan Kalkbrenner",
+          "team": "Charlotte Hornets",
+          "rookie": true
+        },
+        {
+          "number": "64",
+          "player": "Collin Murray-Boyles",
+          "team": "Toronto Raptors",
+          "rookie": true
+        },
+        {
+          "number": "65",
+          "player": "Walter Clayton Jr.",
+          "team": "Utah Jazz",
+          "rookie": true
+        },
+        {
+          "number": "66",
+          "player": "VJ Edgecombe",
+          "team": "Philadelphia 76ers",
+          "rookie": true
+        },
+        {
+          "number": "67",
+          "player": "Jeremiah Fears",
+          "team": "New Orleans Pelicans",
+          "rookie": true
+        },
+        {
+          "number": "68",
+          "player": "Tre Johnson III",
+          "team": "Washington Wizards",
+          "rookie": true
+        },
+        {
+          "number": "69",
+          "player": "Allen Iverson",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "70",
+          "player": "Chris Bosh",
+          "team": "Toronto Raptors"
+        },
+        {
+          "number": "71",
+          "player": "Dwyane Wade",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "72",
+          "player": "Kevin Garnett",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "73",
+          "player": "Isiah Thomas",
+          "team": "Detroit Pistons"
+        },
+        {
+          "number": "74",
+          "player": "Dennis Rodman",
+          "team": "Chicago Bulls"
+        },
+        {
+          "number": "75",
+          "player": "Steve Nash",
+          "team": "Phoenix Suns"
+        },
+        {
+          "number": "76",
+          "player": "Shawn Kemp",
+          "team": "Seattle SuperSonics"
+        },
+        {
+          "number": "77",
+          "player": "Gary Payton",
+          "team": "Seattle SuperSonics"
+        },
+        {
+          "number": "78",
+          "player": "Yao Ming",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "79",
+          "player": "Tracy McGrady",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "80",
+          "player": "Chris Paul",
+          "team": "New Orleans Hornets"
+        },
+        {
+          "number": "81",
+          "player": "John Stockton",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "82",
+          "player": "Jason Kidd",
+          "team": "New Jersey Nets"
+        },
+        {
+          "number": "83",
+          "player": "Dirk Nowitzki",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "84",
+          "player": "Alonzo Mourning",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "85",
+          "player": "David Robinson",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "86",
+          "player": "Hakeem Olajuwon",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "87",
+          "player": "Paul Pierce",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "88",
+          "player": "Ray Allen",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "89",
+          "player": "Clyde Drexler",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "number": "90",
+          "player": "Jeremy Lin",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "91",
+          "player": "Magic Johnson",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "92",
+          "player": "Larry Bird",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "93",
+          "player": "Anfernee Hardaway",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "94",
+          "player": "Shaquille O'Neal",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "95",
+          "player": "Carmelo Anthony",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "96",
+          "player": "Manu Ginobili",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "97",
+          "player": "Vince Carter",
+          "team": "Toronto Raptors"
+        },
+        {
+          "number": "98",
+          "player": "Spud Webb",
+          "team": "Atlanta Hawks"
+        },
+        {
+          "number": "99",
+          "player": "Pau Gasol",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "100",
+          "player": "Dominique Wilkins",
+          "team": "Atlanta Hawks"
+        },
+        {
+          "number": "101",
+          "player": "Bill Russell",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "102",
+          "player": "Jerry West",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "103",
+          "player": "Kareem Abdul-Jabbar",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "104",
+          "player": "Walt Frazier",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "105",
+          "player": "Oscar Robertson",
+          "team": "Milwaukee Bucks"
+        }
+      ]
+    },
+    {
+      "id": "base-beauty-is-everywhere-sp-variation",
+      "name": "Base Beauty is Everywhere SP Variation",
+      "category": "base",
+      "totalCards": 20,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SP-1",
+          "player": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "SP-3",
+          "player": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "SP-7",
+          "player": "Anthony Edwards",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "SP-9",
+          "player": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "number": "SP-13",
+          "player": "Kevin Durant",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "SP-19",
+          "player": "Giannis Antetokounmpo",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "SP-30",
+          "player": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "SP-31",
+          "player": "Donovan Mitchell",
+          "team": "Cleveland Cavaliers"
+        },
+        {
+          "number": "SP-53",
+          "player": "Cooper Flagg",
+          "team": "Dallas Mavericks",
+          "rookie": true
+        },
+        {
+          "number": "SP-54",
+          "player": "Kon Knueppel",
+          "team": "Charlotte Hornets",
+          "rookie": true
+        },
+        {
+          "number": "SP-55",
+          "player": "Cedric Coward",
+          "team": "Memphis Grizzlies",
+          "rookie": true
+        },
+        {
+          "number": "SP-61",
+          "player": "Dylan Harper",
+          "team": "San Antonio Spurs",
+          "rookie": true
+        },
+        {
+          "number": "SP-66",
+          "player": "VJ Edgecombe",
+          "team": "Philadelphia 76ers",
+          "rookie": true
+        },
+        {
+          "number": "SP-69",
+          "player": "Allen Iverson",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "SP-74",
+          "player": "Dennis Rodman",
+          "team": "Chicago Bulls"
+        },
+        {
+          "number": "SP-83",
+          "player": "Dirk Nowitzki",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "SP-88",
+          "player": "Ray Allen",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "SP-92",
+          "player": "Larry Bird",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "SP-95",
+          "player": "Carmelo Anthony",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "SP-97",
+          "player": "Vince Carter",
+          "team": "Toronto Raptors"
+        }
+      ]
+    },
+    {
+      "id": "base-peapod-the-squirrel-sp-variation",
+      "name": "Base Peapod the Squirrel SP Variation",
+      "category": "base",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "PEA-1",
+          "player": "LeBron James",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "PEA-2",
+          "player": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "PEA-3",
+          "player": "Jalen Brunson",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "PEA-4",
+          "player": "Dylan Harper",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "PEA-5",
+          "player": "Magic Johnson",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "PEA-6",
+          "player": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "PEA-7",
+          "player": "Kevin Garnett",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "PEA-8",
+          "player": "Shaquille O'Neal",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "PEA-9",
+          "player": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "PEA-10",
+          "player": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        }
+      ]
+    },
+    {
+      "id": "base-autographs",
+      "name": "Base Autographs",
+      "category": "autograph",
+      "totalCards": 74,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1-A",
+          "player": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "2-A",
+          "player": "Tyrese Maxey",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "3-A",
+          "player": "Nikola Jokić",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "5-A",
+          "player": "Chet Holmgren",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "6-A",
+          "player": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "7-A",
+          "player": "Anthony Edwards",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "8-A",
+          "player": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "number": "9-A",
+          "player": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "number": "10-A",
+          "player": "LeBron James",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "11-A",
+          "player": "Jayson Tatum",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "12-A",
+          "player": "Jaylen Brown",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "13-A",
+          "player": "Kevin Durant",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "14-A",
+          "player": "James Harden",
+          "team": "Cleveland Cavaliers"
+        },
+        {
+          "number": "15-A",
+          "player": "Deni Avdija",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "number": "16-A",
+          "player": "OG Anunoby",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "17-A",
+          "player": "Karl-Anthony Towns",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "18-A",
+          "player": "Kawhi Leonard",
+          "team": "Los Angeles Clippers"
+        },
+        {
+          "number": "19-A",
+          "player": "Giannis Antetokounmpo",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "20-A",
+          "player": "Alex Sarr",
+          "team": "Washington Wizards"
+        },
+        {
+          "number": "21-A",
+          "player": "Tyrese Haliburton",
+          "team": "Indiana Pacers"
+        },
+        {
+          "number": "22-A",
+          "player": "Franz Wagner",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "25-A",
+          "player": "Jalen Brunson",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "27-A",
+          "player": "Bam Adebayo",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "28-A",
+          "player": "Jalen Johnson",
+          "team": "Atlanta Hawks"
+        },
+        {
+          "number": "29-A",
+          "player": "Stephon Castle",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "31-A",
+          "player": "Donovan Mitchell",
+          "team": "Cleveland Cavaliers"
+        },
+        {
+          "number": "32-A",
+          "player": "Jamal Murray",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "33-A",
+          "player": "Jalen Williams",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "34-A",
+          "player": "Josh Giddey",
+          "team": "Chicago Bulls"
+        },
+        {
+          "number": "53-A",
+          "player": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "54-A",
+          "player": "Kon Knueppel",
+          "team": "Charlotte Hornets"
+        },
+        {
+          "number": "55-A",
+          "player": "Cedric Coward",
+          "team": "Memphis Grizzlies"
+        },
+        {
+          "number": "56-A",
+          "player": "Egor Dёmin",
+          "team": "Brooklyn Nets"
+        },
+        {
+          "number": "57-A",
+          "player": "Kasparas Jakučionis",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "58-A",
+          "player": "Maxime Raynaud",
+          "team": "Sacramento Kings"
+        },
+        {
+          "number": "59-A",
+          "player": "Derik Queen",
+          "team": "New Orleans Pelicans"
+        },
+        {
+          "number": "60-A",
+          "player": "Ace Bailey",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "61-A",
+          "player": "Dylan Harper",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "62-A",
+          "player": "Yang Hansen",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "number": "64-A",
+          "player": "Collin Murray-Boyles",
+          "team": "Toronto Raptors"
+        },
+        {
+          "number": "65-A",
+          "player": "Walter Clayton Jr.",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "69-A",
+          "player": "Allen Iverson",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "70-A",
+          "player": "Chris Bosh",
+          "team": "Toronto Raptors"
+        },
+        {
+          "number": "71-A",
+          "player": "Dwyane Wade",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "72-A",
+          "player": "Kevin Garnett",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "73-A",
+          "player": "Isiah Thomas",
+          "team": "Detroit Pistons"
+        },
+        {
+          "number": "74-A",
+          "player": "Dennis Rodman",
+          "team": "Chicago Bulls"
+        },
+        {
+          "number": "75-A",
+          "player": "Steve Nash",
+          "team": "Phoenix Suns"
+        },
+        {
+          "number": "76-A",
+          "player": "Shawn Kemp",
+          "team": "Seattle SuperSonics"
+        },
+        {
+          "number": "77-A",
+          "player": "Gary Payton",
+          "team": "Seattle SuperSonics"
+        },
+        {
+          "number": "78-A",
+          "player": "Yao Ming",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "79-A",
+          "player": "Tracy McGrady",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "80-A",
+          "player": "Chris Paul",
+          "team": "New Orleans Hornets"
+        },
+        {
+          "number": "81-A",
+          "player": "John Stockton",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "82-A",
+          "player": "Jason Kidd",
+          "team": "New Jersey Nets"
+        },
+        {
+          "number": "83-A",
+          "player": "Dirk Nowitzki",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "84-A",
+          "player": "Alonzo Mourning",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "85-A",
+          "player": "David Robinson",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "86-A",
+          "player": "Hakeem Olajuwon",
+          "team": "Houston Rockets"
+        },
+        {
+          "number": "87-A",
+          "player": "Paul Pierce",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "88-A",
+          "player": "Ray Allen",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "89-A",
+          "player": "Clyde Drexler",
+          "team": "Portland Trail Blazers"
+        },
+        {
+          "number": "90-A",
+          "player": "Jeremy Lin",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "91-A",
+          "player": "Magic Johnson",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "92-A",
+          "player": "Larry Bird",
+          "team": "Boston Celtics"
+        },
+        {
+          "number": "93-A",
+          "player": "Anfernee Hardaway",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "94-A",
+          "player": "Shaquille O'Neal",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "95-A",
+          "player": "Carmelo Anthony",
+          "team": "Denver Nuggets"
+        },
+        {
+          "number": "96-A",
+          "player": "Manu Ginobili",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "99-A",
+          "player": "Pau Gasol",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "100-A",
+          "player": "Dominique Wilkins",
+          "team": "Atlanta Hawks"
+        },
+        {
+          "number": "103-A",
+          "player": "Kareem Abdul-Jabbar",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "104-A",
+          "player": "Walt Frazier",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "105-A",
+          "player": "Oscar Robertson",
+          "team": "Milwaukee Bucks"
+        }
+      ]
+    },
+    {
+      "id": "art-of-the-dribble",
+      "name": "Art of the Dribble",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "ATD-1",
+          "player": "Stephen Curry",
+          "team": "Golden State Warriors"
+        },
+        {
+          "number": "ATD-2",
+          "player": "Shai Gilgeous-Alexander",
+          "team": "Oklahoma City Thunder"
+        },
+        {
+          "number": "ATD-3",
+          "player": "Jalen Brunson",
+          "team": "New York Knicks"
+        },
+        {
+          "number": "ATD-4",
+          "player": "Luka Dončić",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "ATD-5",
+          "player": "Cade Cunningham",
+          "team": "Detroit Pistons"
+        },
+        {
+          "number": "ATD-6",
+          "player": "Steve Nash",
+          "team": "Phoenix Suns"
+        },
+        {
+          "number": "ATD-7",
+          "player": "John Stockton",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "ATD-8",
+          "player": "Magic Johnson",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "ATD-9",
+          "player": "Jason Kidd",
+          "team": "New Jersey Nets"
+        },
+        {
+          "number": "ATD-10",
+          "player": "Oscar Robertson",
+          "team": "Milwaukee Bucks"
+        }
+      ]
+    },
+    {
+      "id": "budding-talent",
+      "name": "Budding Talent",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "BT-1",
+          "player": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "BT-2",
+          "player": "Kon Knueppel",
+          "team": "Charlotte Hornets"
+        },
+        {
+          "number": "BT-3",
+          "player": "Dylan Harper",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "BT-4",
+          "player": "Ace Bailey",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "BT-5",
+          "player": "VJ Edgecombe",
+          "team": "Philadelphia 76ers"
+        },
+        {
+          "number": "BT-6",
+          "player": "Jeremiah Fears",
+          "team": "New Orleans Pelicans"
+        },
+        {
+          "number": "BT-7",
+          "player": "Tre Johnson III",
+          "team": "Washington Wizards"
+        },
+        {
+          "number": "BT-8",
+          "player": "Derik Queen",
+          "team": "New Orleans Pelicans"
+        },
+        {
+          "number": "BT-9",
+          "player": "Cedric Coward",
+          "team": "Memphis Grizzlies"
+        },
+        {
+          "number": "BT-10",
+          "player": "Egor Dёmin",
+          "team": "Brooklyn Nets"
+        },
+        {
+          "number": "BT-11",
+          "player": "Kasparas Jakučionis",
+          "team": "Miami Heat"
+        },
+        {
+          "number": "BT-12",
+          "player": "Ryan Kalkbrenner",
+          "team": "Charlotte Hornets"
+        },
+        {
+          "number": "BT-13",
+          "player": "Walter Clayton Jr.",
+          "team": "Utah Jazz"
+        },
+        {
+          "number": "BT-14",
+          "player": "Maxime Raynaud",
+          "team": "Sacramento Kings"
+        },
+        {
+          "number": "BT-15",
+          "player": "Collin Murray-Boyles",
+          "team": "Toronto Raptors"
+        }
+      ]
+    },
+    {
+      "id": "over-the-mountains",
+      "name": "Over the Mountains",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "OTM-1",
+          "player": "LeBron James",
+          "team": "Los Angeles Lakers"
+        },
+        {
+          "number": "OTM-2",
+          "player": "Anthony Edwards",
+          "team": "Minnesota Timberwolves"
+        },
+        {
+          "number": "OTM-3",
+          "player": "Giannis Antetokounmpo",
+          "team": "Milwaukee Bucks"
+        },
+        {
+          "number": "OTM-4",
+          "player": "Blake Griffin",
+          "team": "Los Angeles Clippers"
+        },
+        {
+          "number": "OTM-5",
+          "player": "Victor Wembanyama",
+          "team": "San Antonio Spurs"
+        },
+        {
+          "number": "OTM-6",
+          "player": "Shaquille O'Neal",
+          "team": "Orlando Magic"
+        },
+        {
+          "number": "OTM-7",
+          "player": "Shawn Kemp",
+          "team": "Seattle SuperSonics"
+        },
+        {
+          "number": "OTM-8",
+          "player": "Dominique Wilkins",
+          "team": "Atlanta Hawks"
+        },
+        {
+          "number": "OTM-9",
+          "player": "Cooper Flagg",
+          "team": "Dallas Mavericks"
+        },
+        {
+          "number": "OTM-10",
+          "player": "Vince Carter",
+          "team": "Toronto Raptors"
+        }
+      ]
+    }
+  ]
+}

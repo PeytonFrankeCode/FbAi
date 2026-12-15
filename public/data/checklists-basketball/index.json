@@ -1,6 +1,16 @@
 {
   "products": [
     {
+      "id": "2026-27-classics-euroleague-basketball",
+      "name": "2026-27 Donruss Classics EuroLeague Basketball",
+      "year": 2026,
+      "brand": "Donruss Classics EuroLeague",
+      "sport": "Basketball",
+      "setCount": 15,
+      "totalCards": 557,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2026-27-topps-flagship-basketball",
       "name": "2026-27 Topps Flagship Basketball",
       "year": 2026,
@@ -8,6 +18,16 @@
       "sport": "Basketball",
       "setCount": 59,
       "totalCards": 2647,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
+      "id": "2026-27-topps-nba-hoops-basketball",
+      "name": "2026-27 Topps NBA Hoops Basketball",
+      "year": 2026,
+      "brand": "Topps NBA Hoops",
+      "sport": "Basketball",
+      "setCount": 29,
+      "totalCards": 1115,
       "note": "Built from the published checklist at checklistinsider.com."
     },
     {
@@ -25,10 +45,9 @@
       "year": 2026,
       "brand": "Panini",
       "sport": "Basketball",
-      "setCount": 0,
-      "totalCards": 0,
-      "unreleased": true,
-      "note": "Checklist not released yet: it will be added as soon as the publisher releases it."
+      "setCount": 23,
+      "totalCards": 600,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2026-panini-instant-wnba-draft-night-basketball",
@@ -284,6 +303,16 @@
       "totalCards": 764
     },
     {
+      "id": "2025-26-topps-five-star-basketball",
+      "name": "2025-26 Topps Five Star Basketball",
+      "year": 2025,
+      "brand": "Topps Five Star",
+      "sport": "Basketball",
+      "setCount": 17,
+      "totalCards": 587,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2025-26-topps-holiday-basketball",
       "name": "2025-26 Topps Holiday Basketball",
       "year": 2025,
@@ -384,10 +413,9 @@
       "year": 2025,
       "brand": "Topps",
       "sport": "Basketball",
-      "setCount": 0,
-      "totalCards": 0,
-      "unreleased": true,
-      "note": "Checklist not released yet: it will be added as soon as the publisher releases it."
+      "setCount": 7,
+      "totalCards": 244,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2025-bowman-u-now-ncaa-march-madness-basketball",

@@ -1,0 +1,6387 @@
+{
+  "id": "2026-topps-stadium-club-baseball",
+  "name": "2026 Topps Stadium Club Baseball",
+  "year": 2026,
+  "brand": "Topps Stadium Club",
+  "sport": "Baseball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base",
+      "name": "Base",
+      "category": "base",
+      "totalCards": 300,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Manny Ramirez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "2",
+          "player": "Drake Baldwin",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "3",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "4",
+          "player": "George Valera",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "5",
+          "player": "Chase Meidroth",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "6",
+          "player": "Adley Rutschman",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "7",
+          "player": "Colby Thomas",
+          "team": "Athletics",
+          "rookie": true
+        },
+        {
+          "number": "8",
+          "player": "Yordan Alvarez",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "9",
+          "player": "Nico Hoerner",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "10",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers",
+          "rookie": true
+        },
+        {
+          "number": "11",
+          "player": "Ozzie Albies",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "12",
+          "player": "Christian Moore",
+          "team": "Los Angeles Angels",
+          "rookie": true
+        },
+        {
+          "number": "13",
+          "player": "Joey Votto",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "14",
+          "player": "Payton Tolle",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "15",
+          "player": "Carter Jensen",
+          "team": "Kansas City Royals",
+          "rookie": true
+        },
+        {
+          "number": "16",
+          "player": "Nolan Arenado",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "17",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "18",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "19",
+          "player": "Matt Olson",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "20",
+          "player": "Charlie Blackmon",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "21",
+          "player": "Lawrence Butler",
+          "team": "Athletics"
+        },
+        {
+          "number": "22",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds",
+          "rookie": true
+        },
+        {
+          "number": "23",
+          "player": "Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "24",
+          "player": "Vinnie Pasquantino",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "25",
+          "player": "Peyton Pallette",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "26",
+          "player": "Jo Adell",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "27",
+          "player": "Nomar Garciaparra",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "28",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "29",
+          "player": "Carlos Correa",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "30",
+          "player": "Noelvi Marte",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "31",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "32",
+          "player": "Salvador Perez",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "33",
+          "player": "Colson Montgomery",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "34",
+          "player": "Luis Morales",
+          "team": "Athletics",
+          "rookie": true
+        },
+        {
+          "number": "35",
+          "player": "Kyle Karros",
+          "team": "Colorado Rockies",
+          "rookie": true
+        },
+        {
+          "number": "36",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles",
+          "rookie": true
+        },
+        {
+          "number": "37",
+          "player": "Will Smith",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "38",
+          "player": "Alex Bregman",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "39",
+          "player": "Tatsuya Imai",
+          "team": "Houston Astros",
+          "rookie": true
+        },
+        {
+          "number": "40",
+          "player": "Jordan Lawlar",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "41",
+          "player": "CJ Kayfus",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "42",
+          "player": "Yoshinobu Yamamoto",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "43",
+          "player": "Alex Freeland",
+          "team": "Los Angeles Dodgers",
+          "rookie": true
+        },
+        {
+          "number": "44",
+          "player": "Matt Boyd",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "45",
+          "player": "Gunnar Henderson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "46",
+          "player": "Brice Matthews",
+          "team": "Houston Astros",
+          "rookie": true
+        },
+        {
+          "number": "47",
+          "player": "Zach Neto",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "48",
+          "player": "Hunter Greene",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "49",
+          "player": "Owen Caissie",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "50",
+          "player": "Ceddanne Rafaela",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "51",
+          "player": "Eury Pérez",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "52",
+          "player": "Ketel Marte",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "53",
+          "player": "Tarik Skubal",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "54",
+          "player": "Austin Riley",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "55",
+          "player": "Mookie Betts",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "56",
+          "player": "Clayton Kershaw",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "57",
+          "player": "Kyle Teel",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "58",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "59",
+          "player": "Shea Langeliers",
+          "team": "Athletics"
+        },
+        {
+          "number": "60",
+          "player": "Jeremiah Jackson",
+          "team": "Baltimore Orioles",
+          "rookie": true
+        },
+        {
+          "number": "61",
+          "player": "TJ Rumfield",
+          "team": "Colorado Rockies",
+          "rookie": true
+        },
+        {
+          "number": "62",
+          "player": "Grant Taylor",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "63",
+          "player": "Jose Altuve",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "64",
+          "player": "Freddie Freeman",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "65",
+          "player": "Jose Fernandez",
+          "team": "Arizona Diamondbacks",
+          "rookie": true
+        },
+        {
+          "number": "66",
+          "player": "Pete Crow-Armstrong",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "67",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "68",
+          "player": "Walbert Ureña",
+          "team": "Los Angeles Angels",
+          "rookie": true
+        },
+        {
+          "number": "69",
+          "player": "José Ramírez",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "70",
+          "player": "Didier Fuentes",
+          "team": "Atlanta Braves",
+          "rookie": true
+        },
+        {
+          "number": "71",
+          "player": "Hunter Brown",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "72",
+          "player": "Dansby Swanson",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "73",
+          "player": "Garrett Crochet",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "74",
+          "player": "Jacob Wilson",
+          "team": "Athletics"
+        },
+        {
+          "number": "75",
+          "player": "Larry Walker",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "76",
+          "player": "Chipper Jones",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "77",
+          "player": "Eugenio Suárez",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "78",
+          "player": "Edwin Díaz",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "79",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "80",
+          "player": "Chase Burns",
+          "team": "Cincinnati Reds",
+          "rookie": true
+        },
+        {
+          "number": "81",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "82",
+          "player": "Gleyber Torres",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "83",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "84",
+          "player": "Jackson Holliday",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "85",
+          "player": "Michael Busch",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "86",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals",
+          "rookie": true
+        },
+        {
+          "number": "87",
+          "player": "Ryan Ritter",
+          "team": "Colorado Rockies",
+          "rookie": true
+        },
+        {
+          "number": "88",
+          "player": "Chris Sale",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "89",
+          "player": "Maikel Garcia",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "90",
+          "player": "Denzel Clarke",
+          "team": "Athletics"
+        },
+        {
+          "number": "91",
+          "player": "Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "92",
+          "player": "Connelly Early",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "93",
+          "player": "Kyle Tucker",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "94",
+          "player": "Prince Fielder",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "95",
+          "player": "Nolan Schanuel",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "96",
+          "player": "Parker Messick",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "97",
+          "player": "Dylan Beavers",
+          "team": "Baltimore Orioles",
+          "rookie": true
+        },
+        {
+          "number": "98",
+          "player": "Roki Sasaki",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "99",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "100",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "101",
+          "player": "Adolis García",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "102",
+          "player": "Francisco Lindor",
+          "team": "New York Mets"
+        },
+        {
+          "number": "103",
+          "player": "Christian Yelich",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "104",
+          "player": "Daniel Susac",
+          "team": "San Francisco Giants",
+          "rookie": true
+        },
+        {
+          "number": "105",
+          "player": "Mason Miller",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "106",
+          "player": "Gerrit Cole",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "107",
+          "player": "Byron Buxton",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "108",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "109",
+          "player": "Hunter Barco",
+          "team": "Pittsburgh Pirates",
+          "rookie": true
+        },
+        {
+          "number": "110",
+          "player": "Josh Naylor",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "111",
+          "player": "Carson Benge",
+          "team": "New York Mets",
+          "rookie": true
+        },
+        {
+          "number": "112",
+          "player": "Heriberto Hernández",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "113",
+          "player": "Bryce Eldridge",
+          "team": "San Francisco Giants",
+          "rookie": true
+        },
+        {
+          "number": "114",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "115",
+          "player": "Ian Seymour",
+          "team": "Tampa Bay Rays",
+          "rookie": true
+        },
+        {
+          "number": "116",
+          "player": "Royce Lewis",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "117",
+          "player": "Iván Herrera",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "118",
+          "player": "Bryan Reynolds",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "119",
+          "player": "David Wright",
+          "team": "New York Mets"
+        },
+        {
+          "number": "120",
+          "player": "George Kirby",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "121",
+          "player": "William Contreras",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "122",
+          "player": "Xander Bogaerts",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "123",
+          "player": "Giancarlo Stanton",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "124",
+          "player": "Jacob DeGrom",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "125",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "126",
+          "player": "Hanley Ramirez",
+          "team": "Florida Marlins"
+        },
+        {
+          "number": "127",
+          "player": "Kyle Schwarber",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "128",
+          "player": "Jonah Tong",
+          "team": "New York Mets",
+          "rookie": true
+        },
+        {
+          "number": "129",
+          "player": "Chandler Simpson",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "130",
+          "player": "Logan Webb",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "131",
+          "player": "Derek Jeter",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "132",
+          "player": "MacKenzie Gore",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "133",
+          "player": "Fernando Tatis Jr.",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "134",
+          "player": "Brice Turang",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "135",
+          "player": "Logan Gilbert",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "136",
+          "player": "Cam Schlittler",
+          "team": "New York Yankees",
+          "rookie": true
+        },
+        {
+          "number": "137",
+          "player": "George Springer",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "138",
+          "player": "Chase Utley",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "139",
+          "player": "Jimmy Crooks",
+          "team": "St. Louis Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "140",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "141",
+          "player": "Willy Adames",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "142",
+          "player": "Alex Rodriguez",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "143",
+          "player": "Brady House",
+          "team": "Washington Nationals",
+          "rookie": true
+        },
+        {
+          "number": "144",
+          "player": "Brandon Lowe",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "145",
+          "player": "Max Fried",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "146",
+          "player": "Jonathan Aranda",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "147",
+          "player": "Deyvison De Los Santos",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "148",
+          "player": "Drew Gilbert",
+          "team": "San Francisco Giants",
+          "rookie": true
+        },
+        {
+          "number": "149",
+          "player": "Alfonso Soriano",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "150",
+          "player": "Cristopher Sánchez",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "151",
+          "player": "CJ Abrams",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "152",
+          "player": "Luke Keaschall",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "153",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "154",
+          "player": "Freddy Peralta",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "155",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "156",
+          "player": "James Wood",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "157",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates",
+          "rookie": true
+        },
+        {
+          "number": "158",
+          "player": "Luis Arraez",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "159",
+          "player": "Jackson Chourio",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "160",
+          "player": "Ben Rice",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "161",
+          "player": "Bryan Woo",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "162",
+          "player": "Manny Machado",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "163",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "164",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "165",
+          "player": "Nolan McLean",
+          "team": "New York Mets",
+          "rookie": true
+        },
+        {
+          "number": "166",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies",
+          "rookie": true
+        },
+        {
+          "number": "167",
+          "player": "Corey Seager",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "168",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "169",
+          "player": "Cole Young",
+          "team": "Seattle Mariners",
+          "rookie": true
+        },
+        {
+          "number": "170",
+          "player": "Geraldo Perdomo",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "171",
+          "player": "Carson Williams",
+          "team": "Tampa Bay Rays",
+          "rookie": true
+        },
+        {
+          "number": "172",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "173",
+          "player": "Trea Turner",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "174",
+          "player": "Brandon Sproat",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "175",
+          "player": "Brendan Donovan",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "176",
+          "player": "Bo Bichette",
+          "team": "New York Mets"
+        },
+        {
+          "number": "177",
+          "player": "Rafael Devers",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "178",
+          "player": "Alejandro Kirk",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "179",
+          "player": "Jack Leiter",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "180",
+          "player": "Jackson Merrill",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "181",
+          "player": "Joe Ryan",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "182",
+          "player": "Masyn Winn",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "183",
+          "player": "Jakob Marsee",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "184",
+          "player": "Cody Bellinger",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "185",
+          "player": "Bubba Chandler",
+          "team": "Pittsburgh Pirates",
+          "rookie": true
+        },
+        {
+          "number": "186",
+          "player": "Shane McClanahan",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "187",
+          "player": "Cal Raleigh",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "188",
+          "player": "Luis Robert Jr.",
+          "team": "New York Mets"
+        },
+        {
+          "number": "189",
+          "player": "Wyatt Langford",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "190",
+          "player": "Jeferson Quero",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "191",
+          "player": "Michael King",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "192",
+          "player": "Andrew Painter",
+          "team": "Philadelphia Phillies",
+          "rookie": true
+        },
+        {
+          "number": "193",
+          "player": "Trey Yesavage",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "194",
+          "player": "Jordan Walker",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "195",
+          "player": "Maximo Acosta",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "196",
+          "player": "Matt Chapman",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "197",
+          "player": "Jazz Chisholm Jr.",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "198",
+          "player": "Harry Ford",
+          "team": "Washington Nationals",
+          "rookie": true
+        },
+        {
+          "number": "199",
+          "player": "Johan Santana",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "200",
+          "player": "Oneil Cruz",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "201",
+          "player": "Clay Holmes",
+          "team": "New York Mets"
+        },
+        {
+          "number": "202",
+          "player": "Mark McGwire",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "203",
+          "player": "Ryan Ward",
+          "team": "Los Angeles Dodgers",
+          "rookie": true
+        },
+        {
+          "number": "204",
+          "player": "Travis Bazzana",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "205",
+          "player": "Andrew McCutchen",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "206",
+          "player": "Seiya Suzuki",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "207",
+          "player": "Buster Posey",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "208",
+          "player": "Addison Barger",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "209",
+          "player": "Spencer Torkelson",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "210",
+          "player": "Greg Maddux",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "211",
+          "player": "Aramis Ramirez",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "212",
+          "player": "Foster Griffin",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "213",
+          "player": "Coleman Crow",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "214",
+          "player": "Sam Antonacci",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "215",
+          "player": "Oswald Peraza",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "216",
+          "player": "Cam Smith",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "217",
+          "player": "Jimmy Rollins",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "218",
+          "player": "Andrés Giménez",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "219",
+          "player": "Brandon Woodruff",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "220",
+          "player": "Ken Griffey Jr.",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "221",
+          "player": "Drew Rasmussen",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "222",
+          "player": "Taylor Ward",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "223",
+          "player": "Ezequiel Tovar",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "224",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "225",
+          "player": "Dylan Crews",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "226",
+          "player": "Ichiro",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "227",
+          "player": "Josh Jung",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "228",
+          "player": "Sandy Alcantara",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "229",
+          "player": "Jeff McNeil",
+          "team": "Athletics"
+        },
+        {
+          "number": "230",
+          "player": "Nick Gonzales",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "231",
+          "player": "Hao-Yu Lee",
+          "team": "Detroit Tigers",
+          "rookie": true
+        },
+        {
+          "number": "232",
+          "player": "Yohendrick Piñango",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "233",
+          "player": "Zac Gallen",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "234",
+          "player": "Sung-Mun Song",
+          "team": "San Diego Padres",
+          "rookie": true
+        },
+        {
+          "number": "235",
+          "player": "Matthew Liberatore",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "236",
+          "player": "Willson Contreras",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "237",
+          "player": "Kendry Rojas",
+          "team": "Minnesota Twins",
+          "rookie": true
+        },
+        {
+          "number": "238",
+          "player": "Will Benson",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "239",
+          "player": "Ernie Clement",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "240",
+          "player": "Jonathan India",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "241",
+          "player": "Zack Wheeler",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "242",
+          "player": "Hunter Goodman",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "243",
+          "player": "George Klassen",
+          "team": "Los Angeles Angels",
+          "rookie": true
+        },
+        {
+          "number": "244",
+          "player": "Emerson Hancock",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "245",
+          "player": "Christian Walker",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "246",
+          "player": "Max Scherzer",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "247",
+          "player": "Cal Ripken Jr.",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "248",
+          "player": "Jung Hoo Lee",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "249",
+          "player": "Elmer Rodríguez",
+          "team": "New York Yankees",
+          "rookie": true
+        },
+        {
+          "number": "250",
+          "player": "Max Muncy",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "251",
+          "player": "Mickey Moniak",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "252",
+          "player": "Mariano Rivera",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "253",
+          "player": "Jim Edmonds",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "254",
+          "player": "Brandon Webb",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "255",
+          "player": "Max Meyer",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "256",
+          "player": "Don Mattingly",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "257",
+          "player": "Sean Burke",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "258",
+          "player": "Kris Bubic",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "259",
+          "player": "Evan Carter",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "260",
+          "player": "Marcelo Mayer",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "261",
+          "player": "Daylen Lile",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "262",
+          "player": "Tyler Glasnow",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "263",
+          "player": "Robinson Canó",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "264",
+          "player": "Brandon Nimmo",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "265",
+          "player": "Gavin Williams",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "266",
+          "player": "Jason Kendall",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "267",
+          "player": "Randy Arozarena",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "268",
+          "player": "JR Ritchie",
+          "team": "Atlanta Braves",
+          "rookie": true
+        },
+        {
+          "number": "269",
+          "player": "Brooks Lee",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "270",
+          "player": "Seth Lugo",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "271",
+          "player": "Shota Imanaga",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "272",
+          "player": "Kumar Rocker",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "273",
+          "player": "Kyle Stowers",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "274",
+          "player": "Pedro Martinez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "275",
+          "player": "Randy Vásquez",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "276",
+          "player": "Brent Rooker",
+          "team": "Athletics"
+        },
+        {
+          "number": "277",
+          "player": "Framber Valdez",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "278",
+          "player": "Reggie Jackson",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "279",
+          "player": "Steven Kwan",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "280",
+          "player": "Heliot Ramos",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "281",
+          "player": "Kevin Gausman",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "282",
+          "player": "Noah Schultz",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "283",
+          "player": "Yandy Díaz",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "284",
+          "player": "Connor Prielipp",
+          "team": "Minnesota Twins",
+          "rookie": true
+        },
+        {
+          "number": "285",
+          "player": "Ryan Helsley",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "286",
+          "player": "Steve Garvey",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "287",
+          "player": "Randy Johnson",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "288",
+          "player": "Luke Weaver",
+          "team": "New York Mets"
+        },
+        {
+          "number": "289",
+          "player": "Chase Dollander",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "290",
+          "player": "Alec Burleson",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "291",
+          "player": "Michael Harris II",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "292",
+          "player": "Rhett Lowder",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "293",
+          "player": "Bradgley Rodriguez",
+          "team": "San Diego Padres",
+          "rookie": true
+        },
+        {
+          "number": "294",
+          "player": "Jeremy Peña",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "295",
+          "player": "Nathan Eovaldi",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "296",
+          "player": "Jake Bauers",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "297",
+          "player": "Ryan Howard",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "298",
+          "player": "José Soriano",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "299",
+          "player": "Moisés Ballesteros",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "300",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox"
+        }
+      ]
+    },
+    {
+      "id": "base-chrome",
+      "name": "Base Chrome",
+      "category": "base",
+      "totalCards": 300,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Manny Ramirez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "2",
+          "player": "Drake Baldwin",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "3",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "4",
+          "player": "George Valera",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "5",
+          "player": "Chase Meidroth",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "6",
+          "player": "Adley Rutschman",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "7",
+          "player": "Colby Thomas",
+          "team": "Athletics",
+          "rookie": true
+        },
+        {
+          "number": "8",
+          "player": "Yordan Alvarez",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "9",
+          "player": "Nico Hoerner",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "10",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers",
+          "rookie": true
+        },
+        {
+          "number": "11",
+          "player": "Ozzie Albies",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "12",
+          "player": "Christian Moore",
+          "team": "Los Angeles Angels",
+          "rookie": true
+        },
+        {
+          "number": "13",
+          "player": "Joey Votto",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "14",
+          "player": "Payton Tolle",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "15",
+          "player": "Carter Jensen",
+          "team": "Kansas City Royals",
+          "rookie": true
+        },
+        {
+          "number": "16",
+          "player": "Nolan Arenado",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "17",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "18",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "19",
+          "player": "Matt Olson",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "20",
+          "player": "Charlie Blackmon",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "21",
+          "player": "Lawrence Butler",
+          "team": "Athletics"
+        },
+        {
+          "number": "22",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds",
+          "rookie": true
+        },
+        {
+          "number": "23",
+          "player": "Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "24",
+          "player": "Vinnie Pasquantino",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "25",
+          "player": "Peyton Pallette",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "26",
+          "player": "Jo Adell",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "27",
+          "player": "Nomar Garciaparra",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "28",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "29",
+          "player": "Carlos Correa",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "30",
+          "player": "Noelvi Marte",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "31",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "32",
+          "player": "Salvador Perez",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "33",
+          "player": "Colson Montgomery",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "34",
+          "player": "Luis Morales",
+          "team": "Athletics",
+          "rookie": true
+        },
+        {
+          "number": "35",
+          "player": "Kyle Karros",
+          "team": "Colorado Rockies",
+          "rookie": true
+        },
+        {
+          "number": "36",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles",
+          "rookie": true
+        },
+        {
+          "number": "37",
+          "player": "Will Smith",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "38",
+          "player": "Alex Bregman",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "39",
+          "player": "Tatsuya Imai",
+          "team": "Houston Astros",
+          "rookie": true
+        },
+        {
+          "number": "40",
+          "player": "Jordan Lawlar",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "41",
+          "player": "CJ Kayfus",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "42",
+          "player": "Yoshinobu Yamamoto",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "43",
+          "player": "Alex Freeland",
+          "team": "Los Angeles Dodgers",
+          "rookie": true
+        },
+        {
+          "number": "44",
+          "player": "Matt Boyd",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "45",
+          "player": "Gunnar Henderson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "46",
+          "player": "Brice Matthews",
+          "team": "Houston Astros",
+          "rookie": true
+        },
+        {
+          "number": "47",
+          "player": "Zach Neto",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "48",
+          "player": "Hunter Greene",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "49",
+          "player": "Owen Caissie",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "50",
+          "player": "Ceddanne Rafaela",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "51",
+          "player": "Eury Pérez",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "52",
+          "player": "Ketel Marte",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "53",
+          "player": "Tarik Skubal",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "54",
+          "player": "Austin Riley",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "55",
+          "player": "Mookie Betts",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "56",
+          "player": "Clayton Kershaw",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "57",
+          "player": "Kyle Teel",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "58",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "59",
+          "player": "Shea Langeliers",
+          "team": "Athletics"
+        },
+        {
+          "number": "60",
+          "player": "Jeremiah Jackson",
+          "team": "Baltimore Orioles",
+          "rookie": true
+        },
+        {
+          "number": "61",
+          "player": "TJ Rumfield",
+          "team": "Colorado Rockies",
+          "rookie": true
+        },
+        {
+          "number": "62",
+          "player": "Grant Taylor",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "63",
+          "player": "Jose Altuve",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "64",
+          "player": "Freddie Freeman",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "65",
+          "player": "Jose Fernandez",
+          "team": "Arizona Diamondbacks",
+          "rookie": true
+        },
+        {
+          "number": "66",
+          "player": "Pete Crow-Armstrong",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "67",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "68",
+          "player": "Walbert Ureña",
+          "team": "Los Angeles Angels",
+          "rookie": true
+        },
+        {
+          "number": "69",
+          "player": "José Ramírez",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "70",
+          "player": "Didier Fuentes",
+          "team": "Atlanta Braves",
+          "rookie": true
+        },
+        {
+          "number": "71",
+          "player": "Hunter Brown",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "72",
+          "player": "Dansby Swanson",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "73",
+          "player": "Garrett Crochet",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "74",
+          "player": "Jacob Wilson",
+          "team": "Athletics"
+        },
+        {
+          "number": "75",
+          "player": "Larry Walker",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "76",
+          "player": "Chipper Jones",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "77",
+          "player": "Eugenio Suárez",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "78",
+          "player": "Edwin Díaz",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "79",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "80",
+          "player": "Chase Burns",
+          "team": "Cincinnati Reds",
+          "rookie": true
+        },
+        {
+          "number": "81",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "82",
+          "player": "Gleyber Torres",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "83",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "84",
+          "player": "Jackson Holliday",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "85",
+          "player": "Michael Busch",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "86",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals",
+          "rookie": true
+        },
+        {
+          "number": "87",
+          "player": "Ryan Ritter",
+          "team": "Colorado Rockies",
+          "rookie": true
+        },
+        {
+          "number": "88",
+          "player": "Chris Sale",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "89",
+          "player": "Maikel Garcia",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "90",
+          "player": "Denzel Clarke",
+          "team": "Athletics"
+        },
+        {
+          "number": "91",
+          "player": "Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "92",
+          "player": "Connelly Early",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "93",
+          "player": "Kyle Tucker",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "94",
+          "player": "Prince Fielder",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "95",
+          "player": "Nolan Schanuel",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "96",
+          "player": "Parker Messick",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "97",
+          "player": "Dylan Beavers",
+          "team": "Baltimore Orioles",
+          "rookie": true
+        },
+        {
+          "number": "98",
+          "player": "Roki Sasaki",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "99",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "100",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "170",
+          "player": "Geraldo Perdomo",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "101",
+          "player": "Adolis García",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "102",
+          "player": "Francisco Lindor",
+          "team": "New York Mets"
+        },
+        {
+          "number": "103",
+          "player": "Christian Yelich",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "104",
+          "player": "Daniel Susac",
+          "team": "San Francisco Giants",
+          "rookie": true
+        },
+        {
+          "number": "105",
+          "player": "Mason Miller",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "106",
+          "player": "Gerrit Cole",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "107",
+          "player": "Byron Buxton",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "108",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "109",
+          "player": "Hunter Barco",
+          "team": "Pittsburgh Pirates",
+          "rookie": true
+        },
+        {
+          "number": "110",
+          "player": "Josh Naylor",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "111",
+          "player": "Carson Benge",
+          "team": "New York Mets",
+          "rookie": true
+        },
+        {
+          "number": "112",
+          "player": "Heriberto Hernández",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "113",
+          "player": "Bryce Eldridge",
+          "team": "San Francisco Giants",
+          "rookie": true
+        },
+        {
+          "number": "114",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "115",
+          "player": "Ian Seymour",
+          "team": "Tampa Bay Rays",
+          "rookie": true
+        },
+        {
+          "number": "116",
+          "player": "Royce Lewis",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "117",
+          "player": "Iván Herrera",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "118",
+          "player": "Bryan Reynolds",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "119",
+          "player": "David Wright",
+          "team": "New York Mets"
+        },
+        {
+          "number": "120",
+          "player": "George Kirby",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "121",
+          "player": "William Contreras",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "122",
+          "player": "Xander Bogaerts",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "123",
+          "player": "Giancarlo Stanton",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "124",
+          "player": "Jacob DeGrom",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "125",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "126",
+          "player": "Hanley Ramirez",
+          "team": "Florida Marlins"
+        },
+        {
+          "number": "127",
+          "player": "Kyle Schwarber",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "128",
+          "player": "Jonah Tong",
+          "team": "New York Mets",
+          "rookie": true
+        },
+        {
+          "number": "129",
+          "player": "Chandler Simpson",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "130",
+          "player": "Logan Webb",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "131",
+          "player": "Derek Jeter",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "132",
+          "player": "MacKenzie Gore",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "133",
+          "player": "Fernando Tatis Jr.",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "134",
+          "player": "Brice Turang",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "135",
+          "player": "Logan Gilbert",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "136",
+          "player": "Cam Schlittler",
+          "team": "New York Yankees",
+          "rookie": true
+        },
+        {
+          "number": "137",
+          "player": "George Springer",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "138",
+          "player": "Chase Utley",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "139",
+          "player": "Jimmy Crooks",
+          "team": "St. Louis Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "140",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "141",
+          "player": "Willy Adames",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "142",
+          "player": "Alex Rodriguez",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "143",
+          "player": "Brady House",
+          "team": "Washington Nationals",
+          "rookie": true
+        },
+        {
+          "number": "144",
+          "player": "Brandon Lowe",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "145",
+          "player": "Max Fried",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "146",
+          "player": "Jonathan Aranda",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "147",
+          "player": "Deyvison De Los Santos",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "148",
+          "player": "Drew Gilbert",
+          "team": "San Francisco Giants",
+          "rookie": true
+        },
+        {
+          "number": "149",
+          "player": "Alfonso Soriano",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "150",
+          "player": "Cristopher Sánchez",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "151",
+          "player": "CJ Abrams",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "152",
+          "player": "Luke Keaschall",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "153",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "154",
+          "player": "Freddy Peralta",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "155",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "156",
+          "player": "James Wood",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "157",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates",
+          "rookie": true
+        },
+        {
+          "number": "158",
+          "player": "Luis Arraez",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "159",
+          "player": "Jackson Chourio",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "160",
+          "player": "Ben Rice",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "161",
+          "player": "Bryan Woo",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "162",
+          "player": "Manny Machado",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "163",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "164",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "165",
+          "player": "Nolan McLean",
+          "team": "New York Mets",
+          "rookie": true
+        },
+        {
+          "number": "166",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies",
+          "rookie": true
+        },
+        {
+          "number": "167",
+          "player": "Corey Seager",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "168",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "169",
+          "player": "Cole Young",
+          "team": "Seattle Mariners",
+          "rookie": true
+        },
+        {
+          "number": "171",
+          "player": "Carson Williams",
+          "team": "Tampa Bay Rays",
+          "rookie": true
+        },
+        {
+          "number": "172",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "173",
+          "player": "Trea Turner",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "174",
+          "player": "Brandon Sproat",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "175",
+          "player": "Brendan Donovan",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "176",
+          "player": "Bo Bichette",
+          "team": "New York Mets"
+        },
+        {
+          "number": "177",
+          "player": "Rafael Devers",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "178",
+          "player": "Alejandro Kirk",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "179",
+          "player": "Jack Leiter",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "180",
+          "player": "Jackson Merrill",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "181",
+          "player": "Joe Ryan",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "182",
+          "player": "Masyn Winn",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "183",
+          "player": "Jakob Marsee",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "184",
+          "player": "Cody Bellinger",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "185",
+          "player": "Bubba Chandler",
+          "team": "Pittsburgh Pirates",
+          "rookie": true
+        },
+        {
+          "number": "186",
+          "player": "Shane McClanahan",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "187",
+          "player": "Cal Raleigh",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "188",
+          "player": "Luis Robert Jr.",
+          "team": "New York Mets"
+        },
+        {
+          "number": "189",
+          "player": "Wyatt Langford",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "190",
+          "player": "Jeferson Quero",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "191",
+          "player": "Michael King",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "192",
+          "player": "Andrew Painter",
+          "team": "Philadelphia Phillies",
+          "rookie": true
+        },
+        {
+          "number": "193",
+          "player": "Trey Yesavage",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "194",
+          "player": "Jordan Walker",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "195",
+          "player": "Maximo Acosta",
+          "team": "Miami Marlins",
+          "rookie": true
+        },
+        {
+          "number": "196",
+          "player": "Matt Chapman",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "197",
+          "player": "Jazz Chisholm Jr.",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "198",
+          "player": "Harry Ford",
+          "team": "Washington Nationals",
+          "rookie": true
+        },
+        {
+          "number": "199",
+          "player": "Johan Santana",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "200",
+          "player": "Oneil Cruz",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "201",
+          "player": "Clay Holmes",
+          "team": "New York Mets"
+        },
+        {
+          "number": "202",
+          "player": "Mark McGwire",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "203",
+          "player": "Ryan Ward",
+          "team": "Los Angeles Dodgers",
+          "rookie": true
+        },
+        {
+          "number": "204",
+          "player": "Travis Bazzana",
+          "team": "Cleveland Guardians",
+          "rookie": true
+        },
+        {
+          "number": "205",
+          "player": "Andrew McCutchen",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "206",
+          "player": "Seiya Suzuki",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "207",
+          "player": "Buster Posey",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "208",
+          "player": "Addison Barger",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "209",
+          "player": "Spencer Torkelson",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "210",
+          "player": "Greg Maddux",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "211",
+          "player": "Aramis Ramirez",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "212",
+          "player": "Foster Griffin",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "213",
+          "player": "Coleman Crow",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "214",
+          "player": "Sam Antonacci",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "215",
+          "player": "Oswald Peraza",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "216",
+          "player": "Cam Smith",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "217",
+          "player": "Jimmy Rollins",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "218",
+          "player": "Andrés Giménez",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "219",
+          "player": "Brandon Woodruff",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "220",
+          "player": "Ken Griffey Jr.",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "221",
+          "player": "Drew Rasmussen",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "222",
+          "player": "Taylor Ward",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "223",
+          "player": "Ezequiel Tovar",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "224",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "225",
+          "player": "Dylan Crews",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "226",
+          "player": "Ichiro",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "227",
+          "player": "Josh Jung",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "228",
+          "player": "Sandy Alcantara",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "229",
+          "player": "Jeff McNeil",
+          "team": "Athletics"
+        },
+        {
+          "number": "230",
+          "player": "Nick Gonzales",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "231",
+          "player": "Hao-Yu Lee",
+          "team": "Detroit Tigers",
+          "rookie": true
+        },
+        {
+          "number": "232",
+          "player": "Yohendrick Piñango",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "233",
+          "player": "Zac Gallen",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "234",
+          "player": "Sung-Mun Song",
+          "team": "San Diego Padres",
+          "rookie": true
+        },
+        {
+          "number": "235",
+          "player": "Matthew Liberatore",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "236",
+          "player": "Willson Contreras",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "237",
+          "player": "Kendry Rojas",
+          "team": "Minnesota Twins",
+          "rookie": true
+        },
+        {
+          "number": "238",
+          "player": "Will Benson",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "239",
+          "player": "Ernie Clement",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "240",
+          "player": "Jonathan India",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "241",
+          "player": "Zack Wheeler",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "242",
+          "player": "Hunter Goodman",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "243",
+          "player": "George Klassen",
+          "team": "Los Angeles Angels",
+          "rookie": true
+        },
+        {
+          "number": "244",
+          "player": "Emerson Hancock",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "245",
+          "player": "Christian Walker",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "246",
+          "player": "Max Scherzer",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "247",
+          "player": "Cal Ripken Jr.",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "248",
+          "player": "Jung Hoo Lee",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "249",
+          "player": "Elmer Rodríguez",
+          "team": "New York Yankees",
+          "rookie": true
+        },
+        {
+          "number": "250",
+          "player": "Max Muncy",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "251",
+          "player": "Mickey Moniak",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "252",
+          "player": "Mariano Rivera",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "253",
+          "player": "Jim Edmonds",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "254",
+          "player": "Brandon Webb",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "255",
+          "player": "Max Meyer",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "256",
+          "player": "Don Mattingly",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "257",
+          "player": "Sean Burke",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "258",
+          "player": "Kris Bubic",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "259",
+          "player": "Evan Carter",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "260",
+          "player": "Marcelo Mayer",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "261",
+          "player": "Daylen Lile",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "262",
+          "player": "Tyler Glasnow",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "263",
+          "player": "Robinson Canó",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "264",
+          "player": "Brandon Nimmo",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "265",
+          "player": "Gavin Williams",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "266",
+          "player": "Jason Kendall",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "267",
+          "player": "Randy Arozarena",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "268",
+          "player": "JR Ritchie",
+          "team": "Atlanta Braves",
+          "rookie": true
+        },
+        {
+          "number": "269",
+          "player": "Brooks Lee",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "270",
+          "player": "Seth Lugo",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "271",
+          "player": "Shota Imanaga",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "272",
+          "player": "Kumar Rocker",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "273",
+          "player": "Kyle Stowers",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "274",
+          "player": "Pedro Martinez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "275",
+          "player": "Randy Vásquez",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "276",
+          "player": "Brent Rooker",
+          "team": "Athletics"
+        },
+        {
+          "number": "277",
+          "player": "Framber Valdez",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "278",
+          "player": "Reggie Jackson",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "279",
+          "player": "Steven Kwan",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "280",
+          "player": "Heliot Ramos",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "281",
+          "player": "Kevin Gausman",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "282",
+          "player": "Noah Schultz",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "283",
+          "player": "Yandy Díaz",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "284",
+          "player": "Connor Prielipp",
+          "team": "Minnesota Twins",
+          "rookie": true
+        },
+        {
+          "number": "285",
+          "player": "Ryan Helsley",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "286",
+          "player": "Steve Garvey",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "287",
+          "player": "Randy Johnson",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "288",
+          "player": "Luke Weaver",
+          "team": "New York Mets"
+        },
+        {
+          "number": "289",
+          "player": "Chase Dollander",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "290",
+          "player": "Alec Burleson",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "291",
+          "player": "Michael Harris II",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "292",
+          "player": "Rhett Lowder",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "293",
+          "player": "Bradgley Rodriguez",
+          "team": "San Diego Padres",
+          "rookie": true
+        },
+        {
+          "number": "294",
+          "player": "Jeremy Peña",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "295",
+          "player": "Nathan Eovaldi",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "296",
+          "player": "Jake Bauers",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "297",
+          "player": "Ryan Howard",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "298",
+          "player": "José Soriano",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "299",
+          "player": "Moisés Ballesteros",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "300",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox"
+        }
+      ]
+    },
+    {
+      "id": "base-design-variations",
+      "name": "Base Design Variations",
+      "category": "base",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "3",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "14",
+          "player": "Payton Tolle",
+          "team": "Boston Red Sox",
+          "rookie": true
+        },
+        {
+          "number": "81",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "83",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "86",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals",
+          "rookie": true
+        },
+        {
+          "number": "91",
+          "player": "Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "99",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "100",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox",
+          "rookie": true
+        },
+        {
+          "number": "107",
+          "player": "Byron Buxton",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "108",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "114",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "125",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "136",
+          "player": "Cam Schlittler",
+          "team": "New York Yankees",
+          "rookie": true
+        },
+        {
+          "number": "153",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "156",
+          "player": "James Wood",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "159",
+          "player": "Jackson Chourio",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "163",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "168",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers",
+          "rookie": true
+        },
+        {
+          "number": "172",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "193",
+          "player": "Trey Yesavage",
+          "team": "Toronto Blue Jays",
+          "rookie": true
+        },
+        {
+          "number": "220",
+          "player": "Ken Griffey Jr.",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "226",
+          "player": "Ichiro",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "247",
+          "player": "Cal Ripken Jr.",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "274",
+          "player": "Pedro Martinez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "300",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox"
+        }
+      ]
+    },
+    {
+      "id": "base-autographs",
+      "name": "Base Autographs",
+      "category": "autograph",
+      "totalCards": 179,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SCBA-AA",
+          "player": "Andrew Alvarez",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-AB",
+          "player": "Alec Burleson",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SCBA-AF",
+          "player": "Alex Freeland",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SCBA-AG",
+          "player": "Andre Granillo",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-AGA",
+          "player": "Andres Galarraga",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-AGO",
+          "player": "Adrián González",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SCBA-AJ",
+          "player": "Andruw Jones",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-AJU",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-AK",
+          "player": "Alejandro Kirk",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SCBA-AL",
+          "player": "Andry Lara",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-AR",
+          "player": "Alan Rangel",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-ARA",
+          "player": "Aramis Ramirez",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SCBA-ARU",
+          "player": "Adley Rutschman",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-AS",
+          "player": "Anthony Seigler",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-AV",
+          "player": "Anthony Volpe",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-BB",
+          "player": "Byron Buxton",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SCBA-BC",
+          "player": "Bubba Chandler",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-BG",
+          "player": "Brandyn Garcia",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SCBA-BH",
+          "player": "Brady House",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-BL",
+          "player": "Brooks Lee",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SCBA-BR",
+          "player": "Bradgley Rodriguez",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SCBA-BRE",
+          "player": "Bryan Reynolds",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-BRI",
+          "player": "Ben Rice",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-BRO",
+          "player": "Brent Rooker",
+          "team": "Athletics"
+        },
+        {
+          "number": "SCBA-BSA",
+          "player": "Bret Saberhagen",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SCBA-BT",
+          "player": "Brice Turang",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SCBA-BW",
+          "player": "Bryan Woo",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SCBA-BWA",
+          "player": "Billy Wagner",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-BWI",
+          "player": "Brian Wilson",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SCBA-CA",
+          "player": "CJ Abrams",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-CB",
+          "player": "Chase Burns",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SCBA-CBL",
+          "player": "Charlie Blackmon",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-CC",
+          "player": "Carlos Cortes",
+          "team": "Athletics"
+        },
+        {
+          "number": "SCBA-CD",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "SCBA-CE",
+          "player": "Connelly Early",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-CF",
+          "player": "Cody Freeman",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "SCBA-CFI",
+          "player": "Cecil Fielder",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-CH",
+          "player": "Cade Horton",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SCBA-CJ",
+          "player": "Carter Jensen",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SCBA-CK",
+          "player": "CJ Kayfus",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "SCBA-CL",
+          "player": "Cliff Lee",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-CMO",
+          "player": "Christian Moore",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "SCBA-CN",
+          "player": "Carlos Narváez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-CP",
+          "player": "César Prieto",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SCBA-CS",
+          "player": "Cam Schlittler",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-CSI",
+          "player": "Chandler Simpson",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SCBA-CST",
+          "player": "Chad Stevens",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-CT",
+          "player": "Colby Thomas",
+          "team": "Athletics"
+        },
+        {
+          "number": "SCBA-CWA",
+          "player": "Chien-Ming Wang",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-CWI",
+          "player": "Cole Wilcox",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SCBA-CYE",
+          "player": "Christian Yelich",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SCBA-DB",
+          "player": "Dylan Beavers",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-DBA",
+          "player": "Drake Baldwin",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-DC",
+          "player": "Dylan Cease",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SCBA-DE",
+          "player": "David Eckstein",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SCBA-DEV",
+          "player": "Devin Williams",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SCBA-DF",
+          "player": "Didier Fuentes",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-DG",
+          "player": "Drew Gilbert",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SCBA-DGU",
+          "player": "Denzer Guzman",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "SCBA-DJ",
+          "player": "David Justice",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "SCBA-DL",
+          "player": "Derrek Lee",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SCBA-DS",
+          "player": "Dylan Smith",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-DW",
+          "player": "Dontrelle Willis",
+          "team": "Florida Marlins"
+        },
+        {
+          "number": "SCBA-EL",
+          "player": "Evan Longoria",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SCBA-FJ",
+          "player": "Fergie Jenkins",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SCBA-GG",
+          "player": "Goose Gossage",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "SCBA-GK",
+          "player": "George Kirby",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SCBA-GP",
+          "player": "Geraldo Perdomo",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SCBA-GT",
+          "player": "Grant Taylor",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-GV",
+          "player": "George Valera",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "SCBA-HB",
+          "player": "Hunter Barco",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-HBA",
+          "player": "Harold Baines",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-HF",
+          "player": "Harry Ford",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-HH",
+          "player": "Heriberto Hernàndez",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "SCBA-HHA",
+          "player": "Hayden Harris",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-HP",
+          "player": "Hunter Pence",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-HR",
+          "player": "Hanley Ramirez",
+          "team": "Florida Marlins"
+        },
+        {
+          "number": "SCBA-IC",
+          "player": "Isaac Collins",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SCBA-IP",
+          "player": "Isaac Paredes",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SCBA-IS",
+          "player": "Ian Seymour",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SCBA-JA",
+          "player": "Jonathan Aranda",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SCBA-JC",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SCBA-JCA",
+          "player": "Jose Canseco",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "SCBA-JCH",
+          "player": "Jazz Chisholm Jr.",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-JCO",
+          "player": "Jose Corniell",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "SCBA-JCR",
+          "player": "Jimmy Crooks",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SCBA-JD",
+          "player": "Justin Dean",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SCBA-JDA",
+          "player": "Johnny Damon",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-JDU",
+          "player": "Jarren Duran",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-JG",
+          "player": "Jhostynxon Garcia",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-JGI",
+          "player": "Jason Giambi",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "SCBA-JH",
+          "player": "Jackson Holliday",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-JJ",
+          "player": "Jeremiah Jackson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-JK",
+          "player": "Jason Kendall",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-JL",
+          "player": "Jack Little",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-JLE",
+          "player": "Jung Hoo Lee",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SCBA-JLO",
+          "player": "Joey Loperfido",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SCBA-JM",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SCBA-JMO",
+          "player": "Justin Morneau",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SCBA-JP",
+          "player": "Jack Perkins",
+          "team": "Athletics"
+        },
+        {
+          "number": "SCBA-JPE",
+          "player": "Joel Peguero",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SCBA-JR",
+          "player": "Joe Rock",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SCBA-JRE",
+          "player": "JT Realmuto",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-JT",
+          "player": "Jonah Tong",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SCBA-JUC",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SCBA-JV",
+          "player": "Jason Varitek",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-JW",
+          "player": "Jack Winkler",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SCBA-JWI",
+          "player": "Jack Wilson",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-KC",
+          "player": "Kenedy Corona",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-KG",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SCBA-KK",
+          "player": "Kyle Karros",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-KL",
+          "player": "Kenny Lofton",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-KM",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-KO",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SCBA-KTU",
+          "player": "Kyle Tucker",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SCBA-KW",
+          "player": "Kerry Wood",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SCBA-LA",
+          "player": "Luinder Avila",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SCBA-LC",
+          "player": "Luis Castillo",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SCBA-LK",
+          "player": "Luke Keaschall",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SCBA-LOW",
+          "player": "Logan Webb",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SCBA-LW",
+          "player": "Larry Walker",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-LWE",
+          "player": "Luke Weaver",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SCBA-MA",
+          "player": "Mick Abel",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SCBA-MAX",
+          "player": "Maximo Acosta",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "SCBA-MB",
+          "player": "Mason Barnett",
+          "team": "Athletics"
+        },
+        {
+          "number": "SCBA-MBU",
+          "player": "Mark Buehrle",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-MG",
+          "player": "Mark Grace",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SCBA-MH",
+          "player": "Michael Harris II",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-MM",
+          "player": "Mason Miller",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SCBA-MMU",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-MW",
+          "player": "Matt Williams",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SCBA-NC",
+          "player": "Nathan Church",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SCBA-NCR",
+          "player": "Nelson Cruz",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SCBA-NMA",
+          "player": "Noelvi Marte",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SCBA-OA",
+          "player": "Ozzie Albies",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-OH",
+          "player": "Orlando Hernandez",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-OK",
+          "player": "Otto Kemp",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-PA",
+          "player": "Philip Abner",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SCBA-PF",
+          "player": "Prince Fielder",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-PG",
+          "player": "Paul Gervase",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SCBA-PH",
+          "player": "Petey Halpin",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "SCBA-PM",
+          "player": "Parker Messick",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "SCBA-PO",
+          "player": "Paul O'Neill",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-PP",
+          "player": "PJ Poulin",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-PT",
+          "player": "Payton Tolle",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-RA",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-RAR",
+          "player": "Randy Arozarena",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SCBA-RD",
+          "player": "Reid Detmers",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "SCBA-RFI",
+          "player": "Rollie Fingers",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "SCBA-RG",
+          "player": "Riley Greene",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-RH",
+          "player": "Ryan Howard",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SCBA-RHA",
+          "player": "Robert Hassell III",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-RL",
+          "player": "Royce Lewis",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SCBA-RMO",
+          "player": "Ryan Mountcastle",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-RP",
+          "player": "Rafael Palmeiro",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "SCBA-RR",
+          "player": "Ryan Ritter",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-RV",
+          "player": "Robin Ventura",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-SB",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-SBI",
+          "player": "Shane Bieber",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SCBA-SG",
+          "player": "Steve Garvey",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SCBA-SL",
+          "player": "Seth Lugo",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SCBA-SR",
+          "player": "Scott Rolen",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SCBA-SS",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SCBA-TE",
+          "player": "Tristin English",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SCBA-TH",
+          "player": "Tanner Houck",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SCBA-TJ",
+          "player": "Troy Johnston",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SCBA-TM",
+          "player": "Troy Melton",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SCBA-TP",
+          "player": "Tristan Peters",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-TS",
+          "player": "Tim Salmon",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "SCBA-TY",
+          "player": "Trey Yesavage",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SCBA-WB",
+          "player": "Warming Bernabel",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SCBA-WBA",
+          "player": "Will Banfield",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SCBA-WG",
+          "player": "Wikelman González",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SCBA-WL",
+          "player": "Wyatt Langford",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "SCBA-WR",
+          "player": "Will Robertson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SCBA-YF",
+          "player": "Yanquiel Fernández",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SCBA-ZC",
+          "player": "Zach Cole",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SCBA-ZM",
+          "player": "Zachary Maxwell",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SCBA-ZN",
+          "player": "Zach Neto",
+          "team": "Los Angeles Angels"
+        }
+      ]
+    },
+    {
+      "id": "abstract-autographs",
+      "name": "Abstract Autographs",
+      "category": "autograph",
+      "totalCards": 11,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "AA-BW",
+          "player": "Bryan Woo",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "AA-BWA",
+          "player": "Billy Wagner",
+          "team": "New York Mets"
+        },
+        {
+          "number": "AA-CS",
+          "player": "CC Sabathia",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "AA-CSH",
+          "player": "Cam Schlittler",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "AA-FL",
+          "player": "Francisco Lindor",
+          "team": "New York Mets"
+        },
+        {
+          "number": "AA-GK",
+          "player": "George Kirby",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "AA-GP",
+          "player": "Geraldo Perdomo",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "AA-JP",
+          "player": "Jeremy Peña",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "AA-RS",
+          "player": "Roki Sasaki",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "AA-SC",
+          "player": "Steve Carlton",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "AA-ZN",
+          "player": "Zach Neto",
+          "team": "Los Angeles Angels"
+        }
+      ]
+    },
+    {
+      "id": "co-signers",
+      "name": "Co-Signers",
+      "category": "autograph",
+      "totalCards": 18,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "CSA-CJ",
+          "player": "Carter Jensen/Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "CSA-DK",
+          "player": "Chase DeLauter/CJ Kayfus",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "CSA-GD",
+          "player": "Ken Griffey Jr./Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "CSA-GS",
+          "player": "Tom Glavine/Chris Sale",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "CSA-HA",
+          "player": "Gunnar Henderson/Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "CSA-JC",
+          "player": "Roger Clemens/Randy Johnson",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "CSA-JG",
+          "player": "Nomar Garciaparra/Derek Jeter",
+          "team": "Boston Red Sox/New York Yankees"
+        },
+        {
+          "number": "CSA-JR",
+          "player": "Chipper Jones/Austin Riley",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "CSA-MT",
+          "player": "Jonah Tong/Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "CSA-OY",
+          "player": "Yoshinobu Yamamoto/Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "CSA-PI",
+          "player": "Albert Pujols/Ichiro",
+          "team": "St. Louis Cardinals/Seattle Mariners"
+        },
+        {
+          "number": "CSA-PW",
+          "player": "Mike Piazza/David Wright",
+          "team": "New York Mets"
+        },
+        {
+          "number": "CSA-RO",
+          "player": "David Ortiz/Manny Ramirez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "CSA-TM",
+          "player": "Kyle Teel/Colson Montgomery",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "CSA-UR",
+          "player": "Chase Utley/Jimmy Rollins",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "CSA-WB",
+          "player": "Charlie Blackmon/Larry Walker",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "CSA-WH",
+          "player": "Cade Horton/Kerry Wood",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "CSA-WW",
+          "player": "Jacob Wilson/Jack Wilson",
+          "team": "Athletics/Pittsburgh Pirates"
+        }
+      ]
+    },
+    {
+      "id": "goin-yard-autographs",
+      "name": "Goin Yard Autographs",
+      "category": "autograph",
+      "totalCards": 14,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "GYA-BW",
+          "player": "Billy Williams",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "GYA-DO",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "GYA-JC",
+          "player": "Jackson Chourio",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "GYA-JR",
+          "player": "José Ramírez",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "GYA-JW",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "GYA-KG",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "GYA-KM",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "GYA-MM",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "GYA-MP",
+          "player": "Mike Piazza",
+          "team": "New York Mets"
+        },
+        {
+          "number": "GYA-MT",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "GYA-NK",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "GYA-RA",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "GYA-SL",
+          "player": "Shea Langeliers",
+          "team": "Athletics"
+        },
+        {
+          "number": "GYA-WL",
+          "player": "Wyatt Langford",
+          "team": "Texas Rangers"
+        }
+      ]
+    },
+    {
+      "id": "in-case-of-emergency-autographs",
+      "name": "In Case Of Emergency Autographs",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "ICEA-BW",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "ICEA-CU",
+          "player": "Chase Utley",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "ICEA-DB",
+          "player": "Drake Baldwin",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "ICEA-DF",
+          "player": "David Freese",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "ICEA-DW",
+          "player": "David Wright",
+          "team": "New York Mets"
+        },
+        {
+          "number": "ICEA-EL",
+          "player": "Evan Longoria",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "ICEA-LA",
+          "player": "Luis Arraez",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "ICEA-MS",
+          "player": "Matt Shaw",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "ICEA-NH",
+          "player": "Nico Hoerner",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "ICEA-RZ",
+          "player": "Ryan Zimmerman",
+          "team": "Washington Nationals"
+        }
+      ]
+    },
+    {
+      "id": "performance-based-autographs",
+      "name": "Performance Based Autographs",
+      "category": "autograph",
+      "totalCards": 14,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "PBA-BC",
+          "player": "Bubba Chandler",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "PBA-BR",
+          "player": "Bryan Reynolds",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "PBA-CB",
+          "player": "Carson Benge",
+          "team": "New York Mets"
+        },
+        {
+          "number": "PBA-CC",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "PBA-DF",
+          "player": "Didier Fuentes",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "PBA-DR",
+          "player": "Dalton Rushing",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "PBA-GT",
+          "player": "Grant Taylor",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "PBA-JC",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "PBA-JE",
+          "player": "Jim Edmonds",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "PBA-JQ",
+          "player": "Jeferson Quero",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "PBA-MO",
+          "player": "Matt Olson",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "PBA-NM",
+          "player": "Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "PBA-SK",
+          "player": "Steven Kwan",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "PBA-TH",
+          "player": "Trevor Hoffman",
+          "team": "San Diego Padres"
+        }
+      ]
+    },
+    {
+      "id": "road-to-3000-autographs",
+      "name": "Road To 3000 Autographs",
+      "category": "autograph",
+      "totalCards": 14,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "3KA-KA",
+          "player": "Brad Ausmus/Clayton Kershaw",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KAR",
+          "player": "Clayton Kershaw/Danny Ardoin",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KB",
+          "player": "Austin Barnes/Clayton Kershaw",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KBA",
+          "player": "Rod Barajas/Clayton Kershaw",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KBU",
+          "player": "Clayton Kershaw/Drew Butera",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KE",
+          "player": "Clayton Kershaw/A.J. Ellis",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KF",
+          "player": "Clayton Kershaw/Tim Federowicz",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KG",
+          "player": "Clayton Kershaw/Yasmani Grandal",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KH",
+          "player": "Clayton Kershaw/Ramon Hernandez",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KM",
+          "player": "Clayton Kershaw/Russell Martin",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KN",
+          "player": "Dioner Navarro/Clayton Kershaw",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KR",
+          "player": "Clayton Kershaw/Dalton Rushing",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KS",
+          "player": "Clayton Kershaw/Will Smith",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "3KA-KT",
+          "player": "Clayton Kershaw/Matt Treanor",
+          "team": "Los Angeles Dodgers"
+        }
+      ]
+    },
+    {
+      "id": "savage-sluggers-autographs",
+      "name": "Savage Sluggers Autographs",
+      "category": "autograph",
+      "totalCards": 13,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SSA-BR",
+          "player": "Brent Rooker",
+          "team": "Athletics"
+        },
+        {
+          "number": "SSA-CMO",
+          "player": "Colson Montgomery",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SSA-CR",
+          "player": "Cal Raleigh",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SSA-CW",
+          "player": "Carson Williams",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SSA-JC",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SSA-JCA",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SSA-JS",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SSA-JW",
+          "player": "James Wood",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SSA-KO",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SSA-OC",
+          "player": "Owen Caissie",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "SSA-PA",
+          "player": "Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SSA-RH",
+          "player": "Ryan Howard",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SSA-SS",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        }
+      ]
+    },
+    {
+      "id": "summers-symphony-signatures",
+      "name": "Summers Symphony Signatures",
+      "category": "autograph",
+      "totalCards": 16,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SSS-AB",
+          "player": "Adrian Beltré",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "SSS-BH",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SSS-BW",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SSS-CB",
+          "player": "Craig Biggio",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SSS-CS",
+          "player": "CC Sabathia",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SSS-CY",
+          "player": "Christian Yelich",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SSS-JC",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SSS-JCA",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SSS-MC",
+          "player": "Miguel Cabrera",
+          "team": "Florida Marlins"
+        },
+        {
+          "number": "SSS-MT",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "SSS-NK",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "SSS-PC",
+          "player": "Pete Crow-Armstrong",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SSS-RA",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SSS-SO",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SSS-SS",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "SSS-WL",
+          "player": "Wyatt Langford",
+          "team": "Texas Rangers"
+        }
+      ]
+    },
+    {
+      "id": "beam-team",
+      "name": "Beam Team",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "BT-1",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "BT-2",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "BT-3",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "BT-4",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "BT-5",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "BT-6",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "BT-7",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "BT-8",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "BT-9",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "BT-10",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "BT-11",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "BT-12",
+          "player": "Tatsuya Imai",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "BT-13",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "BT-14",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "BT-15",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "BT-16",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "BT-17",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "BT-18",
+          "player": "Chase Burns",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "BT-19",
+          "player": "Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "BT-20",
+          "player": "Carson Benge",
+          "team": "New York Mets"
+        }
+      ]
+    },
+    {
+      "id": "club-kings",
+      "name": "Club Kings",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "CK-1",
+          "player": "Greg Maddux",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "CK-2",
+          "player": "Roger Clemens",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "CK-3",
+          "player": "Steve Carlton",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "CK-4",
+          "player": "Tom Glavine",
+          "team": "New York Mets"
+        },
+        {
+          "number": "CK-5",
+          "player": "Randy Johnson",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "CK-6",
+          "player": "Nolan Ryan",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "CK-7",
+          "player": "Justin Verlander",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "CK-8",
+          "player": "Max Scherzer",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "CK-9",
+          "player": "Pedro Martinez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "CK-10",
+          "player": "CC Sabathia",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "CK-11",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "CK-12",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "CK-13",
+          "player": "Alfonso Soriano",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "CK-14",
+          "player": "Alex Rodriguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "CK-15",
+          "player": "Jose Canseco",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "CK-16",
+          "player": "Derek Jeter",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "CK-17",
+          "player": "Cal Ripken Jr.",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "CK-18",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "CK-19",
+          "player": "Ichiro",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "CK-20",
+          "player": "George Brett",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "CK-21",
+          "player": "Albert Pujols",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "CK-22",
+          "player": "Ken Griffey Jr.",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "CK-23",
+          "player": "Jim Thome",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "CK-24",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "CK-25",
+          "player": "Manny Ramirez",
+          "team": "Boston Red Sox"
+        }
+      ]
+    },
+    {
+      "id": "focus-frame",
+      "name": "Focus Frame",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "FF-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "FF-2",
+          "player": "Bryce Eldridge",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "FF-3",
+          "player": "Carson Benge",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FF-4",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "FF-5",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "FF-6",
+          "player": "Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "FF-7",
+          "player": "Eury Pérez",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "FF-8",
+          "player": "Francisco Lindor",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FF-9",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "FF-10",
+          "player": "Jacob Wilson",
+          "team": "Athletics"
+        },
+        {
+          "number": "FF-11",
+          "player": "James Wood",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "FF-12",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "FF-13",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "FF-14",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FF-15",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "FF-16",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "FF-17",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "FF-18",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "FF-19",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "FF-20",
+          "player": "Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FF-21",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "FF-22",
+          "player": "Tatsuya Imai",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "FF-23",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "FF-24",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "FF-25",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles"
+        }
+      ]
+    },
+    {
+      "id": "in-case-of-emergency",
+      "name": "In Case Of Emergency",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "ICE-1",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "ICE-2",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "ICE-3",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "ICE-4",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "ICE-5",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "ICE-6",
+          "player": "Chase Utley",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "ICE-7",
+          "player": "Derek Jeter",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "ICE-8",
+          "player": "Christian Yelich",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "ICE-9",
+          "player": "Luis Arraez",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "ICE-10",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "ICE-11",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "ICE-12",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "ICE-13",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "ICE-14",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "ICE-15",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles"
+        }
+      ]
+    },
+    {
+      "id": "performance-based",
+      "name": "Performance Based",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "PB-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "PB-2",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "PB-3",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "PB-4",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "PB-5",
+          "player": "Gunnar Henderson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "PB-6",
+          "player": "Jacob Wilson",
+          "team": "Athletics"
+        },
+        {
+          "number": "PB-7",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "PB-8",
+          "player": "Dylan Beavers",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "PB-9",
+          "player": "Kyle Teel",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "PB-10",
+          "player": "Bubba Chandler",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "PB-11",
+          "player": "Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "PB-12",
+          "player": "Jeferson Quero",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "PB-13",
+          "player": "Cole Young",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "PB-14",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "PB-15",
+          "player": "Carson Benge",
+          "team": "New York Mets"
+        },
+        {
+          "number": "PB-16",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "PB-17",
+          "player": "Kyle Tucker",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "PB-18",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "PB-19",
+          "player": "Alex Bregman",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "PB-20",
+          "player": "Mookie Betts",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "PB-21",
+          "player": "Manny Machado",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "PB-22",
+          "player": "Zach Neto",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "PB-23",
+          "player": "CJ Abrams",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "PB-24",
+          "player": "Wyatt Langford",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "PB-25",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        }
+      ]
+    },
+    {
+      "id": "power-surge",
+      "name": "Power Surge",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "PS-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "PS-2",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "PS-3",
+          "player": "Cal Raleigh",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "PS-4",
+          "player": "Kyle Schwarber",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "PS-5",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "PS-6",
+          "player": "Ketel Marte",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "PS-7",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "PS-8",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "PS-9",
+          "player": "Yordan Alvarez",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "PS-10",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "PS-11",
+          "player": "Giancarlo Stanton",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "PS-12",
+          "player": "Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "PS-13",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "PS-14",
+          "player": "Jim Thome",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "PS-15",
+          "player": "Mark McGwire",
+          "team": "Oakland Athletics"
+        },
+        {
+          "number": "PS-16",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "PS-17",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "PS-18",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "PS-19",
+          "player": "Bryce Eldridge",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "PS-20",
+          "player": "Colson Montgomery",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "PS-21",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "PS-22",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "PS-23",
+          "player": "Owen Caissie",
+          "team": "Miami Marlins"
+        },
+        {
+          "number": "PS-24",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "PS-25",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        }
+      ]
+    },
+    {
+      "id": "savage-sluggers",
+      "name": "Savage Sluggers",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SS-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SS-2",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SS-3",
+          "player": "Cal Raleigh",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SS-4",
+          "player": "Kyle Schwarber",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SS-5",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SS-6",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SS-7",
+          "player": "Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SS-8",
+          "player": "Ketel Marte",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SS-9",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SS-10",
+          "player": "Freddie Freeman",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SS-11",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SS-12",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SS-13",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SS-14",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SS-15",
+          "player": "Colson Montgomery",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SS-16",
+          "player": "Carson Williams",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SS-17",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians"
+        },
+        {
+          "number": "SS-18",
+          "player": "Bryce Eldridge",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SS-19",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SS-20",
+          "player": "James Wood",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SS-21",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SS-22",
+          "player": "Alex Rodriguez",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "SS-23",
+          "player": "Ken Griffey Jr.",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SS-24",
+          "player": "Manny Ramirez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SS-25",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals"
+        }
+      ]
+    },
+    {
+      "id": "say-cheese",
+      "name": "Say Cheese",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SC-1",
+          "player": "Francisco Lindor",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SC-2",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SC-3",
+          "player": "Cody Bellinger",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SC-4",
+          "player": "Manny Machado",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SC-5",
+          "player": "Yoshinobu Yamamoto",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SC-6",
+          "player": "Garrett Crochet",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SC-7",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SC-8",
+          "player": "Jackson Chourio",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SC-9",
+          "player": "Adley Rutschman",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SC-10",
+          "player": "Salvador Perez",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SC-11",
+          "player": "Gerrit Cole",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SC-12",
+          "player": "Byron Buxton",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "SC-13",
+          "player": "CJ Abrams",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "SC-14",
+          "player": "Jacob Wilson",
+          "team": "Athletics"
+        },
+        {
+          "number": "SC-15",
+          "player": "Ryan Ritter",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "SC-16",
+          "player": "Andrew Painter",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SC-17",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "SC-18",
+          "player": "Tatsuya Imai",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SC-19",
+          "player": "Chase Burns",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "SC-20",
+          "player": "Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SC-21",
+          "player": "Trey Yesavage",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SC-22",
+          "player": "Jacob Misiorowski",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "SC-23",
+          "player": "Kyle Teel",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SC-24",
+          "player": "Carson Williams",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SC-25",
+          "player": "Cole Young",
+          "team": "Seattle Mariners"
+        }
+      ]
+    },
+    {
+      "id": "smashed",
+      "name": "Smashed",
+      "category": "insert",
+      "totalCards": 5,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SM-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SM-2",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SM-3",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "SM-4",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SM-5",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        }
+      ]
+    },
+    {
+      "id": "stadium-lights",
+      "name": "Stadium Lights",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "SL-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "SL-2",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SL-3",
+          "player": "Juan Soto",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SL-4",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "SL-5",
+          "player": "Fernando Tatis Jr.",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SL-6",
+          "player": "Junior Caminero",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SL-7",
+          "player": "Corbin Carroll",
+          "team": "Arizona Diamondbacks"
+        },
+        {
+          "number": "SL-8",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "SL-9",
+          "player": "Jose Altuve",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "SL-10",
+          "player": "Nick Kurtz",
+          "team": "Athletics"
+        },
+        {
+          "number": "SL-11",
+          "player": "Manny Ramirez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SL-12",
+          "player": "Rafael Devers",
+          "team": "San Francisco Giants"
+        },
+        {
+          "number": "SL-13",
+          "player": "Mookie Betts",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "SL-14",
+          "player": "Jackson Merrill",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "SL-15",
+          "player": "Chipper Jones",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "SL-16",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "SL-17",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "SL-18",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "SL-19",
+          "player": "Carson Benge",
+          "team": "New York Mets"
+        },
+        {
+          "number": "SL-20",
+          "player": "Kyle Teel",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "SL-21",
+          "player": "Carson Williams",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "SL-22",
+          "player": "Cole Young",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "SL-23",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "SL-24",
+          "player": "Dylan Beavers",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "SL-25",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies"
+        }
+      ]
+    },
+    {
+      "id": "the-follow-through",
+      "name": "The Follow Through",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "FT-1",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "FT-2",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "FT-3",
+          "player": "Manny Machado",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "FT-4",
+          "player": "Mike Trout",
+          "team": "Los Angeles Angels"
+        },
+        {
+          "number": "FT-5",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "FT-6",
+          "player": "Gunnar Henderson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "FT-7",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "FT-8",
+          "player": "Yordan Alvarez",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "FT-9",
+          "player": "Pete Crow-Armstrong",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "FT-10",
+          "player": "Christian Yelich",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "FT-11",
+          "player": "Ken Griffey Jr.",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "FT-12",
+          "player": "Derek Jeter",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "FT-13",
+          "player": "Manny Ramirez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "FT-14",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "FT-15",
+          "player": "Drake Baldwin",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "FT-16",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "FT-17",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "FT-18",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "FT-19",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "FT-20",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "FT-21",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "FT-22",
+          "player": "Carson Benge",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FT-23",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "FT-24",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "FT-25",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians"
+        }
+      ]
+    },
+    {
+      "id": "triumvirates",
+      "name": "Triumvirates",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "TRI-1",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "TRI-2",
+          "player": "Mookie Betts",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "TRI-3",
+          "player": "Freddie Freeman",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "TRI-4",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "TRI-5",
+          "player": "Cody Bellinger",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "TRI-6",
+          "player": "Giancarlo Stanton",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "TRI-7",
+          "player": "Gunnar Henderson",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "TRI-8",
+          "player": "Pete Alonso",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "TRI-9",
+          "player": "Samuel Basallo",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "TRI-10",
+          "player": "Paul Skenes",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "TRI-11",
+          "player": "Bubba Chandler",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "TRI-12",
+          "player": "Konnor Griffin",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "TRI-13",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "TRI-14",
+          "player": "Colson Montgomery",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "TRI-15",
+          "player": "Kyle Teel",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "TRI-16",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "TRI-17",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "TRI-18",
+          "player": "Carter Jensen",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "TRI-19",
+          "player": "Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "TRI-20",
+          "player": "Sal Stewart",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "TRI-21",
+          "player": "Chase Burns",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "TRI-22",
+          "player": "Pete Crow-Armstrong",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "TRI-23",
+          "player": "Alex Bregman",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "TRI-24",
+          "player": "Nico Hoerner",
+          "team": "Chicago Cubs"
+        },
+        {
+          "number": "TRI-25",
+          "player": "Vladimir Guerrero Jr.",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "TRI-26",
+          "player": "Max Scherzer",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "TRI-27",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "TRI-28",
+          "player": "Bryce Harper",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "TRI-29",
+          "player": "Kyle Schwarber",
+          "team": "Philadelphia Phillies"
+        },
+        {
+          "number": "TRI-30",
+          "player": "Justin Crawford",
+          "team": "Philadelphia Phillies"
+        }
+      ]
+    },
+    {
+      "id": "triumvirates-nicknames",
+      "name": "Triumvirates Nicknames",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "TVN-1",
+          "player": "Shohei Ohtani",
+          "team": "Los Angeles Dodgers"
+        },
+        {
+          "number": "TVN-2",
+          "player": "Jac Caglianone",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "TVN-3",
+          "player": "Nolan McLean",
+          "team": "New York Mets"
+        },
+        {
+          "number": "TVN-4",
+          "player": "Munetaka Murakami",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "TVN-5",
+          "player": "Kazuma Okamoto",
+          "team": "Toronto Blue Jays"
+        },
+        {
+          "number": "TVN-6",
+          "player": "Tatsuya Imai",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "TVN-7",
+          "player": "Roman Anthony",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "TVN-8",
+          "player": "JJ Wetherholt",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "TVN-9",
+          "player": "Kevin McGonigle",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "TVN-10",
+          "player": "Ronald Acuña Jr.",
+          "team": "Atlanta Braves"
+        },
+        {
+          "number": "TVN-11",
+          "player": "Salvador Perez",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "TVN-12",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers"
+        },
+        {
+          "number": "TVN-13",
+          "player": "Fernando Tatis Jr.",
+          "team": "San Diego Padres"
+        },
+        {
+          "number": "TVN-14",
+          "player": "Elly De La Cruz",
+          "team": "Cincinnati Reds"
+        },
+        {
+          "number": "TVN-15",
+          "player": "Julio Rodríguez",
+          "team": "Seattle Mariners"
+        }
+      ]
+    }
+  ]
+}

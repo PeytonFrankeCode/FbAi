@@ -1,0 +1,7985 @@
+{
+  "id": "2026-topps-stadium-club-football",
+  "name": "2026 Topps Stadium Club Football",
+  "year": 2026,
+  "brand": "Topps Stadium Club",
+  "sport": "Football",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base",
+      "name": "Base",
+      "category": "base",
+      "totalCards": 300,
+      "parallels": [
+        {
+          "name": "Gray",
+          "printRun": 250
+        },
+        {
+          "name": "Yellow",
+          "printRun": 199
+        },
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Standing Room Only",
+          "printRun": 99
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Upper Level",
+          "printRun": 75
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Luxury Suites",
+          "printRun": 50
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Lower Level",
+          "printRun": 25
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        },
+        {
+          "name": "Hobby Exclusive Parallels",
+          "printRun": null
+        },
+        {
+          "name": "Night Vision",
+          "printRun": null
+        },
+        {
+          "name": "Bronze",
+          "printRun": null
+        },
+        {
+          "name": "Turquoise",
+          "printRun": null
+        },
+        {
+          "name": "Retail Exclusive Parallels",
+          "printRun": null
+        },
+        {
+          "name": "Lime Green (Blaster)",
+          "printRun": null
+        },
+        {
+          "name": "Light Blue (Mega)",
+          "printRun": null
+        },
+        {
+          "name": "Pink (Fat Pack)",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "TreVeyon Henderson",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "2",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "3",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "4",
+          "player": "Bucky Irving",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "5",
+          "player": "RJ Harvey",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "6",
+          "player": "Quinshon Judkins",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "7",
+          "player": "Trey Benson",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "8",
+          "player": "Omarion Hampton",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "9",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "10",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "11",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "12",
+          "player": "Ladd McConkey",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "13",
+          "player": "Matthew Golden",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "14",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "15",
+          "player": "Jayden Higgins",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "16",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "17",
+          "player": "Ricky Pearsall",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "18",
+          "player": "Xavier Worthy",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "19",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "20",
+          "player": "Malik Nabers",
+          "team": "New York Giants"
+        },
+        {
+          "number": "21",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "22",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "23",
+          "player": "A.J. Brown",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "24",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "25",
+          "player": "Theo Johnson",
+          "team": "New York Giants"
+        },
+        {
+          "number": "26",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "27",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "28",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "29",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "30",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "31",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "32",
+          "player": "Cooper DeJean",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "33",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "34",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "35",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "36",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "37",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "38",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "39",
+          "player": "Maxx Crosby",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "40",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "41",
+          "player": "Kenneth Walker III",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "42",
+          "player": "George Kittle",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "43",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "44",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "45",
+          "player": "Garrett Wilson",
+          "team": "New York Jets"
+        },
+        {
+          "number": "46",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "47",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "48",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "49",
+          "player": "Deebo Samuel Sr.",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "50",
+          "player": "Fred Warner",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "51",
+          "player": "Trey McBride",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "52",
+          "player": "Marvin Harrison Jr.",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "53",
+          "player": "Drake London",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "54",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "55",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "56",
+          "player": "Khalil Shakir",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "57",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "58",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "59",
+          "player": "Harold Fannin Jr.",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "60",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "61",
+          "player": "Javonte Williams",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "62",
+          "player": "Micah Parsons",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "63",
+          "player": "Jordan Love",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "64",
+          "player": "Josh Jacobs",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "65",
+          "player": "CJ Stroud",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "66",
+          "player": "Nico Collins",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "67",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "68",
+          "player": "Travis Hunter",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "69",
+          "player": "Brian Thomas Jr.",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "70",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "71",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "72",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "73",
+          "player": "Puka Nacua",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "74",
+          "player": "Davante Adams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "75",
+          "player": "Brock Bowers",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "76",
+          "player": "Jaylen Waddle",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "77",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "78",
+          "player": "Tyler Shough",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "79",
+          "player": "Chris Olave",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "80",
+          "player": "Cam Skattebo",
+          "team": "New York Giants"
+        },
+        {
+          "number": "81",
+          "player": "Breece Hall",
+          "team": "New York Jets"
+        },
+        {
+          "number": "82",
+          "player": "Saquon Barkley",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "83",
+          "player": "DK Metcalf",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "84",
+          "player": "Brock Purdy",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "85",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "86",
+          "player": "Terry McLaurin",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "87",
+          "player": "DJ Moore",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "88",
+          "player": "Tee Higgins",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "89",
+          "player": "Pat Surtain II",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "90",
+          "player": "Zay Flowers",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "91",
+          "player": "Chuba Hubbard",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "92",
+          "player": "Shedeur Sanders",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "93",
+          "player": "Chase Brown",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "94",
+          "player": "Brandon Aubrey",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "95",
+          "player": "Courtland Sutton",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "96",
+          "player": "David Montgomery",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "97",
+          "player": "Daniel Jones",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "98",
+          "player": "Rashee Rice",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "99",
+          "player": "Jordan Addison",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "100",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "101",
+          "player": "Mason Taylor",
+          "team": "New York Jets"
+        },
+        {
+          "number": "102",
+          "player": "DeVonta Smith",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "103",
+          "player": "Jaylen Warren",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "104",
+          "player": "T.J. Watt",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "105",
+          "player": "Tony Pollard",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "106",
+          "player": "Michael Wilson",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "107",
+          "player": "Kyle Pitts Sr.",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "108",
+          "player": "Kyle Hamilton",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "109",
+          "player": "Pat Bryant",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "110",
+          "player": "Isaac TeSlaa",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "111",
+          "player": "Jameson Williams",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "112",
+          "player": "Michael Pittman Jr.",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "113",
+          "player": "Josh Downs",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "114",
+          "player": "Tucker Kraft",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "115",
+          "player": "Will Anderson Jr.",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "116",
+          "player": "Jack Bech",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "117",
+          "player": "Quentin Johnston",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "118",
+          "player": "Parker Washington",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "119",
+          "player": "Kyren Williams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "120",
+          "player": "Malik Washington",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "121",
+          "player": "Calvin Ridley",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "122",
+          "player": "Aaron Rodgers",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "123",
+          "player": "Malik Willis",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "124",
+          "player": "Casey Kreiter",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "125",
+          "player": "Jacoby Brissett",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "126",
+          "player": "Michael Penix Jr.",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "127",
+          "player": "Tua Tagovailoa",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "128",
+          "player": "A.J. Terrell Jr.",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "129",
+          "player": "Trey Hendrickson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "130",
+          "player": "Rashod Bateman",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "131",
+          "player": "Keon Coleman",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "132",
+          "player": "Dawson Knox",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "133",
+          "player": "Dalton Kincaid",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "134",
+          "player": "Xavier Legette",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "135",
+          "player": "Jalen Coker",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "136",
+          "player": "Ja'Tavion Sanders",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "137",
+          "player": "D'Andre Swift",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "138",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "139",
+          "player": "Montez Sweat",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "140",
+          "player": "Andrei Iosivas",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "141",
+          "player": "Dexter Lawrence",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "142",
+          "player": "Evan McPherson",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "143",
+          "player": "Isaiah Bond",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "144",
+          "player": "Jared Verse",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "145",
+          "player": "Deshaun Watson",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "146",
+          "player": "Carson Schwesinger",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "147",
+          "player": "Quinnen Williams",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "148",
+          "player": "Jake Ferguson",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "149",
+          "player": "Troy Franklin",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "150",
+          "player": "Sam LaPorta",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "151",
+          "player": "Aidan Hutchinson",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "152",
+          "player": "Christian Watson",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "153",
+          "player": "Jayden Reed",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "154",
+          "player": "Woody Marks",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "155",
+          "player": "Derek Stingley Jr.",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "156",
+          "player": "Alec Pierce",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "157",
+          "player": "Sauce Gardner",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "158",
+          "player": "Jakobi Meyers",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "159",
+          "player": "Bhayshul Tuten",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "160",
+          "player": "Travon Walker",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "161",
+          "player": "Travis Kelce",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "162",
+          "player": "Chris Jones",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "163",
+          "player": "George Karlaftis",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "164",
+          "player": "Tre Tucker",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "165",
+          "player": "Dont'e Thornton Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "166",
+          "player": "Tre' Harris III",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "167",
+          "player": "Oronde Gadsden",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "168",
+          "player": "Khalil Mack",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "169",
+          "player": "Trent McDuffie",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "170",
+          "player": "Quentin Lake",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "171",
+          "player": "Quinn Ewers",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "172",
+          "player": "Ollie Gordon II",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "173",
+          "player": "Jaylen Wright",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "174",
+          "player": "Aaron Jones Sr.",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "175",
+          "player": "Kyler Murray",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "176",
+          "player": "J.J. McCarthy",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "177",
+          "player": "Byron Murphy",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "178",
+          "player": "Rhamondre Stevenson",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "179",
+          "player": "Romeo Doubs",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "180",
+          "player": "Kayshon Boutte",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "181",
+          "player": "Christian Gonzalez",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "182",
+          "player": "Travis Etienne Jr.",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "183",
+          "player": "Kool-Aid McKinstry",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "184",
+          "player": "Isaiah Likely",
+          "team": "New York Giants"
+        },
+        {
+          "number": "185",
+          "player": "Odell Beckham Jr.",
+          "team": "New York Giants"
+        },
+        {
+          "number": "186",
+          "player": "Abdul Carter",
+          "team": "New York Giants"
+        },
+        {
+          "number": "187",
+          "player": "Geno Smith",
+          "team": "New York Jets"
+        },
+        {
+          "number": "188",
+          "player": "Braelon Allen",
+          "team": "New York Jets"
+        },
+        {
+          "number": "189",
+          "player": "Jalen Carter",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "190",
+          "player": "Quinyon Mitchell",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "191",
+          "player": "Mike Evans",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "192",
+          "player": "Rashid Shaheed",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "193",
+          "player": "Zach Charbonnet",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "194",
+          "player": "Nick Emmanwori",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "195",
+          "player": "Jalen McMillan",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "196",
+          "player": "Tez Johnson",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "197",
+          "player": "Wan'Dale Robinson",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "198",
+          "player": "Chimere Dike",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "199",
+          "player": "Jacory Croskey-Merritt",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "200",
+          "player": "Rachaad White",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "201",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "202",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "203",
+          "player": "Chris Brazzell II",
+          "team": "Carolina Panthers",
+          "rookie": true
+        },
+        {
+          "number": "204",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns",
+          "rookie": true
+        },
+        {
+          "number": "205",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys",
+          "rookie": true
+        },
+        {
+          "number": "206",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs",
+          "rookie": true
+        },
+        {
+          "number": "207",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders",
+          "rookie": true
+        },
+        {
+          "number": "208",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams",
+          "rookie": true
+        },
+        {
+          "number": "209",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints",
+          "rookie": true
+        },
+        {
+          "number": "210",
+          "player": "Arvell Reese",
+          "team": "New York Giants",
+          "rookie": true
+        },
+        {
+          "number": "211",
+          "player": "Cade Klubnik",
+          "team": "New York Jets",
+          "rookie": true
+        },
+        {
+          "number": "212",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets",
+          "rookie": true
+        },
+        {
+          "number": "213",
+          "player": "Kenyon Sadiq",
+          "team": "New York Jets",
+          "rookie": true
+        },
+        {
+          "number": "214",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles",
+          "rookie": true
+        },
+        {
+          "number": "215",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers",
+          "rookie": true
+        },
+        {
+          "number": "216",
+          "player": "De'Zhaun Stribling",
+          "team": "San Francisco 49ers",
+          "rookie": true
+        },
+        {
+          "number": "217",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks",
+          "rookie": true
+        },
+        {
+          "number": "218",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans",
+          "rookie": true
+        },
+        {
+          "number": "219",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans",
+          "rookie": true
+        },
+        {
+          "number": "220",
+          "player": "Antonio Williams",
+          "team": "Washington Commanders",
+          "rookie": true
+        },
+        {
+          "number": "221",
+          "player": "Elijah Sarratt",
+          "team": "Baltimore Ravens",
+          "rookie": true
+        },
+        {
+          "number": "222",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns",
+          "rookie": true
+        },
+        {
+          "number": "223",
+          "player": "Josh Cameron",
+          "team": "Jacksonville Jaguars",
+          "rookie": true
+        },
+        {
+          "number": "224",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers",
+          "rookie": true
+        },
+        {
+          "number": "225",
+          "player": "Emmett Johnson",
+          "team": "Kansas City Chiefs",
+          "rookie": true
+        },
+        {
+          "number": "226",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders",
+          "rookie": true
+        },
+        {
+          "number": "227",
+          "player": "Kadyn Proctor",
+          "team": "Miami Dolphins",
+          "rookie": true
+        },
+        {
+          "number": "228",
+          "player": "Jacob Rodriguez",
+          "team": "Miami Dolphins",
+          "rookie": true
+        },
+        {
+          "number": "229",
+          "player": "Chris Johnson",
+          "team": "Miami Dolphins",
+          "rookie": true
+        },
+        {
+          "number": "230",
+          "player": "Cyrus Allen",
+          "team": "Kansas City Chiefs",
+          "rookie": true
+        },
+        {
+          "number": "231",
+          "player": "Keldric Faulk",
+          "team": "Tennessee Titans",
+          "rookie": true
+        },
+        {
+          "number": "232",
+          "player": "Jam Miller",
+          "team": "New England Patriots",
+          "rookie": true
+        },
+        {
+          "number": "233",
+          "player": "Eli Raridon",
+          "team": "New England Patriots",
+          "rookie": true
+        },
+        {
+          "number": "234",
+          "player": "Kevin Coleman Jr.",
+          "team": "Miami Dolphins",
+          "rookie": true
+        },
+        {
+          "number": "235",
+          "player": "T.J. Parker",
+          "team": "Buffalo Bills",
+          "rookie": true
+        },
+        {
+          "number": "236",
+          "player": "Avieon Terrell",
+          "team": "Atlanta Falcons",
+          "rookie": true
+        },
+        {
+          "number": "237",
+          "player": "Joe Royer",
+          "team": "Cleveland Browns",
+          "rookie": true
+        },
+        {
+          "number": "238",
+          "player": "Kendrick Law",
+          "team": "Detroit Lions",
+          "rookie": true
+        },
+        {
+          "number": "239",
+          "player": "Caleb Banks",
+          "team": "Minnesota Vikings",
+          "rookie": true
+        },
+        {
+          "number": "240",
+          "player": "Peter Woods",
+          "team": "Kansas City Chiefs",
+          "rookie": true
+        },
+        {
+          "number": "241",
+          "player": "Christen Miller",
+          "team": "New Orleans Saints",
+          "rookie": true
+        },
+        {
+          "number": "242",
+          "player": "Jamal Haynes",
+          "team": "Cincinnati Bengals",
+          "rookie": true
+        },
+        {
+          "number": "243",
+          "player": "Ted Hurst",
+          "team": "Tampa Bay Buccaneers",
+          "rookie": true
+        },
+        {
+          "number": "244",
+          "player": "CJ Allen",
+          "team": "Indianapolis Colts",
+          "rookie": true
+        },
+        {
+          "number": "245",
+          "player": "D'Angelo Ponds",
+          "team": "New York Jets",
+          "rookie": true
+        },
+        {
+          "number": "246",
+          "player": "Athan Kaliakmanis",
+          "team": "Washington Commanders",
+          "rookie": true
+        },
+        {
+          "number": "247",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons",
+          "rookie": true
+        },
+        {
+          "number": "248",
+          "player": "Chris Bell",
+          "team": "Miami Dolphins",
+          "rookie": true
+        },
+        {
+          "number": "249",
+          "player": "Behren Morton",
+          "team": "New England Patriots",
+          "rookie": true
+        },
+        {
+          "number": "250",
+          "player": "Miller Moss",
+          "team": "Chicago Bears",
+          "rookie": true
+        },
+        {
+          "number": "251",
+          "player": "A.J. Haulcy",
+          "team": "Indianapolis Colts",
+          "rookie": true
+        },
+        {
+          "number": "252",
+          "player": "Mansoor Delane",
+          "team": "Kansas City Chiefs",
+          "rookie": true
+        },
+        {
+          "number": "253",
+          "player": "Harold Perkins Jr.",
+          "team": "Atlanta Falcons",
+          "rookie": true
+        },
+        {
+          "number": "254",
+          "player": "Rueben Bain Jr.",
+          "team": "Tampa Bay Buccaneers",
+          "rookie": true
+        },
+        {
+          "number": "255",
+          "player": "Akheem Mesidor",
+          "team": "Los Angeles Chargers",
+          "rookie": true
+        },
+        {
+          "number": "256",
+          "player": "Francis Mauigoa",
+          "team": "New York Giants",
+          "rookie": true
+        },
+        {
+          "number": "257",
+          "player": "Cole Payton",
+          "team": "Philadelphia Eagles",
+          "rookie": true
+        },
+        {
+          "number": "258",
+          "player": "Eli Heidenreich",
+          "team": "Pittsburgh Steelers",
+          "rookie": true
+        },
+        {
+          "number": "259",
+          "player": "CJ Daniels",
+          "team": "Los Angeles Rams",
+          "rookie": true
+        },
+        {
+          "number": "260",
+          "player": "Brenen Thompson",
+          "team": "Los Angeles Chargers",
+          "rookie": true
+        },
+        {
+          "number": "261",
+          "player": "Bryce Lance",
+          "team": "New Orleans Saints",
+          "rookie": true
+        },
+        {
+          "number": "262",
+          "player": "Malachi Fields",
+          "team": "New York Giants",
+          "rookie": true
+        },
+        {
+          "number": "263",
+          "player": "Kaden Wetjen",
+          "team": "Pittsburgh Steelers",
+          "rookie": true
+        },
+        {
+          "number": "264",
+          "player": "Kayden McDonald",
+          "team": "Houston Texans",
+          "rookie": true
+        },
+        {
+          "number": "265",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders",
+          "rookie": true
+        },
+        {
+          "number": "266",
+          "player": "Max Klare",
+          "team": "Los Angeles Rams",
+          "rookie": true
+        },
+        {
+          "number": "267",
+          "player": "R Mason Thomas",
+          "team": "Kansas City Chiefs",
+          "rookie": true
+        },
+        {
+          "number": "268",
+          "player": "Adam Randall",
+          "team": "Baltimore Ravens",
+          "rookie": true
+        },
+        {
+          "number": "269",
+          "player": "Kaelon Black",
+          "team": "San Francisco 49ers",
+          "rookie": true
+        },
+        {
+          "number": "270",
+          "player": "Deion Burks",
+          "team": "Indianapolis Colts",
+          "rookie": true
+        },
+        {
+          "number": "271",
+          "player": "Dillon Thieneman",
+          "team": "Chicago Bears",
+          "rookie": true
+        },
+        {
+          "number": "272",
+          "player": "Kaytron Allen",
+          "team": "Washington Commanders",
+          "rookie": true
+        },
+        {
+          "number": "273",
+          "player": "Dani Dennis-Sutton",
+          "team": "Green Bay Packers",
+          "rookie": true
+        },
+        {
+          "number": "274",
+          "player": "Caleb Douglas",
+          "team": "Miami Dolphins",
+          "rookie": true
+        },
+        {
+          "number": "275",
+          "player": "Reggie Virgil",
+          "team": "Arizona Cardinals",
+          "rookie": true
+        },
+        {
+          "number": "276",
+          "player": "Brandon Cisse",
+          "team": "Green Bay Packers",
+          "rookie": true
+        },
+        {
+          "number": "277",
+          "player": "Jermod McCoy",
+          "team": "Las Vegas Raiders",
+          "rookie": true
+        },
+        {
+          "number": "278",
+          "player": "Davison Igbinosun",
+          "team": "Buffalo Bills",
+          "rookie": true
+        },
+        {
+          "number": "279",
+          "player": "Colton Hood",
+          "team": "New York Giants",
+          "rookie": true
+        },
+        {
+          "number": "280",
+          "player": "Bud Clark",
+          "team": "Seattle Seahawks",
+          "rookie": true
+        },
+        {
+          "number": "281",
+          "player": "Cashius Howell",
+          "team": "Cincinnati Bengals",
+          "rookie": true
+        },
+        {
+          "number": "282",
+          "player": "Colbie Young",
+          "team": "Cincinnati Bengals",
+          "rookie": true
+        },
+        {
+          "number": "283",
+          "player": "Anthony Hill Jr.",
+          "team": "Tennessee Titans",
+          "rookie": true
+        },
+        {
+          "number": "284",
+          "player": "David Bailey",
+          "team": "New York Jets",
+          "rookie": true
+        },
+        {
+          "number": "285",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears",
+          "rookie": true
+        },
+        {
+          "number": "286",
+          "player": "Emmanuel McNeil-Warren",
+          "team": "Cleveland Browns",
+          "rookie": true
+        },
+        {
+          "number": "287",
+          "player": "Romello Height",
+          "team": "San Francisco 49ers",
+          "rookie": true
+        },
+        {
+          "number": "288",
+          "player": "Skyler Bell",
+          "team": "Buffalo Bills",
+          "rookie": true
+        },
+        {
+          "number": "289",
+          "player": "Treydan Stukes",
+          "team": "Las Vegas Raiders",
+          "rookie": true
+        },
+        {
+          "number": "290",
+          "player": "Caleb Lomu",
+          "team": "New England Patriots",
+          "rookie": true
+        },
+        {
+          "number": "291",
+          "player": "Ja'Kobi Lane",
+          "team": "Baltimore Ravens",
+          "rookie": true
+        },
+        {
+          "number": "292",
+          "player": "Eli Stowers",
+          "team": "Philadelphia Eagles",
+          "rookie": true
+        },
+        {
+          "number": "293",
+          "player": "Demond Claiborne",
+          "team": "Minnesota Vikings",
+          "rookie": true
+        },
+        {
+          "number": "294",
+          "player": "Spencer Fano",
+          "team": "Cleveland Browns",
+          "rookie": true
+        },
+        {
+          "number": "295",
+          "player": "Taylen Green",
+          "team": "Cleveland Browns",
+          "rookie": true
+        },
+        {
+          "number": "296",
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos",
+          "rookie": true
+        },
+        {
+          "number": "297",
+          "player": "Seth McGowan",
+          "team": "Indianapolis Colts",
+          "rookie": true
+        },
+        {
+          "number": "298",
+          "player": "Malachi Lawrence",
+          "team": "Dallas Cowboys",
+          "rookie": true
+        },
+        {
+          "number": "299",
+          "player": "Derrick Moore",
+          "team": "Detroit Lions",
+          "rookie": true
+        },
+        {
+          "number": "300",
+          "player": "Keith Abney II",
+          "team": "Detroit Lions",
+          "rookie": true
+        }
+      ]
+    },
+    {
+      "id": "design-variation",
+      "name": "Design Variation",
+      "category": "insert",
+      "totalCards": 50,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "DV-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "DV-AR",
+          "player": "Arvell Reese",
+          "team": "New York Giants"
+        },
+        {
+          "number": "DV-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "DV-AW",
+          "player": "Antonio Williams",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "DV-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "DV-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "DV-CB",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "DV-CD",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "DV-CK",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "DV-CM",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "DV-CT",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "DV-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "DV-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "DV-DA",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "DV-DB",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "DV-DH",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "DV-DL",
+          "player": "Drake London",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "DV-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "DV-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "DV-DS",
+          "player": "De'Zhaun Stribling",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "DV-FM",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "DV-GB",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "DV-GN",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "DV-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "DV-JB",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "DV-JCH",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "DV-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "DV-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "DV-JG",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "DV-JJE",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "DV-JL",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "DV-JP",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "DV-JS",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "DV-JT",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "DV-KC",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "DV-KS",
+          "player": "Kenyon Sadiq",
+          "team": "New York Jets"
+        },
+        {
+          "number": "DV-LB",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "DV-LJ",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "DV-ML",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "DV-MW",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "DV-NS",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "DV-OC",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets"
+        },
+        {
+          "number": "DV-PM",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "DV-SB",
+          "player": "Saquon Barkley",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "DV-SS",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "DV-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "DV-TM",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "DV-TS",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "DV-ZB",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "DV-ZT",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears"
+        }
+      ]
+    },
+    {
+      "id": "base-autographs",
+      "name": "Base Autographs",
+      "category": "autograph",
+      "totalCards": 222,
+      "parallels": [
+        {
+          "name": "Gray",
+          "printRun": 250
+        },
+        {
+          "name": "Yellow",
+          "printRun": 199
+        },
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "TreVeyon Henderson",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "2",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "3",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "4",
+          "player": "Bucky Irving",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "5",
+          "player": "RJ Harvey",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "6",
+          "player": "Quinshon Judkins",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "7",
+          "player": "Trey Benson",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "8",
+          "player": "Omarion Hampton",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "10",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "11",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "12",
+          "player": "Ladd McConkey",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "13",
+          "player": "Matthew Golden",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "14",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "15",
+          "player": "Jayden Higgins",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "17",
+          "player": "Ricky Pearsall",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "18",
+          "player": "Xavier Worthy",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "20",
+          "player": "Malik Nabers",
+          "team": "New York Giants"
+        },
+        {
+          "number": "21",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "22",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "23",
+          "player": "A.J. Brown",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "24",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "25",
+          "player": "Theo Johnson",
+          "team": "New York Giants"
+        },
+        {
+          "number": "26",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "27",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "28",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "29",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "30",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "31",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "32",
+          "player": "Cooper DeJean",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "34",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "37",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "38",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "40",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "42",
+          "player": "George Kittle",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "43",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "44",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "45",
+          "player": "Garrett Wilson",
+          "team": "New York Jets"
+        },
+        {
+          "number": "47",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "49",
+          "player": "Deebo Samuel Sr.",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "52",
+          "player": "Marvin Harrison Jr.",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "56",
+          "player": "Khalil Shakir",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "57",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "58",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "60",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "61",
+          "player": "Javonte Williams",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "64",
+          "player": "Josh Jacobs",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "66",
+          "player": "Nico Collins",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "67",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "68",
+          "player": "Travis Hunter",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "70",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "71",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "72",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "73",
+          "player": "Puka Nacua",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "74",
+          "player": "Davante Adams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "75",
+          "player": "Brock Bowers",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "76",
+          "player": "Jaylen Waddle",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "77",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "78",
+          "player": "Tyler Shough",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "84",
+          "player": "Brock Purdy",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "86",
+          "player": "Terry McLaurin",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "87",
+          "player": "DJ Moore",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "89",
+          "player": "Pat Surtain II",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "90",
+          "player": "Zay Flowers",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "93",
+          "player": "Chase Brown",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "94",
+          "player": "Brandon Aubrey",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "95",
+          "player": "Courtland Sutton",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "97",
+          "player": "Daniel Jones",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "98",
+          "player": "Rashee Rice",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "99",
+          "player": "Jordan Addison",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "100",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "103",
+          "player": "Jaylen Warren",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "106",
+          "player": "Michael Wilson",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "108",
+          "player": "Kyle Hamilton",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "109",
+          "player": "Pat Bryant",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "111",
+          "player": "Jameson Williams",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "116",
+          "player": "Jack Bech",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "117",
+          "player": "Quentin Johnston",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "119",
+          "player": "Kyren Williams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "120",
+          "player": "Malik Washington",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "121",
+          "player": "Calvin Ridley",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "122",
+          "player": "Aaron Rodgers",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "126",
+          "player": "Michael Penix Jr.",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "127",
+          "player": "Tua Tagovailoa",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "129",
+          "player": "Trey Hendrickson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "130",
+          "player": "Rashod Bateman",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "131",
+          "player": "Keon Coleman",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "132",
+          "player": "Dawson Knox",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "134",
+          "player": "Xavier Legette",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "136",
+          "player": "Ja'Tavion Sanders",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "137",
+          "player": "D'Andre Swift",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "138",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "139",
+          "player": "Montez Sweat",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "140",
+          "player": "Andrei Iosivas",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "141",
+          "player": "Dexter Lawrence",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "142",
+          "player": "Evan McPherson",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "143",
+          "player": "Isaiah Bond",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "144",
+          "player": "Jared Verse",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "146",
+          "player": "Carson Schwesinger",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "147",
+          "player": "Quinnen Williams",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "149",
+          "player": "Troy Franklin",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "150",
+          "player": "Sam LaPorta",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "151",
+          "player": "Aidan Hutchinson",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "153",
+          "player": "Jayden Reed",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "154",
+          "player": "Woody Marks",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "155",
+          "player": "Derek Stingley Jr.",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "156",
+          "player": "Alec Pierce",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "157",
+          "player": "Sauce Gardner",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "159",
+          "player": "Bhayshul Tuten",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "160",
+          "player": "Travon Walker",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "165",
+          "player": "Dont'e Thornton Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "166",
+          "player": "Tre' Harris III",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "167",
+          "player": "Oronde Gadsden",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "169",
+          "player": "Trent McDuffie",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "170",
+          "player": "Quentin Lake",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "172",
+          "player": "Ollie Gordon II",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "173",
+          "player": "Jaylen Wright",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "174",
+          "player": "Aaron Jones Sr.",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "176",
+          "player": "J.J. McCarthy",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "179",
+          "player": "Romeo Doubs",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "180",
+          "player": "Kayshon Boutte",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "183",
+          "player": "Kool-Aid McKinstry",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "184",
+          "player": "Isaiah Likely",
+          "team": "New York Giants"
+        },
+        {
+          "number": "185",
+          "player": "Odell Beckham Jr.",
+          "team": "New York Giants"
+        },
+        {
+          "number": "187",
+          "player": "Geno Smith",
+          "team": "New York Jets"
+        },
+        {
+          "number": "188",
+          "player": "Braelon Allen",
+          "team": "New York Jets"
+        },
+        {
+          "number": "190",
+          "player": "Quinyon Mitchell",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "191",
+          "player": "Mike Evans",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "192",
+          "player": "Rashid Shaheed",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "195",
+          "player": "Jalen McMillan",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "196",
+          "player": "Tez Johnson",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "197",
+          "player": "Wan'Dale Robinson",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "198",
+          "player": "Chimere Dike",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "199",
+          "player": "Jacory Croskey-Merritt",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "200",
+          "player": "Rachaad White",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "201",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "202",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "203",
+          "player": "Chris Brazzell II",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "204",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "205",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "206",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "207",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "208",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "209",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "211",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "213",
+          "player": "Kenyon Sadiq",
+          "team": "New York Jets"
+        },
+        {
+          "number": "214",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "215",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "217",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "218",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "219",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "221",
+          "player": "Elijah Sarratt",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "222",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "223",
+          "player": "Josh Cameron",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "224",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "225",
+          "player": "Emmett Johnson",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "226",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "228",
+          "player": "Jacob Rodriguez",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "229",
+          "player": "Chris Johnson",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "230",
+          "player": "Cyrus Allen",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "231",
+          "player": "Keldric Faulk",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "233",
+          "player": "Eli Raridon",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "234",
+          "player": "Kevin Coleman Jr.",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "236",
+          "player": "Avieon Terrell",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "237",
+          "player": "Joe Royer",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "238",
+          "player": "Kendrick Law",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "239",
+          "player": "Caleb Banks",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "240",
+          "player": "Peter Woods",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "241",
+          "player": "Christen Miller",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "243",
+          "player": "Ted Hurst",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "245",
+          "player": "D'Angelo Ponds",
+          "team": "New York Jets"
+        },
+        {
+          "number": "246",
+          "player": "Athan Kaliakmanis",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "247",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "248",
+          "player": "Chris Bell",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "249",
+          "player": "Behren Morton",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "250",
+          "player": "Miller Moss",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "251",
+          "player": "A.J. Haulcy",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "252",
+          "player": "Mansoor Delane",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "254",
+          "player": "Rueben Bain Jr.",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "255",
+          "player": "Akheem Mesidor",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "256",
+          "player": "Francis Mauigoa",
+          "team": "New York Giants"
+        },
+        {
+          "number": "257",
+          "player": "Cole Payton",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "259",
+          "player": "CJ Daniels",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "260",
+          "player": "Brenen Thompson",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "261",
+          "player": "Bryce Lance",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "262",
+          "player": "Malachi Fields",
+          "team": "New York Giants"
+        },
+        {
+          "number": "263",
+          "player": "Kaden Wetjen",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "264",
+          "player": "Kayden McDonald",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "265",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "266",
+          "player": "Max Klare",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "267",
+          "player": "R Mason Thomas",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "268",
+          "player": "Adam Randall",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "269",
+          "player": "Kaelon Black",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "270",
+          "player": "Deion Burks",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "271",
+          "player": "Dillon Thieneman",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "272",
+          "player": "Kaytron Allen",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "273",
+          "player": "Dani Dennis-Sutton",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "274",
+          "player": "Caleb Douglas",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "275",
+          "player": "Reggie Virgil",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "276",
+          "player": "Brandon Cisse",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "277",
+          "player": "Jermod McCoy",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "278",
+          "player": "Davison Igbinosun",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "279",
+          "player": "Colton Hood",
+          "team": "New York Giants"
+        },
+        {
+          "number": "280",
+          "player": "Bud Clark",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "281",
+          "player": "Cashius Howell",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "282",
+          "player": "Colbie Young",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "283",
+          "player": "Anthony Hill Jr.",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "285",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "286",
+          "player": "Emmanuel McNeil-Warren",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "287",
+          "player": "Romello Height",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "288",
+          "player": "Skyler Bell",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "289",
+          "player": "Treydan Stukes",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "290",
+          "player": "Caleb Lomu",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "291",
+          "player": "Ja'Kobi Lane",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "292",
+          "player": "Eli Stowers",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "293",
+          "player": "Demond Claiborne",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "294",
+          "player": "Spencer Fano",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "295",
+          "player": "Taylen Green",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "296",
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "297",
+          "player": "Seth McGowan",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "298",
+          "player": "Malachi Lawrence",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "299",
+          "player": "Derrick Moore",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "300",
+          "player": "Keith Abney II",
+          "team": "Detroit Lions"
+        }
+      ]
+    },
+    {
+      "id": "design-variation-autographs",
+      "name": "Design Variation Autographs",
+      "category": "autograph",
+      "totalCards": 38,
+      "parallels": [
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "DV-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "DV-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "DV-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "DV-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "DV-CB",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "DV-CD",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "DV-CK",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "DV-CT",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "DV-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "DV-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "DV-DA",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "DV-DB",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "DV-DH",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "DV-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "DV-FM",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "DV-GB",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "DV-GN",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "DV-JCH",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "DV-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "DV-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "DV-JG",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "DV-JJE",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "DV-JL",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "DV-JP",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "DV-JT",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "DV-KC",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "DV-KS",
+          "player": "Kenyon Sadiq",
+          "team": "New York Jets"
+        },
+        {
+          "number": "DV-LB",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "DV-ML",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "DV-MW",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "DV-NS",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "DV-OC",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets"
+        },
+        {
+          "number": "DV-SS",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "DV-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "DV-TM",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "DV-TS",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "DV-ZB",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "DV-ZT",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears"
+        }
+      ]
+    },
+    {
+      "id": "abstract-autographs",
+      "name": "Abstract Autographs",
+      "category": "autograph",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "AA-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "AA-BC",
+          "player": "Blake Corum",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "AA-BT",
+          "player": "Brian Thomas Jr.",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "AA-CD",
+          "player": "Chimere Dike",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "AA-CLI",
+          "player": "Cam Little",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "AA-CR",
+          "player": "Calvin Ridley",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "AA-DT",
+          "player": "Dont'e Thornton Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "AA-JC",
+          "player": "Jacory Croskey-Merritt",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "AA-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "AA-KH",
+          "player": "Kyle Hamilton",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "AA-MW",
+          "player": "Michael Wilson",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "AA-SL",
+          "player": "Sam LaPorta",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "AA-TM",
+          "player": "Terry McLaurin",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "AA-TS",
+          "player": "Tyler Shough",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "AA-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "angry-runs-autographs",
+      "name": "Angry Runs Autographs",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "AR-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "AR-CW",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "AR-JC",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "AR-JM",
+          "player": "J.J. McCarthy",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "AR-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "AR-JW",
+          "player": "Javonte Williams",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "AR-KM",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "AR-KMO",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "AR-OH",
+          "player": "Omarion Hampton",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "AR-RD",
+          "player": "Rico Dowdle",
+          "team": "Carolina Panthers"
+        }
+      ]
+    },
+    {
+      "id": "concentration-autographs",
+      "name": "Concentration Autographs",
+      "category": "autograph",
+      "totalCards": 21,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "C-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "C-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "C-BB",
+          "player": "Brock Bowers",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "C-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "C-CD",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "C-CL",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "C-CT",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "C-DA",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "C-DH",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "C-FM",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "C-GP",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "C-JL",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "C-JT",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "C-JW",
+          "player": "Jaylen Waddle",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "C-LM",
+          "player": "Ladd McConkey",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "C-MH",
+          "player": "Marvin Harrison Jr.",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "C-QJ",
+          "player": "Quinshon Judkins",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "C-RH",
+          "player": "RJ Harvey",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "C-RO",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "C-TS",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "C-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "co-signers",
+      "name": "Co-Signers",
+      "category": "autograph",
+      "totalCards": 13,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "CS-AJ-BB",
+          "player": "Ashton Jeanty/Brock Bowers",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "CS-CG-KB",
+          "player": "Kevin Byard/Christian Gonzalez",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "CS-FW-NB",
+          "player": "Fred Warner/Nick Bosa",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "CS-IP-JG",
+          "player": "Isiah Pacheco/Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "CS-JS-PQ",
+          "player": "Patrick Queen/Jack Sawyer",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "CS-KM-DS",
+          "player": "D'Andre Swift/Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "CS-KW-BC",
+          "player": "Blake Corum/Kyren Williams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "CS-QJ-DS",
+          "player": "Dylan Sampson/Quinshon Judkins",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "CS-RG-MV",
+          "player": "Mike Vrabel/Rob Gronkowski",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "CS-SS-MM",
+          "player": "Muhsin Muhammad/Steve Smith",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "CS-TH-QJ",
+          "player": "Tre Harris III/Quentin Johnston",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "CS-TJ-JM",
+          "player": "Tez Johnson/Jalen McMillan",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "CS-ZF-RB",
+          "player": "Rashod Bateman/Zay Flowers",
+          "team": "Baltimore Ravens"
+        }
+      ]
+    },
+    {
+      "id": "co-signers-rookies",
+      "name": "Co-Signers Rookies",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "RC-CBJL",
+          "player": "Carson Beck/Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "RC-CTNS",
+          "player": "Carnell Tate/Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "RC-DAGB",
+          "player": "Drew Allar/Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "RC-DSKB",
+          "player": "De'Zhaun Stribling/Kaelon Black",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "RC-EJGN",
+          "player": "Emmett Johnson/Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "RC-FMMW",
+          "player": "Fernando Mendoza/Mike Washington Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "RC-KCDB",
+          "player": "Denzel Boston/KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "RC-MLES",
+          "player": "Eli Stowers/Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "RC-OCKS",
+          "player": "Omar Cooper Jr./Kenyon Sadiq",
+          "team": "New York Jets"
+        },
+        {
+          "number": "RC-SSAW",
+          "player": "Antonio Williams/Sonny Styles",
+          "team": "Washington Commanders"
+        }
+      ]
+    },
+    {
+      "id": "first-down-autographs",
+      "name": "First Down Autographs",
+      "category": "autograph",
+      "totalCards": 28,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "FD-AK",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "FD-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "FD-CB",
+          "player": "Chase Brown",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "FD-CK",
+          "player": "Cole Kmet",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FD-CL",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FD-DA",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "FD-DH",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "FD-DK",
+          "player": "Dawson Knox",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FD-DM",
+          "player": "DJ Moore",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FD-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "FD-GP",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FD-JA",
+          "player": "Jordan Addison",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "FD-JC",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FD-JH",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "FD-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "FD-JOS",
+          "player": "Jonnu Smith",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "FD-JR",
+          "player": "Jayden Reed",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "FD-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "FD-JTS",
+          "player": "Ja'Tavion Sanders",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "FD-LS",
+          "player": "Luke Schoonmaker",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FD-MM",
+          "player": "Marvin Mims Jr.",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "FD-PN",
+          "player": "Puka Nacua",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "FD-RO",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FD-RR",
+          "player": "Rashee Rice",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "FD-TD",
+          "player": "Tank Dell",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "FD-TM",
+          "player": "Trey McBride",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "FD-TMC",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "FD-ZF",
+          "player": "Zay Flowers",
+          "team": "Baltimore Ravens"
+        }
+      ]
+    },
+    {
+      "id": "framed-greatness-autographs",
+      "name": "Framed Greatness Autographs",
+      "category": "autograph",
+      "totalCards": 17,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "FG-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "FG-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "FG-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FG-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "FG-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "FG-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FG-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "FG-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "FG-JH",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "FG-JHU",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "FG-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "FG-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "FG-LB",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FG-MP",
+          "player": "Micah Parsons",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "FG-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "FG-TM",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "FG-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "ink-exposure",
+      "name": "Ink Exposure",
+      "category": "autograph",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "IE-AK",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "IE-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "IE-BI",
+          "player": "Bucky Irving",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "IE-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "IE-CH",
+          "player": "Chuba Hubbard",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "IE-JG",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "IE-JJ",
+          "player": "Jerry Jeudy",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "IE-JW",
+          "player": "Jaylen Waddle",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "IE-KM",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "IE-KW",
+          "player": "Kyren Williams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "IE-RD",
+          "player": "Ray Davis",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "IE-SD",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "IE-TA",
+          "player": "Tyler Allgeier",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "IE-TS",
+          "player": "Tyjae Spears",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "IE-WR",
+          "player": "Wan'Dale Robinson",
+          "team": "Tennessee Titans"
+        }
+      ]
+    },
+    {
+      "id": "legends-of-the-lens-autographs",
+      "name": "Legends of the Lens Autographs",
+      "category": "autograph",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "LLA-AG",
+          "player": "Antonio Gates",
+          "team": "San Diego Chargers"
+        },
+        {
+          "number": "LLA-AR",
+          "player": "Andre Reed",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "LLA-BB",
+          "player": "Brian Bosworth",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "LLA-BE",
+          "player": "Boomer Esiason",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "LLA-BS",
+          "player": "Barry Sanders",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "LLA-CJO",
+          "player": "Chad Johnson",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "LLA-DB",
+          "player": "Dez Bryant",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "LLA-DW",
+          "player": "Danny White",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "LLA-JC",
+          "player": "Jamaal Charles",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "LLA-JH",
+          "player": "Jack Ham",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "LLA-JM",
+          "player": "Joe Montana",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "LLA-JR",
+          "player": "Jerry Rice",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "LLA-MQ",
+          "player": "Mike Quick",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "LLA-ON",
+          "player": "Ozzie Newsome",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "LLA-PS",
+          "player": "Phil Simms",
+          "team": "New York Giants"
+        },
+        {
+          "number": "LLA-RS",
+          "player": "Ricky Sanders",
+          "team": "Washington Redskins"
+        },
+        {
+          "number": "LLA-RW",
+          "player": "Ricky Williams",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "LLA-TB",
+          "player": "Tom Brady",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "LLA-TBR",
+          "player": "Tim Brown",
+          "team": "Los Angeles Raiders"
+        },
+        {
+          "number": "LLA-TD",
+          "player": "Terrell Davis",
+          "team": "Denver Broncos"
+        }
+      ]
+    },
+    {
+      "id": "lonestar-autographs",
+      "name": "Lonestar Autographs",
+      "category": "autograph",
+      "totalCards": 40,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "LA-AR",
+          "player": "Arvell Reese",
+          "team": "New York Giants"
+        },
+        {
+          "number": "LA-AW",
+          "player": "Antonio Williams",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "LA-CB",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "LA-CBE",
+          "player": "Chris Bell",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "LA-CBR",
+          "player": "Chris Brazzell II",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "LA-CDG",
+          "player": "Caleb Douglas",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "LA-CDO",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "LA-CK",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "LA-CP",
+          "player": "Cole Payton",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "LA-CT",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "LA-DA",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "LA-DB",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "LA-DBA",
+          "player": "David Bailey",
+          "team": "New York Jets"
+        },
+        {
+          "number": "LA-DS",
+          "player": "De'Zhaun Stribling",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "LA-EJ",
+          "player": "Emmett Johnson",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "LA-ES",
+          "player": "Elijah Sarratt",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "LA-EST",
+          "player": "Eli Stowers",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "LA-FM",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "LA-GB",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "LA-GN",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "LA-JC",
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "LA-JL",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "LA-JLA",
+          "player": "Ja'Kobi Lane",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "LA-JP",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "LA-JT",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "LA-KBL",
+          "player": "Kaelon Black",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "LA-KC",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "LA-KS",
+          "player": "Kenyon Sadiq",
+          "team": "New York Jets"
+        },
+        {
+          "number": "LA-MD",
+          "player": "Mansoor Delane",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "LA-MF",
+          "player": "Malachi Fields",
+          "team": "New York Giants"
+        },
+        {
+          "number": "LA-ML",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "LA-NS",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "LA-OC",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets"
+        },
+        {
+          "number": "LA-RB",
+          "player": "Rueben Bain Jr.",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "LA-SB",
+          "player": "Skyler Bell",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "LA-SS",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "LA-TH",
+          "player": "Ted Hurst",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "LA-TS",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "LA-ZB",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "LS-ZTO",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears"
+        }
+      ]
+    },
+    {
+      "id": "polaroids",
+      "name": "Polaroids",
+      "category": "autograph",
+      "totalCards": 41,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "P-AR",
+          "player": "Arvell Reese",
+          "team": "New York Giants"
+        },
+        {
+          "number": "P-AW",
+          "player": "Antonio Williams",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "P-BT",
+          "player": "Brenen Thompson",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "P-CB",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "P-CBE",
+          "player": "Chris Bell",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "P-CBR",
+          "player": "Chris Brazzell II",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "P-CD",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "P-CDO",
+          "player": "Caleb Douglas",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "P-CK",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "P-CP",
+          "player": "Cole Payton",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "P-CT",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "P-DA",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "P-DB",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "P-DBA",
+          "player": "David Bailey",
+          "team": "New York Jets"
+        },
+        {
+          "number": "P-DS",
+          "player": "De'Zhaun Stribling",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "P-EJ",
+          "player": "Emmett Johnson",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "P-ES",
+          "player": "Elijah Sarratt",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "P-EST",
+          "player": "Eli Stowers",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "P-FM",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "P-GB",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "P-GN",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "P-JC",
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "P-JL",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "P-JLA",
+          "player": "Ja'Kobi Lane",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "P-JP",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "P-JT",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "P-KB",
+          "player": "Kaelon Black",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "P-KC",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "P-MF",
+          "player": "Malachi Fields",
+          "team": "New York Giants"
+        },
+        {
+          "number": "P-MK",
+          "player": "Max Klare",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "P-ML",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "P-MW",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "P-NS",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "P-OC",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets"
+        },
+        {
+          "number": "P-SB",
+          "player": "Skyler Bell",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "P-SS",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "P-TG",
+          "player": "Taylen Green",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "P-TH",
+          "player": "Ted Hurst",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "P-TS",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "P-ZB",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "P-ZT",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears"
+        }
+      ]
+    },
+    {
+      "id": "stadium-credentials-autographs",
+      "name": "Stadium Credentials Autographs",
+      "category": "autograph",
+      "totalCards": 18,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "STC-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "STC-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "STC-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "STC-CW",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "STC-CWI",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "STC-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "STC-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "STC-IB",
+          "player": "Isaiah Bond",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "STC-JC",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "STC-JD",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "STC-JDA",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "STC-JG",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "STC-JH",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "STC-JHE",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "STC-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "STC-KM",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "STC-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "STC-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "stadium-intros-autographs",
+      "name": "Stadium Intros Autographs",
+      "category": "autograph",
+      "totalCards": 16,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "SI-BD",
+          "player": "Brian Dawkins",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "SI-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "SI-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "SI-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "SI-DA",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "SI-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "SI-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "SI-GW",
+          "player": "Garrett Wilson",
+          "team": "New York Jets"
+        },
+        {
+          "number": "SI-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "SI-JH",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "SI-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "SI-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "SI-RL",
+          "player": "Ray Lewis",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "SI-SD",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "SI-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "SI-TM",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        }
+      ]
+    },
+    {
+      "id": "airspace",
+      "name": "Airspace",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Luminous",
+          "printRun": null
+        },
+        {
+          "name": "Luminescent",
+          "printRun": null
+        },
+        {
+          "name": "Illuminator",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "A-BM",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "A-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "A-CS",
+          "player": "CJ Stroud",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "A-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "A-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "A-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "A-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "A-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "A-JB",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "A-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "A-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "A-JG",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "A-JH",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "A-JHU",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "A-JL",
+          "player": "Jordan Love",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "A-LJ",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "A-MS",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "A-PM",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "A-SD",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "A-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        }
+      ]
+    },
+    {
+      "id": "angry-runs",
+      "name": "Angry Runs",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "AR-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "AR-BR",
+          "player": "Brian Robinson Jr.",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "AR-CS",
+          "player": "Cam Skattebo",
+          "team": "New York Giants"
+        },
+        {
+          "number": "AR-CSK",
+          "player": "Cam Skattebo",
+          "team": "New York Giants"
+        },
+        {
+          "number": "AR-CW",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "AR-DM",
+          "player": "DK Metcalf",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "AR-DW",
+          "player": "Darnell Washington",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "AR-JC",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "AR-JG",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "AR-JL",
+          "player": "Jordan Love",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "AR-JM",
+          "player": "J.J. McCarthy",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "AR-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "AR-JW",
+          "player": "Javonte Williams",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "AR-KM",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "AR-KMO",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "AR-OH",
+          "player": "Omarion Hampton",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "AR-OT",
+          "player": "O'Cyrus Torrence",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "AR-RD",
+          "player": "Rico Dowdle",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "AR-RS",
+          "player": "Rhamondre Stevenson",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "AR-TH",
+          "player": "Talanoa Hufanga",
+          "team": "Denver Broncos"
+        }
+      ]
+    },
+    {
+      "id": "beam-team",
+      "name": "Beam Team",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "BT-1",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "BT-2",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "BT-3",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "BT-4",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "BT-5",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "BT-6",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "BT-7",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "BT-8",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "BT-9",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "BT-10",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "BT-11",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "BT-12",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "BT-13",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "BT-14",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "BT-15",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "BT-16",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "BT-17",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "BT-18",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "BT-19",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "BT-20",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        }
+      ]
+    },
+    {
+      "id": "concentration",
+      "name": "Concentration",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "C-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "C-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "C-BB",
+          "player": "Brock Bowers",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "C-BT",
+          "player": "Brian Thomas Jr.",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "C-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "C-CD",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "C-CL",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "C-CT",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "C-DA",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "C-DH",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "C-DL",
+          "player": "Drake London",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "C-FM",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "C-GP",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "C-HF",
+          "player": "Harold Fannin Jr.",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "C-JL",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "C-JT",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "C-JW",
+          "player": "Jaylen Waddle",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "C-LM",
+          "player": "Ladd McConkey",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "C-MH",
+          "player": "Marvin Harrison Jr.",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "C-MS",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "C-QJ",
+          "player": "Quinshon Judkins",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "C-RH",
+          "player": "RJ Harvey",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "C-RO",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "C-TS",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "C-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "first-down",
+      "name": "First Down",
+      "category": "insert",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "FD-AK",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "FD-AS",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "FD-BH",
+          "player": "Breece Hall",
+          "team": "New York Jets"
+        },
+        {
+          "number": "FD-BP",
+          "player": "Brock Purdy",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "FD-BT",
+          "player": "Brian Thomas Jr.",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "FD-CB",
+          "player": "Chase Brown",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "FD-CK",
+          "player": "Cole Kmet",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FD-CL",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FD-DA",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "FD-DH",
+          "player": "Derrick Henry",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "FD-DK",
+          "player": "Dawson Knox",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FD-DL",
+          "player": "Drake London",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "FD-DM",
+          "player": "DJ Moore",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FD-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FD-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "FD-GP",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FD-HF",
+          "player": "Harold Fannin Jr.",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "FD-JA",
+          "player": "Jordan Addison",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "FD-JC",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FD-JH",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "FD-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "FD-JOS",
+          "player": "Jonnu Smith",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "FD-JR",
+          "player": "Jayden Reed",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "FD-JS",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "FD-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "FD-JTS",
+          "player": "Ja'Tavion Sanders",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "FD-LS",
+          "player": "Luke Schoonmaker",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FD-MM",
+          "player": "Marvin Mims Jr.",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "FD-PN",
+          "player": "Puka Nacua",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "FD-RO",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FD-RR",
+          "player": "Rashee Rice",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "FD-TD",
+          "player": "Tank Dell",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "FD-TM",
+          "player": "Trey McBride",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "FD-TMC",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "FD-ZF",
+          "player": "Zay Flowers",
+          "team": "Baltimore Ravens"
+        }
+      ]
+    },
+    {
+      "id": "framed-greatness",
+      "name": "Framed Greatness",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "FG-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "FG-BM",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "FG-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "FG-BR",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "FG-CL",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FG-CM",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "FG-CS",
+          "player": "CJ Stroud",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "FG-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FG-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "FG-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "FG-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "FG-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "FG-JB",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "FG-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "FG-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "FG-JG",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "FG-JH",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "FG-JHU",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "FG-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "FG-JS",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "FG-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "FG-LB",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "FG-LJ",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "FG-MG",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "FG-MP",
+          "player": "Micah Parsons",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "FG-MS",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "FG-PM",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "FG-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "FG-TM",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "FG-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "ground-control",
+      "name": "Ground Control",
+      "category": "insert",
+      "totalCards": 10,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "GC-1",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "GC-2",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "GC-3",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "GC-4",
+          "player": "Saquon Barkley",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "GC-5",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "GC-6",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "GC-7",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "GC-8",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "GC-9",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "GC-10",
+          "player": "Barry Sanders",
+          "team": "Detroit Lions"
+        }
+      ]
+    },
+    {
+      "id": "homefield",
+      "name": "Homefield",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "HA-1",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "HA-2",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "HA-3",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "HA-4",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "HA-5",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "HA-6",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "HA-7",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "HA-8",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "HA-9",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "HA-10",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "HA-11",
+          "player": "Saquon Barkley",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "HA-12",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "HA-13",
+          "player": "Tom Brady",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "HA-14",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "HA-15",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "HA-16",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "HA-17",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "HA-18",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "HA-19",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "HA-20",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        }
+      ]
+    },
+    {
+      "id": "in-case-of-emergency",
+      "name": "In Case Of Emergency",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "CE-BM",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "CE-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "CE-BP",
+          "player": "Brock Purdy",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "CE-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "CE-CS",
+          "player": "CJ Stroud",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "CE-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "CE-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "CE-DJ",
+          "player": "Daniel Jones",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "CE-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "CE-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "CE-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "CE-JB",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "CE-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "CE-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "CE-JG",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "CE-JH",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "CE-JHU",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "CE-JL",
+          "player": "Jordan Love",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "CE-LJ",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "CE-MS",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "CE-PM",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "CE-SD",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "CE-SS",
+          "player": "Shedeur Sanders",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "CE-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "CE-TS",
+          "player": "Tyler Shough",
+          "team": "New Orleans Saints"
+        }
+      ]
+    },
+    {
+      "id": "no-ceiling",
+      "name": "No Ceiling",
+      "category": "insert",
+      "totalCards": 41,
+      "parallels": [
+        {
+          "name": "Members Only Chrome",
+          "printRun": 25
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "NC-1",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "NC-2",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "NC-3",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "NC-4",
+          "player": "Ja'Kobi Lane",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "NC-5",
+          "player": "Elijah Sarratt",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "NC-6",
+          "player": "Skyler Bell",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "NC-7",
+          "player": "Chris Brazzell II",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "NC-8",
+          "player": "Zavion Thomas",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "NC-9",
+          "player": "Taylen Green",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "NC-10",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "NC-11",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "NC-12",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "NC-13",
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "NC-14",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "NC-15",
+          "player": "Emmett Johnson",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "NC-16",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "NC-17",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "NC-18",
+          "player": "Brenen Thompson",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "NC-19",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "NC-20",
+          "player": "Max Klare",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "NC-21",
+          "player": "Caleb Douglas",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "NC-22",
+          "player": "Chris Bell",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "NC-23",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "NC-24",
+          "player": "Malachi Fields",
+          "team": "New York Giants"
+        },
+        {
+          "number": "NC-25",
+          "player": "Arvell Reese",
+          "team": "New York Giants"
+        },
+        {
+          "number": "NC-26",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "NC-27",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets"
+        },
+        {
+          "number": "NC-28",
+          "player": "David Bailey",
+          "team": "New York Jets"
+        },
+        {
+          "number": "NC-29",
+          "player": "Cole Payton",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "NC-30",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "NC-31",
+          "player": "Eli Stowers",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "NC-32",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "NC-33",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "NC-34",
+          "player": "Kaelon Black",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "NC-35",
+          "player": "De'Zhaun Stribling",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "NC-36",
+          "player": "Jadarian Price",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "NC-37",
+          "player": "Ted Hurst",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "NC-38",
+          "player": "Nick Singleton",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "NC-39",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "NC-40",
+          "player": "Antonio Williams",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "NC-41",
+          "player": "Sonny Styles",
+          "team": "Washington Commanders"
+        }
+      ]
+    },
+    {
+      "id": "pure-focus",
+      "name": "Pure Focus",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "PF-1",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "PF-2",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "PF-3",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "PF-4",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "PF-5",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "PF-6",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "PF-7",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "PF-8",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "PF-9",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "PF-10",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "PF-11",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "PF-12",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "PF-13",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "PF-14",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "PF-15",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "PF-16",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "PF-17",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "PF-18",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "PF-19",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "PF-20",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "PF-21",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "PF-22",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "PF-23",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "PF-24",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "PF-25",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        }
+      ]
+    },
+    {
+      "id": "ring-leaders",
+      "name": "Ring Leaders",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "RL-1",
+          "player": "Tom Brady",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "RL-2",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "RL-3",
+          "player": "Travis Kelce",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "RL-4",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "RL-5",
+          "player": "Peyton Manning",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "RL-6",
+          "player": "Eli Manning",
+          "team": "New York Giants"
+        },
+        {
+          "number": "RL-7",
+          "player": "Marshall Faulk",
+          "team": "St. Louis Rams"
+        },
+        {
+          "number": "RL-8",
+          "player": "Joe Montana",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "RL-9",
+          "player": "Brett Favre",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "RL-10",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "RL-11",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "RL-12",
+          "player": "Michael Irvin",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "RL-13",
+          "player": "Aaron Rodgers",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "RL-14",
+          "player": "John Elway",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "RL-15",
+          "player": "Jerry Rice",
+          "team": "San Francisco 49ers"
+        }
+      ]
+    },
+    {
+      "id": "stadium-credentials",
+      "name": "Stadium Credentials",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "STC-AJ",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "STC-BM",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "STC-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "STC-BY",
+          "player": "Bryce Young",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "STC-CL",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "STC-CM",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "STC-CS",
+          "player": "Cam Skattebo",
+          "team": "New York Giants"
+        },
+        {
+          "number": "STC-CW",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "STC-CWI",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "STC-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "STC-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "STC-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "STC-IB",
+          "player": "Isaiah Bond",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "STC-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "STC-JB",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "STC-JC",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "STC-JD",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "STC-JDA",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "STC-JG",
+          "player": "Jared Goff",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "STC-JH",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "STC-JHE",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "STC-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "STC-JS",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "STC-KM",
+          "player": "Kyle Monangai",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "STC-LJ",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "STC-MG",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "STC-MS",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "STC-PM",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "STC-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "STC-TW",
+          "player": "Tyler Warren",
+          "team": "Indianapolis Colts"
+        }
+      ]
+    },
+    {
+      "id": "stadium-intros",
+      "name": "Stadium Intros",
+      "category": "insert",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 150
+        },
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Purple",
+          "printRun": 75
+        },
+        {
+          "name": "Gold",
+          "printRun": 50
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "Club Reserve",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Rainbow Foilboard",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "SI-BD",
+          "player": "Brian Dawkins",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "SI-BM",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "SI-BN",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "SI-BP",
+          "player": "Brock Purdy",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "SI-BR",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "SI-CM",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "SI-CS",
+          "player": "CJ Stroud",
+          "team": "Houston Texans"
+        },
+        {
+          "number": "SI-CW",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "SI-CWA",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "SI-DA",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "SI-DL",
+          "player": "Drake London",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "SI-DM",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "SI-DP",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "SI-DS",
+          "player": "DeVonta Smith",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "SI-EE",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "SI-GW",
+          "player": "Garrett Wilson",
+          "team": "New York Jets"
+        },
+        {
+          "number": "SI-JA",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "SI-JB",
+          "player": "Joe Burrow",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "SI-JD",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "SI-JDA",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "SI-JG",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "SI-JH",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "SI-JJ",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "SI-JS",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "SI-JT",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts"
+        },
+        {
+          "number": "SI-LJ",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "SI-MC",
+          "player": "Maxx Crosby",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "SI-MP",
+          "player": "Micah Parsons",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "SI-MS",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "SI-PM",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "SI-RL",
+          "player": "Ray Lewis",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "SI-SD",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "SI-TH",
+          "player": "Travis Hunter",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "SI-TL",
+          "player": "Trevor Lawrence",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "SI-TM",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        }
+      ]
+    },
+    {
+      "id": "stadium-squad",
+      "name": "Stadium Squad",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Luminous",
+          "printRun": null
+        },
+        {
+          "name": "Luminescent",
+          "printRun": null
+        },
+        {
+          "name": "Illuminator",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "SS-1",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "SS-2",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "SS-3",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "SS-4",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "SS-5",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "SS-6",
+          "player": "Chris Olave",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "SS-7",
+          "player": "Garrett Wilson",
+          "team": "New York Jets"
+        },
+        {
+          "number": "SS-8",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "SS-9",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "SS-10",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "SS-11",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "SS-12",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "SS-13",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "SS-14",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "SS-15",
+          "player": "Amon-Ra St. Brown",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "SS-16",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "SS-17",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "SS-18",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "SS-19",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "SS-20",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        }
+      ]
+    },
+    {
+      "id": "transparent-talent",
+      "name": "Transparent Talent",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "TT-1",
+          "player": "Carson Beck",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "TT-2",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "TT-3",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "TT-4",
+          "player": "Denzel Boston",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "TT-5",
+          "player": "Caleb Downs",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "TT-6",
+          "player": "Garrett Nussmeier",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "TT-7",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "TT-8",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "TT-9",
+          "player": "Jordyn Tyson",
+          "team": "New Orleans Saints"
+        },
+        {
+          "number": "TT-10",
+          "player": "Cade Klubnik",
+          "team": "New York Jets"
+        },
+        {
+          "number": "TT-11",
+          "player": "Omar Cooper Jr.",
+          "team": "New York Jets"
+        },
+        {
+          "number": "TT-12",
+          "player": "Makai Lemon",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "TT-13",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "TT-14",
+          "player": "Germie Bernard",
+          "team": "Pittsburgh Steelers"
+        },
+        {
+          "number": "TT-15",
+          "player": "Carnell Tate",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "TT-16",
+          "player": "Justin Herbert",
+          "team": "Los Angeles Chargers"
+        },
+        {
+          "number": "TT-17",
+          "player": "Puka Nacua",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "TT-18",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "TT-19",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "TT-20",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "TT-21",
+          "player": "Garrett Wilson",
+          "team": "New York Jets"
+        },
+        {
+          "number": "TT-22",
+          "player": "Saquon Barkley",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "TT-23",
+          "player": "Jalen Hurts",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "TT-24",
+          "player": "Sam Darnold",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "TT-25",
+          "player": "Jaxon Smith-Njigba",
+          "team": "Seattle Seahawks"
+        },
+        {
+          "number": "TT-26",
+          "player": "Brock Purdy",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "TT-27",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "TT-28",
+          "player": "Emeka Egbuka",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "TT-29",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "TT-30",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        }
+      ]
+    },
+    {
+      "id": "triumvirates",
+      "name": "Triumvirates",
+      "category": "insert",
+      "totalCards": 30,
+      "parallels": [
+        {
+          "name": "Luminous",
+          "printRun": null
+        },
+        {
+          "name": "Luminescent",
+          "printRun": null
+        },
+        {
+          "name": "Illuminator",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "T-1",
+          "player": "Caleb Williams",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "T-2",
+          "player": "Rome Odunze",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "T-3",
+          "player": "Colston Loveland",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "T-4",
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "T-5",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "T-6",
+          "player": "George Pickens",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "T-7",
+          "player": "Patrick Mahomes II",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "T-8",
+          "player": "Kenneth Walker III",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "T-9",
+          "player": "Travis Kelce",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "T-10",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "T-11",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "T-12",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "T-13",
+          "player": "Myles Garrett",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "T-14",
+          "player": "Micah Parsons",
+          "team": "Green Bay Packers"
+        },
+        {
+          "number": "T-15",
+          "player": "Maxx Crosby",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "T-16",
+          "player": "Puka Nacua",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "T-17",
+          "player": "Matthew Stafford",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "T-18",
+          "player": "Davante Adams",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "T-19",
+          "player": "Josh Allen",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "T-20",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "T-21",
+          "player": "Baker Mayfield",
+          "team": "Tampa Bay Buccaneers"
+        },
+        {
+          "number": "T-22",
+          "player": "Drake Maye",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "T-23",
+          "player": "Bo Nix",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "T-24",
+          "player": "Jayden Daniels",
+          "team": "Washington Commanders"
+        },
+        {
+          "number": "T-25",
+          "player": "Jaxson Dart",
+          "team": "New York Giants"
+        },
+        {
+          "number": "T-26",
+          "player": "Cam Ward",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "T-27",
+          "player": "Shedeur Sanders",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "T-28",
+          "player": "Fernando Mendoza",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "T-29",
+          "player": "Ty Simpson",
+          "team": "Los Angeles Rams"
+        },
+        {
+          "number": "T-30",
+          "player": "Drew Allar",
+          "team": "Pittsburgh Steelers"
+        }
+      ]
+    },
+    {
+      "id": "warp-speed",
+      "name": "Warp Speed",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "WS-1",
+          "player": "Lamar Jackson",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "WS-2",
+          "player": "Bijan Robinson",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "WS-3",
+          "player": "Jahmyr Gibbs",
+          "team": "Detroit Lions"
+        },
+        {
+          "number": "WS-4",
+          "player": "Jeremiyah Love",
+          "team": "Arizona Cardinals"
+        },
+        {
+          "number": "WS-5",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers"
+        },
+        {
+          "number": "WS-6",
+          "player": "Saquon Barkley",
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "number": "WS-7",
+          "player": "Ashton Jeanty",
+          "team": "Las Vegas Raiders"
+        },
+        {
+          "number": "WS-8",
+          "player": "Quinshon Judkins",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "WS-9",
+          "player": "Justin Jefferson",
+          "team": "Minnesota Vikings"
+        },
+        {
+          "number": "WS-10",
+          "player": "CeeDee Lamb",
+          "team": "Dallas Cowboys"
+        },
+        {
+          "number": "WS-11",
+          "player": "Chimere Dike",
+          "team": "Tennessee Titans"
+        },
+        {
+          "number": "WS-12",
+          "player": "KC Concepcion",
+          "team": "Cleveland Browns"
+        },
+        {
+          "number": "WS-13",
+          "player": "Zachariah Branch",
+          "team": "Atlanta Falcons"
+        },
+        {
+          "number": "WS-14",
+          "player": "Kenyon Sadiq",
+          "team": "New York Jets"
+        },
+        {
+          "number": "WS-15",
+          "player": "Zay Flowers",
+          "team": "Baltimore Ravens"
+        },
+        {
+          "number": "WS-16",
+          "player": "James Cook",
+          "team": "Buffalo Bills"
+        },
+        {
+          "number": "WS-17",
+          "player": "Tetairoa McMillan",
+          "team": "Carolina Panthers"
+        },
+        {
+          "number": "WS-18",
+          "player": "Luther Burden III",
+          "team": "Chicago Bears"
+        },
+        {
+          "number": "WS-19",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals"
+        },
+        {
+          "number": "WS-20",
+          "player": "Brian Thomas Jr.",
+          "team": "Jacksonville Jaguars"
+        },
+        {
+          "number": "WS-21",
+          "player": "Xavier Worthy",
+          "team": "Kansas City Chiefs"
+        },
+        {
+          "number": "WS-22",
+          "player": "Jaylen Waddle",
+          "team": "Denver Broncos"
+        },
+        {
+          "number": "WS-23",
+          "player": "De'Von Achane",
+          "team": "Miami Dolphins"
+        },
+        {
+          "number": "WS-24",
+          "player": "TreVeyon Henderson",
+          "team": "New England Patriots"
+        },
+        {
+          "number": "WS-25",
+          "player": "DeVonta Smith",
+          "team": "Philadelphia Eagles"
+        }
+      ]
+    }
+  ]
+}
