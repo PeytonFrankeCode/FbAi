@@ -172,6 +172,10 @@ check('sendIfSoldBlocked forwards the reason rather than dropping it',
     /ATTEMPT_KEY/.test(fn),
     'without an attempt marker, a failing build retries on every tick');
 
+  check('  ...and a map more than a day old counts as missing (a missed daily build retries)',
+    /PRICE_BLOCKS_STALE_MS/.test(fn) && /cur\.built/.test(fn),
+    'a missed 13:xx build waits a whole day, and the map can expire first');
+
   // The marker has to be written before the queries run, not after they
   // succeed — otherwise a failure or a crash leaves nothing recorded and the
   // loop is exactly as fast as before.
