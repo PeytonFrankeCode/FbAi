@@ -6,11 +6,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          q() { jq -n --arg s "$1" '{sql:$s}' | curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" --data @- "https://api.cloudflare.com/client/v4/accounts/$A/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" | jq -c '.result[0].results // .errors'; }
-          echo "== by end hour (last 30h)"; q "SELECT substr(end_at,1,13) h, status, COUNT(*) n, SUM(published_at IS NULL) unpub FROM auction_pilot WHERE end_at >= '2026-12-15T06' GROUP BY h, status ORDER BY h"
-          echo "== by seen hour"; q "SELECT substr(seen_at,1,13) h, COUNT(*) n FROM auction_pilot WHERE seen_at >= '2026-12-15T06' GROUP BY h ORDER BY h"
-          echo "== published_at"; q "SELECT substr(published_at,1,13) h, publish_note, COUNT(*) n FROM auction_pilot WHERE published_at >= '2026-12-15' GROUP BY h, publish_note ORDER BY h"
+      - run: |
+          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
+          for i in $(seq 1 30); do
+            L=$(curl -s --max-time 60 "$B/api/debug/auction-pilot" | jq -c '.lastTick | del(.sample)')
+            echo "$(date -u +%H:%M) $L" | cut -c1-400
+            echo "$L" | grep -q '"paced"' && break
+            sleep 60
+          done
