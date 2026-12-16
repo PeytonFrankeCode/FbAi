@@ -7,9 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          curl -s -A "$UA" https://thecardhuddle.com/sitemap.xml > s.xml
-          echo "locs $(grep -c '<loc>' s.xml) bytes $(wc -c < s.xml)"; head -c 600 s.xml; echo
-          echo "lastmods:"; grep -oE '<lastmod>[^<]*' s.xml | cut -c10-19 | sort | uniq -c | sort -rn | head -8
-          echo "players: $(grep -c '/players/' s.xml)"; grep -A2 'players/bo-nix/' s.xml | head -4
-          for x in $(grep -oE '<loc>[^<]*sitemap[^<]*' s.xml | cut -c6- | head -5); do echo "== $x"; curl -s -A "$UA" "$x" > c.xml; echo "locs $(grep -c '<loc>' c.xml)"; grep -oE '<lastmod>[^<]*' c.xml | cut -c10-19 | sort | uniq -c | sort -rn | head -5; done
+          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
+          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" > p.json; jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample))}' p.json | cut -c1-2500
+          echo "== top"; jq -c '[.topSales[]? | {final, end, note, title: .title[0:50]}]' p.json | cut -c1-1500
+          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: (.map|del(.sample)), attempt: .lastAttempt}' | cut -c1-700
