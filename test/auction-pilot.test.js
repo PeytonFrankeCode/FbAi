@@ -44,12 +44,12 @@ const finals = {
   'v1|333|0': { itemId: 'v1|333|0', itemEndDate: end(7), currentBidPrice: { value: '5.00' }, bidCount: 0 },       // no bids: not a sale
   'v1|444|0': { itemId: 'v1|444|0', itemEndDate: end(8), currentBidPrice: { value: '61.00' }, bidCount: 6, reservePriceMet: false }, // reserve missed
 };
-let bulkRefused = false, bulkCalls = 0, singleCalls = 0, quotaLeft = null;
+let bulkRefused = false, bulkCalls = 0, singleCalls = 0, quotaLeft = null, rateReset = null;
 axios.post = async () => ({ data: { access_token: 't', expires_in: 7200 } });
 axios.get = async (url, opts = {}) => {
   if (url.includes('/developer/analytics/v1_beta/rate_limit/')) {
     if (quotaLeft == null) throw new Error('no reading');
-    return { data: { rateLimits: [{ apiName: 'Browse', resources: [{ name: 'buy.browse', rates: [{ remaining: quotaLeft, limit: 5000 }] }] }] } };
+    return { data: { rateLimits: [{ apiName: 'Browse', resources: [{ name: 'buy.browse', rates: [{ remaining: quotaLeft, limit: 5000, ...(rateReset ? { reset: rateReset } : {}) }] }] }] } };
   }
   if (url.endsWith('/item_summary/search')) return { data: { itemSummaries: live } };
   if (url.endsWith('/buy/browse/v1/item/')) {
@@ -124,6 +124,21 @@ const S = require(path.join(ROOT, 'server.js'));
   quotaLeft = 4000;
   r = await S.auctionPilotTick();
   check('with quota to spare it takes its full budget (30 a tick)', r.budget === 71 && r.quotaLeft === 4000, JSON.stringify(r));
+  // Paced to last until eBay's reset, weighted to the US evening.
+  const P = S._auctionPilotPaced;
+  const at = (iso) => Date.parse(iso);
+  const morning = P(4100, at('2026-12-16T08:00:00Z'), at('2026-12-17T08:00:00Z'));
+  const evening = P(4100, at('2026-12-16T22:00:00Z'), at('2026-12-17T08:00:00Z'));
+  check('paced: a US-night tick spends far less than an evening one', morning > 0 && morning * 3 <= evening + 3, `${morning} vs ${evening}`);
+  let left = 4100, spent = 0;
+  for (let t = at('2026-12-16T08:00:00Z'); t < at('2026-12-17T08:00:00Z'); t += 900000) { const b = Math.min(71, P(left, t, at('2026-12-17T08:00:00Z'))); left -= b; spent += b; }
+  check('  ...and spending every tick its share never runs out before the reset', left >= 0 && spent > 3500, `spent ${spent}, left ${left}`);
+  check('  ...and nothing to spend means nothing spent', P(0, at('2026-12-16T22:00:00Z'), at('2026-12-17T08:00:00Z')) === 0);
+  rateReset = new Date(Date.now() + 10 * 3600000).toISOString();
+  quotaLeft = 4000;
+  r = await S.auctionPilotTick();
+  check('  ...and the tick paces when eBay says when the count resets', r.paced === true && r.budget < 71, JSON.stringify(r));
+  rateReset = null;
   quotaLeft = null;
   process.env.AUCTION_PILOT = 'off';
   check('AUCTION_PILOT=off stops it', (await S.auctionPilotTick()).off === true);
