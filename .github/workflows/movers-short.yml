@@ -6,11 +6,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          q() { jq -n --arg s "$1" '{sql:$s}' | curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" --data @- "https://api.cloudflare.com/client/v4/accounts/$A/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" | jq -c '.result[0].results // .errors'; }
+          echo "== seen/end by hour"; q "SELECT substr(seen_at,1,13) h, COUNT(*) n, SUM(status='sold') sold, SUM(status='sold' AND published_at IS NULL) unpub FROM auction_pilot WHERE seen_at >= '2026-12-16T12' GROUP BY h ORDER BY h"
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          for i in $(seq 1 30); do
-            L=$(curl -s --max-time 60 "$B/api/debug/auction-pilot" | jq -c '.lastTick | del(.sample)')
-            echo "$(date -u +%H:%M) $L" | cut -c1-400
-            echo "$L" | grep -q '"paced"' && break
-            sleep 60
-          done
+          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, crossCheck: (.crossCheck | {matched, exact}), published: ([.published[] | select(.note=="published")][0].n), lastTick: (.lastTick | del(.sample)), top: [.topSales[]? | {final, title: .title[0:50]}][0:2]}' | cut -c1-1500
+          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: (.map|del(.sample))}' | cut -c1-400
