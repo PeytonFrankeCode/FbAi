@@ -7823,7 +7823,7 @@ const rainbowPage = document.getElementById('rainbow-page');
 // feature straight back. Anything routing to one lands on Search instead of a
 // blank screen: saved deep links, restored last-view state, and the legacy
 // aliases below all funnel through here.
-const RETIRED_VIEWS = new Set(['floor', 'seller', 'proplus']);
+const RETIRED_VIEWS = new Set(['floor', 'seller', 'proplus', 'news']); // news: tab removed (owner, Dec 2026); articles stay at /news
 
 // The phone menu (index.html, .nav-menu-btn): one button naming the current
 // view, opening the same tabs as a list. Desktop keeps the row of tabs.
