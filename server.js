@@ -11769,8 +11769,14 @@ async function _auctionPilotTick() {
       // the US afternoon and evening. Spending flat out used the allowance up
       // by about 20:00 UTC (Dec 2026), so nothing was watched from 3 PM to
       // 3 AM Eastern, when most card auctions end and most of them sell.
+      //
+      // OFF unless AUCTION_PILOT_PACE=on (Dec 17, 2026). The live site's own
+      // listing searches use most of the 5,000 a day in the US afternoon and
+      // evening, so pacing could not buy evening coverage: it only thinned
+      // the morning (607 sold auctions followed in a day before, 145 with it).
+      // Turn it on once eBay raises the Browse limit (Application Growth Check).
       const resetAt = Date.parse(rate.reset || '');
-      if (Number.isFinite(resetAt) && resetAt > now) {
+      if (String(process.env.AUCTION_PILOT_PACE || '').toLowerCase() === 'on' && Number.isFinite(resetAt) && resetAt > now) {
         budget = Math.min(budget, _auctionPilotPaced(out.quotaLeft - AUCTION_PILOT_RESERVE, now, resetAt));
         out.paced = true;
       }
