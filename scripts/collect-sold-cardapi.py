@@ -749,13 +749,26 @@ def fill_photos(rows: list[dict]) -> int:
     return n
 
 
+FIX_PAGE = 20_000
+
+
 def fix_stored() -> None:
     """One pass over the Card API sales already stored: re-file any whose
     sport the current rules read differently (drop soccer), and give photo-
     less ones a photo of the same card. Runs when this script changes."""
-    rows = d1("SELECT s.item_id, s.title, s.sport, s.player, s.price_cents, s.shipping_cents, s.currency, s.sold_date, "
-              "s.listing_format, s.bids, s.best_offer, s.image_url, s.offer_known FROM sales s "
-              f"JOIN vendor_sales v ON v.item_id = s.item_id WHERE v.vendor = '{VENDOR}'")
+    # Read in pages: all of them at once passed D1's 50 MB answer limit at
+    # 155,000 stored sales (18 Dec 2026) and stopped that day's collection.
+    rows: list[dict] = []
+    last = ""
+    while True:
+        page = d1("SELECT s.item_id, s.title, s.sport, s.player, s.price_cents, s.shipping_cents, s.currency, s.sold_date, "
+                  "s.listing_format, s.bids, s.best_offer, s.image_url, s.offer_known FROM sales s "
+                  f"JOIN vendor_sales v ON v.item_id = s.item_id WHERE v.vendor = '{VENDOR}' "
+                  f"AND s.item_id > {_sql_literal(last)} ORDER BY s.item_id LIMIT {FIX_PAGE}")
+        rows.extend(page)
+        if len(page) < FIX_PAGE:
+            break
+        last = str(page[-1]["item_id"])
     log(f"fix: {len(rows):,} stored Card API sales")
     if EBAY_ONLY:
         # eBay only (owner, Nov 2026): the Fanatics, Goldin and auction-house
@@ -1074,7 +1087,10 @@ def main() -> int:
         return 0
     if os.environ.get("CARDAPI_FIX") == "1" and PAID and not DRY_RUN:
         ensure_tracking()
-        fix_stored()
+        try:
+            fix_stored()
+        except Exception as exc:  # noqa: BLE001 - a tidy-up never stops the day's collection
+            log(f"fix: skipped ({str(exc)[:200]})")
         log("")
     # Only the day's first run collects. Every later start (another scheduled
     # try, a backup start, a push to main) stops here. Asked of the vendor, not
