@@ -34,6 +34,10 @@ check('a blank sport is filled from the site\'s basketball, baseball and footbal
 check('a dry run never spends more than 300 rows, on any plan', /if os\.environ\.get\("DRY_RUN"\) == "1":\s+ROWS = min\(ROWS, 300\)/.test(py));
 check('the rows the fresh day leaves go to the day 14 days back, nearly complete by then', /def process_day/.test(py) && /## complete pass/.test(py) && /"window": 60/.test(py) && /MATURE_DAYS = int\(os\.environ\.get\("CARDAPI_MATURE_DAYS"\) or 14\)/.test(py));
 const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'collect-sold-cardapi.yml'), 'utf8');
+check('the Builder promotion runs Starter as Builder until 1 Jan 2027, then ends by itself',
+  /BUILDER_PROMO_UNTIL = "2027-01-01"/.test(py) && /if PLAN == "starter" and datetime\.now\(timezone\.utc\)\.date\(\)\.isoformat\(\) < BUILDER_PROMO_UNTIL:\s+PLAN = "builder"/.test(py));
+check('  ...and the cap is enforced in batches, so the 1 Jan excess never goes to D1 as one statement',
+  /PRUNE_BATCH = 10_000/.test(py) && /while done < extra:/.test(py) && /LIMIT \{k\}/.test(py));
 check('the workflow runs nightly and reads CARDAPI_PLAN from a repo variable', /cron:/.test(wf) && /vars\.CARDAPI_PLAN/.test(wf));
 
 check('every fetched page is saved as a 30-day artifact, and a saved run can be replayed without spending rows', /def save_raw/.test(py) && /save_raw\(j\.get\("data"\)/.test(py) && /REPLAY_DIR/.test(py) && /actions\/upload-artifact@v4/.test(wf) && /retention-days: 30/.test(wf) && /cardapi-replay\.txt/.test(wf) && /github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/.test(wf));

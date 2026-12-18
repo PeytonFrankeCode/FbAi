@@ -102,6 +102,14 @@ PLANS = {
 PLAN = (os.environ.get("CARDAPI_PLAN") or "free").strip().lower()
 if PLAN not in PLANS:
     PLAN = "free"
+# The Card API gave this key Builder until 1 Jan 2027 (their email, 18 Dec
+# 2026: "nothing changes on your bill"). Until then a Starter key collects as
+# Builder: 50,000 rows a day and Builder's storage cap. On 1 Jan it is Starter
+# again by itself, and prune_to_cap() brings the stored records back under
+# Starter's 500,000 cap, oldest first, in batches.
+BUILDER_PROMO_UNTIL = "2027-01-01"
+if PLAN == "starter" and datetime.now(timezone.utc).date().isoformat() < BUILDER_PROMO_UNTIL:
+    PLAN = "builder"
 PAID = PLAN != "free"
 # Stay a little under each limit: the probe and the site share the key.
 ROWS = int(os.environ.get("CARDAPI_ROWS") or (300 if not PAID else PLANS[PLAN]["rows"] - 300))
@@ -663,17 +671,27 @@ def insert_sql(rows: list[dict], vendor: str = VENDOR) -> str:
     return "\n".join(out) + "\n"
 
 
+PRUNE_BATCH = 10_000   # one D1 statement deletes at most this many
+
+
 def prune_to_cap() -> int:
-    """Delete the oldest Card API sales beyond the plan's storage cap."""
+    """Delete the oldest Card API sales beyond the plan's storage cap.
+
+    In batches: after the Builder promotion ends (1 Jan 2027) the excess can
+    be well over 100,000, too many for one D1 statement."""
     n = int((d1(f"SELECT COUNT(*) AS n FROM vendor_sales WHERE vendor = '{VENDOR}'") or [{"n": 0}])[0]["n"])
     extra = n - STORE_CAP
     if extra <= 0:
         return 0
-    old = (f"SELECT item_id FROM vendor_sales WHERE vendor = '{VENDOR}' "
-           f"ORDER BY sold_date, added_at LIMIT {extra}")
-    push_sql(CF_ACCOUNT, D1_ID, CF_TOKEN,
-             f"DELETE FROM sales WHERE item_id IN ({old});\n"
-             f"DELETE FROM vendor_sales WHERE item_id IN ({old});\n")
+    done = 0
+    while done < extra:
+        k = min(PRUNE_BATCH, extra - done)
+        old = (f"SELECT item_id FROM vendor_sales WHERE vendor = '{VENDOR}' "
+               f"ORDER BY sold_date, added_at LIMIT {k}")
+        push_sql(CF_ACCOUNT, D1_ID, CF_TOKEN,
+                 f"DELETE FROM sales WHERE item_id IN ({old});\n"
+                 f"DELETE FROM vendor_sales WHERE item_id IN ({old});\n")
+        done += k
     return extra
 
 
