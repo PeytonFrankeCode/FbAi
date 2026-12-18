@@ -38,6 +38,8 @@ check('the Builder promotion runs Starter as Builder until 1 Jan 2027, then ends
   /BUILDER_PROMO_UNTIL = "2027-01-01"/.test(py) && /if PLAN == "starter" and datetime\.now\(timezone\.utc\)\.date\(\)\.isoformat\(\) < BUILDER_PROMO_UNTIL:\s+PLAN = "builder"/.test(py));
 check('  ...and the cap is enforced in batches, so the 1 Jan excess never goes to D1 as one statement',
   /PRUNE_BATCH = 10_000/.test(py) && /while done < extra:/.test(py) && /LIMIT \{k\}/.test(py));
+check('the stored-sales tidy-up reads in pages and can never stop a collection',
+  /FIX_PAGE = 20_000/.test(py) && /ORDER BY s\.item_id LIMIT \{FIX_PAGE\}/.test(py) && /fix: skipped/.test(py));
 check('the workflow runs nightly and reads CARDAPI_PLAN from a repo variable', /cron:/.test(wf) && /vars\.CARDAPI_PLAN/.test(wf));
 
 check('every fetched page is saved as a 30-day artifact, and a saved run can be replayed without spending rows', /def save_raw/.test(py) && /save_raw\(j\.get\("data"\)/.test(py) && /REPLAY_DIR/.test(py) && /actions\/upload-artifact@v4/.test(wf) && /retention-days: 30/.test(wf) && /cardapi-replay\.txt/.test(wf) && /github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/.test(wf));
