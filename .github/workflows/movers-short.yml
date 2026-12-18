@@ -6,7 +6,16 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== pilot"; curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, crossCheck: (.crossCheck | {matched, exact}), published: ([.published[] | select(.note=="published")][0].n), lastTick: (.lastTick | del(.sample)), top: [.topSales[]? | {final, title: .title[0:55]}][0:2]}' | cut -c1-1500
-          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: (.map|del(.sample))}' | cut -c1-400
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          K: ${{ secrets.CARD_API_KEY }}
+          P: ${{ vars.CARDAPI_PLAN }}
+        run: |
+          echo "== plan var: '${P}'"
+          q() { jq -n --arg s "$1" '{sql:$s}' | curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" --data @- "https://api.cloudflare.com/client/v4/accounts/$A/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" | jq -c '.result[0].results // .errors'; }
+          echo "== stored"; q "SELECT vendor, COUNT(*) n, MIN(sold_date) first, MAX(sold_date) last FROM vendor_sales GROUP BY vendor"
+          echo "== by month"; q "SELECT substr(sold_date,1,7) m, COUNT(*) n FROM vendor_sales WHERE vendor='cardapi' GROUP BY m ORDER BY m"
+          echo "== sales total"; q "SELECT COUNT(*) n FROM sales"
+          echo "== usage"; curl -s -H "Authorization: Bearer $K" "https://www.thecardapi.com/api/v1/account/usage" | head -c 600; echo
+          curl -s -H "X-API-Key: $K" "https://www.thecardapi.com/api/v1/account" | head -c 600; echo
