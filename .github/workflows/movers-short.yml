@@ -8,7 +8,7 @@ jobs:
     steps:
       - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== build"; curl -s --max-time 300 "$B/api/debug/price-blocks?build=1" | jq -c '{ran: (.ran | del(.sample)?), attempt: .lastAttempt}' | cut -c1-1500
+          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: (.map|del(.sample)), attempt: .lastAttempt}' | cut -c1-1500
           for p in players/bo-nix sets/2024-donruss-football players/jayden-daniels sets/2024-panini-prizm-football; do
             h=$(curl -s --max-time 60 "$B/$p/")
             echo "== $p: keyed $(grep -o 'data-ck=' <<<"$h" | wc -l), priced $(grep -o 'lp-cprice' <<<"$h" | wc -l)"
