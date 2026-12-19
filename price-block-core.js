@@ -320,7 +320,45 @@ function changedPages(prev, next, { pct = 0.03, minSales = 3 } = {}) {
   return out;
 }
 
+// ---- Prices beside each card in the checklist (owner, Dec 2026) ----
+//
+// Search Console: 5,415 pages "Crawled - currently not indexed". Most of a
+// page is a checklist Google already has from bigger sites; what only this
+// site has is what each card sells for. So every card in a priced page's
+// checklist with sales behind it shows its median and how many sold.
+//
+// The daily build stores one list per priced page, `${a}|${number}` -> [median
+// cents, sales], where `a` is the player (set pages) or the product id (player
+// pages), split across CARD_SHARDS KV values so a page view reads one small
+// one. The Worker matches each <li> as the page streams out.
+const CARD_SHARDS = 16;
+const CARD_KEY_PREFIX = 'priceblocks:cards:v1:';
+
+function cardShard(pageKey) {
+  let h = 0;
+  for (const ch of String(pageKey || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % CARD_SHARDS;
+}
+
+// The same reading as server.js _normCol(): drop ' . , " ` ’ -, lowercase,
+// trim, single spaces. The build's keys come out of SQL that way, so the
+// checklist's names and numbers have to go through the same steps to match.
+function normKey(v) {
+  return String(v == null ? '' : v).replace(/['.,"`’-]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+// "$51.35 · 24 sold", or "$4.00 · 1 sale". Plain text in a span: a crawler
+// reads it without running anything.
+function cardPriceHtml(entry) {
+  if (!Array.isArray(entry) || !(entry[1] > 0) || !(Number(entry[0]) > 0)) return '';
+  const m = money(Number(entry[0]));
+  if (!m) return '';
+  const n = Number(entry[1]);
+  return ` <span class="lp-cprice">${esc(m)} &middot; ${n.toLocaleString('en-US')} ${n === 1 ? 'sale' : 'sold'}</span>`;
+}
+
 module.exports = {
+  CARD_SHARDS, CARD_KEY_PREFIX, cardShard, normKey, cardPriceHtml,
   MIN_SALES, MIN_CARDS, TOP_CARDS, EPN_PARAMS, THUMB_SIZE, thumb,
   median, money, esc, summarise, render, pricedHead, TITLE_PHRASE, keyFor, pagePath, changedPages, ebaySearchUrl, cardSearchHref,
 };

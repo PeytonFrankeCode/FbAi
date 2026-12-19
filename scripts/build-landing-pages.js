@@ -35,6 +35,7 @@ const { execFileSync } = require('child_process');
 // reimplemented: if the builder's idea of "the same name" drifts from the
 // join's, the join starts dropping pages again and nothing says why.
 const { norm: normName } = require(path.join(__dirname, '..', 'set-key.js'));
+const { normKey: priceNorm } = require(path.join(__dirname, '..', 'price-block-core.js'));
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -476,6 +477,30 @@ function prefillHref(q) { return '/?prefill=' + encodeURIComponent(jsonText(q));
 // sales join already uses.
 function cardMemberKey(c) {
   return normName(c && c.player) + '|' + normName(c && c.number);
+}
+
+// The key the Worker prices a checklist card by (Dec 2026): data-ck on its
+// <li>, matched against the daily build's card list for the page. A set's card
+// is player|number across the whole product; a player's card is
+// product|number. A key that turns up twice (a base #4 and an insert #4)
+// gets none: a sale cannot say which of the two it was.
+const _productCardKeys = new WeakMap();
+function productCardKeyCounts(cl) {
+  let m = _productCardKeys.get(cl);
+  if (m) return m;
+  m = new Map();
+  for (const st of cl.sets || []) for (const c of (st.cards || [])) {
+    if (!c.player || c.number == null || c.number === '') continue;
+    const k = `${priceNorm(c.player)}|${priceNorm(c.number)}`;
+    m.set(k, (m.get(k) || 0) + 1);
+  }
+  _productCardKeys.set(cl, m);
+  return m;
+}
+function setCardAttr(cl, c) {
+  if (!c.player || c.number == null || c.number === '') return '';
+  const k = `${priceNorm(c.player)}|${priceNorm(c.number)}`;
+  return productCardKeyCounts(cl).get(k) === 1 ? ` data-ck="${esc(k)}"` : '';
 }
 
 function priceSlot(kind, id) {
@@ -927,7 +952,7 @@ ${priceSlot('set', cl.id)}
       // straight into a price search.
       const slug = playerSlug.get(player);
       const href = slug ? `${S.base}/players/${slug}/` : prefillHref([player, cl.year, cl.brand].filter(Boolean).join(' '));
-      html += `        <li><a href="${href}">${num}${esc(player)}${team}</a></li>\n`;
+      html += `        <li${setCardAttr(cl, c)}><a href="${href}">${num}${esc(player)}${team}</a></li>\n`;
       rendered++;
     }
     html += `      </ul>\n    </section>\n`;
@@ -1038,7 +1063,7 @@ ${priceSlot('subset', cl.id + '/' + slug)}
     const team = c.team ? ` <span class="lp-team">${esc(c.team)}</span>` : '';
     const pslug = playerSlug.get(player);
     const href = pslug ? `${S.base}/players/${pslug}/` : prefillHref([player, cl.year, cl.brand, setName].filter(Boolean).join(' '));
-    html += `      <li><a href="${href}">${num}${esc(player)}${team}</a></li>\n`;
+    html += `      <li${setCardAttr(cl, c)}><a href="${href}">${num}${esc(player)}${team}</a></li>\n`;
     rendered++;
   }
   html += `    </ul>\n`;
@@ -1255,11 +1280,15 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
       // variations ("Base - Golden Mirror Variations") last.
       const rank = (c) => (/^base( set)?$/i.test(c.subset || '') ? 0 : /^base\b/i.test(c.subset || '') ? 2 : 1);
       const ordered = n < set.cards.length ? [...set.cards].sort((a, b) => rank(a) - rank(b)) : set.cards;
+      const numCount = new Map();
+      for (const c of set.cards) if (c.number != null && c.number !== '') { const k = priceNorm(c.number); numCount.set(k, (numCount.get(k) || 0) + 1); }
       for (const c of ordered.slice(0, n)) {
         const num = c.number != null ? `#${esc(c.number)} ` : '';
         const par = c.parallels ? ` <span class="lp-team">${c.parallels} parallels</span>` : '';
         const q = [p.name, c.year, c.brand].filter(Boolean).join(' ');
-        html += `        <li><a href="${prefillHref(q)}">${num}${esc(c.subset)}${par}</a></li>\n`;
+        const nk = c.number != null && c.number !== '' ? priceNorm(c.number) : '';
+        const ck = nk && c.setId && numCount.get(nk) === 1 ? ` data-ck="${esc(`${c.setId}|${nk}`)}"` : '';
+        html += `        <li${ck}><a href="${prefillHref(q)}">${num}${esc(c.subset)}${par}</a></li>\n`;
         rendered++;
       }
       html += `      </ul>\n`;
@@ -1546,6 +1575,7 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 .lp-cards li{margin:0}
 .lp-cards a{display:block;padding:.3rem .5rem;border-radius:6px;color:var(--text);font-size:.92rem}
 .lp-cards a:hover{background:var(--card);text-decoration:none}
+.lp-cprice{display:block;color:var(--accent);font-size:.8rem;font-weight:600;margin-top:.1rem}
 .lp-team{color:var(--muted);font-size:.82rem}
 .lp-truncate{margin:1.5rem 0;padding:.9rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:.95rem}
 .lp-related{border-top:1px solid var(--border);margin-top:2.25rem;padding-top:1rem}

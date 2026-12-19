@@ -1,39 +1,15 @@
-// A price on every parallel of every card a player has in a product — what
-// Rainbow Mode shows on its tiles — sold or not.
+// The price beside each checklist card (Dec 2026).
+//
+// The build writes data-ck="<player>|<number>" (set pages) or
+// "<product>|<number>" (player pages) on each card; the price build stores
+// each page's card medians under the same keys; the Worker joins the two.
+// The failures that matter: the two sides normalising differently (no price
+// ever shows), a key shared by two cards on one page (one card wears the
+// other's price), and a price printed from nothing.
 const path = require('path');
-const { DatabaseSync } = require('node:sqlite');
-
-const db = new DatabaseSync(':memory:');
-db.exec(`CREATE TABLE sales (item_id TEXT, sold_date TEXT, title TEXT, price_cents INTEGER, currency TEXT,
-  listing_format TEXT, grader TEXT, grade TEXT, player TEXT, parallel TEXT, year TEXT, set_name TEXT,
-  card_number TEXT, confidence REAL, best_offer INTEGER, bids INTEGER, image_url TEXT)`);
-const ins = db.prepare(`INSERT INTO sales (item_id, sold_date, title, price_cents, grader, grade, player, parallel,
-  year, set_name, card_number, confidence, best_offer) VALUES (?,?,?,?,?,?,?,?,?,?,?,0.9,0)`);
-let n = 0;
-const sale = (title, cents, { parallel = '', num, grader = null, grade = null, player = 'Patrick Mahomes' } = {}) =>
-  ins.run(`i${n++}`, `2026-09-${String(10 + (n % 15)).padStart(2, '0')}`, title, cents, grader, grade, player,
-          parallel, '2017', 'Prizm', num);
-for (let i = 0; i < 3; i++) sale('2017 Panini Prizm Patrick Mahomes II #269 RC', 30000, { num: '269' });
-for (let i = 0; i < 3; i++) sale('2017 Panini Prizm Patrick Mahomes II #269 Silver Prizm RC', 90000, { num: '269', parallel: 'Silver Prizm' });
-sale('2017 Panini Prizm Patrick Mahomes II #269 RC PSA 10', 150000, { num: '269', grader: 'PSA', grade: '10' });
-for (let i = 0; i < 2; i++) sale('2017 Panini Prizm Instant Impact Patrick Mahomes II #8', 6000, { num: '8' });
-// A column saying "Gold" with no /10 on the title is not the Gold /10, and a
-// title numbered /10 is not the unnumbered Silver.
-sale('2017 Panini Prizm Patrick Mahomes II #269 Gold Prizm RC', 4000, { num: '269', parallel: 'Gold Prizm' });
-sale('2017 Panini Prizm Patrick Mahomes II #269 Silver Prizm 7/10 RC', 5000000, { num: '269', parallel: 'Silver Prizm' });
-// A chase pack is not the card on its photo.
-sale('2017 Prizm Mahomes CHASE PACK #269 Gold?', 500000, { num: '269' });
-
-const d1 = { prepare(sql) {
-  let b = [];
-  const api = { bind(...a) { b = a; return api; },
-    async all() { return { results: db.prepare(sql).all(...b) }; },
-    async first() { return db.prepare(sql).get(...b) || null; } };
-  return api;
-} };
-require(path.join(__dirname, '..', 'db.js')).getNflDb = () => d1;
-process.env.CF_WORKER = '1';
-const S = require(path.join(__dirname, '..', 'server.js'));
+const fs = require('fs');
+const ROOT = path.join(__dirname, '..');
+const core = require(path.join(ROOT, 'price-block-core.js'));
 
 let failures = 0;
 const check = (label, ok, detail) => {
@@ -41,44 +17,72 @@ const check = (label, ok, detail) => {
   if (!ok) failures++;
 };
 
-(async () => {
-  const PID = '2017-panini-prizm-football';
-  S._primeParallelLadder({ builtAt: 'test', products: {
-    [PID]: { ref: '', rungs: { '': { f: 1, n: 60, lo: 0.9, hi: 1.1 }, silver: { f: 3, n: 40, lo: 0.9, hi: 1.1 },
-                               gold: { f: 40, n: 9, lo: 0.7, hi: 1.4 } },
-             levels: { q25: 5, q50: 12, cards: 200 } },
-  }, curves: {} });
+// ---- the key, both sides ----
+{
+  check('normKey matches the SQL _normCol: punctuation out, lowercase, spaces collapsed',
+    core.normKey("Ja'Marr  Chase") === 'jamarr chase' && core.normKey('RR-12') === 'rr12'
+      && core.normKey('D.K. Metcalf') === 'dk metcalf' && core.normKey(null) === '');
+  const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
+  const m = /function _normCol\(col\)[\s\S]*?for \(const ch of (\[[^\]]+\])/.exec(src);
+  const sqlChars = m ? eval(m[1]).map(c => c === "''" ? "'" : c).sort().join('') : '';
+  const jsChars = ["'", '.', ',', '"', '`', '’', '-'].sort().join('');
+  check('  ...and strips exactly the characters _normCol strips', sqlChars === jsChars, `${sqlChars} vs ${jsChars}`);
+  check('the shard is stable and in range',
+    core.cardShard('player:bo-nix') === core.cardShard('player:bo-nix')
+      && [...Array(200).keys()].every(i => { const s = core.cardShard('set:x' + i); return s >= 0 && s < core.CARD_SHARDS; }));
+}
 
-  const r = await S._checklistPrices(PID, 'Patrick Mahomes II');
-  check('the player\'s cards are found', r.available && r.cards.length === 9, `${r.cards && r.cards.length} cards`);
-  const card = (set) => r.cards.find(c => c.set === set);
-  const par = (set, name) => (card(set).parallels || []).find(p => p.name === name);
+// ---- what a card shows ----
+{
+  check('a priced card shows its median and how many sold',
+    core.cardPriceHtml([5135, 24]).includes('$51.35') && core.cardPriceHtml([5135, 24]).includes('24 sold'));
+  check('  ...one sale reads "1 sale"', core.cardPriceHtml([900, 1]).includes('1 sale'));
+  check('  ...and no data shows nothing, never "$NaN" or "0 sold"',
+    core.cardPriceHtml(undefined) === '' && core.cardPriceHtml([null, 3]) === '' && core.cardPriceHtml([500, 0]) === '');
+}
 
-  check('Base #269 carries its raw sales price', par('Base Set', 'Base').price === 300 && !par('Base Set', 'Base').estimated,
-    JSON.stringify(par('Base Set', 'Base')));
-  check('Silver (the checklist\'s "Prizm") carries its own', par('Base Set', 'Prizm').price === 900);
-  const gold = par('Base Set', 'Prizm Gold');
-  check('Gold /10 is estimated off the ladder from the card\'s own level ($300 × 40)',
-    gold.estimated && Math.abs(gold.price - 12000) < 1, JSON.stringify(gold));
-  check('a "Gold" sale with no /10 on it is not priced as the Gold /10', gold.estimated && gold.sales === 0);
-  check('  ...and a sale numbered /10 is not the unnumbered Silver', par('Base Set', 'Prizm').sales === 3,
-    JSON.stringify(par('Base Set', 'Prizm')));
-  check('the slab and the chase pack are not in the raw price', par('Base Set', 'Base').sales === 4);
-  check('Instant Impact #8 is placed on its insert and priced', par('Instant Impact', 'Base').price === 60);
-  check('an insert with no sale of its own is left unpriced',
-    card('Rookie Introductions').parallels.every(p => p.price == null));
+// ---- the build side: the price build's lists ----
+{
+  const S = require(path.join(ROOT, 'server.js'));
+  const productOf = (y, s) => (y === '2024' && s === 'donruss' ? { id: '2024-donruss-football' } : null);
+  const playerOf = (p) => (p === 'bo nix' ? { slug: 'bo-nix' } : null);
+  const setRows = { results: [
+    { y: '2024', s: 'donruss', p: 'bo nix', n: '301', median: 1200, sales: 30 },
+    { y: '2024', s: 'donruss', p: 'bo nix', n: '301', median: 9900, sales: 2 }, // same card, other spelling: fewer sales lose
+    { y: '2024', s: 'donruss', p: '', n: '5', median: 100, sales: 4 },          // no player: no key
+    { y: '1999', s: 'topps', p: 'bo nix', n: '1', median: 100, sales: 4 },      // no page
+  ] };
+  const playerRows = { results: [
+    { y: '2024', s: 'donruss', p: 'bo nix', n: '301', median: 1200, sales: 30 },
+    { y: '2024', s: 'donruss', p: 'bo nix', n: '', median: 1200, sales: 30 },
+  ] };
+  const lists = S._priceCardLists(new Map(), setRows, playerRows, productOf, playerOf, () => true);
+  const set = lists.get('set:2024-donruss-football'), pl = lists.get('player:bo-nix');
+  check('a set page lists its cards by player|number',
+    set && JSON.stringify(set) === JSON.stringify({ 'bo nix|301': [1200, 30] }), JSON.stringify(set));
+  check('a player page lists its cards by product|number',
+    pl && JSON.stringify(pl) === JSON.stringify({ '2024-donruss-football|301': [1200, 30] }), JSON.stringify(pl));
+  const none = S._priceCardLists(new Map(), setRows, playerRows, productOf, playerOf, () => false);
+  check('pages the build is not keeping get no list', none.size === 0);
+}
 
-  // A player with no sales at all: base-set cards from the product's typical card.
-  const e = await S._checklistPrices(PID, 'Eric Ebron');
-  const eb = e.cards.find(c => c.set === 'Base Set');
-  const ebBase = eb.parallels.find(p => p.name === 'Base'), ebGold = eb.parallels.find(p => p.name === 'Prizm Gold');
-  check('an unsold base card is priced from the product\'s typical card', ebBase.estimated && ebBase.price === 5
-    && ebBase.confidence === 'low', JSON.stringify(ebBase));
-  check('and its Gold /10 off the ladder from there', ebGold.estimated && ebGold.price === 200, JSON.stringify(ebGold));
+// ---- the page side: data-ck only where it names one card ----
+{
+  const b = fs.readFileSync(path.join(ROOT, 'scripts', 'build-landing-pages.js'), 'utf8');
+  check('the build keys cards with the same normKey the price build matches on',
+    /normKey: priceNorm/.test(b) && /setCardAttr\(cl, c\)/.test(b));
+  check('  ...and leaves a key off when two cards on the page would share it',
+    /=== 1 \?/.test(b) || /!== 1/.test(b) || /> 1/.test(b));
+}
 
-  const none = await S._checklistPrices(PID, 'Nobody At All');
-  check('a player not in the checklist is refused', !none.available && none.reason === 'not-in-checklist');
+// ---- the Worker joins them ----
+{
+  const w = fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8');
+  check('the Worker fills prices only on checklist cards that carry a key',
+    /ul\.lp-cards li\[data-ck\]/.test(w) && /class CardPriceFiller/.test(w));
+  check('  ...and a subset page reads its product\'s list',
+    /export function cardListKeyForPath/.test(w) && /subset:\(\[\^\/\]\+\)\\\//.test(w));
+}
 
-  console.log(failures ? `\n${failures} check(s) failed` : '\nall checklist-prices checks passed');
-  process.exit(failures ? 1 : 0);
-})().catch(e => { console.error(e); process.exit(1); });
+console.log(failures ? `\n${failures} check(s) failed` : '\nall checklist-price checks passed');
+process.exit(failures ? 1 : 0);
