@@ -6,11 +6,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: (.map|del(.sample)), attempt: .lastAttempt}' | cut -c1-1500
-          for p in players/bo-nix sets/2024-donruss-football players/jayden-daniels sets/2024-panini-prizm-football; do
-            h=$(curl -s --max-time 60 "$B/$p/")
-            echo "== $p: keyed $(grep -o 'data-ck=' <<<"$h" | wc -l), priced $(grep -o 'lp-cprice' <<<"$h" | wc -l)"
-            grep -o '<li data-ck="[^"]*"><a[^>]*>[^<]*\(<[^/][^>]*>[^<]*</[^>]*>\)*[^<]*<span class="lp-cprice">[^<]*' <<<"$h" | sed 's/<[^>]*>/ /g' | head -4
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$A"
+          q() { curl -s -X POST "$api/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" -H "Authorization: Bearer $T" -H 'content-type: application/json' --data "$(jq -nc --arg s "$1" '{sql:$s}')" | jq -c '.result[0].results // .errors' | cut -c1-1500; }
+          echo "== window rows by sold week"; q "SELECT strftime('%Y-%W', sold_date) wk, COUNT(*) n FROM sales WHERE sold_date >= date('now','-50 day') AND price_cents > 0 GROUP BY wk ORDER BY wk"
+          echo "== rows by vendor added since Dec 10"; q "SELECT vendor, COUNT(*) n FROM sales WHERE sold_date >= date('now','-45 day') GROUP BY vendor ORDER BY n DESC LIMIT 8"
+          now=$(date +%s)000; from=$(( $(date +%s) - 8*3600 ))000
+          for needle in "price block" "PriceBlocks" "buildPriceBlocks" "exceeded"; do
+            echo "== logs: $needle"
+            curl -s -X POST "$api/workers/observability/telemetry/query" -H "Authorization: Bearer $T" -H 'content-type: application/json' \
+              --data "$(jq -nc --arg n "$needle" --argjson f $from --argjson t $now '{queryId:"q",view:"events",limit:15,timeframe:{from:$f,to:$t},parameters:{filters:[{key:"$metadata.message",operation:"includes",type:"string",value:$n}]}}')" \
+              | jq -c '.success, .errors, ([.result.events.events[]? | {t: (.timestamp/1000|todate), m: (.["$metadata"].message // .source)}][0:15])' | cut -c1-3000
           done
