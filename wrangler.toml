@@ -16,6 +16,13 @@ compatibility_flags = ["nodejs_compat"]
 # in server.js are Node-only; Workers isolates don't persist between requests.)
 # The drip's own day-based delay gates + 12h throttle pace actual sends, so a
 # frequent tick just keeps welcomes timely without over-emailing.
+# The daily price build (with the checklist card prices) reads ~220k sales
+# over its 45-day window since the Card API Builder promo roughly tripled
+# daily volume (Dec 2026). At the default 30s of CPU it was killed partway
+# and never wrote: Dec 14 and Dec 19. CPU is billed only as used.
+[limits]
+cpu_ms = 300000
+
 [triggers]
 crons = ["*/15 * * * *"]
 
