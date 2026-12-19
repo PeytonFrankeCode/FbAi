@@ -620,14 +620,16 @@ async function cardPriceList(env, core, pageKey) {
   const i = core.cardShard(pageKey);
   const now = Date.now();
   let hit = _cardShards.get(i);
-  if (!hit || now - hit.at >= PRICE_BLOCKS_ISOLATE_TTL) {
+  // A shard that was not there yet (the build had not run) is asked again
+  // after five minutes, not held empty for the hour.
+  if (!hit || now - hit.at >= (hit.empty ? 300000 : PRICE_BLOCKS_ISOLATE_TTL)) {
     let pages = {};
     try {
       const { cacheGet } = await init(env);
       const v = cacheGet ? await cacheGet(core.CARD_KEY_PREFIX + i) : null;
       if (v && v.pages) pages = v.pages;
     } catch (err) { console.error('card prices unavailable:', err && err.message); }
-    _cardShards.set(i, hit = { at: now, pages });
+    _cardShards.set(i, hit = { at: now, pages, empty: !Object.keys(pages).length });
   }
   return hit.pages[pageKey] || null;
 }
