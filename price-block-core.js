@@ -357,7 +357,51 @@ function cardPriceHtml(entry) {
   return ` <span class="lp-cprice">${esc(m)} &middot; ${n.toLocaleString('en-US')} ${n === 1 ? 'sale' : 'sold'}</span>`;
 }
 
+// What kind of card a checklist section holds (Dec 2026), as one or more
+// letters the price build also derives from each sale: o = an Optic Preview
+// inside a non-Optic product, z = oversize, a = autograph, r = memorabilia.
+// Two cards that share a player and number (Rated Rookie #327 and Optic
+// Rated Rookies Preview #327) usually differ here, so each gets its own price.
+// The order of the letters is fixed; server.js builds the same string in SQL.
+function cardClass(productName, sectionName) {
+  const n = String(sectionName || '').toLowerCase(), pn = String(productName || '').toLowerCase();
+  let c = '';
+  if (!/optic/.test(pn) && /optic|preview/.test(n)) c += 'o';
+  if (/oversize/.test(n)) c += 'z';
+  if (/autograph|signature|\bautos?\b|signed/.test(n)) c += 'a';
+  if (/\b(jerseys?|patch(es)?|materials?|memorabilia|relics?|swatch(es)?|laundry|tags?|shields?|threads|fabric|nameplates?)\b/.test(n)
+    && !/jersey numbers?/.test(n)) c += 'r';
+  return c;
+}
+
+// Sections that are parallels of the base card under their own heading
+// (Donruss's Jersey Number and Season Stat Line, "Base Parallels"). A sale of
+// one is priced with the base card, as on every other card, so when the base
+// card and these share a key the base card keeps it and these go without.
+const PARALLEL_SECTION = /parallel|jersey numbers?|season stat line|aspirations|\bstatus\b|printing plates?|first edition|scorecard|press proof/i;
+
+// Give each checklist entry its price key, or none when a sale could not say
+// which of two cards it was. entries: [{ base: 'player|number' or
+// 'product|number', product, section }]; returns one key or '' per entry.
+function assignCardKeys(entries) {
+  const groups = new Map();
+  const keys = entries.map(e => {
+    const k = `${e.base}|${cardClass(e.product, e.section)}`;
+    if (!groups.has(k)) groups.set(k, []);
+    return k;
+  });
+  entries.forEach((e, i) => groups.get(keys[i]).push(i));
+  const out = entries.map(() => '');
+  for (const [k, idx] of groups) {
+    if (idx.length === 1) { out[idx[0]] = k; continue; }
+    const main = idx.filter(i => !PARALLEL_SECTION.test(entries[i].section || ''));
+    if (main.length === 1) out[main[0]] = k;
+  }
+  return out;
+}
+
 module.exports = {
+  cardClass, assignCardKeys, PARALLEL_SECTION,
   CARD_SHARDS, CARD_KEY_PREFIX, cardShard, normKey, cardPriceHtml,
   MIN_SALES, MIN_CARDS, TOP_CARDS, EPN_PARAMS, THUMB_SIZE, thumb,
   median, money, esc, summarise, render, pricedHead, TITLE_PHRASE, keyFor, pagePath, changedPages, ebaySearchUrl, cardSearchHref,

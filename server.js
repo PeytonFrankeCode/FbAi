@@ -23035,6 +23035,13 @@ function _priceMergeSlice(cards, rows) {
     let card = cards.get(k);
     if (!card) { cards.set(k, card = { y: r.y, s: r.s, p: r.p, n: r.n, pr: {} }); }
     const pc = Number(r.pc), c = Number(r.c) || 0;
+    // Sales of another kind (autograph, Optic Preview...) also tallied apart,
+    // for the checklist prices; plain sales are the rest, so cost nothing.
+    if (r.x) {
+      const px = card.px || (card.px = {});
+      const t = px[r.x] || (px[r.x] = {});
+      t[pc] = (t[pc] || 0) + c;
+    }
     const img = r.img ? _pbImgPack(r.img) : null;
     const cur = card.pr[pc];
     if (cur) {
@@ -23050,8 +23057,9 @@ function _priceMergeSlice(cards, rows) {
 
 // Each priced page's cards, for the prices beside its checklist.
 //
-// A set page's card is `${player}|${number}`; a player page's is
-// `${product id}|${number}`, the product being the set page its row links to,
+// A set page's card is `${player}|${number}|${kind}`; a player page's is
+// `${product id}|${number}|${kind}` (kind: _priceKindMedians, '' for plain
+// sales), the product being the set page its row links to,
 // so the Worker can match a card under that set's heading. Two spellings of
 // one card keep the one with more sales. Only pages `keep` says yes to.
 function _priceCardLists(lists, setRows, playerRows, productOf, playerOf, keep) {
@@ -23061,12 +23069,17 @@ function _priceCardLists(lists, setRows, playerRows, productOf, playerOf, keep) 
     const cur = list[k];
     if (!cur || sales > cur[1]) list[k] = [median, sales];
   };
+  // Each kind of sale of the card (plain, autograph...) under its own key.
+  const kinds = (r, f) => {
+    if (r.xm) { for (const x of Object.keys(r.xm)) f(x, r.xm[x][0], r.xm[x][1]); }
+    else f('', Number(r.median), Number(r.sales) || 0);
+  };
   for (const r of (setRows && setRows.results) || []) {
     if (!r.p || r.n == null || r.n === '') continue;
     const product = productOf(r.y, r.s);
     if (!product) continue;
     const key = priceKeyFor('set', product.id);
-    if (keep(key)) put(key, `${r.p}|${r.n}`, Number(r.median), Number(r.sales) || 0);
+    if (keep(key)) kinds(r, (x, median, sales) => put(key, `${r.p}|${r.n}|${x}`, median, sales));
   }
   for (const r of (playerRows && playerRows.results) || []) {
     if (r.n == null || r.n === '') continue;
@@ -23075,7 +23088,7 @@ function _priceCardLists(lists, setRows, playerRows, productOf, playerOf, keep) 
     const key = priceKeyFor('player', player.slug);
     if (!keep(key)) continue;
     const product = productOf(r.y, r.s);
-    if (product) put(key, `${product.id}|${r.n}`, Number(r.median), Number(r.sales) || 0);
+    if (product) kinds(r, (x, median, sales) => put(key, `${product.id}|${r.n}|${x}`, median, sales));
   }
   return lists;
 }
@@ -23086,6 +23099,33 @@ function _priceCardLists(lists, setRows, playerRows, productOf, playerOf, keep) 
 // one the query chose: prices in order, the first whose running count
 // reaches (n + 1) / 2 in integer division, with the photo from a real sale
 // at that price.
+// A card's median per kind of sale ({ '': [median, sales], a: [...], ... }),
+// same middle-sale rule as below. Plain is every sale less the other kinds.
+function _priceKindMedians(card) {
+  const mid = (t) => {
+    const prices = Object.keys(t).map(Number).filter(pc => t[pc] > 0).sort((a, b) => a - b);
+    let n = 0;
+    for (const pc of prices) n += t[pc];
+    if (!n) return null;
+    const half = Math.floor((n + 1) / 2);
+    let cum = 0;
+    for (const pc of prices) { cum += t[pc]; if (cum >= half) return [pc, n]; }
+    return null;
+  };
+  const plain = {};
+  for (const pc of Object.keys(card.pr)) plain[pc] = card.pr[pc][0];
+  const out = {};
+  for (const x of Object.keys(card.px)) {
+    const t = card.px[x];
+    for (const pc of Object.keys(t)) plain[pc] -= t[pc];
+    const m = mid(t);
+    if (m) out[x] = m;
+  }
+  const m = mid(plain);
+  if (m) out[''] = m;
+  return out;
+}
+
 function _priceCardRows(cards, hasImg) {
   const setRows = [], playerRows = [];
   for (const card of cards) {
@@ -23100,8 +23140,9 @@ function _priceCardRows(cards, hasImg) {
       const extra = hasImg ? { img: _pbImgUnpack(card.pr[pc][1]) } : {};
       // y, s, p and n ride along for the checklist prices (_priceCardLists):
       // the same strings the card already holds, so they cost no memory.
-      setRows.push({ g: `${card.y}|${card.s}`, label: `${card.p} #${card.n}`, sales: n, median: pc, y: card.y, s: card.s, p: card.p, n: card.n, ...extra });
-      if (card.p) playerRows.push({ g: card.p, label: `${card.y} ${card.s} #${card.n}`, sales: n, median: pc, y: card.y, s: card.s, p: card.p, n: card.n, ...extra });
+      const xm = card.px ? _priceKindMedians(card) : null;
+      setRows.push({ g: `${card.y}|${card.s}`, label: `${card.p} #${card.n}`, sales: n, median: pc, y: card.y, s: card.s, p: card.p, n: card.n, xm, ...extra });
+      if (card.p) playerRows.push({ g: card.p, label: `${card.y} ${card.s} #${card.n}`, sales: n, median: pc, y: card.y, s: card.s, p: card.p, n: card.n, xm, ...extra });
       break;
     }
   }
@@ -23188,11 +23229,21 @@ async function _buildPriceBlocks() {
   const SPAN = `SELECT MIN(sold_date) AS first, MAX(sold_date) AS last FROM sales WHERE ${WHERE} AND sold_date >= ?`;
   // One slice of the window: identical sales (same card, same price) folded
   // into a count, keys cleaned once per group rather than once per sale.
-  const SLICE = `SELECT y, s, p, n, pc, COUNT(*) AS c${hasImg ? ', MIN(img) AS img' : ''}
-      FROM (SELECT ${Y} AS y, ${S} AS s, ${P} AS p, ${CARDNO} AS n, price_cents AS pc${hasImg ? ', image_url AS img' : ''}
+  // x is the kind of card the sale was (Dec 2026), the same letters
+  // price-block-core.js cardClass() gives a checklist section: o an Optic
+  // Preview in a non-Optic product, z oversize, a autograph, r memorabilia.
+  // It splits the checklist prices only; the price block pools every kind.
+  let hasKind = false;
+  try { await db.prepare('SELECT is_auto, is_relic FROM sales LIMIT 1').first(); hasKind = true; } catch (_) { /* older table: every sale plain */ }
+  const KIND = `(CASE WHEN instr(s, 'optic') = 0 AND (instr(t, 'optic') > 0 OR instr(t, 'preview') > 0) THEN 'o' ELSE '' END)
+      || (CASE WHEN instr(t, 'oversize') > 0 THEN 'z' ELSE '' END)
+      || (CASE WHEN ia = 1 THEN 'a' ELSE '' END) || (CASE WHEN ir = 1 THEN 'r' ELSE '' END)`;
+  const SLICE = `SELECT y, s, p, n, ${KIND} AS x, pc, COUNT(*) AS c${hasImg ? ', MIN(img) AS img' : ''}
+      FROM (SELECT ${Y} AS y, ${S} AS s, ${P} AS p, ${CARDNO} AS n, price_cents AS pc, lower(title) AS t,
+                   ${hasKind ? 'is_auto AS ia, is_relic AS ir' : '0 AS ia, 0 AS ir'}${hasImg ? ', image_url AS img' : ''}
               FROM sales WHERE sold_date >= ? AND sold_date < ? AND ${WHERE})
      WHERE (length(y) + length(s) + length(p) + length(n)) % ? = ?
-     GROUP BY y, s, p, n, pc`;
+     GROUP BY y, s, p, n, x, pc`;
 
   // A page that misses the bar on the last 45 days gets a second look over
   // the last 120 (owner, Oct 2026). Plenty of real players and sets trade
@@ -24891,7 +24942,7 @@ app.post('/api/admin/game/swap', async (req, res) => {
   } catch (err) { _gameFail(res, 'swap', err); }
 });
 
-module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml } };
+module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml } };
 
 // Node.js (local / Render): connect to DB then bind to a port as usual.
 // In Cloudflare Workers, worker.js handles startup via the fetch adapter.
