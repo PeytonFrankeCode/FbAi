@@ -23006,7 +23006,9 @@ function _attributionFor(attribution, productId) {
 // The price-block build reads sales in slices of this many days (Dec 2026).
 const PRICE_BLOCK_SLICE_DAYS = 3;
 // Cards are split into this many buckets, read one bucket at a time.
-const PRICE_BLOCK_BUCKETS = 4;
+// 8 since Dec 19, 2026: the Card API Builder promo roughly tripled the
+// window's sales and 4 buckets ran the Worker out of memory (error 1102).
+const PRICE_BLOCK_BUCKETS = 8;
 // Card-and-price groups the 120-day pass adds to one bucket before it stops,
 // rather than risk the Worker's memory; the 45-day prices ship without it.
 // 60,000 (Dec 2026): at 250,000 the first run reaching August's 55,000-sale
@@ -23227,6 +23229,27 @@ async function _buildPriceBlocks() {
     }
     return added;
   };
+  // Which product page and which player page a row belongs to, worked out
+  // once per spelling. Rows that belong to neither are dropped as each
+  // bucket is read (Dec 2026): holding them for the fold, which throws them
+  // away anyway, ran the Worker out of memory once the window tripled.
+  const fromSets = new Map(), fromPlayers = new Map();
+  const productOf = (y, sn) => {
+    const k = `${y}|${sn}`;
+    if (!fromSets.has(k)) fromSets.set(k, matchSale(setIndex, y, sn) || null);
+    return fromSets.get(k);
+  };
+  const playerOf = (p) => {
+    if (!fromPlayers.has(p)) fromPlayers.set(p, (p && matchPlayer(playerIndex, p)) || null);
+    return fromPlayers.get(p);
+  };
+  let droppedRows = 0;
+  const keepRows = (rows) => {
+    const set = [], player = [];
+    for (const r of rows.setCards.results) { if (productOf(r.y, r.s)) set.push(r); else droppedRows++; }
+    for (const r of rows.playerCards.results) { if (playerOf(r.p)) player.push(r); else droppedRows++; }
+    return { setCards: { results: set }, playerCards: { results: player } };
+  };
   setCards = { results: [] }; playerCards = { results: [] };
   for (let bucket = 0; bucket < PRICE_BLOCK_BUCKETS; bucket++) {
     let cards = new Map();
@@ -23235,7 +23258,7 @@ async function _buildPriceBlocks() {
     } catch (err) {
       return failed(`query-failed: ${err && err.message}`);
     }
-    const rows = _priceCardRows(cards.values(), hasImg);
+    const rows = keepRows(_priceCardRows(cards.values(), hasImg));
     for (const r of rows.setCards.results) setCards.results.push(r);
     for (const r of rows.playerCards.results) playerCards.results.push(r);
     cardCount += cards.size;
@@ -23388,7 +23411,7 @@ async function _buildPriceBlocks() {
       // One day at a time, with a longer pause before a retry: 3-day slices
       // of the August to October days came back "overloaded" (Dec 2026).
       cardGroups += await readSlices(cards, bucket, wideSince, since, PRICE_BLOCK_MAX_GROUPS, 1, 4000, wanted);
-      const rows = _priceCardRows(cards.values(), hasImg);
+      const rows = keepRows(_priceCardRows(cards.values(), hasImg));
       for (const r of rows.setCards.results) wideSet.results.push(r);
       for (const r of rows.playerCards.results) widePlayer.results.push(r);
       wideCards += cards.size;
@@ -23439,16 +23462,6 @@ async function _buildPriceBlocks() {
   let cardLists = null;
   try {
     const lists = new Map();
-    const fromSets = new Map(), fromPlayers = new Map();
-    const productOf = (y, sn) => {
-      const k = `${y}|${sn}`;
-      if (!fromSets.has(k)) fromSets.set(k, matchSale(setIndex, y, sn) || null);
-      return fromSets.get(k);
-    };
-    const playerOf = (p) => {
-      if (!fromPlayers.has(p)) fromPlayers.set(p, (p && matchPlayer(playerIndex, p)) || null);
-      return fromPlayers.get(p);
-    };
     _priceCardLists(lists, setCards, playerCards, productOf, playerOf, k => primaryKeys.has(k));
     if (wideSet && widePlayer) _priceCardLists(lists, wideSet, widePlayer, productOf, playerOf, k => !primaryKeys.has(k) && !!out[k]);
     const shards = Array.from({ length: PRICE_CORE.CARD_SHARDS }, () => ({}));
@@ -23466,7 +23479,7 @@ async function _buildPriceBlocks() {
     console.error('[prices] card prices not written:', cardLists.error);
   }
   console.log(`[prices] ${kept} pages priced (${widened} from the 120-day window), ${(bytes / 1024).toFixed(0)} KB, window ${payload.from}..${payload.to}`);
-  await mark('ok', { pages: kept, widened, bytes, cardLists, groups: pages.size, cards: cardCount, wideCards, cardGroups, mainMs, totalMs: Date.now() - t0, wideSkipped });
+  await mark('ok', { pages: kept, widened, bytes, cardLists, groups: pages.size, cards: cardCount, wideCards, cardGroups, droppedRows, mainMs, totalMs: Date.now() - t0, wideSkipped });
   return { ok: true, pages: kept, widened, bytes, from: payload.from, to: payload.to, changed };
 }
 
