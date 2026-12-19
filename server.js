@@ -6478,8 +6478,9 @@ app.get('/api/debug/d1-schema', async (req, res) => {
     // The point of this endpoint is to plan "the exact shapes the scheduled
     // jobs run, not simplified stand-ins" — a plan for a query the job no
     // longer issues would be worse than no plan.
+    await _nflHasSportColumn(db);
     const WHERE = `price_cents IS NOT NULL AND price_cents > 0 AND confidence >= ${NFLDB_MIN_CONFIDENCE}`
-      + (await _noBestOfferSql(db));
+      + (await _noBestOfferSql(db)) + _footballSql();
 
     // The exact shapes the scheduled jobs run, not simplified stand-ins — a
     // plan for a query nobody issues answers the wrong question.
@@ -23134,8 +23135,12 @@ async function _buildPriceBlocks() {
   const Y = _normCol('year'), S = _normCol('set_name'), P = _normCol('player');
   const CARDNO = _normCol('card_number');
   // Medians printed onto public pages — an aggregate, so offers are out.
+  // Football only (Dec 2026): the pages are football's, and set names such as
+  // "2024 Panini Prizm" are shared across sports, so without this Caitlin
+  // Clark and LeBron James were counted into the football set's prices.
+  await _nflHasSportColumn(db);
   const WHERE = `price_cents IS NOT NULL AND price_cents > 0 AND confidence >= ${NFLDB_MIN_CONFIDENCE}`
-    + (await _noBestOfferSql(db));
+    + (await _noBestOfferSql(db)) + _footballSql();
 
   // The window is a floor on sold_date rather than "all of it". Prices from
   // three months ago are not this month's prices, and a median that silently
