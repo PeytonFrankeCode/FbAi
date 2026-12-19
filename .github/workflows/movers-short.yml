@@ -6,14 +6,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          kv="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f/values"
-          for pair in "6 player:bo-nix" "9 set:2024-donruss-football" "1 set:2024-panini-prizm-football"; do
-            set -- $pair
-            curl -s "$kv/priceblocks%3Acards%3Av1%3A$1" -H "Authorization: Bearer $T" > s.json
-            echo "== $2 (shard $1): $(head -c 200 s.json | tr -d '\n' | cut -c1-120)"
-            jq -c --arg k "$2" '(.value // .) as $v | ($v | if type=="string" then fromjson else . end) as $o | {pages: ($o.pages|length), n: ($o.pages[$k]|length), sample: ($o.pages[$k] // {} | to_entries | sort_by(-.value[1]) | .[0:12] | map("\(.key)=\(.value)"))}' s.json 2>&1 | cut -c1-1500
+      - run: |
+          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
+          for p in players/bo-nix sets/2024-donruss-football players/jayden-daniels sets/2024-panini-prizm-football players/caleb-williams sets/2025-topps-chrome-football; do
+            h=$(curl -s --max-time 60 "$B/$p/")
+            echo "== $p: keyed $(grep -o 'data-ck=' <<<"$h" | wc -l), priced $(grep -o 'lp-cprice' <<<"$h" | wc -l)"
+            grep -o '<li data-ck="[^"]*"><a[^>]*>.\{0,200\}lp-cprice">[^<]*' <<<"$h" | sed 's/<[^>]*>/ /g; s/  */ /g; s/&middot;/·/' | head -3
           done
