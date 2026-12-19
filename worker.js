@@ -148,7 +148,7 @@ async function init(env) {
   // wrap module.exports under `.default`, so reach through both shapes.
   const mod = await import('./server.js');
   const exports = (mod && mod.default) ? mod.default : mod;
-  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick } = exports;
+  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore } = exports;
   if (typeof connectDB !== 'function' || !app) {
     throw new Error('server.js did not export { app, connectDB } — got keys: ' + Object.keys(exports || {}).join(','));
   }
@@ -160,7 +160,7 @@ async function init(env) {
   // Anything the scheduled handler needs must be listed here as well as
   // exported from server.js. This is a whitelist, and forgetting a name here
   // does not fail — the cron just never calls it.
-  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick };
+  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore };
   return serverInit;
 }
 
@@ -609,6 +609,48 @@ async function priceBlocks(env) {
   _priceBlocks = loaded && loaded.pages ? loaded : { pages: {}, from: '', to: '' };
   _priceBlocksAt = now;
   return _priceBlocks;
+}
+
+// The price beside each card in a checklist (Dec 2026). The build stores each
+// priced page's cards in one of CARD_SHARDS KV values; an isolate keeps the
+// shards it has read for an hour, like the main map.
+const _cardShards = new Map();
+async function cardPriceList(env, core, pageKey) {
+  if (!core || !pageKey) return null;
+  const i = core.cardShard(pageKey);
+  const now = Date.now();
+  let hit = _cardShards.get(i);
+  if (!hit || now - hit.at >= PRICE_BLOCKS_ISOLATE_TTL) {
+    let pages = {};
+    try {
+      const { cacheGet } = await init(env);
+      const v = cacheGet ? await cacheGet(core.CARD_KEY_PREFIX + i) : null;
+      if (v && v.pages) pages = v.pages;
+    } catch (err) { console.error('card prices unavailable:', err && err.message); }
+    _cardShards.set(i, hit = { at: now, pages });
+  }
+  return hit.pages[pageKey] || null;
+}
+
+// A subset page lists cards of its product, so it reads the product's list.
+export function cardListKeyForPath(pathname) {
+  const key = priceKeyForPath(pathname);
+  if (!key) return null;
+  const m = /^subset:([^/]+)\//.exec(key);
+  return m ? `set:${m[1]}` : key;
+}
+
+// <li data-ck="..."> sets the card; the <a> inside it gets the price at its
+// end, so it sits on the card's own line.
+class CardPriceFiller {
+  constructor(list, core) { this.list = list; this.core = core; this.cur = null; this.filled = 0; }
+  element(el) {
+    if (el.tagName === 'li') { this.cur = el.getAttribute('data-ck'); return; }
+    const ck = this.cur;
+    this.cur = null;
+    const html = ck ? this.core.cardPriceHtml(this.list[ck]) : '';
+    if (html) { el.append(html, { html: true }); this.filled++; }
+  }
 }
 
 // Fill the empty <div class="lp-price-slot"> the build left behind.
@@ -1292,6 +1334,13 @@ export default {
                       if (key && !blocks.pages[key]) {
                         rw.on('script[src], script[data-ad-src]', new AdTagRemover());
                         rw.on('div.lp-ad', new AdSlotRemover());
+                      }
+                      // Each card's own price in the checklist (Dec 2026).
+                      const { priceCardCore } = await init(env);
+                      const list = await cardPriceList(env, priceCardCore, cardListKeyForPath(url.pathname));
+                      if (list) {
+                        const filler = new CardPriceFiller(list, priceCardCore);
+                        rw.on('ul.lp-cards li[data-ck]', filler).on('ul.lp-cards li[data-ck] > a', filler);
                       }
                       out = rw.transform(out);
                     }
