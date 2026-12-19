@@ -10,13 +10,10 @@ jobs:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== build"; curl -s -o b.txt -w "%{http_code} %{time_total}s\n" --max-time 800 "$B/api/debug/price-blocks?build=1"
-          curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{map: (.map|del(.sample)), attempt: .lastAttempt}' | cut -c1-1200
-          kv="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f/values"
-          curl -s "$kv/priceblocks%3Acards%3Av1%3A1" -H "Authorization: Bearer $T" | jq -c '.pages["set:2024-panini-prizm-football"] | to_entries | sort_by(-.value[1]) | .[0:10] | map("\(.key)=\(.value)")'
-          sleep 30
-          for p in players/bo-nix sets/2024-panini-prizm-football players/caleb-williams; do
-            h=$(curl -s --max-time 60 "$B/$p/")
-            echo "== $p: keyed $(grep -o 'data-ck=' <<<"$h" | wc -l), priced $(grep -o 'lp-cprice' <<<"$h" | wc -l)"
-          done
+          api="https://api.cloudflare.com/client/v4/accounts/$A"
+          q() { echo "-- $1" | cut -c1-120; curl -s -X POST "$api/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" -H "Authorization: Bearer $T" -H 'content-type: application/json' --data "$(jq -nc --arg s "$1" '{sql:$s}')" | jq -c '.result[0].results // .errors' | cut -c1-3000; }
+          q "SELECT name FROM pragma_table_info('sales')"
+          q "SELECT subset, parallel, COUNT(*) n, CAST(AVG(price_cents) AS INT) avg FROM sales WHERE year=2024 AND lower(set_name)='donruss' AND card_number='327' AND lower(player) LIKE 'caleb%' AND sold_date >= date('now','-45 day') GROUP BY 1,2 ORDER BY n DESC LIMIT 15"
+          q "SELECT title, price_cents, subset FROM sales WHERE year=2024 AND lower(set_name)='donruss' AND card_number='327' AND lower(player) LIKE 'caleb%' AND sold_date >= date('now','-45 day') AND lower(title) LIKE '%optic%' LIMIT 6"
+          q "SELECT title, price_cents, subset FROM sales WHERE year=2024 AND lower(set_name)='donruss' AND card_number='21' AND lower(player) LIKE 'caleb%' AND sold_date >= date('now','-45 day') LIMIT 6"
+          q "SELECT COUNT(*) n, SUM(subset IS NOT NULL AND subset<>'') withsub FROM sales WHERE sold_date >= date('now','-45 day')"
