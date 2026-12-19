@@ -35,7 +35,7 @@ const { execFileSync } = require('child_process');
 // reimplemented: if the builder's idea of "the same name" drifts from the
 // join's, the join starts dropping pages again and nothing says why.
 const { norm: normName } = require(path.join(__dirname, '..', 'set-key.js'));
-const { normKey: priceNorm } = require(path.join(__dirname, '..', 'price-block-core.js'));
+const { normKey: priceNorm, assignCardKeys } = require(path.join(__dirname, '..', 'price-block-core.js'));
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -482,25 +482,28 @@ function cardMemberKey(c) {
 // The key the Worker prices a checklist card by (Dec 2026): data-ck on its
 // <li>, matched against the daily build's card list for the page. A set's card
 // is player|number across the whole product; a player's card is
-// product|number. A key that turns up twice (a base #4 and an insert #4)
-// gets none: a sale cannot say which of the two it was.
+// product|number, then the card's kind (autograph, memorabilia, Optic
+// Preview...; assignCardKeys). Two cards still sharing a key get none: a sale
+// cannot say which of the two it was.
 const _productCardKeys = new WeakMap();
-function productCardKeyCounts(cl) {
+function productCardKeys(cl) {
   let m = _productCardKeys.get(cl);
   if (m) return m;
   m = new Map();
+  const cards = [], entries = [];
   for (const st of cl.sets || []) for (const c of (st.cards || [])) {
     if (!c.player || c.number == null || c.number === '') continue;
-    const k = `${priceNorm(c.player)}|${priceNorm(c.number)}`;
-    m.set(k, (m.get(k) || 0) + 1);
+    cards.push(c);
+    entries.push({ base: `${priceNorm(c.player)}|${priceNorm(c.number)}`, product: cl.name, section: st.name });
   }
+  const keys = assignCardKeys(entries);
+  cards.forEach((c, i) => { if (keys[i]) m.set(c, keys[i]); });
   _productCardKeys.set(cl, m);
   return m;
 }
 function setCardAttr(cl, c) {
-  if (!c.player || c.number == null || c.number === '') return '';
-  const k = `${priceNorm(c.player)}|${priceNorm(c.number)}`;
-  return productCardKeyCounts(cl).get(k) === 1 ? ` data-ck="${esc(k)}"` : '';
+  const k = productCardKeys(cl).get(c);
+  return k ? ` data-ck="${esc(k)}"` : '';
 }
 
 function priceSlot(kind, id) {
@@ -1280,14 +1283,16 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
       // variations ("Base - Golden Mirror Variations") last.
       const rank = (c) => (/^base( set)?$/i.test(c.subset || '') ? 0 : /^base\b/i.test(c.subset || '') ? 2 : 1);
       const ordered = n < set.cards.length ? [...set.cards].sort((a, b) => rank(a) - rank(b)) : set.cards;
-      const numCount = new Map();
-      for (const c of set.cards) if (c.number != null && c.number !== '') { const k = priceNorm(c.number); numCount.set(k, (numCount.get(k) || 0) + 1); }
+      // Price keys for this player's cards in this product (Dec 2026): see
+      // assignCardKeys in price-block-core.js.
+      const numbered = set.cards.filter(c => c.number != null && c.number !== '' && c.setId);
+      const ckeys = assignCardKeys(numbered.map(c => ({ base: `${c.setId}|${priceNorm(c.number)}`, product: c.setName, section: c.subset })));
+      const ckOf = new Map(numbered.map((c, i) => [c, ckeys[i]]));
       for (const c of ordered.slice(0, n)) {
         const num = c.number != null ? `#${esc(c.number)} ` : '';
         const par = c.parallels ? ` <span class="lp-team">${c.parallels} parallels</span>` : '';
         const q = [p.name, c.year, c.brand].filter(Boolean).join(' ');
-        const nk = c.number != null && c.number !== '' ? priceNorm(c.number) : '';
-        const ck = nk && c.setId && numCount.get(nk) === 1 ? ` data-ck="${esc(`${c.setId}|${nk}`)}"` : '';
+        const ck = ckOf.get(c) ? ` data-ck="${esc(ckOf.get(c))}"` : '';
         html += `        <li${ck}><a href="${prefillHref(q)}">${num}${esc(c.subset)}${par}</a></li>\n`;
         rendered++;
       }
