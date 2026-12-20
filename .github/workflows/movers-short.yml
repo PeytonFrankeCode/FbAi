@@ -11,13 +11,9 @@ jobs:
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          echo "== build"; curl -s -o b.txt -w "%{http_code} %{time_total}s\n" --max-time 800 "$B/api/debug/price-blocks?build=1"; head -c 300 b.txt; echo
-          curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '.lastAttempt' | cut -c1-900
-          kv="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f/values"
-          curl -s "$kv/priceblocks%3Acards%3Av1%3A9" -H "Authorization: Bearer $T" | jq -c '.pages["set:2024-donruss-football"] | to_entries | map(select(.key|test("caleb williams\\|(327|21)\\|"))) | map("\(.key)=\(.value)")'
-          sleep 20
-          for p in players/caleb-williams players/bo-nix sets/2024-donruss-football sets/2024-panini-prizm-football; do
-            h=$(curl -s --max-time 60 "$B/$p/")
-            echo "== $p: keyed $(grep -o 'data-ck=' <<<"$h" | wc -l), priced $(grep -o 'lp-cprice' <<<"$h" | wc -l)"
-            grep -o '<li data-ck="[^"]*|[oza]*"><a[^>]*>.\{0,200\}lp-cprice">[^<]*' <<<"$h" | grep -v 'ck="[^"]*|"' | sed 's/<[^>]*>/ /g; s/  */ /g; s/&middot;/·/' | head -3
-          done
+          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, lastTick: (.lastTick | del(.sample))}' | cut -c1-1500
+          api="https://api.cloudflare.com/client/v4/accounts/$A"
+          q() { echo "-- $2"; curl -s -X POST "$api/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" -H "Authorization: Bearer $T" -H 'content-type: application/json' --data "$(jq -nc --arg s "$1" '{sql:$s}')" | jq -c '.result[0].results // .errors' | cut -c1-2500; }
+          q "SELECT substr(seen_at,1,10) d, COUNT(*) watched, SUM(status='sold') sold, SUM(checks) reads, SUM(week_checked_at IS NOT NULL) weekreads FROM auction_pilot WHERE seen_at >= date('now','-6 day') GROUP BY d ORDER BY d" "per day"
+          q "SELECT substr(week_checked_at,1,10) d, COUNT(*) FROM auction_pilot WHERE week_checked_at >= date('now','-4 day') GROUP BY d" "week re-reads per day"
+          q "SELECT substr(seen_at,12,2) h, COUNT(*) FROM auction_pilot WHERE seen_at >= date('now','-1 day') AND seen_at < date('now') GROUP BY h ORDER BY h" "watched by UTC hour yesterday"
