@@ -11618,7 +11618,19 @@ const AUCTION_PILOT_TABLE = 'auction_pilot';
 const AUCTION_PILOT_PER_TICK = Number(process.env.AUCTION_PILOT_PER_TICK) || 30;
 // Browse calls kept back for the site's own live listings: the pilot reads the
 // day's remaining quota each tick and never spends below this.
-const AUCTION_PILOT_RESERVE = 900;
+// 1,500 since Dec 20, 2026 (owner: "too much"): For Sale ran out of calls in
+// the US evening.
+const AUCTION_PILOT_RESERVE = 1500;
+// At most this many Browse calls a day for the watcher, whatever is left
+// (owner, Dec 20, 2026). It used 1,500-2,500 a day before. AUCTION_PILOT_DAILY_MAX
+// overrides it.
+const AUCTION_PILOT_DAILY_MAX = Number(process.env.AUCTION_PILOT_DAILY_MAX) || 1000;
+const AUCTION_PILOT_USED_KEY = 'auction-pilot:calls:';
+// Browse calls made in the current tick, counted where they are made.
+let _pilotCalls = 0;
+// When eBay last refused the bulk read: the watcher then reads one at a time
+// for a day instead of asking (and spending a call) every tick.
+let _pilotBulkRefusedAt = 0;
 const AUCTION_PILOT_WAIT_MIN = 10;         // read the result this long after the end
 let AUCTION_PILOT_SINGLE_MAX = 40;          // single reads a tick if bulk is refused (lowered by the quota guard)
 const AUCTION_PILOT_SPORTS = 'Football|Baseball|Basketball';
@@ -11682,6 +11694,7 @@ function _auctionOutcome(item, nowMs) {
 }
 
 async function _pilotBulk(ids, headers) {
+  _pilotCalls++;
   const r = await axios.get('https://api.ebay.com/buy/browse/v1/item/', {
     params: { item_ids: ids.join(',') }, headers, timeout: 20000 });
   const map = new Map();
@@ -11690,6 +11703,7 @@ async function _pilotBulk(ids, headers) {
 }
 async function _pilotSingle(id, headers) {
   try {
+    _pilotCalls++;
     const r = await axios.get(`https://api.ebay.com/buy/browse/v1/item/${encodeURIComponent(id)}`, { headers, timeout: 15000 });
     return r.data || null;
   } catch (err) {
@@ -11701,6 +11715,7 @@ async function _pilotSingle(id, headers) {
 // Reads these items, bulk first. Returns { items: Map, method }.
 async function _pilotRead(ids, headers) {
   try {
+    if (Date.now() - _pilotBulkRefusedAt < 86400000) throw Object.assign(new Error('bulk refused earlier'), { response: { status: 403 } });
     const items = new Map();
     for (let i = 0; i < ids.length; i += 20) {
       for (const [k, v] of await _pilotBulk(ids.slice(i, i + 20), headers)) items.set(k, v);
@@ -11709,7 +11724,10 @@ async function _pilotRead(ids, headers) {
   } catch (err) {
     const st = err.response && err.response.status;
     if (st !== 403 && st !== 401) throw err;
-    console.log('[AuctionPilot] bulk getItems refused (' + st + '); reading one at a time');
+    if (Date.now() - _pilotBulkRefusedAt >= 86400000) {
+      _pilotBulkRefusedAt = Date.now();
+      console.log('[AuctionPilot] bulk getItems refused (' + st + '); reading one at a time for a day');
+    }
     const items = new Map();
     for (const id of ids.slice(0, AUCTION_PILOT_SINGLE_MAX)) {
       const it = await _pilotSingle(id, headers);
@@ -11777,14 +11795,23 @@ async function _auctionPilotTick() {
       // the morning (607 sold auctions followed in a day before, 145 with it).
       // Turn it on once eBay raises the Browse limit (Application Growth Check).
       const resetAt = Date.parse(rate.reset || '');
+      if (Number.isFinite(resetAt)) out.quotaReset = new Date(resetAt).toISOString().slice(0, 13);
       if (String(process.env.AUCTION_PILOT_PACE || '').toLowerCase() === 'on' && Number.isFinite(resetAt) && resetAt > now) {
         budget = Math.min(budget, _auctionPilotPaced(out.quotaLeft - AUCTION_PILOT_RESERVE, now, resetAt));
         out.paced = true;
       }
     }
   } catch (_) { budget = 10; /* no reading: a small tick */ }
+  // The watcher's own daily cap, counted per eBay quota day.
+  const dayKey = AUCTION_PILOT_USED_KEY + (out.quotaReset || new Date(now).toISOString().slice(0, 10));
+  let usedToday = 0;
+  try { usedToday = Number(await cacheGet(dayKey)) || 0; } catch (_) { /* unread: count from 0 */ }
+  out.usedToday = usedToday;
+  out.dailyMax = AUCTION_PILOT_DAILY_MAX;
+  budget = Math.max(0, Math.min(budget, AUCTION_PILOT_DAILY_MAX - usedToday));
   out.budget = budget;
-  if (budget < 2) return { ...out, skipped: 'quota reserve reached' };
+  if (budget < 2) return { ...out, skipped: usedToday >= AUCTION_PILOT_DAILY_MAX ? 'daily cap reached' : 'quota reserve reached' };
+  _pilotCalls = 0;
   const perTick = Math.min(AUCTION_PILOT_PER_TICK, Math.floor((budget - 1) / 2));
   AUCTION_PILOT_SINGLE_MAX = Math.max(1, Math.min(40, budget - 1 - perTick));
   const fail = (where, err) => {
@@ -11796,6 +11823,7 @@ async function _auctionPilotTick() {
   // 1. A few auctions ending in the next 15 minutes, chosen at random from the
   // first 50 so the sample is not only the very next to close.
   try {
+    _pilotCalls++;
     const r = await axios.get('https://api.ebay.com/buy/browse/v1/item_summary/search', {
       params: { category_ids: '261328', limit: 200, sort: 'endingSoonest',
                 filter: `buyingOptions:{AUCTION},itemEndDate:[..${_pilotIso(now + 15 * 60000)}],price:[${AUCTION_PILOT_MIN_USD}..],priceCurrency:USD`,
@@ -11860,8 +11888,10 @@ async function _auctionPilotTick() {
     }
   }
 
-  // 3. A week on: does eBay still answer, with the same price?
-  const old = (await db.prepare(
+  // 3. A week on: does eBay still answer, with the same price? A pilot check,
+  // a third of the watcher's calls; off since Dec 20, 2026 (it always did).
+  // AUCTION_PILOT_WEEKCHECK=on brings it back.
+  const old = String(process.env.AUCTION_PILOT_WEEKCHECK || '').toLowerCase() !== 'on' ? [] : (await db.prepare(
     `SELECT item_id FROM ${AUCTION_PILOT_TABLE} WHERE status = 'sold' AND week_checked_at IS NULL AND end_at < ? LIMIT 20`)
     .bind(new Date(now - 7 * 86400000).toISOString()).all()).results || [];
   if (old.length) {
@@ -11879,6 +11909,8 @@ async function _auctionPilotTick() {
       fail('week re-read', err);
     }
   }
+  out.calls = _pilotCalls;
+  try { await cachePut(dayKey, usedToday + _pilotCalls, 2 * 86400); } catch (_) { /* uncounted tick: the reserve still holds */ }
   return out;
 }
 

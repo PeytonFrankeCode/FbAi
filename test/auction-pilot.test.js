@@ -66,7 +66,16 @@ axios.get = async (url, opts = {}) => {
 const S = require(path.join(ROOT, 'server.js'));
 
 (async () => {
-  await S.connectDB({ NFLDB: fakeD1 });
+  // An in-memory KV that honours expiry on the test clock, for the daily count.
+  const kvMap = new Map();
+  const fakeKV = {
+    get: async (k) => { const e = kvMap.get(k); return e && e.until > Date.now() ? JSON.parse(e.v) : null; },
+    put: async (k, v, o) => { kvMap.set(k, { v, until: Date.now() + ((o && o.expirationTtl) || 1e9) * 1000 }); },
+    delete: async (k) => { kvMap.delete(k); },
+    list: async () => ({ keys: [], list_complete: true }),
+  };
+  await S.connectDB({ NFLDB: fakeD1, KV: fakeKV });
+  const kvPut = (k, v) => fakeKV.put(k, JSON.stringify(v), { expirationTtl: 3600 });
   let r = await S.auctionPilotTick();
   check('a tick picks up to 4 auctions ending soon', r.watched === 4, JSON.stringify(r));
   const row = (id) => sql.prepare('SELECT * FROM auction_pilot WHERE legacy_id = ?').get(id);
@@ -102,11 +111,16 @@ const S = require(path.join(ROOT, 'server.js'));
   clock += 7 * 86400000 + 60000;
   delete finals['v1|222|0'];          // eBay stopped answering for one
   r = await S.auctionPilotTick();
+  check('the week-later re-read is off by default (Dec 2026: a third of the calls)', r.weekChecked === 0 && row('111').week_checked_at == null, JSON.stringify(r));
+  process.env.AUCTION_PILOT_WEEKCHECK = 'on';
+  r = await S.auctionPilotTick();
+  delete process.env.AUCTION_PILOT_WEEKCHECK;
   check('a week on, sold items are read again', r.weekChecked === 2 && row('111').week_price_cents === 11250 && row('222').week_price_cents === -1, JSON.stringify(r));
 
   // Bulk refused: one at a time, a few a tick.
   sql.exec(`DELETE FROM auction_pilot`);
   bulkRefused = true; clock += 60000;
+  const bulkBefore = bulkCalls;
   live.forEach((it, i) => { it.itemEndDate = end(5 + i); if (finals[it.itemId]) finals[it.itemId].itemEndDate = it.itemEndDate; });
   finals['v1|222|0'] = { itemId: 'v1|222|0', itemEndDate: live[1].itemEndDate, currentBidPrice: { value: '20.00' }, bidCount: 3 };
   await S.auctionPilotTick();
@@ -118,12 +132,24 @@ const S = require(path.join(ROOT, 'server.js'));
   const ens = src.slice(src.indexOf('async function _ensureAuctionPilotTable'), src.indexOf('const _cents ='));
   check('a failed table check is tried again next tick, never remembered as off', /if \(_auctionPilotReady\) return true;/.test(ens) && !/_auctionPilotReady = false/.test(ens) && /skipped: 'no table', error: _auctionPilotTableError/.test(src));
   // The quota guard: never spends the Browse calls kept back for live listings.
-  quotaLeft = 850;
+  quotaLeft = 1400;
   r = await S.auctionPilotTick();
-  check('below the reserve kept for live listings, the pilot does nothing', r.skipped === 'quota reserve reached' && r.quotaLeft === 850, JSON.stringify(r));
+  check('below the 1,500 kept for live listings, the pilot does nothing', r.skipped === 'quota reserve reached' && r.quotaLeft === 1400, JSON.stringify(r));
+  check('  ...and a bulk read eBay refused is not asked again every tick', bulkCalls === bulkBefore + 1, `${bulkCalls - bulkBefore} bulk calls after the refusal`);
   quotaLeft = 4000;
   r = await S.auctionPilotTick();
   check('with quota to spare it takes its full budget (30 a tick)', r.budget === 71 && r.quotaLeft === 4000, JSON.stringify(r));
+  // The watcher's own daily cap (owner, Dec 20, 2026: "too much").
+  const dayKey = 'auction-pilot:calls:' + new Date(Date.now()).toISOString().slice(0, 10);
+  const usedBefore = Number(await S.cacheGet(dayKey)) || 0;
+  check('every Browse call a tick makes is counted toward the day', usedBefore > 0 && r.calls > 0 && usedBefore >= r.calls, `${usedBefore} counted, last tick ${r.calls}`);
+  await kvPut(dayKey, 995, 3600);
+  r = await S.auctionPilotTick();
+  check('  ...near the 1,000 a day the tick shrinks to what is left', r.budget === 5 && r.usedToday === 995, JSON.stringify(r));
+  await kvPut(dayKey, 1000, 3600);
+  r = await S.auctionPilotTick();
+  check('  ...and at 1,000 it stops for the day', r.skipped === 'daily cap reached', JSON.stringify(r));
+  await kvPut(dayKey, 0, 3600);
   // Paced to last until eBay's reset, weighted to the US evening.
   const P = S._auctionPilotPaced;
   const at = (iso) => Date.parse(iso);
