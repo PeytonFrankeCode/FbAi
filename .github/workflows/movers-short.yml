@@ -6,14 +6,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
+      - run: |
+          sleep 240
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, lastTick: (.lastTick | del(.sample))}' | cut -c1-1500
-          api="https://api.cloudflare.com/client/v4/accounts/$A"
-          q() { echo "-- $2"; curl -s -X POST "$api/d1/database/a887dd0e-d852-4ebc-98f0-0e01bc82ad0b/query" -H "Authorization: Bearer $T" -H 'content-type: application/json' --data "$(jq -nc --arg s "$1" '{sql:$s}')" | jq -c '.result[0].results // .errors' | cut -c1-2500; }
-          q "SELECT substr(seen_at,1,10) d, COUNT(*) watched, SUM(status='sold') sold, SUM(checks) reads, SUM(week_checked_at IS NOT NULL) weekreads FROM auction_pilot WHERE seen_at >= date('now','-6 day') GROUP BY d ORDER BY d" "per day"
-          q "SELECT substr(week_checked_at,1,10) d, COUNT(*) FROM auction_pilot WHERE week_checked_at >= date('now','-4 day') GROUP BY d" "week re-reads per day"
-          q "SELECT substr(seen_at,12,2) h, COUNT(*) FROM auction_pilot WHERE seen_at >= date('now','-1 day') AND seen_at < date('now') GROUP BY h ORDER BY h" "watched by UTC hour yesterday"
+          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '.lastTick | del(.sample)' | cut -c1-800
