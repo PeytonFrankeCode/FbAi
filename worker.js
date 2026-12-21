@@ -75,6 +75,33 @@ async function visitorsReport(request, url, env) {
   if (!env.ADMIN_PASSWORD || key !== env.ADMIN_PASSWORD) {
     return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: { 'content-type': 'application/json' } });
   }
+  // ?days=N (Dec 2026, the Admin page's Visitors table): each day's totals
+  // from the key list's metadata alone, newest first.
+  const nDays = Math.min(31, Math.max(0, Number(url.searchParams.get('days')) || 0));
+  if (nDays) {
+    const days = [];
+    for (let i = 0; i < nDays; i++) {
+      const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      const sum = TALLY_COUNTS.map(() => 0);
+      let isolates = 0, hasHp = false, cur;
+      do {
+        const page = await env.KV.list({ prefix: `${VISITORS_PREFIX}${d}:`, cursor: cur });
+        for (const k of page.keys) {
+          const c = k.metadata && Array.isArray(k.metadata.c) ? k.metadata.c : null;
+          if (!c) continue;
+          isolates++;
+          if (c.length > TALLY_COUNTS.indexOf('humanPages')) hasHp = true;
+          TALLY_COUNTS.forEach((_, j) => { sum[j] += Number(c[j]) || 0; });
+        }
+        cur = page.list_complete ? null : page.cursor;
+      } while (cur);
+      const c = Object.fromEntries(TALLY_COUNTS.map((k, j) => [k, sum[j]]));
+      // humanPages is counted from Dec 21, 2026: null on days before, not zero.
+      days.push({ day: d, isolates, ...c, humanPages: hasHp ? c.humanPages : null });
+    }
+    return new Response(JSON.stringify({ available: true, generatedAt: new Date().toISOString(), days }),
+      { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  }
   const day = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('day') || '') ? url.searchParams.get('day') : new Date().toISOString().slice(0, 10);
   // A busy day is 500+ isolates. Reading every key one after another took
   // a minute and ran into the Worker's per-request limits, so: totals come
@@ -103,7 +130,7 @@ async function visitorsReport(request, url, env) {
     const sum = TALLY_COUNTS.map((_, i) => fromMeta.reduce((t, k) => t + (Number(counted(k)[i]) || 0), 0));
     const c = Object.fromEntries(TALLY_COUNTS.map((k, i) => [k, sum[i]]));
     Object.assign(merged, {
-      isolates: keys.length, requests: c.total, pages: c.pages, api: c.api, assets: c.assets,
+      isolates: keys.length, requests: c.total, pages: c.pages, api: c.api, assets: c.assets, humanPages: c.humanPages,
       visitors: { human: c.human, datacenter: c.datacenter, declaredBot: c.declaredBot, noUa: c.noUa, verifiedBot: c.verifiedBot, blockedBot: c.blockedBot },
       botShare: c.total ? Math.round((1 - c.human / c.total) * 1000) / 10 : null,
     });

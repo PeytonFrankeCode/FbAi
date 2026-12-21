@@ -57,6 +57,12 @@ check('isolates are summed', r.requests === 5 && r.isolates === 2 && r.pages ===
 check('visitors are split by kind', r.visitors.human === 1 && r.visitors.datacenter === 3 && r.visitors.declaredBot === 1, JSON.stringify(r.visitors));
 check('page views are broken down by network and country', r.topNetworks.some(x => x.name === '45102 Alibaba' && x.hits === 1)
   && r.topCountries.some(x => x.name === 'SG'), JSON.stringify(r.topNetworks));
+check('people\'s page views are counted on their own, for AdSense to be read against',
+  r.humanPages === 1 && T.TALLY_COUNTS[T.TALLY_COUNTS.length - 1] === 'humanPages',
+  `${a.humanPages + b.humanPages} people page views`);
+check('  ...and the daily report (?days=) sums them per day, null before they were counted',
+  /url\.searchParams\.get\('days'\)/.test(fs.readFileSync(path.join(__dirname, '..', 'worker.js'), 'utf8'))
+    && /humanPages: hasHp \? c\.humanPages : null/.test(fs.readFileSync(path.join(__dirname, '..', 'worker.js'), 'utf8')));
 const c = T.newTally('2026-09-26');
 T.noteRequest(c, { day: '2026-09-27', path: '/', ua: 'x', asn: 1 });
 check('a new day starts a new tally', c.day === '2026-09-27' && c.total === 1);
