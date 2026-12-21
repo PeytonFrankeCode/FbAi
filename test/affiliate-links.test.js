@@ -232,7 +232,7 @@ const app = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const srv = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
   check('the site counts the same names, by day, and nothing about the person',
     /app\.post\('\/api\/epn-click'/.test(srv) && /\/\^\[a-z0-9-\]\{1,32\}\$\/\.test\(p\)/.test(srv)
-    && /'captcha', 'epnClicks'\]/.test(srv) && /ebayClicks: row\.epnClicks/.test(srv));
+    && /e: small\(_traffic\.epnClicks/.test(srv) && /ebayClicks: row\.epnClicks/.test(srv));
   const core = require(path.join(ROOT, 'price-block-core.js'));
   check('the landing pages\' links say they are the landing pages', /customid=landing$/.test(core.ebaySearchUrl ? core.ebaySearchUrl('x') : fs.readFileSync(path.join(ROOT, 'price-block-core.js'), 'utf8').match(/customid=landing/)[0]));
 }
