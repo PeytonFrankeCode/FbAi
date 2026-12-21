@@ -6,7 +6,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample))}' | cut -c1-2000
-          echo "== pb"; curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{built: .map.built, pages: .map.pages, attempt: .lastAttempt}' | cut -c1-700
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          kv="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f/values"
+          for d in $(for i in 1 2 3 7 8 14; do date -u -d "-$i day" +%F; done); do
+            curl -s "$kv/traffic%3Av1%3A$d" -H "Authorization: Bearer $T" | jq -c --arg d "$d" '{day:$d, total, page, asset, api, browserLike, declaredBot, captcha, top: ((.byPath // {}) | to_entries | sort_by(-.value) | .[0:6] | map("\(.key)=\(.value)"))}' 2>/dev/null | cut -c1-500
+          done
