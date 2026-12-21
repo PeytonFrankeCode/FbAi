@@ -72,11 +72,13 @@ const LIMIT = 80;          // keys kept per breakdown, so a botnet cannot grow m
 const FLUSH_MS = 60000;
 
 // The headline counts, in the order a KV key's metadata carries them.
-const TALLY_COUNTS = ['total', 'pages', 'api', 'assets', 'verifiedBot', 'declaredBot', 'datacenter', 'human', 'noUa', 'blockedBot'];
+// humanPages (Dec 2026): page views by people, the figure to set beside
+// AdSense's page views. Last, so older keys' metadata still lines up.
+const TALLY_COUNTS = ['total', 'pages', 'api', 'assets', 'verifiedBot', 'declaredBot', 'datacenter', 'human', 'noUa', 'blockedBot', 'humanPages'];
 
 function newTally(day) {
   return { day, total: 0, pages: 0, api: 0, assets: 0,
-           verifiedBot: 0, declaredBot: 0, datacenter: 0, human: 0, noUa: 0, blockedBot: 0,
+           verifiedBot: 0, declaredBot: 0, datacenter: 0, human: 0, noUa: 0, blockedBot: 0, humanPages: 0,
            byAsn: {}, byCountry: {}, byUa: {}, byPath: {}, byKindCountry: {} };
 }
 
@@ -112,6 +114,7 @@ function noteRequest(t, info) {
   // Pages are what bots inflate and what ads are paid on, so the breakdowns
   // are of page views; the totals above still count everything.
   if (pk !== 'pages') return kind;
+  if (kind === 'human') t.humanPages++;
   const asnKey = info.asn != null ? `${info.asn} ${String(info.asOrg || DATACENTER_ASNS.get(Number(info.asn)) || '').slice(0, 40)}`.trim() : '(unknown)';
   bump(t.byAsn, asnKey);
   bump(t.byCountry, info.country || '??');
@@ -133,7 +136,7 @@ function mergeTallies(tallies) {
   const top = (o, n = 25) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n).map(([name, hits]) => ({ name, hits }));
   return {
     day: out.day, isolates: tallies.length,
-    requests: out.total, pages: out.pages, api: out.api, assets: out.assets,
+    requests: out.total, pages: out.pages, api: out.api, assets: out.assets, humanPages: out.humanPages,
     visitors: { human: out.human, datacenter: out.datacenter, declaredBot: out.declaredBot, noUa: out.noUa, verifiedBot: out.verifiedBot, blockedBot: out.blockedBot },
     botShare: out.total ? Math.round((1 - out.human / out.total) * 1000) / 10 : null,
     topNetworks: top(out.byAsn), topCountries: top(out.byCountry), topUserAgents: top(out.byUa),

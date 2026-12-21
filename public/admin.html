@@ -435,6 +435,20 @@
   </table></div>
   <p class="page-subtitle" id="partner-msg" style="margin:.35rem 0 1rem"></p>
 
+  <!-- Visitors: counted in the Worker for every request (/api/debug/visitors?days=) -->
+  <div class="page-title">Visitors</div>
+  <div class="page-subtitle">Every request to the site, counted by the Worker and split into people and bots. Set &ldquo;People page views&rdquo; beside AdSense&rsquo;s page views: AdSense counts only pages where an ad slot loaded, so it runs lower.</div>
+  <div class="ap-tiles">
+    <div class="ap-tile"><b id="vi-today">&ndash;</b><span>People page views today</span></div>
+    <div class="ap-tile"><b id="vi-yday">&ndash;</b><span>People page views yesterday</span></div>
+    <div class="ap-tile"><b id="vi-crawl">&ndash;</b><span>Google &amp; Bing crawler requests yesterday</span></div>
+  </div>
+  <div class="ap-table"><table>
+    <thead><tr><th>Day (UTC)</th><th>People page views</th><th>People, all requests</th><th>Google &amp; Bing crawlers</th><th>Other bots</th><th>All requests</th></tr></thead>
+    <tbody id="vi-rows"><tr><td colspan="6" style="color:var(--text-muted)">Loading&hellip;</td></tr></tbody>
+  </table></div>
+  <p class="ap-note">Days run midnight to midnight UTC (7 PM to 7 PM Eastern). &ldquo;People page views&rdquo; started Dec 21, 2026; earlier days show &ndash;. &ldquo;All requests&rdquo; includes each page&rsquo;s pictures, scripts and searches. &ldquo;Other bots&rdquo; are declared bots, cloud servers and visitors with no browser name; they get no ads.</p>
+
   <!-- Growth: where collectors come from, by source (/api/admin/growth) -->
   <div class="page-title">Growth</div>
   <div class="ap-head">
@@ -697,6 +711,7 @@
       loadSubscribers();
       loadPartners();
       loadGrowth();
+      loadVisitors();
       loadGame();
       loadBounties();
       loadSocial();
@@ -1060,6 +1075,25 @@
         : '<tr><td colspan="7" style="color:var(--text-muted)">No visits counted yet. They appear here as people arrive.</td></tr>';
     } catch (err) {
       rowsEl.innerHTML = `<tr><td colspan="7" style="color:var(--red)">Could not load growth: ${escHtml(err.message)}</td></tr>`;
+    }
+  }
+
+  // Visitors (Dec 2026): the Worker's own count, people vs bots, by day.
+  async function loadVisitors() {
+    const rowsEl = artEl('vi-rows');
+    const n = (v) => v == null ? '&ndash;' : Number(v).toLocaleString();
+    try {
+      const r = await artApi('/api/debug/visitors?days=14');
+      const days = r.days || [];
+      const other = (d) => (d.declaredBot || 0) + (d.datacenter || 0) + (d.noUa || 0) + (d.blockedBot || 0);
+      artEl('vi-today').innerHTML = n(days[0] && days[0].humanPages);
+      artEl('vi-yday').innerHTML = n(days[1] && days[1].humanPages);
+      artEl('vi-crawl').innerHTML = n(days[1] && days[1].verifiedBot);
+      rowsEl.innerHTML = days.filter(d => d.isolates).map(d => `<tr><td>${escHtml(d.day)}</td><td><b>${n(d.humanPages)}</b></td>
+        <td>${n(d.human)}</td><td>${n(d.verifiedBot)}</td><td>${n(other(d))}</td><td>${n(d.total)}</td></tr>`).join('')
+        || '<tr><td colspan="6" style="color:var(--text-muted)">Nothing counted yet.</td></tr>';
+    } catch (err) {
+      rowsEl.innerHTML = `<tr><td colspan="6" style="color:var(--red)">Could not load visitors: ${escHtml(err.message)}</td></tr>`;
     }
   }
 

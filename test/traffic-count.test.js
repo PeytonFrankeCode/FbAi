@@ -111,6 +111,14 @@ const get = async (p) => (await fetch(`http://127.0.0.1:3229${p}`,
     const today = (d.days || [])[0];
     check('  ...and comes back as a day row',
       today && today.requests >= 8, today ? `${today.requests} requests` : 'no day row');
+    const again = await flushTraffic();
+    const d2 = await get(`/api/debug/traffic?key=${K}`);
+    check('  ...and saving again does not count the same requests twice',
+      again.ok && d2.days[0].requests >= today.requests && d2.days[0].requests <= today.requests + 2,
+      `${today.requests} then ${d2.days[0].requests}`);
+    check('  ...each isolate under its own key, from the requests it serves (Dec 2026: the cron\'s isolate serves none)',
+      /traffic:v2:\$\{d\}:/.test(fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8'))
+        && /_noteRequest\(req\);\n  _maybeFlushTraffic\(\);/.test(fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8')));
     check('  ...reporting assets per page, the ratio a fake user agent cannot help',
       today && typeof today.assetsPerPage === 'number',
       today ? `${today.assetsPerPage} assets per page` : 'absent');

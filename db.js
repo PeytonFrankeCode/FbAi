@@ -345,9 +345,12 @@ function getGameDays() { return gameDays; }
 // loadData/saveData would lose to the last writer: the Market Movers
 // subscribers. A Map stands in off-Workers and in tests.
 const _records = new Map();
-async function recordPut(key, value, metadata) {
+async function recordPut(key, value, metadata, ttlSeconds) {
   if (!kv) { _records.set(key, { value: JSON.parse(JSON.stringify(value)), metadata: metadata || null }); return; }
-  await kv.put(key, JSON.stringify(value), metadata ? { metadata } : undefined);
+  const opts = {};
+  if (metadata) opts.metadata = metadata;
+  if (ttlSeconds) opts.expirationTtl = Math.max(60, ttlSeconds | 0);
+  await kv.put(key, JSON.stringify(value), Object.keys(opts).length ? opts : undefined);
 }
 async function recordGet(key) {
   if (!kv) { const r = _records.get(key); return r ? JSON.parse(JSON.stringify(r.value)) : null; }

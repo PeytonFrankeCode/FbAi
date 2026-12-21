@@ -615,8 +615,6 @@ app.use(cors({
 // COSTS NOTHING TO SPEAK OF. Counters live in the isolate and are flushed to
 // one KV key a day by the cron that already flushes D1 usage. No per-request
 // write, no database, no third party.
-const TRAFFIC_KEY = (d) => `traffic:v1:${d}`;
-const TRAFFIC_TTL = 60 * 60 * 24 * 40;
 
 // Self-declared, and that is the point.
 //
@@ -670,31 +668,36 @@ function _noteRequest(req) {
   } catch (_) { /* counting must never break a request */ }
 }
 
-// Merged into the day's KV row by the cron. Same shape as flushD1Usage: add,
-// then zero, so a missed tick loses one interval rather than double-counting.
+// Each isolate writes its own running tally for the day to its own key, at
+// most once a minute, from the requests it serves (Dec 2026). It used to be
+// merged into one key by the cron, but the cron runs in an isolate that
+// serves almost nothing, so the isolates that served the traffic never
+// wrote: a day read as 1 request. The report sums the keys, from their
+// metadata, the way the Worker's visitor count (/api/debug/visitors) does.
+const TRAFFIC_ISOLATE_KEY = (d) => `traffic:v2:${d}:`;
+const TRAFFIC_COUNTS = ['total', 'declaredBot', 'browserLike', 'noUa', 'asset', 'api', 'page', 'limited'];
+const _trafficIsolate = Math.random().toString(36).slice(2, 10);
+let _trafficFlushedAt = 0;
 async function flushTraffic() {
   if (!_traffic.total) return { ok: true, flushed: 0 };
   const day = _traffic.day || _trafficDay();
   try {
-    const key = TRAFFIC_KEY(day);
-    const prev = (await cacheGet(key)) || {};
-    for (const k of ['total', 'declaredBot', 'browserLike', 'noUa', 'asset', 'api', 'page', 'limited']) {
-      prev[k] = (prev[k] || 0) + _traffic[k];
-      _traffic[k] = 0;
-    }
-    for (const bucket of ['byUa', 'byPath', 'byLimited', 'captcha', 'epnClicks']) {
-      const acc = prev[bucket] || {};
-      for (const [k, n] of Object.entries(_traffic[bucket])) acc[k] = (acc[k] || 0) + n;
-      // Kept to the top 60 in KV too, or a month of long tails grows without end.
-      prev[bucket] = Object.fromEntries(
-        Object.entries(acc).sort((a, b) => b[1] - a[1]).slice(0, 60));
-      _traffic[bucket] = {};
-    }
-    await cachePut(key, prev, TRAFFIC_TTL);
+    // The small breakdowns ride in the metadata (KV allows 1 KB), so the
+    // report needs no read per key.
+    const small = (o, n) => Object.fromEntries(Object.entries(o || {}).sort((a, b) => b[1] - a[1]).slice(0, n));
+    const meta = { c: TRAFFIC_COUNTS.map(k => _traffic[k] || 0), e: small(_traffic.epnClicks, 12), k: small(_traffic.captcha, 6), l: small(_traffic.byLimited, 6) };
+    if (JSON.stringify(meta).length > 1000) { meta.e = small(_traffic.epnClicks, 4); meta.l = {}; }
+    await recordPut(TRAFFIC_ISOLATE_KEY(day) + _trafficIsolate, { byUa: _traffic.byUa, byPath: _traffic.byPath }, meta, 9 * 86400);
     return { ok: true, flushed: 1, day };
   } catch (err) {
     return { ok: false, reason: String(err && err.message) };
   }
+}
+function _maybeFlushTraffic() {
+  if (Date.now() - _trafficFlushedAt < 60000) return;
+  _trafficFlushedAt = Date.now();
+  const p = flushTraffic().catch(() => {});
+  if (typeof globalThis.__kvWaitUntil === 'function') globalThis.__kvWaitUntil(p);
 }
 
 // ---- Inbound rate limiting ----
@@ -916,6 +919,7 @@ app.use(async (req, res, next) => {
 
 app.use((req, res, next) => {
   _noteRequest(req);
+  _maybeFlushTraffic();
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -9712,51 +9716,56 @@ app.post('/api/epn-click', (req, res) => {
 app.get('/api/debug/traffic', async (req, res) => {
   if (!isAdminReq(req)) return res.status(403).json({ error: 'Forbidden' });
   try {
+    // Each isolate's own key (traffic:v2), summed from the key list's
+    // metadata: one list call per 1,000 keys a day, no reads.
     const days = [];
     for (let i = 0; i < 14; i++) {
       const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-      const row = await cacheGet(TRAFFIC_KEY(d));
-      if (!row) continue;
+      const keys = await recordList(TRAFFIC_ISOLATE_KEY(d));
+      if (!keys.length) continue;
+      const row = { epnClicks: {}, captcha: {}, byLimited: {} };
+      for (const k of TRAFFIC_COUNTS) row[k] = 0;
+      for (const k of keys) {
+        const m = k.metadata || {};
+        TRAFFIC_COUNTS.forEach((name, j) => { row[name] += Number((m.c || [])[j]) || 0; });
+        for (const [b, f] of [['epnClicks', 'e'], ['captcha', 'k'], ['byLimited', 'l']]) {
+          for (const [n, v] of Object.entries(m[f] || {})) row[b][n] = (row[b][n] || 0) + v;
+        }
+      }
       days.push({
         day: d,
-        requests: row.total || 0,
+        isolates: keys.length,
+        requests: row.total,
         // Self-declared crawlers. Honest, countable, and usually not the
         // problem — they say who they are.
-        declaredBot: row.declaredBot || 0,
+        declaredBot: row.declaredBot,
         // Everything claiming to be a browser. A headless Chrome lives here,
         // and so does every real person: the number is only meaningful next to
         // how the traffic behaves.
-        browserLike: row.browserLike || 0,
-        noUserAgent: row.noUa || 0,
-        pages: row.page || 0,
-        assets: row.asset || 0,
-        api: row.api || 0,
-        // THE TELL. A person who opens a page pulls its CSS, its JS and some
-        // images with it, so assets-per-page runs to several. A client that
-        // fetches the HTML and leaves sits near zero, whatever its user agent
-        // claims — which is the one thing a headless browser cannot fake while
-        // still being cheap to run at scale.
-        assetsPerPage: row.page ? Math.round(((row.asset || 0) / row.page) * 10) / 10 : null,
+        browserLike: row.browserLike,
+        noUserAgent: row.noUa,
+        // Express's own requests only: the static set and player pages are
+        // answered by the Worker before Express and counted in
+        // /api/debug/visitors (pages, people, bots).
+        pages: row.page,
+        assets: row.asset,
+        api: row.api,
+        assetsPerPage: row.page ? Math.round((row.asset / row.page) * 10) / 10 : null,
         // Requests refused for asking too fast, and which budget refused them.
-        // Zero here with high `api` means the load is spread across addresses,
-        // which is worth knowing before reaching for a bigger hammer.
-        limited: row.limited || 0,
-        limitedBy: row.byLimited || {},
-        // reCAPTCHA outcomes. `missing` and `fail` are people (or bots) being
-        // turned away; a `missing` count that tracks real traffic means the
-        // script is not loading for them, which is a problem with the gate,
-        // not with them.
-        captcha: row.captcha || {},
+        limited: row.limited,
+        limitedBy: row.byLimited,
+        // reCAPTCHA outcomes: `missing` tracking real traffic means the
+        // script is not loading for people.
+        captcha: row.captcha,
         // Clicks out to eBay, by where on the site they came from: the same
         // names as the customid on each link in the eBay Partner Network report.
-        ebayClicks: row.epnClicks || {},
+        ebayClicks: row.epnClicks,
       });
     }
 
-    // Merge the newest KV row with what this isolate holds but has not
-    // flushed, or the most recent hour — the one being asked about — is
-    // missing from exactly the report someone opened to look at it.
-    const newest = (await cacheGet(TRAFFIC_KEY(_trafficDay()))) || {};
+    // The breakdowns by agent and path are this isolate's own, for a look
+    // at what is hitting it now.
+    const newest = {};
     const merge = (a, b) => {
       const out = { ...(a || {}) };
       for (const [k, n] of Object.entries(b || {})) out[k] = (out[k] || 0) + n;
@@ -9775,8 +9784,8 @@ app.get('/api/debug/traffic', async (req, res) => {
           + 'JavaScript and are therefore invisible to Google Analytics. '
           + 'Expect it to be HIGHER than GA, not equal to it.',
       today: _trafficDay(),
-      // Not yet flushed to KV — the cron writes once an hour, so the newest
-      // traffic is here rather than in the day rows above.
+      // This isolate's tally today (also in the day rows, up to a minute
+      // behind). The name is from when the cron flushed it.
       sinceLastFlush: {
         requests: _traffic.total, declaredBot: _traffic.declaredBot,
         browserLike: _traffic.browserLike, pages: _traffic.page,
