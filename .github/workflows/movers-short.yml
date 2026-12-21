@@ -10,16 +10,11 @@ jobs:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          sleep 180
           ns="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f"
-          echo "fields: total pages api assets verifiedBot declaredBot datacenter human noUa blockedBot"
-          for i in 0 1 2 3 4 5 6 7 8 13 14; do d=$(date -u -d "-$i day" +%F)
-            cur=""; tot='[0,0,0,0,0,0,0,0,0,0]'; n=0
-            while :; do
-              r=$(curl -s "$ns/keys?prefix=visitors:v1:$d&limit=1000${cur:+&cursor=$cur}" -H "Authorization: Bearer $T")
-              tot=$(jq -c --argjson t "$tot" '[ $t, ( [.result[].metadata.c] ) ] | . as [$a,$b] | reduce $b[] as $r ($a; [range(0;10)] | map(. as $i | $a[$i]) ) ' <<<"$r" 2>/dev/null || echo "$tot")
-              tot=$(jq -c --argjson t "$tot" 'reduce (.result[].metadata.c // empty) as $r ($t; [range(0;10) as $i | .[$i] + ($r[$i] // 0)])' <<<"$r")
-              n=$((n + $(jq '.result|length' <<<"$r")))
-              cur=$(jq -r '.result_info.cursor // empty' <<<"$r"); [ -z "$cur" ] && break
-            done
-            echo "$d isolates=$n $tot"
-          done
+          d=$(date -u +%F)
+          r=$(curl -s "$ns/keys?prefix=traffic:v2:$d&limit=1000" -H "Authorization: Bearer $T")
+          echo "traffic v2 keys: $(jq '.result|length' <<<"$r")"; jq -c 'reduce (.result[].metadata.c // empty) as $c ([0,0,0,0,0,0,0,0]; [range(0;8) as $i | .[$i] + ($c[$i]//0)])' <<<"$r"
+          echo "fields: total declaredBot browserLike noUa asset api page limited"
+          r=$(curl -s "$ns/keys?prefix=visitors:v1:$d&limit=1000" -H "Authorization: Bearer $T")
+          jq -c '[.result[] | select((.metadata.c|length) > 10)] | {isolatesWithHumanPages: length, humanPages: ([.[].metadata.c[10]] | add)}' <<<"$r"
