@@ -400,7 +400,46 @@ function assignCardKeys(entries) {
   return out;
 }
 
+// A rookie class page (/rookies/2024/): the class ranked by eBay sales, each
+// with his most-traded card FROM that year. Read off the stored player
+// summaries, so it costs no query. College cards of the same year are not
+// rookie cards. Fewer than five players with one means no table at all.
+const COLLEGE_LABEL = /universit|colleg|\bbowman (chrome )?u\b|draft|prospect|\bonit\b|\bleaf\b/i;
+const ROOKIE_ROWS = 25;
+function renderRookieClass(blocks, slugs, year) {
+  const pages = (blocks && blocks.pages) || {};
+  const y = String(year);
+  if (!/^\d{4}$/.test(y)) return '';
+  const rows = [];
+  for (const slug of slugs || []) {
+    const s = pages[`player:${slug}`];
+    if (!s || !s.noun) continue;
+    const card = (s.top || []).find(c => String(c.label).startsWith(y + ' ') && /#\s*\S/.test(c.label) && !COLLEGE_LABEL.test(c.label));
+    if (card) rows.push({ slug, name: s.noun, card });
+  }
+  if (rows.length < 5) return '';
+  rows.sort((a, b) => b.card.sales - a.card.sales || a.name.localeCompare(b.name));
+  rows.length = Math.min(rows.length, ROOKIE_ROWS);
+  const cap = (l) => String(l).replace(/^\d{4} /, '').replace(/(^|\s)([a-z])/g, (m, sp, ch) => sp + ch.toUpperCase());
+  const say = (r) => `${esc(r.name)}'s ${esc(cap(r.card.label))}`;
+  const best = rows.reduce((a, b) => (b.card.median > a.card.median ? b : a), rows[0]);
+  const dates = blocks.from && blocks.to ? ` (${esc(blocks.from)} to ${esc(blocks.to)})` : '';
+  let html = `<section class="lp-prices" id="sold-prices">\n  <h2>Best-selling ${y} rookie cards</h2>\n`;
+  html += `  <p class="lp-price-lede">The best seller is ${say(rows[0])}: ${rows[0].card.sales.toLocaleString('en-US')} recent eBay sales${dates} at a median of <strong>${esc(money(rows[0].card.median))}</strong>.`;
+  if (best !== rows[0]) html += ` The highest median here is ${say(best)}, at <strong>${esc(money(best.card.median))}</strong>.`;
+  html += `</p>\n  <table class="lp-price-table">\n    <caption class="lp-muted">Each rookie's most-traded ${y} card, by completed sales</caption>\n`;
+  html += `    <thead><tr><th scope="col"><span class="lp-sr">Photo</span></th><th scope="col">Player</th><th scope="col">Sales</th><th scope="col">Median</th></tr></thead>\n    <tbody>\n`;
+  for (const r of rows) {
+    html += `      <tr><td class="lp-thumb-cell">${thumb(r.card.img, `${r.name} ${r.card.label}`)}</td>`
+      + `<td><a href="/players/${esc(r.slug)}/">${esc(r.name)}</a><br /><a class="lp-muted" href="${esc(cardSearchHref(r.name, r.card.label))}">${esc(cap(r.card.label))}</a></td>`
+      + `<td>${r.card.sales.toLocaleString('en-US')}</td><td>${esc(money(r.card.median))}</td></tr>\n`;
+  }
+  html += `    </tbody>\n  </table>\n  <p class="lp-muted lp-price-note">Medians of completed eBay sales across all conditions, grades and parallels of that card number. Sale records, not appraisals. Updated daily.</p>\n</section>`;
+  return html;
+}
+
 module.exports = {
+  renderRookieClass,
   cardClass, assignCardKeys, PARALLEL_SECTION,
   CARD_SHARDS, CARD_KEY_PREFIX, cardShard, normKey, cardPriceHtml,
   MIN_SALES, MIN_CARDS, TOP_CARDS, EPN_PARAMS, THUMB_SIZE, thumb,

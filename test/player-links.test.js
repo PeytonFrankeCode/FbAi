@@ -11,16 +11,16 @@ const page = (slug) => { const f = path.join(__dirname, '..', 'public', 'players
 const nix = page('bo-nix');
 if (!nix) { console.error('Built pages missing: run npm run build:pages first.'); process.exit(1); }
 const section = (html, h) => { const i = html.indexOf(`<h2>${h}</h2>`); return i < 0 ? '' : html.slice(i, html.indexOf('</ul>', i)); };
-const cls = section(nix, '2024 rookie class');
+const cls = section(nix, '<a href="/rookies/2024/">2024 rookie class</a>');
 check('Bo Nix is in the 2024 rookie class, not 2022 (his first cards are college ones)',
   !!cls && /Jayden Daniels/.test(cls) && !/2022 rookie class/.test(nix) && /2024 \(rookie\)/.test(nix), cls.slice(0, 200));
 const team = section(nix, 'More Denver Broncos players');
-check('  ...links to his teammates, and no name twice', !!team && !/>Bo Nix</.test(team) && (cls.match(/href=/g) || []).length <= 12,
+check('  ...links to his teammates, and no name twice', !!team && !/>Bo Nix</.test(team) && (cls.match(/href="\/players\//g) || []).length <= 12,
   team.slice(0, 160));
 const all = (nix.slice(nix.indexOf('<section class="lp-related">')).match(/href="\/players\/[^"]+\/"/g) || []);
 check('  ...each linked player appears once across the lists', all.length === new Set(all).size, String(all.length));
 const ward = page('cam-ward');
-check('a 2025 rookie links to his own class', ward && /<h2>2025 rookie class<\/h2>/.test(ward));
+check('a 2025 rookie links to his own class', ward && /<h2><a href="\/rookies\/2025\/">2025 rookie class<\/a><\/h2>/.test(ward));
 // Each page's own facts (owner, Oct 2026: Google search slipping on thin,
 // look-alike pages), and the team names cleaned of print runs and stray codes.
 const facts = (html) => { const m = /<p class="lp-facts">([\s\S]*?)<\/p>/.exec(html || ''); return m ? m[1].replace(/&#39;/g, "'") : ''; };

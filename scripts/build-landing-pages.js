@@ -185,7 +185,7 @@ function fileLastmod(fileName) {
 // prices; the player Q&A) left most player pages telling Google they last
 // changed in September, so it had no reason to come back. Move this date
 // forward whenever a change alters what every player page shows.
-const PLAYER_PAGE_REBUILT = '2026-12-04';
+const PLAYER_PAGE_REBUILT = '2026-12-23';
 
 // Newest of a set of dates, for pages that aggregate several checklists.
 function newestDate(dates) {
@@ -407,6 +407,7 @@ function planIndex(sports) {
     for (const h of ['/sets/', '/players/', '/teams/']) BUILT.add(h);
     for (const y of ctx.years) BUILT.add(`/sets/${y}/`);
     for (const t of ctx.teams) BUILT.add(`/teams/${t.slug}/`);
+    if (ctx.rookieYears.length) for (const u of ['', ...ctx.rookieYears.map(y => `${y}/`)]) BUILT.add(`/rookies/${u}`);
     const add = (kind, key, cards, urlPath, priceKey) => {
       PLANNED.add(urlPath);
       const clicks = isEarner(urlPath) ? ((EARNER_PAGES[urlPath] || [1])[0] || 1) : 0;
@@ -580,7 +581,7 @@ function playerFacts(p, rookieYear) {
   const parallels = cards.reduce((n, c) => n + (c.parallels || 0), 0);
   const numbered = cards.reduce((n, c) => n + (c.numbered || 0), 0) + count(c => c.printRun);
   const oneOfOne = cards.reduce((n, c) => n + (c.oneOfOne || 0), 0) + count(c => c.printRun === 1);
-  const rookieCards = rookieYear ? count(c => c.year === rookieYear) : 0;
+  const rookieCards = rookieYear ? count(c => c.year === rookieYear && !collegeTeam(c)) : 0;
   const brands = new Map();
   for (const c of cards) if (c.brand) brands.set(c.brand, (brands.get(c.brand) || 0) + 1);
   const topBrands = [...brands.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([b]) => b);
@@ -621,6 +622,18 @@ function cardRef(c) {
   const sub = c.subset && !/^base( set)?$/i.test(c.subset) ? ` ${c.subset}` : '';
   return `${c.setName.replace(/ (Football|Basketball|Baseball)$/i, '')}${sub}${num}`;
 }
+// Flagship sets first, then their box-set and premium versions.
+const SET_VERSION = /\b(deca|premium|sapphire|factory set|box( set)?|countdown|advent)\b/i;
+const bySetFame = (a, b) => (SET_VERSION.test(a.setName) - SET_VERSION.test(b.setName)) || qaRank(a) - qaRank(b) || a.setName.localeCompare(b.setName);
+// A player's base rookie cards that year, the best-known products first.
+function rookieBaseCards(p, year) {
+  const seen = new Set();
+  return p.cards.filter(c => c.year === year && !qaCollege(c)
+      && (c.category === 'base' || /^(base( set)?|rookies?|rookie ticket|rated rookies?)$/i.test(c.subset || ''))
+      && c.number != null && !QA_NOT_A_CARD.test(c.subset || ''))
+    .filter(c => { const k = cardRef(c); return !seen.has(k) && seen.add(k); })
+    .sort(bySetFame);
+}
 function playerQA(p, classYear) {
   let rookieYear = classYear;
   const list = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
@@ -631,7 +644,8 @@ function playerQA(p, classYear) {
   const proYears = p.cards.filter(c => c.year && c.category === 'base' && !qaCollege(c)).map(c => c.year);
   if (proYears.length) {
     const first = Math.min(...proYears);
-    if (!rookieYear || first >= rookieYear) rookieYear = first;
+    // Football's rookie year is settled by rookieYearOf; the page says one year.
+    if (!rookieYear || (S.id !== 'football' && first >= rookieYear)) rookieYear = first;
   } else {
     // A college prospect: no pro cards yet, which is the answer people want.
     const college = byKey(p.cards.filter(c => qaCollege(c) && !QA_NOT_A_CARD.test(c.subset || ''))
@@ -645,9 +659,7 @@ function playerQA(p, classYear) {
   }
   if (rookieYear) {
     const yr = p.cards.filter(c => c.year === rookieYear && !qaCollege(c));
-    const base = byKey(yr.filter(c => (c.category === 'base' || /^(base( set)?|rookies?|rookie ticket|rated rookies?)$/i.test(c.subset || ''))
-        && c.number != null && !QA_NOT_A_CARD.test(c.subset || '')))
-      .sort((a, b) => qaRank(a) - qaRank(b) || a.setName.localeCompare(b.setName));
+    const base = rookieBaseCards(p, rookieYear);
     const autos = yr.filter(c => c.category === 'autograph').length;
     if (base.length) {
       const shown = base.slice(0, 8).map(c => esc(cardRef(c)));
@@ -834,7 +846,7 @@ function footer() {
   return `${DIGEST_BOX}
   <footer class="lp-footer">
     <p><a href="/">The Card Huddle</a> &mdash; real eBay sold prices for ${S.word} cards, broken down by grade.</p>
-    <p class="lp-muted"><a href="${S.base}/sets/">Checklists</a> &bull; <a href="${S.base}/players/">Players</a> &bull; <a href="${S.base}/teams/">Teams</a> &bull; <a href="/news">News</a> &bull; <a href="/about.html">About</a> &bull; <a href="/methodology.html">How prices work</a> &bull; <a href="/contact.html">Contact</a> &bull; <a href="/privacy.html">Privacy</a> &bull; <a href="/terms.html">Terms</a> &bull; eBay sales data, in part from The Card API &bull; Not affiliated with, endorsed by or sponsored by eBay Inc.</p>
+    <p class="lp-muted"><a href="${S.base}/sets/">Checklists</a> &bull; <a href="${S.base}/players/">Players</a> &bull; <a href="${S.base}/teams/">Teams</a> &bull; ${S.id === 'football' ? '<a href="/rookies/">Rookie cards</a> &bull; ' : ''}<a href="/news">News</a> &bull; <a href="/about.html">About</a> &bull; <a href="/methodology.html">How prices work</a> &bull; <a href="/contact.html">Contact</a> &bull; <a href="/privacy.html">Privacy</a> &bull; <a href="/terms.html">Terms</a> &bull; eBay sales data, in part from The Card API &bull; Not affiliated with, endorsed by or sponsored by eBay Inc.</p>
     <p class="lp-muted">Prices are historical sale records, not appraisals or financial advice. As an eBay Partner Network affiliate we may earn a commission on qualifying purchases made through links on this site, at no extra cost to you.</p>
   </footer>
   <script>/* The site's own devices never send affiliate clicks (see epnUrl in app.js). */
@@ -1148,18 +1160,38 @@ function buildYearHub(year, products, subsetIndex) {
 // A player's rookie year. The data has no RC flag, and a player's first card
 // is often a college or draft-prospect one (Bo Nix's first are 2022 Bowman
 // University), so it is the first year with two or more licensed products,
-// leaving those out. Before 1995 one is enough: there were far fewer sets.
-const PRE_ROOKIE_PRODUCT = /universit|college|draft|prospect|\bleaf\b|\bnil\b|high school|\bsage\b|\bonyx\b|wild card/i;
+// leaving those out. Before 2010 one is enough: the checklists hold fewer sets.
+//
+// Dec 2026: Caleb Williams, Jaxson Dart, Ashton Jeanty and Bryce Young were
+// all a year early. "Collegiate" products and ONIT were counted, and so were
+// college cards in pro products (2024 Luminance, Ole Miss). A football card
+// naming a team outside the league is a college card and never counts, and a
+// player with nothing but those has no rookie year yet (null).
+const PRE_ROOKIE_PRODUCT = /universit|colleg|\bbowman u\b|draft|prospect|\bleaf\b|\bnil\b|\bonit\b|high school|\bsage\b|\bonyx\b|wild card/i;
+const teamName = (t) => String(t || '').replace(/\s*(\/\s*\d|\d+\/\d|\bRC\b|\().*$/, '').trim();
+const collegeTeam = (c) => S.id === 'football' && !!teamName(c.team) && !canonicalTeam(teamName(c.team));
+// Players whose first cards the checklists do not hold, or hold under an
+// earlier name (Josh Hines-Allen was Josh Allen), so the rule reads them late.
+const KNOWN_ROOKIE_YEAR = {
+  'Jason Kelce': 2011, 'Allen Robinson II': 2014, 'Melvin Gordon III': 2015, 'Raheem Mostert': 2015, 'Robby Anderson': 2016,
+  'Taysom Hill': 2017, 'Harrison Butker': 2017, 'Derwin James Jr.': 2018, 'Maxx Crosby': 2019, 'Josh Hines-Allen': 2019,
+};
 function rookieYearOf(p) {
+  if (S.id === 'football' && KNOWN_ROOKIE_YEAR[p.name]) return KNOWN_ROOKIE_YEAR[p.name];
   const perYear = new Map();
+  let college = false;
   for (const c of p.cards) {
-    if (!c.year || PRE_ROOKIE_PRODUCT.test(c.setName || '')) continue;
+    if (!c.year) continue;
+    if (PRE_ROOKIE_PRODUCT.test(c.setName || '') || collegeTeam(c)) { college = true; continue; }
     if (!perYear.has(c.year)) perYear.set(c.year, new Set());
     perYear.get(c.year).add(c.setId);
   }
   const years = [...perYear.keys()].sort((a, b) => a - b);
-  const y = years.find(y => perYear.get(y).size >= (y < 1995 ? 1 : 2));
-  return y || years[0] || [...p.years].sort((a, b) => a - b)[0] || null;
+  const y = years.find(y => perYear.get(y).size >= (y < 2010 ? 1 : 2));
+  if (y || years[0]) return y || years[0];
+  const first = [...p.years].sort((a, b) => a - b)[0] || null;
+  // Only college cards, and recent ones: a prospect, not a rookie.
+  return college && S.id === 'football' && first >= 2021 ? null : first;
 }
 
 function buildPlayerPage(p, related, teamSlug, more = {}) {
@@ -1209,7 +1241,9 @@ function buildPlayerPage(p, related, teamSlug, more = {}) {
   // Rookie year first, then newest first (Oct 2026): newest-first alone
   // stopped Josh Allen's page at 300 cards, all 2024-26, without the 2018
   // rookies anyone opens it for.
-  const minYear = more.classYear || (years.length ? years[0] : null);
+  // A college prospect has no rookie year (classYear null), so no year is
+  // called one.
+  const minYear = 'classYear' in more ? more.classYear : (years.length ? years[0] : null);
   const sortedYears = [...byYear.keys()].sort((a, b) => (a === minYear ? -1 : b === minYear ? 1 : b - a));
   const teamLinks = [...new Set([...p.teams].map(canonicalTeam).filter(Boolean))].filter(t => teamSlug && teamSlug.has(t));
 
@@ -1310,7 +1344,7 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
   const seen = new Set([p.slug]);
   const fresh = (list) => (list || []).filter(r => !seen.has(r.slug) && seen.add(r.slug));
   const groups = [
-    more.classYear ? [`${esc(S.yearLabel(more.classYear))} rookie class`, fresh(more.rookieClass).slice(0, 12)] : null,
+    more.classYear ? [more.classPage ? `<a href="/rookies/${more.classYear}/">${more.classYear} rookie class</a>` : `${esc(S.yearLabel(more.classYear))} rookie class`, fresh(more.rookieClass).slice(0, 12)] : null,
     more.team ? [`More ${esc(more.team)} players`, fresh(more.teammates).slice(0, 12)] : null,
     ['Related players', fresh(related).slice(0, 10)],
   ].filter(g => g && g[1].length);
@@ -1325,6 +1359,93 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
   }
   html += `  </main>\n` + footer();
   return html;
+}
+
+// ---- Rookie classes (owner, Dec 2026: more traffic) -----------------------
+// "2024 football rookie cards" is what collectors search, and no page answered
+// it: one page per class, with who is in it, each player's base rookie cards
+// by set and number, and the class ranked by what is selling. The prices are
+// filled in by the Worker from the daily price map (price-block-core
+// renderRookieClass). Football only: the other sports have no sales here.
+const ROOKIE_FIRST_YEAR = 2017;
+const ROOKIE_MIN_PLAYERS = 15;
+const ROOKIE_SHOWN = 60;
+function rookieClasses(players) {
+  const out = new Map();
+  if (S.id !== 'football') return out;
+  for (const p of players) {
+    const y = rookieYearOf(p);
+    if (!y || y < ROOKIE_FIRST_YEAR || !rookieBaseCards(p, y).length) continue;
+    if (!out.has(y)) out.set(y, []);
+    out.get(y).push(p);
+  }
+  for (const [y, list] of out) if (list.length < ROOKIE_MIN_PLAYERS) out.delete(y);
+  return new Map([...out.entries()].sort((a, b) => b[0] - a[0]));
+}
+const rookieYearNav = (years, cur) => `    <nav class="lp-yearnav" aria-label="Rookie classes"><strong>Classes:</strong> ${years.map(y => (y === cur ? `<strong>${y}</strong>` : `<a href="/rookies/${y}/">${y}</a>`)).join(' ')}</nav>\n`;
+function buildRookiePage(year, members, years, sets) {
+  const shown = members.slice(0, ROOKIE_SHOWN);
+  const canonical = `${SITE}/rookies/${year}/`;
+  const title = fitTitle(`${year} Football Rookie Cards: Prices & Checklist | The Card Huddle`, `${year} Football Rookie Cards: Prices & Checklist`);
+  const names = shown.slice(0, 5).map(p => p.name);
+  const lead = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  const description = `What ${year} NFL rookie cards sell for on eBay, and every rookie's card number in Prizm, Donruss Optic, Select and more. ${lead}. Free.`;
+  const crumbs = [
+    { label: 'Home', href: '/', absUrl: SITE + '/' },
+    { label: 'Rookie cards', href: '/rookies/', absUrl: SITE + '/rookies/' },
+    { label: String(year), absUrl: canonical },
+  ];
+  const ld = ldScript({
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${year} Football Rookie Cards`, url: canonical,
+    description: jsonText(description), isPartOf: { '@type': 'WebSite', name: 'The Card Huddle', url: SITE + '/' },
+    mainEntity: { '@type': 'ItemList', numberOfItems: shown.length,
+      itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: jsonText(p.name), url: `${SITE}/players/${p.slug}/` })) },
+  });
+  let html = head({ title, description, canonical, extraJsonLd: breadcrumbJsonLd(crumbs) + ld });
+  html += `
+  <main class="lp-main">
+    ${breadcrumb(crumbs)}
+    <h1>${year} Football Rookie Cards: Prices &amp; Checklist</h1>
+    <p class="lp-lede">The ${year} NFL rookie class in cards: what they sell for on eBay, and which number to look for in each set. It includes ${esc(lead)}.</p>
+${rookieYearNav(years, year)}    <div class="lp-price-slot" data-rookie-class="${year}" data-members="${shown.map(p => p.slug).join(' ')}"></div>
+    <section class="lp-subset">
+      <h2>${year} rookie card numbers by player</h2>
+      <p class="lp-muted">Base rookie cards, the best-known sets first. Tap a player for every card, parallel and price.</p>
+      <ul class="lp-rookies">
+`;
+  for (const p of shown) {
+    const base = rookieBaseCards(p, year);
+    const refs = base.slice(0, 5).map(c => esc(cardRef(c).replace(/^\d{4} /, '')));
+    const team = topTeams(p, 5).map(canonicalTeam).find(Boolean);
+    html += `        <li><a href="/players/${p.slug}/">${esc(p.name)}</a>${team ? ` <span class="lp-team">${esc(team)}</span>` : ''}<span class="lp-rookie-cards">${refs.join(' &middot; ')}${base.length > 5 ? ` &middot; ${base.length - 5} more` : ''}</span></li>\n`;
+  }
+  html += `      </ul>\n    </section>\n    <section class="lp-related">\n`;
+  if (sets.length) {
+    html += `      <h2>${year} football checklists</h2>\n      <ul class="lp-related-list">\n`;
+    for (const cl of sets) html += `        <li><a href="/sets/${cl.id}/">${esc(cl.name.replace(S.wordRe, ''))}</a></li>\n`;
+    html += `      </ul>\n`;
+  }
+  return html + `      <p><a href="/players/">Browse all player price guides</a></p>\n    </section>\n  </main>\n` + footer();
+}
+function buildRookiesHub(classes) {
+  const canonical = `${SITE}/rookies/`;
+  const years = [...classes.keys()];
+  const title = 'Football Rookie Cards by Year: Prices | The Card Huddle';
+  const description = `NFL rookie card prices by class, ${years[years.length - 1]} to ${years[0]}: what each year's rookies sell for on eBay and their card numbers in every set. Free.`;
+  const crumbs = [{ label: 'Home', href: '/', absUrl: SITE + '/' }, { label: 'Rookie cards', absUrl: canonical }];
+  let html = head({ title, description, canonical, extraJsonLd: breadcrumbJsonLd(crumbs) });
+  html += `
+  <main class="lp-main">
+    ${breadcrumb(crumbs)}
+    <h1>Football Rookie Cards by Year</h1>
+    <p class="lp-lede">Pick a class to see which rookies are selling, what their cards go for on eBay, and the card number to look for in each set.</p>
+`;
+  for (const [y, members] of classes) {
+    html += `    <section class="lp-subset">\n      <h2><a href="/rookies/${y}/">${y} rookie cards</a> <span class="lp-count">${members.length} players</span></h2>\n      <ul class="lp-related-list">\n`;
+    for (const p of members.slice(0, 10)) html += `        <li><a href="/players/${p.slug}/">${esc(p.name)}</a></li>\n`;
+    html += `      </ul>\n    </section>\n`;
+  }
+  return html + `  </main>\n` + footer();
 }
 
 // ---- Hubs -----------------------------------------------------------------
@@ -1404,7 +1525,7 @@ function buildPlayersHub(players) {
     ${breadcrumb(crumbs)}
     <h1>${S.Word} Card Player Price Guides</h1>
     <p class="lp-lede">Look up what any player's cards are worth — <strong>${players.length} price guides</strong> covering every card a player appears on, across all sets. Tap a name to see real eBay sold prices by grade.</p>
-    <p class="lp-cta-row"><a class="lp-btn" href="${S.base}/sets/">&#128203; Browse by set checklist &rarr;</a></p>
+    <p class="lp-cta-row"><a class="lp-btn" href="${S.base}/sets/">&#128203; Browse by set checklist &rarr;</a>${S.id === 'football' ? ' <a class="lp-btn" href="/rookies/">Rookie cards by year &rarr;</a>' : ''}</p>
     <section class="lp-subset">
       <h2>Most-searched players</h2>
       <ul class="lp-related-list">
@@ -1577,6 +1698,10 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 .lp-parallels{font-size:.85rem;color:var(--muted);margin:.25rem 0 .9rem}
 .lp-parallels strong{color:#c8cedb}
 .lp-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.25rem .9rem}
+.lp-rookies{list-style:none;padding:0;margin:0}
+.lp-rookies li{padding:.55rem 0;border-bottom:1px solid var(--border)}
+.lp-rookies a{font-weight:600}
+.lp-rookie-cards{display:block;font-size:.86rem;color:#c8cedb;margin-top:.15rem}
 .lp-cards li{margin:0}
 .lp-cards a{display:block;padding:.3rem .5rem;border-radius:6px;color:var(--text);font-size:.92rem}
 .lp-cards a:hover{background:var(--card);text-decoration:none}
@@ -1602,7 +1727,7 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 .lp-teamline{margin:-0.75rem 0 1.25rem;font-size:.9rem;color:var(--muted)}
 .lp-teamline a{margin-right:.6rem}
 .lp-yearnav{margin:0 0 1.25rem;font-size:.9rem;line-height:2}
-.lp-yearnav a{margin-right:.7rem;white-space:nowrap}
+.lp-yearnav a,.lp-yearnav strong{margin-right:.7rem;white-space:nowrap}
 .lp-subnav{margin:0 0 1.5rem}
 .lp-subnav h2{font-size:1.1rem}
 /* Sold-price block, injected by the Worker into .lp-price-slot. The slot
@@ -1614,8 +1739,8 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 .lp-price-table{width:100%;border-collapse:collapse;font-size:.92rem}
 .lp-price-table caption{text-align:left;font-size:.82rem;padding-bottom:.4rem}
 .lp-price-table th,.lp-price-table td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border)}
-.lp-price-table th:nth-child(2),.lp-price-table td:nth-child(2),
-.lp-price-table th:nth-child(3),.lp-price-table td:nth-child(3){text-align:right;white-space:nowrap}
+.lp-price-table th:nth-child(3),.lp-price-table td:nth-child(3),
+.lp-price-table th:nth-child(4),.lp-price-table td:nth-child(4){text-align:right;white-space:nowrap}
 .lp-price-table tr:last-child td{border-bottom:none}
 /* Card photo. The span carries the placeholder so a purged eBay image — the
    <img> removes itself on error — leaves the glyph and the row keeps its
@@ -1658,6 +1783,7 @@ function buildSitemap(list, players, teams, years, subsetIndex) {
   push(`${SITE}${S.base}/sets/`, '0.9', 'weekly', siteDate);
   push(`${SITE}${S.base}/players/`, '0.9', 'weekly', siteDate);
   push(`${SITE}${S.base}/teams/`, '0.9', 'weekly', siteDate);
+  if (S.id === 'football') for (const u of [...BUILT].filter(u => u.startsWith('/rookies/')).sort()) push(`${SITE}${u}`, '0.9', 'daily', TODAY);
 
   // Hand-written pages: who runs the site, how to reach us, and how the prices
   // are arrived at. They are not generated from the checklists, so nothing else
@@ -1847,12 +1973,13 @@ function prepareSport() {
   console.log(`  ${years.length} year hubs`);
   console.log(`  ${eligible.length} eligible players (>= ${MIN_CARDS} cards in >= ${MIN_SETS} sets)`);
   console.log(`  ${teams.length} ${S.league} team pages`);
-  return { checklists, eligible, merged, redirects, setPlayers, teams, teamSlug, playerSlug, subsetIndex, subsetTotal, years, byYear };
+  return { checklists, eligible, merged, redirects, setPlayers, teams, teamSlug, playerSlug, subsetIndex, subsetTotal, years, byYear, rookieYears: [...rookieClasses(eligible).keys()] };
 }
 
 function buildSport({ checklists, eligible, merged, redirects, setPlayers, teams, teamSlug, playerSlug, subsetIndex, subsetTotal, years, byYear }) {
   // Fresh dirs so removed entries don't linger.
   rmDirSafe(S.setsDir); rmDirSafe(S.playersDir); rmDirSafe(S.teamsDir);
+  if (S.id === 'football') rmDirSafe(path.join(PUBLIC_DIR, 'rookies'));
   fs.mkdirSync(S.setsDir, { recursive: true });
   fs.mkdirSync(S.playersDir, { recursive: true });
   fs.mkdirSync(S.teamsDir, { recursive: true });
@@ -1904,13 +2031,22 @@ function buildSport({ checklists, eligible, merged, redirects, setPlayers, teams
     if (t) { if (!squadOf.has(t)) squadOf.set(t, []); squadOf.get(t).push(p); }
   }
   for (const list of [...classOf.values(), ...squadOf.values()]) list.sort(rank);
+  const classes = rookieClasses(eligible.filter(p => built.player(p.slug)));
+  for (const y of [...classes.keys()]) if (!isBuilt(`/rookies/${y}/`)) classes.delete(y);
+  for (const list of classes.values()) list.sort(rank);
+  if (classes.size) emit('/rookies/', () => buildRookiesHub(classes));
+  for (const [y, members] of classes) {
+    const sets = builtSets.filter(cl => cl.year === y && !PRE_ROOKIE_PRODUCT.test(cl.name))
+      .sort((a, b) => bySetFame({ setName: a.name }, { setName: b.name })).slice(0, 16);
+    emit(`/rookies/${y}/`, () => buildRookiePage(y, members, [...classes.keys()], sets));
+  }
   for (const p of eligible) {
     const sorted = [...p.cards].sort((a, b) => (b.year || 0) - (a.year || 0));
     const primarySet = sorted[0].setId;
     const related = (setPlayers.get(primarySet) || []).filter(x => x.name !== p.name).slice(0, 10);
     const classYear = rookieYearOf(p), team = nowTeam(p);
     const more = {
-      classYear, rookieClass: (classOf.get(classYear) || []).slice(0, 30),
+      classYear, classPage: classes.has(classYear), rookieClass: (classOf.get(classYear) || []).slice(0, 30),
       team, teammates: (squadOf.get(team) || []).slice(0, 30),
     };
     emit(`${S.base}/players/${p.slug}/`, () => buildPlayerPage(p, related, teamSlug, more));

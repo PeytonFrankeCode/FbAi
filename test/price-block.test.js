@@ -246,8 +246,8 @@ const check = (label, ok, detail) => {
 
   // 4. Rendering only where it should. Running the rewriter over every HTML
   //    response would put a parser in front of the app shell for nothing.
-  check('injection is scoped to the two page prefixes',
-    /\^\\\/\(sets\|players\)\\\//.test(workerSrc),
+  check('injection is scoped to the generated page prefixes',
+    /\^\\\/\(sets\|players\|rookies\)\\\//.test(workerSrc),
     'and not run over every HTML response on the site');
 
   // 5. The failure mode. A missing price must never turn a working page into
@@ -258,7 +258,7 @@ const check = (label, ok, detail) => {
   // the check below pins the new code inside it too.
   const at = workerSrc.indexOf('PriceSlotFiller(blocks');
   // Widened again for the priced-title rewriters (Oct 2026), pinned below.
-  const around = at === -1 ? '' : workerSrc.slice(Math.max(0, at - 900), at + 2400);
+  const around = at === -1 ? '' : workerSrc.slice(Math.max(0, at - 900), at + 2800);
   check('a failure to price degrades to the page as it is today',
     /catch\s*\(priceErr\)/.test(around),
     'injection is wrapped so it cannot 502 a page over a missing median');
@@ -295,7 +295,7 @@ const check = (label, ok, detail) => {
   // Every identifier the injection block calls has to be defined somewhere in
   // the file. Checked generically so a future addition is covered too.
   {
-    const at = workerSrc.indexOf("if (resp.status === 200 && /^\\/(sets|players)\\//");
+    const at = workerSrc.indexOf("if (resp.status === 200 && /^\\/(sets|players|rookies)\\//");
     const inject = at === -1 ? '' : workerSrc.slice(at, at + 700);
     check('the injection block was found', at !== -1);
     const called = [...inject.matchAll(/\bnew (\w+)\(|\bawait (\w+)\(/g)]

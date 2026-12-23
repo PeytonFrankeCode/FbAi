@@ -707,6 +707,15 @@ class PriceSlotFiller {
   }
 }
 
+// A rookie class page's table (/rookies/2024/), from the same map.
+class RookieClassFiller {
+  constructor(blocks, core) { this.blocks = blocks; this.core = core; }
+  element(el) {
+    const html = this.core.renderRookieClass(this.blocks, (el.getAttribute('data-members') || '').split(' '), el.getAttribute('data-rookie-class'));
+    if (html) el.setInnerContent(html, { html: true });
+  }
+}
+
 // The price key a URL corresponds to, derived from the path rather than read
 // off the page.
 //
@@ -747,7 +756,7 @@ class PriceSlotFiller {
 // that misses and strips the tag. What this closes is the scan traffic, which
 // is the part that generates impressions.
 const SPA_HTML_ROUTES = new Set(['/', '/inventory', '/stats', '/play']);
-const HTML_PREFIXES = [/^\/sets\//, /^\/players\//, /^\/teams\//, /^\/news(\/|$)/,
+const HTML_PREFIXES = [/^\/sets\//, /^\/players\//, /^\/teams\//, /^\/rookies(\/|$)/, /^\/news(\/|$)/,
   // The same pages for the other sports (build-landing-pages.js).
   /^\/(basketball|baseball)\/(sets|players|teams)\//];
 
@@ -1028,7 +1037,7 @@ export class PricedMeta {
 // 200 (a soft 404, ad tag and all), so it answers a real 404 instead. Read once
 // per isolate; a deploy brings new isolates. If the list cannot be read, every
 // address is let through, as before.
-const GENERATED_PAGE = /^(?:\/(?:basketball|baseball))?\/(?:sets|players|teams)\/(?:[^.]*)$/;
+const GENERATED_PAGE = /^(?:(?:\/(?:basketball|baseball))?\/(?:sets|players|teams)|\/rookies)\/(?:[^.]*)$/;
 export function generatedPagePath(pathname) {
   const p = String(pathname || '');
   if (!GENERATED_PAGE.test(p)) return null;
@@ -1335,7 +1344,7 @@ export default {
               // Wrapped in its own try. A failure here must degrade to the
               // page as it is today — the slot simply stays empty — rather
               // than turning a working page into a 502 over a missing price.
-              if (resp.status === 200 && /^\/(sets|players)\//.test(url.pathname)) {
+              if (resp.status === 200 && /^\/(sets|players|rookies)\//.test(url.pathname)) {
                 try {
                   const { renderPriceBlock, pricedHead } = await init(env);
                   if (renderPriceBlock) {
@@ -1366,6 +1375,9 @@ export default {
                       }
                       // Each card's own price in the checklist (Dec 2026).
                       const { priceCardCore } = await init(env);
+                      if (priceCardCore && url.pathname.startsWith('/rookies/')) {
+                        rw.on('div[data-rookie-class]', new RookieClassFiller(blocks, priceCardCore));
+                      }
                       const list = await cardPriceList(env, priceCardCore, cardListKeyForPath(url.pathname));
                       if (list) {
                         const filler = new CardPriceFiller(list, priceCardCore);
