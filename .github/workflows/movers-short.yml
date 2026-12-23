@@ -6,19 +6,16 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          curl -s "$B/robots.txt" | sed 's/^/ROB /'
-          curl -s "$B/sitemap.xml" | head -c 1500 | sed 's/^/MAP /'; echo
-          for p in / /players/caleb-williams /sets/2024-donruss-football /market /sets /players /guides; do curl -sL -o x.html -w "PAGE $p %{http_code} %{size_download} %{time_total}\n" "$B$p"
-            python3 - <<'P'
-          import re
-          h=open('x.html',errors='ignore').read()
-          t=re.search(r'<title>(.*?)</title>',h,re.S); d=re.search(r'name="description" content="(.*?)"',h,re.S)
-          b=re.sub(r'<(script|style).*?</\1>','',h,flags=re.S)
-          tx=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b))
-          print('  T',t and t[1]); print('  D',d and d[1]); print('  words',len(tx.split()),'links',len(re.findall(r'<a ',b)),'robots',re.findall(r'<meta name="robots"[^>]*>',h),re.findall(r'rel="canonical" href="[^"]*"',h))
-          print('  TX',tx[:1800])
-          P
+          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample))}' | cut -c1-2000
+          curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{built: .map.built, pages: .map.pages}'
+          ns="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f"
+          for i in 0 1; do d=$(date -u -d "-$i day" +%F); cur=""; : > v.txt
+            while :; do r=$(curl -s "$ns/keys?prefix=visitors:v1:$d&limit=1000${cur:+&cursor=$cur}" -H "Authorization: Bearer $T")
+              jq -c '.result[].metadata.c // empty' <<<"$r" >> v.txt; cur=$(jq -r '.result_info.cursor // empty' <<<"$r"); [ -z "$cur" ] && break; done
+            jq -sc --arg d "$d" '{visitors:$d, human:(map(.[7]//0)|add), humanPages:(map(.[10]//0)|add), verifiedBot:(map(.[4]//0)|add)}' v.txt
           done
-          curl -s --max-time 60 "$B/api/debug/price-blocks" | jq -c '{built: .map.built, pages: .map.pages}'
