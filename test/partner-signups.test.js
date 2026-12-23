@@ -30,7 +30,7 @@ const DAY = 86400000;
     let r = await call('/api/partners/me', { token: tok, ip: '203.0.113.1' });
     check('My Account shows the sign-up reward terms: 15 cents, 3 days of use in 30, 200 a month', r.body.terms.signupCents === 15 && r.body.terms.signupDays === 3 && r.body.terms.signupWindowDays === 30 && r.body.terms.signupMonthlyCap === 200 && r.body.signups);
 
-    const req = (ip) => ({ headers: { 'cf-connecting-ip': ip } });
+    const req = (ip, country = 'US') => ({ headers: { 'cf-connecting-ip': ip, 'x-visitor-country': country } });
     const google = { oauth: { google: 'sub1' } };
     const t0 = Date.parse('2026-12-02T15:00:00Z');
     let rec = await S.partnerSignupStart('fan1' + stamp, code, google, req('192.0.2.10'), t0);
@@ -60,10 +60,16 @@ const DAY = 86400000;
     await S.partnerSignupActive(slow, t0);
     check('an account not used enough within 30 days earns nothing', (await S.partnerSignupActive(slow, t0 + 31 * DAY)).skip === 'expired');
 
+    // Reward countries: this partner accepted version 4 when applying.
+    const away = 'away' + stamp;
+    rec = await S.partnerSignupStart(away, code, google, req('192.0.2.30', 'AR'), t0);
+    check('a sign-up made outside the reward countries earns nothing', rec.status === 'other-country' && /\(AR\)/.test(rec.reason) && (await S.partnerSignupActive(away, t0)).skip === 'other-country');
+    check('...shown apart on the dashboard', (await S._partnerSignupCounts(maker)).otherCountry === 1);
+
     // The owner voids a farmed one.
     check('the sign-up list is admin only', (await call('/api/admin/partners/signups?user=' + maker)).status === 401);
     r = await call('/api/admin/partners/signups?user=' + maker, { admin: true });
-    check('Admin lists every sign-up with its status and reason', r.body.signups.length === 6 && r.body.signups.some(x => x.status === 'not-eligible'));
+    check('Admin lists every sign-up with its status and reason', r.body.signups.length === 7 && r.body.signups.some(x => x.status === 'not-eligible'));
     r = await call('/api/admin/partners/void-signup', { method: 'POST', admin: true, body: { member: fan } });
     check('the owner can void a sign-up reward before it is paid', r.status === 200 && r.body.reversed === 15);
     r = await call('/api/partners/me', { token: tok, ip: '203.0.113.1' });

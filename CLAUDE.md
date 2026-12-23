@@ -77,6 +77,10 @@ and a feature:
   for ad clicks) and what happens; keep it that clear. Owner can pause a
   partner's visitor rewards and void unpaid ones in Admin;
   `PARTNER_VISITS=off` stops it for everyone.
+  Reward countries (owner, Dec 2026): sign-up and visitor rewards count only
+  people in the US, Canada, UK, Ireland, Australia and New Zealand; the 15%
+  counts everyone. Terms v4: applies once a partner accepts, or from Jan 10
+  2027. A fixed list, never set from ad earnings.
 
 Sold data (owner, Nov 2026): eBay sales only. The Card API ($7/month,
 licensed; credit it, never present its data as our own collection) plus the

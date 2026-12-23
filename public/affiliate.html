@@ -193,7 +193,7 @@
           <div><small>You earn a month</small><strong id="mo">$0</strong></div>
           <div><small>Over 12 months</small><strong id="yr">$0</strong></div>
         </div>
-        <p class="fine">Assumes every member stays the full year, each sign-up uses the site on 3 different days, and every visitor is a qualified one. Members who cancel stop earning.</p>
+        <p class="fine">Assumes every member stays the full year, each sign-up uses the site on 3 different days, every visitor is a qualified one, and sign-ups and visitors are in the US, Canada, the UK, Ireland, Australia and New Zealand. Members who cancel stop earning.</p>
       </div>
     </div>
 
@@ -225,10 +225,10 @@
         <tr><td>1,000 real visitors</td><td>Free</td><td>&mdash;</td><td><b>$3.00</b></td></tr>
       </tbody>
     </table></div>
-    <p class="fine">Monthly and yearly plans both count: every payment in a member's first 12 months earns you 15%. A free sign-up counts when it's made with Google or Apple sign-in and searches on 3 different days in its first 30 (up to 200 a month). Visitors pay $0.30 per 100 qualified visitors, up to 5,000 a month ($15).</p>
+    <p class="fine">Monthly and yearly plans both count: every payment in a member's first 12 months earns you 15%. A free sign-up counts when it's made with Google or Apple sign-in and searches on 3 different days in its first 30 (up to 200 a month). Visitors pay $0.30 per 100 qualified visitors, up to 5,000 a month ($15). Sign-ups and visitors count from the US, Canada, the UK, Ireland, Australia and New Zealand; the 15% on plans counts members anywhere.</p>
 
     <h2 class="lp-h2">Paid for real people, never for bots</h2>
-    <p class="muted">A visitor counts only when they're a real person: they arrive from your link, search the site, pass our automatic human check, and come from a network that hasn't been counted in the last 30 days. Bots, click farms, traffic exchanges, paid-to-click sites, VPN farms, auto-refreshers and anything else that fakes visits are filtered out, and sending them breaks the <a href="/partner-terms">Partner Program Terms</a>: we take that traffic out of your earnings and can remove you from the program. Visitor rewards are a fixed rate per person and have nothing to do with ads, so never ask anyone to click on anything.</p>
+    <p class="muted">A visitor counts only when they're a real person: they arrive from your link, search the site, pass our automatic human check, are in the US, Canada, the UK, Ireland, Australia and New Zealand, and come from a network that hasn't been counted in the last 30 days. Bots, click farms, traffic exchanges, paid-to-click sites, VPN farms, auto-refreshers and anything else that fakes visits are filtered out, and sending them breaks the <a href="/partner-terms">Partner Program Terms</a>: we take that traffic out of your earnings and can remove you from the program. Visitor rewards are a fixed rate per person and have nothing to do with ads, so never ask anyone to click on anything.</p>
 
     <h2 class="lp-h2" id="tools">Your partner dashboard</h2>
     <div class="lp-tools">
@@ -277,8 +277,9 @@
     <details><summary>Does it cost anything?</summary><p>No. Joining is free and stays free. The site is free for your followers too; only Huddle AI and ad-free plans are paid, and that's what you earn from.</p></details>
     <details><summary>When do I get paid?</summary><p>Each earning is held for 30 days in case of a refund, then it's ready. Once you have $25 ready, it's sent to your PayPal.</p></details>
     <details><summary>How long does a member count for me?</summary><p>12 months from the day they first join from your link. Every payment they make in that year earns you 15%, monthly or yearly.</p></details>
-    <details><summary>What counts as a qualified visitor?</summary><p>A real person who arrives from your link (or within 24 hours of clicking it), searches the site, and passes our automatic checks: not a bot or data-centre connection, a good human-check score, and a network that hasn't been counted for any partner in the last 30 days and isn't yours. Every 100 in a month pays $0.30, up to 5,000 a month. Your dashboard shows how many counted and how many didn't.</p></details>
+    <details><summary>What counts as a qualified visitor?</summary><p>A real person who arrives from your link (or within 24 hours of clicking it), searches the site, and passes our automatic checks: not a bot or data-centre connection, a good human-check score, a visitor in the US, Canada, the UK, Ireland, Australia and New Zealand, and a network that hasn't been counted for any partner in the last 30 days and isn't yours. Every 100 in a month pays $0.30, up to 5,000 a month. Your dashboard shows how many counted and how many didn't.</p></details>
     <details><summary>What about bots or fake traffic?</summary><p>Don't. Bots, click farms, traffic exchanges, paid-to-click or paid-to-surf sites, bought pop-under traffic, VPN or device farms, auto-refreshers, and asking people to click ads or visit over and over are all invalid traffic. It's filtered out automatically, and if we find it we can pause your rewards, take back what it earned, and remove you from the program (Partner Program Terms, section 6).</p></details>
+    <details><summary>Does it matter where my followers live?</summary><p>Not for the 15%: every member who pays for a plan earns it for you, wherever they are. The 15&cent; sign-up and $3 per 1,000 visitor rewards count only people in the US, Canada, the UK, Ireland, Australia and New Zealand.</p></details>
     <details><summary>What doesn't count?</summary><p>Refunded payments and your own accounts or network. For sign-up rewards, accounts made with a password (rather than Google or Apple), several accounts from one connection, and accounts that are never used don't earn.</p></details>
     <details><summary>Can I run ads with your name?</summary><p>No paid search ads on the name The Card Huddle. Everything else (videos, posts, streams, bios, newsletters) is welcome. The full rules are in the <a href="/partner-terms">Partner Program Terms</a>.</p></details>
     <details><summary>Where do I see my numbers?</summary><p>Right here. Once you're approved, this page becomes your dashboard: your link, visits, sign-ups, earnings and payouts.</p></details>
@@ -352,8 +353,8 @@
     function termsHtml(t) {
       return '<ul class="terms">'
         + '<li><b>' + Math.round(t.rate * 100) + '% of every payment</b> a member from your link makes, for their first ' + t.months + ' months.</li>'
-        + (t.signupCents ? '<li><b>' + money(t.signupCents) + ' per real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ' + t.signupDays + ' different days in its first ' + t.signupWindowDays + '. Up to ' + t.signupMonthlyCap + ' a month.</li>' : '')
-        + (t.visitBatchCents && t.visitsOn !== false ? '<li><b>' + money(t.visitBatchCents) + ' per ' + t.visitBatch + ' qualified visitors</b> ($3 per 1,000): real people who arrive from your link, search, and pass our human checks, on a network not counted in the last 30 days. Up to ' + num(t.visitMonthlyCap) + ' a month. Bots and fake traffic are filtered out and break the terms.</li>' : '')
+        + (t.signupCents ? '<li><b>' + money(t.signupCents) + ' per real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ' + t.signupDays + ' different days in its first ' + t.signupWindowDays + '. Up to ' + t.signupMonthlyCap + ' a month' + (t.rewardCountries ? ', from ' + esc(t.rewardCountries) : '') + '.</li>' : '')
+        + (t.visitBatchCents && t.visitsOn !== false ? '<li><b>' + money(t.visitBatchCents) + ' per ' + t.visitBatch + ' qualified visitors</b> ($3 per 1,000): real people who arrive from your link, search, and pass our human checks, on a network not counted in the last 30 days. Up to ' + num(t.visitMonthlyCap) + ' a month' + (t.rewardCountries ? ', from ' + esc(t.rewardCountries) : '') + '. Bots and fake traffic are filtered out and break the terms.</li>' : '')
         + (t.cookieHours ? '<li><b>' + t.cookieHours + '-hour credit</b>: someone who clicks your link and comes back within ' + t.cookieHours + ' hours to buy a plan counts for you, even if they already had an account.</li>' : '')
         + '<li>Sharing a card\'s price (Share on any search) uses your link automatically.</li>'
         + '<li>Earnings are held ' + t.holdDays + ' days for refunds, then paid by PayPal once you have ' + money(t.minPayout) + ' ready.</li>'
@@ -452,12 +453,12 @@
     function visitorsHtml(v, t) {
       if (!v || t.visitsOn === false) return '';
       var tile = function (val, label) { return '<div class="tile"><b>' + val + '</b><span>' + label + '</span></div>'; };
-      var notCounted = (v.repeats || 0) + (v.own || 0) + (v.low || 0);
+      var notCounted = (v.repeats || 0) + (v.own || 0) + (v.low || 0) + (v.away || 0);
       return '<h2>Qualified visitors this month' + (v.paused ? '<span class="badge" style="background:var(--red)">Paused</span>' : '') + '</h2>'
         + '<div class="tiles">' + tile(num(v.counted), 'Qualified visitors (of ' + num(v.cap) + ' a month)') + tile(money(Math.floor((v.counted || 0) / t.visitBatch) * t.visitBatchCents), 'Earned from visitors this month')
         + tile(v.counted >= v.cap ? '&ndash;' : num(v.toNextBatch), v.counted >= v.cap ? 'Monthly limit reached' : 'More to your next ' + money(t.visitBatchCents)) + tile(num(notCounted), 'Visits that didn\'t count') + '</div>'
         + '<p class="fine">' + (v.paused ? '<b>Visitor rewards are paused on your account while we review your traffic.</b> ' : '')
-        + 'A visitor counts when a real person arrives from your link, searches, and passes our checks. Repeat networks, your own network, bots and data-centre traffic don\'t count. Never use bots, paid traffic or click schemes: see the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, section 6.</p>';
+        + 'A visitor counts when a real person arrives from your link, searches, and passes our checks. Repeat networks, your own network, bots, data-centre traffic' + (t.rewardCountries ? ' and visitors outside ' + esc(t.rewardCountries) : '') + ' don\'t count. Never use bots, paid traffic or click schemes: see the <a href="/partner-terms" target="_blank" rel="noopener">Partner Program Terms</a>, section 6.</p>';
     }
 
     function dashboard(d) {
@@ -492,7 +493,7 @@
 
         + '<h2>All time</h2>'
         + '<div class="tiles">' + tile(num(s.visits), 'Visits') + tile(num(s.signups), 'Sign-ups') + tile(num(s.trials), 'Trials') + tile(num((s.paid || 0) + (s.converted || 0)), 'Paying members') + '</div>'
-        + '<p class="fine">Sign-ups that earn nothing: ' + num(su.notEligible) + ' made with a password (rewards need Google or Apple sign-in), ' + num(su.rejected) + ' blocked (own or repeated connection), ' + num(su.expired) + ' not used enough in time.</p>'
+        + '<p class="fine">Sign-ups that earn nothing: ' + num(su.notEligible) + ' made with a password (rewards need Google or Apple sign-in), ' + num(su.otherCountry) + ' from other countries, ' + num(su.rejected) + ' blocked (own or repeated connection), ' + num(su.expired) + ' not used enough in time.</p>'
 
         + streamHtml(si)
 
@@ -519,7 +520,7 @@
           box.innerHTML = '<a class="btn lp-big" href="/affiliate">Open your dashboard</a><p class="fine">You\'re already a partner.</p>'; return; }
         showDash();
         if (p.needsTerms) {
-          app.innerHTML = '<div class="card"><p><b>Please accept the Partner Program Terms.</b> We\'ve published updated terms for the program. Version 3 adds <b>visitor rewards ($3 per 1,000 real visitors)</b> and clear rules against bots and fake traffic. Accept them to keep earning; what you\'ve already earned is paid either way.</p>'
+          app.innerHTML = '<div class="card"><p><b>Please accept the Partner Program Terms.</b> We\'ve published updated terms for the program. Version 4 limits the <b>sign-up and visitor rewards</b> to people in the US, Canada, the UK, Ireland, Australia and New Zealand. Your <b>15% of plan payments still counts members anywhere</b>. It applies once you accept, or from January 10, 2027 if you don\'t. Accept them to keep earning; what you\'ve already earned is paid either way.</p>'
             + '<p><a href="/partner-terms" target="_blank" rel="noopener">Read the Partner Program Terms</a></p>'
             + '<button class="btn" type="button" id="acc">I agree to the terms</button><div class="msg" id="m" role="status"></div></div>';
           document.getElementById('acc').addEventListener('click', function () {

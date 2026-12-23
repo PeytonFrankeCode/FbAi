@@ -32,7 +32,7 @@ const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(
   check('a person with a good score on a new network qualifies', (await V({ net: 'n1' })).qualified === true);
   check('...the same network again within 30 days does not', (await V({ net: 'n1' })).skip === 'network already counted');
   check('...nor for another partner', (await S.partnerVisitCheck({ code: 'gridiron', kind: 'human', score: 0.9, net: 'n1', now: now + 86400000 })).skip === 'network already counted');
-  check('...but counts again after 30 days', (await V({ net: 'n1', now: now + 31 * 86400000 })).qualified === true);
+  check('...but counts again after 30 days', (await V({ net: 'n1', country: 'US', now: now + 31 * 86400000 })).qualified === true);
   check('a datacentre or bot visitor does not count', (await V({ net: 'n2', kind: 'datacenter' })).skip === 'not a person');
   check('a reCAPTCHA score under 0.5 does not count', (await V({ net: 'n3', score: 0.4 })).skip === 'human check');
   check('a search with no fresh score (trusted address, Google down) does not count', (await V({ net: 'n4', score: null })).skip === 'human check');
@@ -63,6 +63,19 @@ const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(
   const st = await S._partnerVisitStats('gridiron', now);
   check('the dashboard numbers: counted, capped, turned away', st.month.counted === 5000 && st.month.capped === 100 && st.month.repeats === 2 && st.month.own === 1 && st.month.low === 3, JSON.stringify(st.month));
 
+  // Reward countries (Terms version 4).
+  await db.recordPut('partner:v4', { user: 'v4', status: 'approved', code: 'v4', termsVersion: 4 });
+  await db.recordPut('partner:code:v4', { user: 'v4' });
+  const C = (o) => S.partnerVisitCheck({ code: 'v4', kind: 'human', score: 0.9, now, ...o });
+  for (const c of ['US', 'CA', 'GB', 'IE', 'AU', 'NZ', 'PR']) check(`a visitor in ${c} counts`, (await C({ net: 'c-' + c, country: c })).qualified === true);
+  check('a visitor elsewhere does not', (await C({ net: 'c-ar', country: 'AR' })).skip === 'outside the reward countries');
+  check('...nor one whose country is unknown, or on Tor', (await C({ net: 'c-x' })).skip === 'outside the reward countries' && (await C({ net: 'c-x', country: 'T1' })).skip === 'outside the reward countries');
+  check('...and their network is not used up: it counts later from a reward country', (await C({ net: 'c-ar', country: 'US' })).qualified === true);
+  check('the dashboard counts them apart', (await S._partnerVisitStats('v4', now)).month.away === 3);
+  const before = S.PARTNER_COUNTRY_FROM - 1, from = S.PARTNER_COUNTRY_FROM;
+  check('a partner on version 3 keeps the old rule until the effective date', (await V({ net: 'v3-ar', country: 'AR', now: before })).qualified === true);
+  check('...then the new one', (await V({ net: 'v3-ar2', country: 'AR', now: from })).skip === 'outside the reward countries' && (await V({ net: 'v3-us', country: 'US', now: from })).qualified === true);
+
   // Owner controls.
   await db.recordPut('partner:gridiron', { ...(await db.recordGet('partner:gridiron')), visitsOff: true });
   check('a paused partner earns nothing from visitors', (await V({ net: 'p1', now: now + 40 * 86400000 })).skip === 'paused by the owner');
@@ -70,17 +83,31 @@ const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(
   check('PARTNER_VISITS=off stops it for everyone', (await V({ net: 'p2' })).skip === 'off');
   delete process.env.PARTNER_VISITS;
 
+  // A live table from before the country rule gains the column, keeping its counts.
+  sql.exec('DROP TABLE partner_visits');
+  sql.exec('CREATE TABLE partner_visits (partner TEXT NOT NULL, period TEXT NOT NULL, qualified INTEGER NOT NULL DEFAULT 0, repeats INTEGER NOT NULL DEFAULT 0, own INTEGER NOT NULL DEFAULT 0, low INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (partner, period))');
+  sql.exec("INSERT INTO partner_visits (partner, period, qualified) VALUES ('v4', '2026-12', 42)");
+  delete require.cache[require.resolve(path.join(ROOT, 'server.js'))];
+  const S2 = require(path.join(ROOT, 'server.js'));
+  await S2.connectDB({ NFLDB: fakeD1 });
+  await S2.partnerVisitCheck({ code: 'v4', kind: 'human', score: 0.9, net: 'mig', country: 'BR', now });
+  const mig = (await S2._partnerVisitStats('v4', now)).month;
+  check('an existing table gains the new column and keeps its counts', mig.qualified === 42 && mig.away === 1, JSON.stringify(mig));
+
   const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
   const block = src.slice(src.indexOf('// ---- Qualified visitor rewards'), src.indexOf("// What a partner's ledger adds up to"));
   check('the reward never reads ads or ad earnings', block.length > 1000 && !/adsense|rpm|impression|adClick|ad_revenue/i.test(block.replace(/^\s*\/\/.*$/gm, '')));
   check('only a search that passed reCAPTCHA fresh is checked', /_noteCaptcha\('pass'\);\n    _partnerVisitFromSearch\(req, v\.score\);/.test(src));
   const worker = fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8');
   check('the Worker tells the search what kind of visitor it is (and drops a forged header)', /url\.pathname === '\/api\/search'[\s\S]{0,200}h\.set\('x-visitor-kind', String\(visitorKind/.test(worker));
+  check('the Worker sets the country itself, for searches and new accounts', (worker.match(/h\.set\('x-visitor-country', String\(\(request\.cf && request\.cf\.country\) \|\| ''\)\)/g) || []).length === 2 && /url\.pathname === '\/api\/growth\/claim'/.test(worker));
   const terms = fs.readFileSync(path.join(ROOT, 'public', 'partner-terms.html'), 'utf8');
-  check('the terms are version 3, with the visitor reward and an invalid traffic section', /Version 3/.test(terms) && /Qualified visitor reward/.test(terms) && /<b>Invalid Traffic\.<\/b>/.test(terms) && S.PARTNER_TERMS_VERSION === 3);
+  check('the terms are version 4, with the visitor reward and an invalid traffic section', /Version 4 /.test(terms) && /Qualified visitor reward/.test(terms) && /<b>Invalid Traffic\.<\/b>/.test(terms) && S.PARTNER_TERMS_VERSION === 4);
   check('the terms say visitor rewards never depend on ads', /never depend on whether any advertising is shown, viewed or clicked/i.test(terms));
   const aff = fs.readFileSync(path.join(ROOT, 'public', 'affiliate.html'), 'utf8');
   check('the affiliate page explains the visitor reward and shows qualified visitors', /\$3 per 1,000/.test(aff) && /qualified visitors/i.test(aff) && /d\.visitors/.test(aff));
+  check('the terms and the partner page name the reward countries, and the date matches the code', /<b>Reward Countries\.<\/b>/.test(terms) && /Ireland, Australia or New Zealand/.test(terms) && /Effective January 10, 2027/.test(terms) && new Date(S.PARTNER_COUNTRY_FROM).toISOString().startsWith('2027-01-10') && (aff.match(/Ireland, Australia and New Zealand/g) || []).length >= 5);
+  check('...and that the 15% has no country limit', /plan commission \(2\.1\) has no country limit/.test(terms) && /15% on plans counts members anywhere/.test(aff));
   console.log(failures ? `\n${failures} partner-visits check(s) failed` : '\nall partner-visits checks passed');
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
