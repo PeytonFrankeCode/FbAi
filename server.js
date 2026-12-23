@@ -19946,25 +19946,25 @@ const PARTNER_MIN_PAYOUT = 2500;              // cents
 // already made (terms section 4.5): Admin only warns.
 const PARTNER_TERMS_VERSION = 4;
 const _partnerTermsOk = (p) => !!(p && Number(p.termsVersion) >= PARTNER_TERMS_VERSION);
-// Sign-up and visitor rewards are fixed amounts, so a partner whose audience
-// is far from where the site's cards sell could cost more than those people
-// ever bring (owner, Dec 2026: "limit the partner rewards to those main
-// countries"). Those two rewards count only people in these countries; the
-// 15% of plan payments counts everyone, everywhere. A fixed list, never set
-// from or moved with ad earnings (AdSense). US territories have their own
-// country codes and count as the US. The country is where the edge saw the
-// request come from (worker.js x-visitor-country); unknown does not count.
+// Terms version 4 (owner, Dec 2026) made two changes:
+//   - no more money for free sign-ups ("it just makes us no money ... I usually
+//     only pay if I get paid"). They are still counted, for the dashboard and
+//     the leaderboard; ones made under the old terms are still honoured;
+//   - the visitor reward, a fixed amount, counts only people in these
+//     countries ("limit the partner rewards to those main countries"). A fixed
+//     list, never set from or moved with ad earnings (AdSense). US territories
+//     have their own country codes and count as the US. The country is where
+//     the edge saw the request come from (worker.js x-visitor-country);
+//     unknown does not count.
+// The 15% of plan payments counts everyone, everywhere. Version 4 binds a
+// partner once they accept it, and everyone else when it takes effect (terms
+// section 11 promises 14 days' notice; the date is on the terms page, midnight
+// Central). Never backdated.
 const PARTNER_REWARD_COUNTRIES = new Set(['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'CA', 'GB', 'IE', 'AU', 'NZ']);
 const PARTNER_REWARD_COUNTRY_TEXT = 'the US, Canada, the UK, Ireland, Australia and New Zealand';
-// New in Terms version 4. It binds a partner once they accept that version,
-// and everyone else when it takes effect (terms section 11 promises 14 days'
-// notice; the date is on the terms page, midnight Central). Never backdated.
-const PARTNER_COUNTRY_TERMS = 4;
-const PARTNER_COUNTRY_FROM = Date.parse('2027-01-10T06:00:00Z');
-function _partnerCountryOk(p, country, now) {
-  if (!(Number(p.termsVersion) >= PARTNER_COUNTRY_TERMS) && now < PARTNER_COUNTRY_FROM) return true;
-  return PARTNER_REWARD_COUNTRIES.has(String(country || '').toUpperCase());
-}
+const PARTNER_V4_FROM = Date.parse('2027-01-10T06:00:00Z');
+const _partnerOnV4 = (p, now) => !p || Number(p.termsVersion) >= 4 || now >= PARTNER_V4_FROM;
+const _partnerCountryOk = (p, country, now) => !_partnerOnV4(p, now) || PARTNER_REWARD_COUNTRIES.has(String(country || '').toUpperCase());
 const PARTNER_KEY = (u) => `partner:${u}`;
 const PARTNER_CODE_KEY = (c) => `partner:code:${c}`;
 const PARTNER_LEDGER_KEY = (u) => `partner:ledger:${u}`;
@@ -19978,7 +19978,10 @@ async function _partnerLedger(u) { return (await recordGet(PARTNER_LEDGER_KEY(u)
 
 // ---- Sign-up rewards (owner, Nov 2026: "make it 15 cents and see how it goes")
 //
-// A partner also earns PARTNER_SIGNUP_CENTS for each free account made from
+// ENDED with Terms version 4 (see PARTNER_V4_FROM): a new sign-up is worth 0
+// cents and only counts as a fan. What follows is how it worked, and still
+// does for sign-ups made before.
+// A partner earned PARTNER_SIGNUP_CENTS for each free account made from
 // their link that turns into a real user. The owner's worry: "what if the
 // person creates multiple accounts just to make a couple of dollars". So a
 // sign-up earns only when all of this holds:
@@ -19986,7 +19989,6 @@ async function _partnerLedger(u) { return (await recordGet(PARTNER_LEDGER_KEY(u)
 //     verified email, so they count in the stats but earn nothing);
 //   - it is not the partner's own account, and not from a network the
 //     partner uses, nor one another of their sign-ups came from this month;
-//   - it was made in one of PARTNER_REWARD_COUNTRIES;
 //   - the member searches on PARTNER_SIGNUP_DAYS separate days within
 //     PARTNER_SIGNUP_WINDOW_DAYS of joining (a farm has to keep coming back);
 //   - the partner is under PARTNER_SIGNUP_MONTHLY_CAP rewards this month.
@@ -20023,13 +20025,11 @@ async function partnerSignupStart(member, code, user, req, now = Date.now()) {
   const partner = owner && owner.user ? await _partnerGet(owner.user) : null;
   if (!partner || partner.status !== 'approved') return null;
   const net = _netHash(req);
-  const rec = { member, partner: partner.user, code, at: new Date(now).toISOString(), net, days: [], status: 'pending' };
+  const rec = { member, partner: partner.user, code, at: new Date(now).toISOString(), net, days: [], status: 'pending',
+    cents: _partnerOnV4(partner, now) ? 0 : PARTNER_SIGNUP_CENTS };
   const list = (await recordGet(PARTNER_SIGNUPS_KEY(partner.user))) || [];
   if (partner.user === member) { rec.status = 'rejected'; rec.reason = 'own account'; }
   else if (!(user && user.oauth && Object.keys(user.oauth).length)) { rec.status = 'not-eligible'; rec.reason = 'password account (rewards need Google or Apple sign-in)'; }
-  else if (!_partnerCountryOk(partner, req && req.headers && req.headers['x-visitor-country'], now)) {
-    rec.status = 'other-country'; rec.reason = `made outside the reward countries (${String(req.headers['x-visitor-country'] || 'unknown').slice(0, 8)})`;
-  }
   else if (net && (partner.nets || []).includes(net)) { rec.status = 'rejected'; rec.reason = "same network as the partner"; }
   else if (net) {
     const monthAgo = now - PARTNER_SIGNUP_WINDOW_DAYS * 86400000;
@@ -20061,7 +20061,8 @@ async function partnerSignupActive(member, now = Date.now()) {
     rec.status = 'capped'; await recordPut(PARTNER_SIGNUP_KEY(member), rec); return { skip: 'monthly cap reached' };
   }
   if (!ledger.some(e => e.signup === member)) {
-    ledger.push({ signup: member, member, plan: 'sign-up', paidCents: 0, cents: PARTNER_SIGNUP_CENTS, at: new Date(now).toISOString() });
+    ledger.push({ signup: member, member, plan: 'sign-up', paidCents: 0,
+      cents: rec.cents === undefined ? PARTNER_SIGNUP_CENTS : rec.cents, at: new Date(now).toISOString() });
     await recordPut(PARTNER_LEDGER_KEY(rec.partner), ledger);
   }
   rec.status = 'qualified'; rec.qualifiedAt = new Date(now).toISOString();
@@ -20070,11 +20071,11 @@ async function partnerSignupActive(member, now = Date.now()) {
 }
 // A partner's sign-ups, by status, for My Account and Admin.
 async function _partnerSignupCounts(u) {
-  const out = { pending: 0, qualified: 0, notEligible: 0, otherCountry: 0, rejected: 0, expired: 0, capped: 0 };
+  const out = { pending: 0, qualified: 0, notEligible: 0, rejected: 0, expired: 0, capped: 0 };
   for (const m of ((await recordGet(PARTNER_SIGNUPS_KEY(u))) || []).slice(-500)) {
     const r = await recordGet(PARTNER_SIGNUP_KEY(m));
     if (!r) continue;
-    const k = r.status === 'not-eligible' ? 'notEligible' : r.status === 'other-country' ? 'otherCountry' : r.status;
+    const k = r.status === 'not-eligible' ? 'notEligible' : r.status;
     if (k in out) out[k]++;
   }
   return out;
@@ -20349,7 +20350,7 @@ app.get('/api/partners/me', async (req, res) => {
   if (!user) return res.status(401).json({ error: 'Sign in first.' });
   const p = await _partnerGet(user);
   const out = { partner: _partnerView(p), terms: { rate: PARTNER_RATE, months: PARTNER_MONTHS, holdDays: PARTNER_HOLD_DAYS, minPayout: PARTNER_MIN_PAYOUT,
-    signupCents: PARTNER_SIGNUP_CENTS, signupDays: PARTNER_SIGNUP_DAYS, signupWindowDays: PARTNER_SIGNUP_WINDOW_DAYS, signupMonthlyCap: PARTNER_SIGNUP_MONTHLY_CAP, termsVersion: PARTNER_TERMS_VERSION,
+    signupCents: _partnerOnV4(p, Date.now()) ? 0 : PARTNER_SIGNUP_CENTS, signupDays: PARTNER_SIGNUP_DAYS, signupWindowDays: PARTNER_SIGNUP_WINDOW_DAYS, signupMonthlyCap: PARTNER_SIGNUP_MONTHLY_CAP, termsVersion: PARTNER_TERMS_VERSION,
     visitBatch: PARTNER_VISIT_BATCH, visitBatchCents: PARTNER_VISIT_BATCH_CENTS, visitMonthlyCap: PARTNER_VISIT_MONTHLY_CAP, visitsOn: partnerVisitsOn(), rewardCountries: PARTNER_REWARD_COUNTRY_TEXT } };
   if (p) await _partnerNoteNet(p, req).catch(() => {});
   if (p && p.status === 'approved') {
@@ -20360,7 +20361,7 @@ app.get('/api/partners/me', async (req, res) => {
     out.totals = _partnerTotals(ledger);
     if (!p.overlayKey) { p.overlayKey = _overlayKey(); await _partnerSave(p); }
     out.streamInfo = _partnerStreamView(p);
-    out.recent = ledger.slice(-10).reverse().map(e => ({ at: e.at, plan: e.plan, signup: !!e.signup, cents: Math.max(0, e.cents - (e.reversedCents || 0)), paid: !!e.paidAt, reversed: !!e.reversedCents }));
+    out.recent = ledger.filter(e => e.cents).slice(-10).reverse().map(e => ({ at: e.at, plan: e.plan, signup: !!e.signup, cents: Math.max(0, e.cents - (e.reversedCents || 0)), paid: !!e.paidAt, reversed: !!e.reversedCents }));
   }
   res.set('Cache-Control', 'no-store').json(out);
 });
@@ -20374,7 +20375,7 @@ app.get('/api/partners/dashboard', async (req, res) => {
   if (!user) return res.status(401).json({ error: 'Sign in first.' });
   const p = await _partnerGet(user);
   const terms = { rate: PARTNER_RATE, months: PARTNER_MONTHS, holdDays: PARTNER_HOLD_DAYS, minPayout: PARTNER_MIN_PAYOUT,
-    signupCents: PARTNER_SIGNUP_CENTS, signupDays: PARTNER_SIGNUP_DAYS, signupWindowDays: PARTNER_SIGNUP_WINDOW_DAYS,
+    signupCents: _partnerOnV4(p, Date.now()) ? 0 : PARTNER_SIGNUP_CENTS, signupDays: PARTNER_SIGNUP_DAYS, signupWindowDays: PARTNER_SIGNUP_WINDOW_DAYS,
     signupMonthlyCap: PARTNER_SIGNUP_MONTHLY_CAP, cookieHours: PARTNER_COOKIE_HOURS, termsVersion: PARTNER_TERMS_VERSION,
     visitBatch: PARTNER_VISIT_BATCH, visitBatchCents: PARTNER_VISIT_BATCH_CENTS, visitMonthlyCap: PARTNER_VISIT_MONTHLY_CAP, visitsOn: partnerVisitsOn(), rewardCountries: PARTNER_REWARD_COUNTRY_TEXT };
   const out = { partner: _partnerView(p), terms };
@@ -20406,7 +20407,7 @@ app.get('/api/partners/dashboard', async (req, res) => {
     const lb = await _partnerLeaderboard().catch(() => null);
     const rank = lb ? lb.leaders.findIndex(x => x.code === p.code) : -1;
     out.month = { fans: _partnerFans(ledger, month), rank: rank >= 0 ? rank + 1 : null, featured: rank >= 0 && rank < PARTNER_FEATURED_TOP };
-    out.earnings = ledger.slice(-100).reverse().map(e => ({ at: e.at, kind: e.signup ? 'sign-up' : e.visitBatch ? 'visitors' : 'payment', plan: e.plan || '', visits: e.visits || 0,
+    out.earnings = ledger.filter(e => e.cents).slice(-100).reverse().map(e => ({ at: e.at, kind: e.signup ? 'sign-up' : e.visitBatch ? 'visitors' : 'payment', plan: e.plan || '', visits: e.visits || 0,
       cents: Math.max(0, e.cents - (e.reversedCents || 0)), paid: !!e.paidAt, reversed: !!e.reversedCents,
       ready: !e.paidAt && !e.reversedCents && Date.now() - Date.parse(e.at) >= PARTNER_HOLD_DAYS * 86400000 }));
     out.payouts = (p.payouts || []).slice().reverse();
@@ -20594,7 +20595,7 @@ function _partnerFans(ledger, month) {
   let signups = 0;
   const paying = new Set();
   for (const e of ledger) {
-    if (String(e.at).slice(0, 7) !== month || (e.reversedCents && e.reversedCents >= e.cents)) continue;
+    if (String(e.at).slice(0, 7) !== month || e.voided || (e.reversedCents && e.reversedCents >= e.cents)) continue;
     if (e.visitBatch) continue;   // visitors aren't fans: the board ranks people who stuck
     if (e.signup) signups++; else paying.add(e.member);
   }
@@ -20652,7 +20653,7 @@ app.post('/api/admin/partners/void-signup', async (req, res) => {
   if (!rec) return res.status(404).json({ error: 'No such sign-up.' });
   const ledger = await _partnerLedger(rec.partner);
   const e = ledger.find(x => x.signup === member);
-  if (e && !e.paidAt) { e.reversedCents = e.cents; e.reversedAt = new Date().toISOString(); await recordPut(PARTNER_LEDGER_KEY(rec.partner), ledger); }
+  if (e && !e.paidAt) { e.reversedCents = e.cents; e.voided = true; e.reversedAt = new Date().toISOString(); await recordPut(PARTNER_LEDGER_KEY(rec.partner), ledger); }
   rec.status = 'rejected'; rec.reason = 'voided by the owner'; rec.voided = true;
   await recordPut(PARTNER_SIGNUP_KEY(member), rec);
   res.json({ ok: true, reversed: e && !e.paidAt ? e.cents : 0, alreadyPaid: !!(e && e.paidAt) });
@@ -25016,7 +25017,7 @@ app.post('/api/admin/game/swap', async (req, res) => {
   } catch (err) { _gameFail(res, 'swap', err); }
 });
 
-module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, PARTNER_REWARD_COUNTRIES, PARTNER_COUNTRY_FROM, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml } };
+module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, PARTNER_REWARD_COUNTRIES, PARTNER_V4_FROM, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml } };
 
 // Node.js (local / Render): connect to DB then bind to a port as usual.
 // In Cloudflare Workers, worker.js handles startup via the fetch adapter.

@@ -1435,14 +1435,6 @@ export default {
         h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));
         apiRequest = new Request(request.url, { method: request.method, headers: h });
       }
-      // A new account claiming the link it came from: partner sign-up rewards
-      // count only some countries (server.js PARTNER_REWARD_COUNTRIES). The
-      // body travels in bodyBuffer.
-      if (url.pathname === '/api/growth/claim') {
-        const h = new Headers(request.headers);
-        h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));
-        apiRequest = new Request(request.url, { method: request.method, headers: h });
-      }
       if (url.pathname === '/api/game/next') {
         const h = new Headers(request.headers);
         h.delete('x-game-uncounted');

@@ -72,7 +72,7 @@ const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(
   check('...nor one whose country is unknown, or on Tor', (await C({ net: 'c-x' })).skip === 'outside the reward countries' && (await C({ net: 'c-x', country: 'T1' })).skip === 'outside the reward countries');
   check('...and their network is not used up: it counts later from a reward country', (await C({ net: 'c-ar', country: 'US' })).qualified === true);
   check('the dashboard counts them apart', (await S._partnerVisitStats('v4', now)).month.away === 3);
-  const before = S.PARTNER_COUNTRY_FROM - 1, from = S.PARTNER_COUNTRY_FROM;
+  const before = S.PARTNER_V4_FROM - 1, from = S.PARTNER_V4_FROM;
   check('a partner on version 3 keeps the old rule until the effective date', (await V({ net: 'v3-ar', country: 'AR', now: before })).qualified === true);
   check('...then the new one', (await V({ net: 'v3-ar2', country: 'AR', now: from })).skip === 'outside the reward countries' && (await V({ net: 'v3-us', country: 'US', now: from })).qualified === true);
 
@@ -100,13 +100,13 @@ const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(
   check('only a search that passed reCAPTCHA fresh is checked', /_noteCaptcha\('pass'\);\n    _partnerVisitFromSearch\(req, v\.score\);/.test(src));
   const worker = fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8');
   check('the Worker tells the search what kind of visitor it is (and drops a forged header)', /url\.pathname === '\/api\/search'[\s\S]{0,200}h\.set\('x-visitor-kind', String\(visitorKind/.test(worker));
-  check('the Worker sets the country itself, for searches and new accounts', (worker.match(/h\.set\('x-visitor-country', String\(\(request\.cf && request\.cf\.country\) \|\| ''\)\)/g) || []).length === 2 && /url\.pathname === '\/api\/growth\/claim'/.test(worker));
+  check('the Worker sets the country itself', (worker.match(/h\.set\('x-visitor-country', String\(\(request\.cf && request\.cf\.country\) \|\| ''\)\)/g) || []).length === 1);
   const terms = fs.readFileSync(path.join(ROOT, 'public', 'partner-terms.html'), 'utf8');
   check('the terms are version 4, with the visitor reward and an invalid traffic section', /Version 4 /.test(terms) && /Qualified visitor reward/.test(terms) && /<b>Invalid Traffic\.<\/b>/.test(terms) && S.PARTNER_TERMS_VERSION === 4);
   check('the terms say visitor rewards never depend on ads', /never depend on whether any advertising is shown, viewed or clicked/i.test(terms));
   const aff = fs.readFileSync(path.join(ROOT, 'public', 'affiliate.html'), 'utf8');
   check('the affiliate page explains the visitor reward and shows qualified visitors', /\$3 per 1,000/.test(aff) && /qualified visitors/i.test(aff) && /d\.visitors/.test(aff));
-  check('the terms and the partner page name the reward countries, and the date matches the code', /<b>Reward Countries\.<\/b>/.test(terms) && /Ireland, Australia or New Zealand/.test(terms) && /Effective January 10, 2027/.test(terms) && new Date(S.PARTNER_COUNTRY_FROM).toISOString().startsWith('2027-01-10') && (aff.match(/Ireland, Australia and New Zealand/g) || []).length >= 5);
+  check('the terms and the partner page name the reward countries, and the date matches the code', /<b>Reward Countries\.<\/b>/.test(terms) && /Ireland, Australia or New Zealand/.test(terms) && /Effective January 10, 2027/.test(terms) && new Date(S.PARTNER_V4_FROM).toISOString().startsWith('2027-01-10') && (aff.match(/Ireland, Australia (and|or) New Zealand/g) || []).length >= 5);
   check('...and that the 15% has no country limit', /plan commission \(2\.1\) has no country limit/.test(terms) && /15% on plans counts members anywhere/.test(aff));
   console.log(failures ? `\n${failures} partner-visits check(s) failed` : '\nall partner-visits checks passed');
   process.exit(failures ? 1 : 0);
