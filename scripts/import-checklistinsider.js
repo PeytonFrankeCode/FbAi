@@ -102,7 +102,13 @@ function parseCards(text) {
     let note = null;
     const nm = team.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
     if (nm) { team = nm[1].trim(); note = nm[2].trim(); }
+    // A run after the team ("LSU Tigers /60") is the card's own print run, not
+    // part of the team's name. Digits to the end, so "Lakers/76ers" stays.
+    let printRun = null;
+    const rm = team.match(/^(.*?)(?:\s*#?\/\s*(\d{1,5})|\s+(1)\/1)$/);
+    if (rm && Number(rm[2] || rm[3]) > 0) { team = rm[1].trim(); printRun = Number(rm[2] || rm[3]); }
     const card = { number, player, team };
+    if (printRun) card.printRun = printRun;
     if (rookie) card.rookie = true;
     if (note) card.note = note;
     cards.push(card);

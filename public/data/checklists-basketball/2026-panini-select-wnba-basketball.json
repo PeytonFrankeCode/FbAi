@@ -2692,52 +2692,62 @@
         {
           "number": "1",
           "player": "Paige Bueckers/Azzi Fudd",
-          "team": "Dallas Wings /25"
+          "team": "Dallas Wings",
+          "printRun": 25
         },
         {
           "number": "2",
           "player": "Olivia Miles/Maya Moore",
-          "team": "Minnesota Lynx /25"
+          "team": "Minnesota Lynx",
+          "printRun": 25
         },
         {
           "number": "3",
           "player": "Sue Bird/Awa Fam",
-          "team": "Seattle Storm /25"
+          "team": "Seattle Storm",
+          "printRun": 25
         },
         {
           "number": "4",
           "player": "Gabriela Jaquez/Kiki Rice",
-          "team": "Chicago Sky/Toronto Tempo /25"
+          "team": "Chicago Sky/Toronto Tempo",
+          "printRun": 25
         },
         {
           "number": "5",
           "player": "Lauren Betts/Angela Dugalic",
-          "team": "Washington Mystics /25"
+          "team": "Washington Mystics",
+          "printRun": 25
         },
         {
           "number": "6",
           "player": "Jackie Young/A'ja Wilson",
-          "team": "Las Vegas Aces /25"
+          "team": "Las Vegas Aces",
+          "printRun": 25
         },
         {
           "number": "7",
           "player": "Leonie Fiebich/Marine Johannes",
-          "team": "New York Liberty /25"
+          "team": "New York Liberty",
+          "printRun": 25
         },
         {
           "number": "8",
           "player": "Lisa Leslie/Sheryl Swoopes",
-          "team": "Los Angeles Sparks/Houston Comets /25"
+          "team": "Los Angeles Sparks/Houston Comets",
+          "printRun": 25
         },
         {
           "number": "9",
           "player": "Veronica Burton/Gabby Williams",
-          "team": "Golden State Valkyries /25"
+          "team": "Golden State Valkyries",
+          "printRun": 25
         },
         {
           "number": "10",
           "player": "Caitlin Clark/Kelsey Mitchell",
-          "team": "Indiana Fever /25"
+          "team": "Indiana Fever",
+          "printRun": 25
         }
       ]
     },
