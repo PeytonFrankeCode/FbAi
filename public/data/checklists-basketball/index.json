@@ -68,6 +68,16 @@
       "totalCards": 402
     },
     {
+      "id": "2026-panini-select-wnba-basketball",
+      "name": "2026 Panini Select WNBA Basketball",
+      "year": 2026,
+      "brand": "Panini Select WNBA",
+      "sport": "Basketball",
+      "setCount": 22,
+      "totalCards": 655,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2025-26-bowman-basketball",
       "name": "2025-26 Bowman Basketball",
       "year": 2025,
@@ -377,6 +387,16 @@
       "sport": "Basketball",
       "setCount": 20,
       "totalCards": 726
+    },
+    {
+      "id": "2025-26-topps-royalty-basketball",
+      "name": "2025-26 Topps Royalty Basketball",
+      "year": 2025,
+      "brand": "Topps Royalty",
+      "sport": "Basketball",
+      "setCount": 35,
+      "totalCards": 1160,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2025-26-topps-signature-class-basketball",

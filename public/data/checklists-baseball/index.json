@@ -48,6 +48,16 @@
       "note": "Built from the published checklist at checklistinsider.com."
     },
     {
+      "id": "2026-bowman-draft-mega-box-baseball",
+      "name": "2026 Bowman Draft Mega Box Baseball",
+      "year": 2026,
+      "brand": "Bowman Draft Mega Box",
+      "sport": "Baseball",
+      "setCount": 5,
+      "totalCards": 189,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2026-bowman-mega-box-baseball",
       "name": "2026 Bowman Mega Box Baseball",
       "year": 2026,
@@ -179,10 +189,9 @@
       "year": 2026,
       "brand": "Panini",
       "sport": "Baseball",
-      "setCount": 0,
-      "totalCards": 0,
-      "unreleased": true,
-      "note": "Checklist not released yet: it will be added as soon as the publisher releases it."
+      "setCount": 23,
+      "totalCards": 575,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2026-pro-set-metal-baseball",

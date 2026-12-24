@@ -1,1 +1,3618 @@
-{"id":"2026-panini-three-and-two-baseball","name":"2026 Panini Three and Two Baseball","year":2026,"brand":"Panini","sport":"Baseball","unreleased":true,"note":"Checklist not released yet: it will be added as soon as the publisher releases it.","sets":[]}
+{
+  "id": "2026-panini-three-and-two-baseball",
+  "name": "2026 Panini Three and Two Baseball",
+  "year": 2026,
+  "brand": "Panini",
+  "sport": "Baseball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base",
+      "name": "Base",
+      "category": "base",
+      "totalCards": 150,
+      "parallels": [
+        {
+          "name": "Holo Silver",
+          "printRun": 75
+        },
+        {
+          "name": "Holo Red",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Navy Blue",
+          "printRun": 25
+        },
+        {
+          "name": "Holo Blue",
+          "printRun": 15
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 8
+        },
+        {
+          "name": "Holo Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Bases Loaded",
+          "printRun": 3
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "2",
+          "player": "Carson Bolemon",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "3",
+          "player": "Kyson Witherspoon",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "4",
+          "player": "Carlos Beltran",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "5",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "6",
+          "player": "Jordan Yost",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "7",
+          "player": "Richie Ashburn",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "8",
+          "player": "Josh Beckett",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "9",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "10",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "11",
+          "player": "Kruz Schoolcraft",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "12",
+          "player": "Frank Thomas",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "13",
+          "player": "Don Mattingly",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "14",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "15",
+          "player": "Aiva Arquette",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "16",
+          "player": "Elston Howard",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "17",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "18",
+          "player": "Robinson Cano",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "19",
+          "player": "Cam Caminiti",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "20",
+          "player": "Jackson Flora",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "21",
+          "player": "Luis Hernandez",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "22",
+          "player": "Derek Curiel",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "23",
+          "player": "Dante Nori",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "24",
+          "player": "Robin Yount",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "25",
+          "player": "Aaron Judge",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "26",
+          "player": "Ken Griffey Jr.",
+          "team": "Seattle Mariners /99"
+        },
+        {
+          "number": "27",
+          "player": "Jim Thome",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "28",
+          "player": "Deion Sanders",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "29",
+          "player": "Ching-Hsien Ko",
+          "team": "Los Angeles Dodgers /99"
+        },
+        {
+          "number": "30",
+          "player": "Joe Torre",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "31",
+          "player": "Kendry Chourio",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "32",
+          "player": "Miguel Cabrera",
+          "team": "Florida Marlins /99"
+        },
+        {
+          "number": "33",
+          "player": "Caleb Bonemer",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "34",
+          "player": "Theo Gillen",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "35",
+          "player": "Zion Rose",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "36",
+          "player": "Eric Booth Jr.",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "37",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "38",
+          "player": "AJ Gracia",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "39",
+          "player": "Sebastian Walcott",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "40",
+          "player": "Carlton Fisk",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "41",
+          "player": "Wehiwa Aloy",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "42",
+          "player": "Chipper Jones",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "43",
+          "player": "Thomas White",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "44",
+          "player": "Madison Bumgarner",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "45",
+          "player": "Barry Larkin",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "46",
+          "player": "Kevin Alvarez",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "47",
+          "player": "Kane Kepley",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "48",
+          "player": "Leo De Vries",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "49",
+          "player": "Joe Mauer",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "50",
+          "player": "Mike Piazza",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "51",
+          "player": "Jamie Arnold",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "52",
+          "player": "Edward Florentino",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "53",
+          "player": "Justin Gonzales",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "54",
+          "player": "Tyler Bell",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "55",
+          "player": "Jace LaViolette",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "56",
+          "player": "Chris Hacopian",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "57",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "58",
+          "player": "Liam Doyle",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "59",
+          "player": "Jared Grindlinger",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "60",
+          "player": "Trevor Condon",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "61",
+          "player": "Vladimir Guerrero",
+          "team": "Montreal Expos /99"
+        },
+        {
+          "number": "62",
+          "player": "Ozzie Smith",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "63",
+          "player": "Jacob Lombard",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "64",
+          "player": "Todd Helton",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "65",
+          "player": "Daisuke Matsuzaka",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "66",
+          "player": "Daniel Pierce",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "67",
+          "player": "Tate Southisene",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "68",
+          "player": "Ryder Helfrick",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "69",
+          "player": "Frank Chance",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "70",
+          "player": "JoJo Parker",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "71",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "72",
+          "player": "Randy Johnson",
+          "team": "Seattle Mariners /99"
+        },
+        {
+          "number": "73",
+          "player": "Zyhir Hope",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "74",
+          "player": "Yadier Molina",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "75",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "76",
+          "player": "Xavier Neyens",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "77",
+          "player": "Gio Rojas",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "78",
+          "player": "Ivan Rodriguez",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "79",
+          "player": "Cal Ripken",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "80",
+          "player": "Greg Maddux",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "81",
+          "player": "Billy Wagner",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "82",
+          "player": "Kayson Cunningham",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "83",
+          "player": "Kirby Puckett",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "84",
+          "player": "Brady Ebel",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "85",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "86",
+          "player": "Nolan Ryan",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "87",
+          "player": "John Smoltz",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "88",
+          "player": "Gavin Kilen",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "89",
+          "player": "Adam Wainwright",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "90",
+          "player": "Roger Clemens",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "91",
+          "player": "Rod Carew",
+          "team": "California Angels /99"
+        },
+        {
+          "number": "92",
+          "player": "Joe Morgan",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "93",
+          "player": "Andruw Jones",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "94",
+          "player": "Bo Jackson",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "95",
+          "player": "Seaver King",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "96",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "97",
+          "player": "Mike Sirota",
+          "team": "Los Angeles Dodgers /99"
+        },
+        {
+          "number": "98",
+          "player": "Johnny King",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "99",
+          "player": "Darryl Strawberry",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "100",
+          "player": "Alfredo Duno",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "101",
+          "player": "Bryce Rainer",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "102",
+          "player": "Logan Hughes",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "103",
+          "player": "Justin Lebron",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "104",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "105",
+          "player": "Mike Schmidt",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "106",
+          "player": "Liam Peterson",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "107",
+          "player": "Josh Hamilton",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "108",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "109",
+          "player": "Johnny Bench",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "110",
+          "player": "Pedro Martinez",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "111",
+          "player": "Rickey Henderson",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "112",
+          "player": "Brooks Robinson",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "113",
+          "player": "Rainiel Rodriguez",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "114",
+          "player": "Gage Wood",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "115",
+          "player": "Josuar Gonzalez",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "116",
+          "player": "Slade Caldwell",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "117",
+          "player": "Jimmie Foxx",
+          "team": "Philadelphia Athletics /99"
+        },
+        {
+          "number": "118",
+          "player": "Mariano Rivera",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "119",
+          "player": "Seong-Jun Kim",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "120",
+          "player": "Andy Pettitte",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "121",
+          "player": "Coleman Borthwick",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "122",
+          "player": "Cameron Flukey",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "123",
+          "player": "George Brett",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "124",
+          "player": "Dax Kilby",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "125",
+          "player": "Steele Hall",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "126",
+          "player": "Cade Townsend",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "127",
+          "player": "Dwight Gooden",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "128",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "129",
+          "player": "Hideki Matsui",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "130",
+          "player": "Byung-Hyun Kim",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "131",
+          "player": "Andrew Fischer",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "132",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "133",
+          "player": "Trey Ebel",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "134",
+          "player": "Josh Adamczewski",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "135",
+          "player": "Carson Wiggins",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "136",
+          "player": "Jack Radel",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "137",
+          "player": "Alex Rodriguez",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "138",
+          "player": "Gavin Fien",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "139",
+          "player": "Josiah Hartshorn",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "140",
+          "player": "Jimmy Rollins",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "141",
+          "player": "Jon Lester",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "142",
+          "player": "Devin Fitz-Gerald",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "143",
+          "player": "Aidan Miller",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "144",
+          "player": "Marek Houston",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "145",
+          "player": "Felix Hernandez",
+          "team": "Seattle Mariners /99"
+        },
+        {
+          "number": "146",
+          "player": "Taylor Rabe",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "147",
+          "player": "Eduardo Quintero",
+          "team": "Los Angeles Dodgers /99"
+        },
+        {
+          "number": "148",
+          "player": "Bob Gibson",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "149",
+          "player": "Jose Canseco",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "150",
+          "player": "Adrian Beltre",
+          "team": "Texas Rangers /99"
+        }
+      ]
+    },
+    {
+      "id": "jersey-swatch-signatures",
+      "name": "Jersey Swatch Signatures",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Purple FOTL /13 or less",
+          "printRun": null
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "2",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "3",
+          "player": "Jace LaViolette",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "4",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "5",
+          "player": "Jacob Lombard",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "6",
+          "player": "Gio Rojas",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "7",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "8",
+          "player": "AJ Gracia",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "9",
+          "player": "Jamie Arnold",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "10",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        }
+      ]
+    },
+    {
+      "id": "legendary-signature-swatches",
+      "name": "Legendary Signature Swatches",
+      "category": "autograph",
+      "totalCards": 5,
+      "parallels": [
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Nolan Ryan",
+          "team": "Houston Astros /25"
+        },
+        {
+          "number": "2",
+          "player": "Scott Rolen",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "3",
+          "player": "Gary Sheffield",
+          "team": "Los Angeles Dodgers /35"
+        },
+        {
+          "number": "4",
+          "player": "Chipper Jones",
+          "team": "Atlanta Braves /49"
+        },
+        {
+          "number": "5",
+          "player": "Ozzie Smith",
+          "team": "St. Louis Cardinals /49"
+        }
+      ]
+    },
+    {
+      "id": "legendary-signatures",
+      "name": "Legendary Signatures",
+      "category": "autograph",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Nomar Garciaparra",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "2",
+          "player": "Alex Rodriguez",
+          "team": "Texas Rangers /49"
+        },
+        {
+          "number": "3",
+          "player": "Bill Mazeroski",
+          "team": "Pittsburgh Pirates /32"
+        },
+        {
+          "number": "4",
+          "player": "Cliff Lee",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "5",
+          "player": "Cal Ripken",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "6",
+          "player": "Carlos Beltran",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "7",
+          "player": "Carlton Fisk",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "8",
+          "player": "Steve Carlton",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "9",
+          "player": "Dave Winfield",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "10",
+          "player": "David Wright",
+          "team": "New York Mets /49"
+        },
+        {
+          "number": "11",
+          "player": "Eddie Murray",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "12",
+          "player": "Wade Boggs",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "13",
+          "player": "Frank Thomas",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "14",
+          "player": "George Brett",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "15",
+          "player": "Jake Arrieta",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "16",
+          "player": "Jim Thome",
+          "team": "Cleveland Indians /99"
+        },
+        {
+          "number": "17",
+          "player": "Mike Mussina",
+          "team": "New York Yankees /49"
+        },
+        {
+          "number": "18",
+          "player": "Tony Oliva",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "19",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals /98"
+        },
+        {
+          "number": "20",
+          "player": "Robinson Cano",
+          "team": "New York Yankees /32"
+        },
+        {
+          "number": "21",
+          "player": "Torii Hunter",
+          "team": "Minnesota Twins /32"
+        },
+        {
+          "number": "22",
+          "player": "Robin Yount",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "23",
+          "player": "Chipper Jones",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "24",
+          "player": "Johnny Bench",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "25",
+          "player": "Edgar Martinez",
+          "team": "Seattle Mariners /49"
+        }
+      ]
+    },
+    {
+      "id": "lone-star-signature-swatches",
+      "name": "Lone Star Signature Swatches",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL /8 or",
+          "printRun": 3
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "2",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "3",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "4",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "5",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "6",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "7",
+          "player": "Derek Curiel",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "8",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "9",
+          "player": "Leo De Vries",
+          "team": "Oakland A's /32"
+        },
+        {
+          "number": "10",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        }
+      ]
+    },
+    {
+      "id": "plus-one-autographs",
+      "name": "Plus One Autographs",
+      "category": "autograph",
+      "totalCards": 5,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 6
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Bobby Witt Jr./Roch Cholowsky",
+          "team": "Kansas City Royals/Chicago White Sox /15"
+        },
+        {
+          "number": "2",
+          "player": "Roch Cholowsky/Grady Emerson",
+          "team": "Chicago White Sox/Tampa Bay Rays /49"
+        },
+        {
+          "number": "3",
+          "player": "Bill Mazeroski/Joe Carter",
+          "team": "Pittsburgh Pirates/Toronto Blue Jays /32"
+        },
+        {
+          "number": "4",
+          "player": "Roger Clemens/Seth Hernandez",
+          "team": "Boston Red Sox/Pittsburgh Pirates /49"
+        },
+        {
+          "number": "5",
+          "player": "Robinson Cano/Alex Rodriguez",
+          "team": "New York Yankees/New York Yankees /35"
+        }
+      ]
+    },
+    {
+      "id": "prolific-signatures",
+      "name": "Prolific Signatures",
+      "category": "autograph",
+      "totalCards": 30,
+      "parallels": [
+        {
+          "name": "Orange",
+          "printRun": 75
+        },
+        {
+          "name": "Red",
+          "printRun": 49
+        },
+        {
+          "name": "Blue",
+          "printRun": 32
+        },
+        {
+          "name": "Purple FOTL /13 or",
+          "printRun": 9
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "David Cone",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "2",
+          "player": "Bud Selig",
+          "team": "No MLB Team /99"
+        },
+        {
+          "number": "3",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "4",
+          "player": "Cliff Lee",
+          "team": "Cleveland Indians /99"
+        },
+        {
+          "number": "5",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "6",
+          "player": "George Brett",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "7",
+          "player": "Hiroki Kuroda",
+          "team": "Los Angeles Dodgers /99"
+        },
+        {
+          "number": "8",
+          "player": "Fred Lynn",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "9",
+          "player": "Byung-Hyun Kim",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "10",
+          "player": "Steve Carlton",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "11",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "12",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "13",
+          "player": "Ozzie Smith",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "14",
+          "player": "Pablo Sandoval",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "15",
+          "player": "Jon Lester",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "16",
+          "player": "Liam Doyle",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "17",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "18",
+          "player": "Carson Roccaforte",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "19",
+          "player": "Goose Gossage",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "20",
+          "player": "Fergie Jenkins",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "21",
+          "player": "Brady Ebel",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "22",
+          "player": "Tony Oliva",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "23",
+          "player": "Eddie Murray",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "24",
+          "player": "Brock Wilken",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "25",
+          "player": "Justin Lebron",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "26",
+          "player": "Aiva Arquette",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "27",
+          "player": "Jason Varitek",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "28",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "29",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "30",
+          "player": "Zyhir Hope",
+          "team": "Detroit Tigers /99"
+        }
+      ]
+    },
+    {
+      "id": "spotlight-spikes-signatures",
+      "name": "Spotlight Spikes Signatures",
+      "category": "autograph",
+      "totalCards": 5,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 9
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "2",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "3",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "4",
+          "player": "AJ Gracia",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "5",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        }
+      ]
+    },
+    {
+      "id": "the-future-signatures",
+      "name": "The Future Signatures",
+      "category": "autograph",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Orange",
+          "printRun": 75
+        },
+        {
+          "name": "Red",
+          "printRun": 49
+        },
+        {
+          "name": "Blue",
+          "printRun": 32
+        },
+        {
+          "name": "Purple FOTL /13 or",
+          "printRun": 6
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Wehiwa Aloy",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "2",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "3",
+          "player": "Edward Florentino",
+          "team": "Pittsburgh Pirates /49"
+        },
+        {
+          "number": "4",
+          "player": "Vance Honeycutt",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "5",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "6",
+          "player": "Bryce Rainer",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "7",
+          "player": "Jace LaViolette",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "8",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "9",
+          "player": "Jamie Arnold",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "10",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "11",
+          "player": "Seaver King",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "12",
+          "player": "Luis Hernandez",
+          "team": "San Francisco Giants /32"
+        },
+        {
+          "number": "13",
+          "player": "Jhonny Level",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "14",
+          "player": "Steele Hall",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "15",
+          "player": "Leo De Vries",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "16",
+          "player": "Seong-Jun Kim",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "17",
+          "player": "Marek Houston",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "18",
+          "player": "Aiva Arquette",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "19",
+          "player": "Brendan Summerhill",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "20",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "21",
+          "player": "Rainiel Rodriguez",
+          "team": "St. Louis Cardinals /32"
+        },
+        {
+          "number": "22",
+          "player": "Aidan Miller",
+          "team": "Philadelphia Phillies /32"
+        },
+        {
+          "number": "23",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "24",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "25",
+          "player": "Kayson Cunningham",
+          "team": "Arizona Diamondbacks /99"
+        }
+      ]
+    },
+    {
+      "id": "three-and-two-jersey-autographs",
+      "name": "Three and Two Jersey Autographs",
+      "category": "autograph",
+      "totalCards": 18,
+      "parallels": [
+        {
+          "name": "Red",
+          "printRun": 49
+        },
+        {
+          "name": "Holo Silver",
+          "printRun": 25
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Platinum",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "4",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "6",
+          "player": "Seong-Jun Kim",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "8",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "11",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "16",
+          "player": "Bryce Rainer",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "18",
+          "player": "Slade Caldwell",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "20",
+          "player": "Luis Pena",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "21",
+          "player": "Seaver King",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "25",
+          "player": "JoJo Parker",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "26",
+          "player": "Aiva Arquette",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "28",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "29",
+          "player": "Cam Caminiti",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "32",
+          "player": "Aidan Miller",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "34",
+          "player": "Blake Mitchell",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "37",
+          "player": "Jamie Arnold",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "38",
+          "player": "Wehiwa Aloy",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "39",
+          "player": "Jace LaViolette",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "40",
+          "player": "Steele Hall",
+          "team": "Cincinnati Reds /99"
+        }
+      ]
+    },
+    {
+      "id": "three-and-two-trifecta-signatures",
+      "name": "Three and Two Trifecta Signatures",
+      "category": "autograph",
+      "totalCards": 7,
+      "parallels": [
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Platinum",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "3",
+          "player": "Roger Clemens/Andy Pettitte/Orlando Hernandez",
+          "team": "New York Yankees /25"
+        },
+        {
+          "number": "4",
+          "player": "Barry Larkin/Chris Sabo/Paul O'Neill",
+          "team": "Cincinnati Reds /25"
+        },
+        {
+          "number": "5",
+          "player": "Miguel Cabrera/Ivan Rodriguez/Mike Lowell",
+          "team": "Florida Marlins /25"
+        },
+        {
+          "number": "6",
+          "player": "Mike Lowell/David Ortiz/Kevin Youkilis",
+          "team": "Boston Red Sox /25"
+        },
+        {
+          "number": "7",
+          "player": "David Wright/Carlos Beltran/Pedro Martinez",
+          "team": "New York Mets /25"
+        },
+        {
+          "number": "8",
+          "player": "Josh Hamilton/Ian Kinsler/Michael Young",
+          "team": "Texas Rangers /25"
+        },
+        {
+          "number": "9",
+          "player": "Juan Gonzalez/Alex Rodriguez/Ivan Rodriguez",
+          "team": "Texas Rangers /25"
+        }
+      ]
+    },
+    {
+      "id": "timeless-moments-signatures",
+      "name": "Timeless Moments Signatures",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Blue",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 6
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Madison Bumgarner",
+          "team": "San Francisco Giants /49"
+        },
+        {
+          "number": "2",
+          "player": "Josh Hamilton",
+          "team": "Texas Rangers /32"
+        },
+        {
+          "number": "3",
+          "player": "Ken Griffey Jr.",
+          "team": "Seattle Mariners /25"
+        },
+        {
+          "number": "4",
+          "player": "Nolan Ryan",
+          "team": "Houston Astros /49"
+        },
+        {
+          "number": "5",
+          "player": "Carlton Fisk",
+          "team": "Chicago White Sox /49"
+        },
+        {
+          "number": "6",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox /49"
+        },
+        {
+          "number": "7",
+          "player": "Dwight Gooden",
+          "team": "New York Yankees /32"
+        },
+        {
+          "number": "8",
+          "player": "Jimmy Rollins",
+          "team": "Philadelphia Phillies /49"
+        },
+        {
+          "number": "9",
+          "player": "Frank Thomas",
+          "team": "Oakland A's /49"
+        },
+        {
+          "number": "10",
+          "player": "Rafael Palmeiro",
+          "team": "Baltimore Orioles /49"
+        }
+      ]
+    },
+    {
+      "id": "dual-swatches",
+      "name": "Dual Swatches",
+      "category": "memorabilia",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Silver",
+          "printRun": 25
+        },
+        {
+          "name": "Blue",
+          "printRun": 15
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Andrew Fischer",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "2",
+          "player": "Anthony Eyanson",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "3",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "4",
+          "player": "Zion Rose",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "5",
+          "player": "Wei-En Lin",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "6",
+          "player": "Caleb Bonemer",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "7",
+          "player": "Jacob Lombard",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "8",
+          "player": "Sebastian Walcott",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "9",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "10",
+          "player": "Slade Caldwell",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "11",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "12",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "13",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "14",
+          "player": "Jace LaViolette",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "15",
+          "player": "Marek Houston",
+          "team": "Minnesota Twins /99"
+        }
+      ]
+    },
+    {
+      "id": "full-count-swatches",
+      "name": "Full Count Swatches",
+      "category": "memorabilia",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Silver",
+          "printRun": 25
+        },
+        {
+          "name": "Blue",
+          "printRun": 15
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "2",
+          "player": "Derek Curiel",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "3",
+          "player": "Rainiel Rodriguez",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "4",
+          "player": "Liam Doyle",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "5",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "6",
+          "player": "Coleman Borthwick",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "7",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "8",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "9",
+          "player": "Trey Ebel",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "10",
+          "player": "Jack Wenninger",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "11",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "12",
+          "player": "Theo Gillen",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "13",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "14",
+          "player": "JoJo Parker",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "15",
+          "player": "Kyson Witherspoon",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "16",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "17",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "18",
+          "player": "Thomas White",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "19",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "20",
+          "player": "Leo De Vries",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "21",
+          "player": "Edward Florentino",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "22",
+          "player": "Luis Hernandez",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "23",
+          "player": "Aidan Miller",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "24",
+          "player": "Johnny King",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "25",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "26",
+          "player": "Caleb Bonemer",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "27",
+          "player": "Cameron Flukey",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "28",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "29",
+          "player": "Aiva Arquette",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "30",
+          "player": "Jamie Arnold",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "31",
+          "player": "Devin Fitz-Gerald",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "32",
+          "player": "Justin Gonzales",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "33",
+          "player": "Xavier Neyens",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "34",
+          "player": "Dax Kilby",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "35",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        }
+      ]
+    },
+    {
+      "id": "luminous-lumber",
+      "name": "Luminous Lumber",
+      "category": "memorabilia",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Holo Silver",
+          "printRun": 25
+        },
+        {
+          "name": "Blue",
+          "printRun": 15
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Jimmie Foxx",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "2",
+          "player": "Ken Griffey Jr.",
+          "team": "Seattle Mariners /99"
+        },
+        {
+          "number": "3",
+          "player": "Michael Young",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "4",
+          "player": "Deion Sanders",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "5",
+          "player": "Jason Giambi",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "6",
+          "player": "Scott Rolen",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "7",
+          "player": "Orlando Cepeda",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "8",
+          "player": "Justin Upton",
+          "team": "Arizona Diamondbacks /99"
+        },
+        {
+          "number": "9",
+          "player": "Gary Sheffield",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "10",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "11",
+          "player": "Frank Chance",
+          "team": "Chicago Cubs /35"
+        },
+        {
+          "number": "12",
+          "player": "JoJo Parker",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "13",
+          "player": "Paul Waner",
+          "team": "Pittsburgh Pirates /79"
+        },
+        {
+          "number": "14",
+          "player": "Josh Hamilton",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "15",
+          "player": "Lou Whitaker",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "16",
+          "player": "Todd Helton",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "17",
+          "player": "Red Schoendienst",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "18",
+          "player": "Elston Howard",
+          "team": "New York Yankees /20"
+        },
+        {
+          "number": "19",
+          "player": "Mike Schmidt",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "20",
+          "player": "George Kelly",
+          "team": "New York Giants /99"
+        },
+        {
+          "number": "21",
+          "player": "Paul O'Neill",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "22",
+          "player": "Dave Concepcion",
+          "team": "Cincinnati Reds /49"
+        },
+        {
+          "number": "23",
+          "player": "Dennis Eckersley",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "24",
+          "player": "Eddie Mathews",
+          "team": "Milwaukee Braves /99"
+        },
+        {
+          "number": "25",
+          "player": "Andruw Jones",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "26",
+          "player": "Tony Gwynn",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "27",
+          "player": "Tom Glavine",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "28",
+          "player": "Steve Carlton",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "29",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs /30"
+        },
+        {
+          "number": "30",
+          "player": "Ryan Braun",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "31",
+          "player": "Robinson Cano",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "32",
+          "player": "Rafael Palmeiro",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "33",
+          "player": "Ralph Kiner",
+          "team": "Pittsburgh Pirates /49"
+        },
+        {
+          "number": "34",
+          "player": "Mike Piazza",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "35",
+          "player": "Tony Perez",
+          "team": "Cincinnati Reds /99"
+        }
+      ]
+    },
+    {
+      "id": "premier-swatches",
+      "name": "Premier Swatches",
+      "category": "memorabilia",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Silver",
+          "printRun": 25
+        },
+        {
+          "name": "Blue",
+          "printRun": 15
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 8
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 6
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "2",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "3",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "4",
+          "player": "Anthony Eyanson",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "5",
+          "player": "Dax Kilby",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "6",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "7",
+          "player": "Bryce Rainer",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "8",
+          "player": "Caleb Bonemer",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "9",
+          "player": "Andrew Fischer",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "10",
+          "player": "Sebastian Walcott",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "11",
+          "player": "Kevin Alvarez",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "12",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "13",
+          "player": "Wei-En Lin",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "14",
+          "player": "Aaron Judge",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "15",
+          "player": "Theo Gillen",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "16",
+          "player": "Zion Rose",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "17",
+          "player": "Liam Peterson",
+          "team": "Cleveland Guardians /99"
+        },
+        {
+          "number": "18",
+          "player": "Steele Hall",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "19",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "20",
+          "player": "Derek Curiel",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "21",
+          "player": "Jack Wenninger",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "22",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "23",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "24",
+          "player": "Cade Townsend",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "25",
+          "player": "Justin Gonzales",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "26",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "27",
+          "player": "Edward Florentino",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "28",
+          "player": "Jackson Flora",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "29",
+          "player": "Eric Booth Jr.",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "30",
+          "player": "AJ Gracia",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "31",
+          "player": "Devin Fitz-Gerald",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "32",
+          "player": "JoJo Parker",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "33",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        },
+        {
+          "number": "34",
+          "player": "Landon Thome",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "35",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        }
+      ]
+    },
+    {
+      "id": "prospect-dual-jerseys",
+      "name": "Prospect Dual Jerseys",
+      "category": "memorabilia",
+      "totalCards": 40,
+      "parallels": [
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Holo Silver",
+          "printRun": 25
+        },
+        {
+          "name": "Blue",
+          "printRun": 15
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 8
+        },
+        {
+          "name": "Purple FOTL",
+          "printRun": 6
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Caleb Bonemer",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "2",
+          "player": "Andrew Fischer",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "3",
+          "player": "Bryce Rainer",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "4",
+          "player": "Edward Florentino",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "5",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "6",
+          "player": "Gage Wood",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "7",
+          "player": "Leo De Vries",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "8",
+          "player": "Eric Hartman",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "9",
+          "player": "Dax Kilby",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "10",
+          "player": "Gavin Fien",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "11",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "12",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "13",
+          "player": "Kruz Schoolcraft",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "14",
+          "player": "Zyhir Hope",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "15",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "16",
+          "player": "Arjun Nimmala",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "17",
+          "player": "Charlie Condon",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "18",
+          "player": "Kyson Witherspoon",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "19",
+          "player": "Rainiel Rodriguez",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "20",
+          "player": "Luis Pena",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "21",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "22",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "23",
+          "player": "Aidan Miller",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "24",
+          "player": "Liam Doyle",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "25",
+          "player": "JoJo Parker",
+          "team": "Toronto Blue Jays /99"
+        },
+        {
+          "number": "26",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "27",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "28",
+          "player": "Xavier Neyens",
+          "team": "Houston Astros /99"
+        },
+        {
+          "number": "29",
+          "player": "Aiva Arquette",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "30",
+          "player": "Jamie Arnold",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "31",
+          "player": "Luis Hernandez",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "32",
+          "player": "Steele Hall",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "33",
+          "player": "Josuar Gonzalez",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "34",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "35",
+          "player": "Thomas White",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "36",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "37",
+          "player": "Eric Booth Jr.",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "38",
+          "player": "AJ Gracia",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "39",
+          "player": "Cam Caminiti",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "40",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        }
+      ]
+    },
+    {
+      "id": "award-winning",
+      "name": "Award Winning",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Red",
+          "printRun": 75
+        },
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Orange",
+          "printRun": 20
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Bases Loaded",
+          "printRun": 3
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Madison Bumgarner",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "2",
+          "player": "Ivan Rodriguez",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "3",
+          "player": "Cal Ripken",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "4",
+          "player": "Jose Canseco",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "5",
+          "player": "Alex Rodriguez",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "6",
+          "player": "Johnny Bench",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "7",
+          "player": "Carlos Beltran",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "8",
+          "player": "Orlando Cepeda",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "9",
+          "player": "Aaron Judge",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "10",
+          "player": "Rickey Henderson",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "11",
+          "player": "Greg Maddux",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "12",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "13",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "14",
+          "player": "Elston Howard",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "15",
+          "player": "Tony Oliva",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "16",
+          "player": "Bo Jackson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "17",
+          "player": "Miguel Cabrera",
+          "team": "Detroit Tigers /99"
+        },
+        {
+          "number": "18",
+          "player": "Josh Hamilton",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "19",
+          "player": "Roger Clemens",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "20",
+          "player": "Edgar Martinez",
+          "team": "Seattle Mariners /99"
+        }
+      ]
+    },
+    {
+      "id": "blank-slate",
+      "name": "Blank Slate",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Rickey Henderson",
+          "team": "Oakland A's"
+        },
+        {
+          "number": "2",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "3",
+          "player": "Eli Willits",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "4",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "5",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "6",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "7",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "8",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "9",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "10",
+          "player": "Bo Jackson",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "11",
+          "player": "Theo Gillen",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "12",
+          "player": "Nolan Ryan",
+          "team": "Texas Rangers"
+        },
+        {
+          "number": "13",
+          "player": "Drew Burress",
+          "team": "Oakland A's"
+        },
+        {
+          "number": "14",
+          "player": "Derek Curiel",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "15",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates"
+        }
+      ]
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates"
+        },
+        {
+          "number": "2",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "3",
+          "player": "Eli Willits",
+          "team": "Washington Nationals"
+        },
+        {
+          "number": "4",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "5",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies"
+        },
+        {
+          "number": "6",
+          "player": "George Brett",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "7",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "8",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays"
+        },
+        {
+          "number": "9",
+          "player": "Aaron Judge",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "10",
+          "player": "Frank Thomas",
+          "team": "Chicago White Sox"
+        },
+        {
+          "number": "11",
+          "player": "Bo Jackson",
+          "team": "Kansas City Royals"
+        },
+        {
+          "number": "12",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers"
+        },
+        {
+          "number": "13",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins"
+        },
+        {
+          "number": "14",
+          "player": "Ozzie Smith",
+          "team": "St. Louis Cardinals"
+        },
+        {
+          "number": "15",
+          "player": "Ken Griffey Jr.",
+          "team": "Seattle Mariners"
+        },
+        {
+          "number": "16",
+          "player": "Leo De Vries",
+          "team": "Oakland A's"
+        },
+        {
+          "number": "17",
+          "player": "Nolan Ryan",
+          "team": "Houston Astros"
+        },
+        {
+          "number": "18",
+          "player": "Rickey Henderson",
+          "team": "Oakland A's"
+        },
+        {
+          "number": "19",
+          "player": "Pedro Martinez",
+          "team": "Boston Red Sox"
+        },
+        {
+          "number": "20",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs"
+        }
+      ]
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Red",
+          "printRun": 75
+        },
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Orange",
+          "printRun": 20
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Bases Loaded",
+          "printRun": 3
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Joe Morgan",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "2",
+          "player": "Greg Maddux",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "3",
+          "player": "Tom Seaver",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "4",
+          "player": "Catfish Hunter",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "5",
+          "player": "Frank Chance",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "6",
+          "player": "George Brett",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "7",
+          "player": "Richie Ashburn",
+          "team": "Philadelphia Phillies /99"
+        },
+        {
+          "number": "8",
+          "player": "Albert Pujols",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "9",
+          "player": "Ken Griffey Jr.",
+          "team": "Seattle Mariners /99"
+        },
+        {
+          "number": "10",
+          "player": "Ozzie Smith",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "11",
+          "player": "Jimmie Foxx",
+          "team": "Philadelphia Athletics /99"
+        },
+        {
+          "number": "12",
+          "player": "Bob Gibson",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "13",
+          "player": "Phil Rizzuto",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "14",
+          "player": "David Ortiz",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "15",
+          "player": "Randy Johnson",
+          "team": "Arizona Diamondbacks /99"
+        }
+      ]
+    },
+    {
+      "id": "team-panini",
+      "name": "Team Panini",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Red",
+          "printRun": 75
+        },
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Orange",
+          "printRun": 20
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Bases Loaded",
+          "printRun": 3
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Roch Cholowsky",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "2",
+          "player": "Vahn Lackey",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "3",
+          "player": "Jackson Flora",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "4",
+          "player": "Derek Curiel",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "5",
+          "player": "Jesus Made",
+          "team": "Milwaukee Brewers /99"
+        },
+        {
+          "number": "6",
+          "player": "Franklin Arias",
+          "team": "Boston Red Sox /99"
+        },
+        {
+          "number": "7",
+          "player": "Leo De Vries",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "8",
+          "player": "Zion Rose",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "9",
+          "player": "Eric Booth Jr.",
+          "team": "Baltimore Orioles /99"
+        },
+        {
+          "number": "10",
+          "player": "Aaron Judge",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "11",
+          "player": "Josuar Gonzalez",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "12",
+          "player": "Drew Burress",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "13",
+          "player": "Liam Doyle",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "14",
+          "player": "AJ Gracia",
+          "team": "Atlanta Braves /99"
+        },
+        {
+          "number": "15",
+          "player": "Bobby Witt Jr.",
+          "team": "Kansas City Royals /99"
+        },
+        {
+          "number": "16",
+          "player": "Seth Hernandez",
+          "team": "Pittsburgh Pirates /99"
+        },
+        {
+          "number": "17",
+          "player": "Ethan Holliday",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "18",
+          "player": "Ryan Sloan",
+          "team": "Seattle Mariners /99"
+        },
+        {
+          "number": "19",
+          "player": "Justin Lebron",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "20",
+          "player": "Jacob Lombard",
+          "team": "Miami Marlins /99"
+        },
+        {
+          "number": "21",
+          "player": "Sebastian Walcott",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "22",
+          "player": "Eli Willits",
+          "team": "Washington Nationals /99"
+        },
+        {
+          "number": "23",
+          "player": "Tyler Bremner",
+          "team": "Los Angeles Angels /99"
+        },
+        {
+          "number": "24",
+          "player": "Billy Carlson",
+          "team": "Chicago White Sox /99"
+        },
+        {
+          "number": "25",
+          "player": "Grady Emerson",
+          "team": "Tampa Bay Rays /99"
+        }
+      ]
+    },
+    {
+      "id": "timeless-moments",
+      "name": "Timeless Moments",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Red",
+          "printRun": 75
+        },
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "Full Count",
+          "printRun": 32
+        },
+        {
+          "name": "Orange",
+          "printRun": 20
+        },
+        {
+          "name": "Holo Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Emerald",
+          "printRun": 5
+        },
+        {
+          "name": "Bases Loaded",
+          "printRun": 3
+        },
+        {
+          "name": "Holo Platinum Blue",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Greg Maddux",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "2",
+          "player": "Larry Doby",
+          "team": "Cleveland Indians /99"
+        },
+        {
+          "number": "3",
+          "player": "Rickey Henderson",
+          "team": "San Diego Padres /99"
+        },
+        {
+          "number": "4",
+          "player": "Josh Hamilton",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "5",
+          "player": "Madison Bumgarner",
+          "team": "San Francisco Giants /99"
+        },
+        {
+          "number": "6",
+          "player": "Gil Hodges",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "7",
+          "player": "Catfish Hunter",
+          "team": "Oakland A's /99"
+        },
+        {
+          "number": "8",
+          "player": "Bob Lemon",
+          "team": "Cleveland Indians /99"
+        },
+        {
+          "number": "9",
+          "player": "Adam Dunn",
+          "team": "Cincinnati Reds /99"
+        },
+        {
+          "number": "10",
+          "player": "Gary Carter",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "11",
+          "player": "Tom Seaver",
+          "team": "New York Mets /99"
+        },
+        {
+          "number": "12",
+          "player": "Warren Spahn",
+          "team": "Milwaukee Braves /99"
+        },
+        {
+          "number": "13",
+          "player": "Todd Helton",
+          "team": "Colorado Rockies /99"
+        },
+        {
+          "number": "14",
+          "player": "Alex Rodriguez",
+          "team": "New York Yankees /99"
+        },
+        {
+          "number": "15",
+          "player": "Joe Mauer",
+          "team": "Minnesota Twins /99"
+        },
+        {
+          "number": "16",
+          "player": "Bob Gibson",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "17",
+          "player": "Nelson Cruz",
+          "team": "Texas Rangers /99"
+        },
+        {
+          "number": "18",
+          "player": "Enos Slaughter",
+          "team": "St. Louis Cardinals /99"
+        },
+        {
+          "number": "19",
+          "player": "Sammy Sosa",
+          "team": "Chicago Cubs /99"
+        },
+        {
+          "number": "20",
+          "player": "Hoyt Wilhelm",
+          "team": "Baltimore Orioles /99"
+        }
+      ]
+    }
+  ]
+}
