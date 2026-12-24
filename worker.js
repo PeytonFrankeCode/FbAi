@@ -1432,6 +1432,7 @@ export default {
       if (url.pathname === '/api/search') {
         const h = new Headers(request.headers);
         h.set('x-visitor-kind', String(visitorKind || ''));
+        h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));
         apiRequest = new Request(request.url, { method: request.method, headers: h });
       }
       if (url.pathname === '/api/game/next') {
