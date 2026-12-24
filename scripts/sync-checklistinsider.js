@@ -121,6 +121,17 @@ const WORD_ALIAS = { ote: ['overtime', 'elite'], u: ['university'] };
 const nameWords = (id) => new Set(String(id).replace(/^\d{4}(-\d{2})?-/, '').split('-')
   .flatMap(w => WORD_ALIAS[w] || [DIGIT_WORD[w] || w.replace(/s$/, '')])
   .filter(w => w && !GENERIC.has(w) && !/^\d+$/.test(w)));
+// Could a page and a file of ours be the same product, by the words in their
+// names? They share a word, and one has every word of the other. A brand alone
+// is not enough: "2026-27 Topps Chrome" shares only "Topps" with "2026-27
+// Topps Flagship", and was held back as a messy copy of it (Dec 2026). With
+// only the brand in common, what is left has to be the same on both sides.
+const BRAND_WORDS = new Set([...GENERIC].map(w => w.replace(/s$/, '')));
+function sameProductWords(pw, fw) {
+  if (![...pw].some(w => fw.has(w)) || !([...fw].every(w => pw.has(w)) || [...pw].every(w => fw.has(w)))) return false;
+  const a = [...pw].filter(w => !BRAND_WORDS.has(w)), b = [...fw].filter(w => !BRAND_WORDS.has(w));
+  return a.some(w => b.includes(w)) || (!a.length && !b.length);
+}
 const normId = (s) => s.replace(/-s-/g, 's-').replace(/-and-/g, '-').replace(/-x-/g, '-');
 // The site's per-team lists repeat cards already in the sets.
 const TEAM_LIST = /\bteam set lists?\b|\bteam checklists?\b/i;
@@ -207,7 +218,7 @@ if (require.main === module) (async () => {
           const fw = nameWords(f);
           // Same distinctive words both ways round: "Bowman University Best"
           // is not "Bowman", though most of its players are.
-          if (![...pw].some(w => fw.has(w)) || !([...fw].every(w => pw.has(w)) || [...pw].every(w => fw.has(w)))) continue;
+          if (!sameProductWords(pw, fw)) continue;
           const d = load(f);
           const op = new Set((d.sets || []).flatMap(s => (s.cards || []).map(c => npl(c.player))));
           let hit = 0; for (const x of players) if (op.has(x)) hit++;
@@ -318,4 +329,4 @@ if (require.main === module) (async () => {
                     : '\nreport only; --write to apply');
 })().catch(e => { console.error(e); process.exit(1); });
 
-module.exports = { matchSetForParallels, fillParallels, cardKey };
+module.exports = { matchSetForParallels, fillParallels, cardKey, nameWords, sameProductWords };

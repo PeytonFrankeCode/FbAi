@@ -11,6 +11,16 @@
       "note": "Built from the published checklist at checklistinsider.com."
     },
     {
+      "id": "2026-27-topps-chrome-basketball",
+      "name": "2026-27 Topps Chrome Basketball",
+      "year": 2026,
+      "brand": "Topps Chrome",
+      "sport": "Basketball",
+      "setCount": 49,
+      "totalCards": 1443,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2026-27-topps-flagship-basketball",
       "name": "2026-27 Topps Flagship Basketball",
       "year": 2026,
@@ -66,6 +76,16 @@
       "sport": "Basketball",
       "setCount": 16,
       "totalCards": 402
+    },
+    {
+      "id": "2026-panini-select-wnba-basketball",
+      "name": "2026 Panini Select WNBA Basketball",
+      "year": 2026,
+      "brand": "Panini Select WNBA",
+      "sport": "Basketball",
+      "setCount": 22,
+      "totalCards": 655,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2025-26-bowman-basketball",
@@ -377,6 +397,16 @@
       "sport": "Basketball",
       "setCount": 20,
       "totalCards": 726
+    },
+    {
+      "id": "2025-26-topps-royalty-basketball",
+      "name": "2025-26 Topps Royalty Basketball",
+      "year": 2025,
+      "brand": "Topps Royalty",
+      "sport": "Basketball",
+      "setCount": 35,
+      "totalCards": 1160,
+      "note": "Built from the published checklist at checklistinsider.com."
     },
     {
       "id": "2025-26-topps-signature-class-basketball",
