@@ -295,8 +295,8 @@ let S = SPORT_CONFIGS[0];
 // Bound page weight: render at most this many cards per page; the rest are
 // reachable via the "search all in the app" CTA.
 const CARD_CAP = 1000;          // set pages
-const PLAYER_CARD_CAP = 300;    // player pages
-const PLAYER_NEWEST_SHARE = 100; // of those, the newest year's first claim (what's searched)
+const PLAYER_CARD_CAP = 340;    // player pages
+const PLAYER_NEWEST_SHARE = 140; // of those, the newest year's first claim (what's searched)
 const PLAYER_ROOKIE_SHARE = 80;  // the rookie year's
 const PLAYER_YEAR_SHARE = 40;    // and each other year's, newest first
 const PARALLEL_CAP = 40;

@@ -59,11 +59,9 @@ and a feature:
   back, no self-referral), paid by PayPal once $25 is ready. 15% of the price
   keeps every plan profitable even when a member uses all their AI credits;
   never more than 20%. It is a cost of growth, not a collector feature.
-  Sign-up rewards (owner, Nov 2026, "make it 15 cents and see how it goes"):
-  $0.15 per free account from the link, made with Google or Apple sign-in,
-  that searches on 3 separate days in its first 30; not the partner's own
-  network or a repeat network; up to 200 a month; same hold and payout; the
-  owner can void one in Admin. Never pay partners for ad views, clicks or
+  No reward for free sign-ups (owner, Dec 2026: "I usually only pay if I get
+  paid"); the old $0.15 one ended with Terms v4. Never bring it back. Sign-ups
+  still count for the leaderboard. Never pay partners for ad views, clicks or
   ad revenue, and never show them ad figures (AdSense terms).
   Qualified visitor rewards (owner, Dec 2026): $0.30 per 100 qualified
   visitors ($3 per 1,000), up to 5,000 a month. A qualified visitor is a
@@ -77,6 +75,10 @@ and a feature:
   for ad clicks) and what happens; keep it that clear. Owner can pause a
   partner's visitor rewards and void unpaid ones in Admin;
   `PARTNER_VISITS=off` stops it for everyone.
+  Reward countries (owner, Dec 2026): visitor rewards count only people in
+  the US, Canada, UK, Ireland, Australia and New Zealand; the 15% counts
+  everyone. Terms v4: applies once a partner accepts, or from Jan 10 2027. A
+  fixed list, never set from ad earnings.
 
 Sold data (owner, Nov 2026): eBay sales only. The Card API ($7/month,
 licensed; credit it, never present its data as our own collection) plus the

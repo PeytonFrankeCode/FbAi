@@ -1,0 +1,4974 @@
+{
+  "id": "2026-panini-select-wnba-basketball",
+  "name": "2026 Panini Select WNBA Basketball",
+  "year": 2026,
+  "brand": "Panini Select WNBA",
+  "sport": "Basketball",
+  "note": "Built from the published checklist at checklistinsider.com.",
+  "sets": [
+    {
+      "id": "base-concourse",
+      "name": "Base Concourse",
+      "category": "base",
+      "totalCards": 100,
+      "parallels": [
+        {
+          "name": "Checkerboard Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Cosmic Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Green Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Green Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Jazz Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Flash Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Laser Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Seismic Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Peacock Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Party Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Tiger Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Tri Color Prizms",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkle Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Zebra Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Prizms",
+          "printRun": 299
+        },
+        {
+          "name": "Red & Blue Prizms",
+          "printRun": 299
+        },
+        {
+          "name": "Red Pulsar Prizms",
+          "printRun": 275
+        },
+        {
+          "name": "Bronze Prizms",
+          "printRun": 249
+        },
+        {
+          "name": "Green & Blue Prizms",
+          "printRun": 249
+        },
+        {
+          "name": "Blue Scope Prizms",
+          "printRun": 199
+        },
+        {
+          "name": "Red Ice Prizms",
+          "printRun": 199
+        },
+        {
+          "name": "Pink Camo Prizms",
+          "printRun": 175
+        },
+        {
+          "name": "Purple Pulsar Prizms",
+          "printRun": 175
+        },
+        {
+          "name": "Light Blue Disco Prizms",
+          "printRun": 149
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 149
+        },
+        {
+          "name": "Green Disco Prizms",
+          "printRun": 125
+        },
+        {
+          "name": "Light Blue Prizms",
+          "printRun": 125
+        },
+        {
+          "name": "Purple Ice Prizms",
+          "printRun": 125
+        },
+        {
+          "name": "Orange & Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Pink & Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Disco Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Pink Flash Prizms",
+          "printRun": 85
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Neon Green Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Bronze Checker Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Purple Disco Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "30th Anniversary Prizms",
+          "printRun": 30
+        },
+        {
+          "name": "Tie-Dye Disco Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Purple Flash Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "Gold Disco Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 3
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Ezi Magbegor",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "2",
+          "player": "Azura Stevens",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "3",
+          "player": "Monique Akoa Makani",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "4",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "5",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "6",
+          "player": "Temi Fagbenle",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "7",
+          "player": "Ta'Niya Latson",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "8",
+          "player": "Betnijah Laney-Hamilton",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "9",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "10",
+          "player": "Sue Bird",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "11",
+          "player": "Marina Mabrey",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "12",
+          "player": "Courtney Williams",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "13",
+          "player": "Brittney Griner",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "14",
+          "player": "Ashlon Jackson",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "15",
+          "player": "Gabby Williams",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "16",
+          "player": "Nneka Ogwumike",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "17",
+          "player": "Sarah Ashlee Barker",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "18",
+          "player": "Brionna Jones",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "19",
+          "player": "Serah Williams",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "20",
+          "player": "Kayla Thornton",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "21",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "22",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "23",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "24",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "25",
+          "player": "Kaitlyn Chen",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "26",
+          "player": "Bridget Carleton",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "27",
+          "player": "Brittney Sykes",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "28",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "29",
+          "player": "Maddy Westbeld",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "30",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "31",
+          "player": "Kiki Iriafen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "32",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "33",
+          "player": "Jonquel Jones",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "34",
+          "player": "Sylvia Fowles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "35",
+          "player": "Li Yueru",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "36",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "37",
+          "player": "Marine Johannes",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "38",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "39",
+          "player": "Jackie Young",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "40",
+          "player": "Rori Harmon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "41",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "42",
+          "player": "Chelsea Gray",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "43",
+          "player": "Veronica Burton",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "44",
+          "player": "Rhyne Howard",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "45",
+          "player": "DeWanna Bonner",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "46",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "47",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "48",
+          "player": "Janelle Salaun",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "49",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "50",
+          "player": "Shakira Austin",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "51",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx",
+          "note": "eBay"
+        },
+        {
+          "number": "52",
+          "player": "Natisha Hiedeman",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "53",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "54",
+          "player": "Sandy Brondello",
+          "team": "Miami Sol"
+        },
+        {
+          "number": "55",
+          "player": "Kahleah Copper",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "56",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "57",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "58",
+          "player": "Aaliyah Nye",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "59",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "60",
+          "player": "Aaliyah Edwards",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "61",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "62",
+          "player": "Courtney Vandersloot",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "63",
+          "player": "NaLyssa Smith",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "64",
+          "player": "Charlisse Leger-Walker",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "65",
+          "player": "Jade Melbourne",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "66",
+          "player": "Kamilla Cardoso",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "67",
+          "player": "Dearica Hamby",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "68",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "69",
+          "player": "Satou Sabally",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "70",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "71",
+          "player": "Monique Billings",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "72",
+          "player": "Hailey Van Lith",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "73",
+          "player": "Natasha Howard",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "74",
+          "player": "Leila Lacan",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "75",
+          "player": "DiJonai Carrington",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "76",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "77",
+          "player": "Isabelle Harrison",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "78",
+          "player": "Carla Leite",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "79",
+          "player": "Erica Wheeler",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "80",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "81",
+          "player": "Teresa Weatherspoon",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "82",
+          "player": "Leonie Fiebich",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "83",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "84",
+          "player": "Arike Ogunbowale",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "85",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "86",
+          "player": "Nyara Sabally",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "87",
+          "player": "Skylar Diggins",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "88",
+          "player": "Jacy Sheldon",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "89",
+          "player": "Allisha Gray",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "90",
+          "player": "Jewell Loyd",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "91",
+          "player": "Alanna Smith",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "92",
+          "player": "Sydney Taylor",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "93",
+          "player": "Kayla McBride",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "94",
+          "player": "Lucy Olsen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "95",
+          "player": "Aneesah Morrow",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "96",
+          "player": "Alyssa Thomas",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "97",
+          "player": "Saniya Rivers",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "98",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings",
+          "note": "eBay"
+        },
+        {
+          "number": "99",
+          "player": "Damiris Dantas",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "100",
+          "player": "Chance Gray",
+          "team": "Los Angeles Sparks"
+        }
+      ]
+    },
+    {
+      "id": "base-premier-level",
+      "name": "Base Premier Level",
+      "category": "base",
+      "totalCards": 100,
+      "parallels": [
+        {
+          "name": "Checkerboard Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Cosmic Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Green Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Green Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Jazz Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Flash Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Laser Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Seismic Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Peacock Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Party Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Tiger Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Tri Color Prizms",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkle Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Zebra Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Prizms",
+          "printRun": 299
+        },
+        {
+          "name": "Red & Blue Prizms",
+          "printRun": 299
+        },
+        {
+          "name": "Red Pulsar Prizms",
+          "printRun": 275
+        },
+        {
+          "name": "Bronze Prizms",
+          "printRun": 249
+        },
+        {
+          "name": "Green & Blue Prizms",
+          "printRun": 249
+        },
+        {
+          "name": "Blue Scope Prizms",
+          "printRun": 199
+        },
+        {
+          "name": "Red Ice Prizms",
+          "printRun": 199
+        },
+        {
+          "name": "Pink Camo Prizms",
+          "printRun": 175
+        },
+        {
+          "name": "Purple Pulsar Prizms",
+          "printRun": 175
+        },
+        {
+          "name": "Light Blue Disco Prizms",
+          "printRun": 149
+        },
+        {
+          "name": "Purple Prizms",
+          "printRun": 149
+        },
+        {
+          "name": "Green Disco Prizms",
+          "printRun": 125
+        },
+        {
+          "name": "Orange Prizms",
+          "printRun": 125
+        },
+        {
+          "name": "Purple Ice Prizms",
+          "printRun": 125
+        },
+        {
+          "name": "Orange & Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Pink & Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Disco Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Pink Flash Prizms",
+          "printRun": 85
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Neon Green Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Bronze Checker Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Purple Disco Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "30th Anniversary Prizms",
+          "printRun": 30
+        },
+        {
+          "name": "Tie-Dye Disco Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Purple Flash Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "Gold Disco Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 3
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "101",
+          "player": "Nell Angloma",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "102",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "103",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "104",
+          "player": "Chance Gray",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "105",
+          "player": "Jacy Sheldon",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "106",
+          "player": "Justine Pissott",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "107",
+          "player": "Aaliyah Edwards",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "108",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "109",
+          "player": "Lucy Olsen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "110",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "111",
+          "player": "Betnijah Laney-Hamilton",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "112",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "113",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "114",
+          "player": "Kamilla Cardoso",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "115",
+          "player": "Leonie Fiebich",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "116",
+          "player": "Alyssa Thomas",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "117",
+          "player": "Bridget Carleton",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "118",
+          "player": "Gabby Williams",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "119",
+          "player": "Jonquel Jones",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "120",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "121",
+          "player": "Nia Brodie",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "122",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings",
+          "note": "eBay"
+        },
+        {
+          "number": "123",
+          "player": "Skylar Diggins",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "124",
+          "player": "Allisha Gray",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "125",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "126",
+          "player": "Emily Engstler",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "127",
+          "player": "Jewell Loyd",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "128",
+          "player": "Satou Sabally",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "129",
+          "player": "Aziaha James",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "130",
+          "player": "Taina Mair",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "131",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "132",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "133",
+          "player": "Hailey Van Lith",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "134",
+          "player": "Janelle Salaun",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "135",
+          "player": "Ta'Niya Latson",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "136",
+          "player": "Ariel Atkins",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "137",
+          "player": "Kaitlyn Chen",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "138",
+          "player": "Kahleah Copper",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "139",
+          "player": "Leila Lacan",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "140",
+          "player": "Kayla Thornton",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "141",
+          "player": "Aneesah Morrow",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "142",
+          "player": "Rori Harmon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "143",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "144",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "145",
+          "player": "Naz Hillmon",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "146",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "147",
+          "player": "Monique Akoa Makani",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "148",
+          "player": "Courtney Williams",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "149",
+          "player": "Dearica Hamby",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "150",
+          "player": "Sami Whitcomb",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "151",
+          "player": "Dana Evans",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "152",
+          "player": "Maddy Siegrist",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "153",
+          "player": "Sarah Ashlee Barker",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "154",
+          "player": "Rhyne Howard",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "155",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "156",
+          "player": "Kiki Iriafen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "157",
+          "player": "Bria Hartley",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "158",
+          "player": "Nneka Ogwumike",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "159",
+          "player": "Natasha Cloud",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "160",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "161",
+          "player": "Kia Nurse",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "162",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "163",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "164",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "165",
+          "player": "Sydney Taylor",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "166",
+          "player": "Aaliyah Nye",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "167",
+          "player": "Pauline Astier",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "168",
+          "player": "Marina Mabrey",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "169",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "170",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "171",
+          "player": "DeWanna Bonner",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "172",
+          "player": "Carla Leite",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "173",
+          "player": "Ashlon Jackson",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "174",
+          "player": "Natisha Hiedeman",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "175",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "176",
+          "player": "Jessica Shepard",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "177",
+          "player": "Alanna Smith",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "178",
+          "player": "Chelsea Gray",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "179",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "180",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "181",
+          "player": "Brittney Griner",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "182",
+          "player": "Julie Allemand",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "183",
+          "player": "Kayla McBride",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "184",
+          "player": "DiJonai Carrington",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "185",
+          "player": "Te-Hina Paopao",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "186",
+          "player": "Veronica Burton",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "187",
+          "player": "Jackie Young",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "188",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx",
+          "note": "eBay"
+        },
+        {
+          "number": "189",
+          "player": "Aliyah Boston",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "190",
+          "player": "Jordin Canada",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "191",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "192",
+          "player": "Arike Ogunbowale",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "193",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "194",
+          "player": "Nyara Sabally",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "195",
+          "player": "Marta Suarez",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "196",
+          "player": "Shakira Austin",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "197",
+          "player": "Brittney Sykes",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "198",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "199",
+          "player": "Marine Johannes",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "200",
+          "player": "Charlisse Leger-Walker",
+          "team": "Connecticut Sun"
+        }
+      ]
+    },
+    {
+      "id": "base-courtside",
+      "name": "Base Courtside",
+      "category": "base",
+      "totalCards": 50,
+      "parallels": [
+        {
+          "name": "Checkerboard Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Cosmic Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Green Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Green Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Flash Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Laser Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange Seismic Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Peacock Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pink Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Party Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Tiger Prizms",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkle Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Zebra Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Orange & Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Pink & Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "Tie-Dye Disco Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Purple Flash Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "Gold Disco Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 7
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 3
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "201",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "202",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "203",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "204",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "205",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings",
+          "note": "eBay"
+        },
+        {
+          "number": "206",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "207",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "208",
+          "player": "Nell Angloma",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "209",
+          "player": "Jackie Young",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "210",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "211",
+          "player": "Bridget Carleton",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "212",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "213",
+          "player": "Allisha Gray",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "214",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx",
+          "note": "eBay"
+        },
+        {
+          "number": "215",
+          "player": "Marina Mabrey",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "216",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "217",
+          "player": "Kaitlyn Chen",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "218",
+          "player": "Kiki Iriafen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "219",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "220",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "221",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "222",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "223",
+          "player": "Marine Johannes",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "224",
+          "player": "Kayla McBride",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "225",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "226",
+          "player": "Aliyah Boston",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "227",
+          "player": "Rhyne Howard",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "228",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "229",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "230",
+          "player": "Gabby Williams",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "231",
+          "player": "Sydney Taylor",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "232",
+          "player": "Alanna Smith",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "233",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "234",
+          "player": "Brittney Griner",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "235",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings",
+          "note": "eBay"
+        },
+        {
+          "number": "236",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "237",
+          "player": "Lucy Olsen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "238",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "239",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "240",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "241",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "242",
+          "player": "Skylar Diggins",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "243",
+          "player": "Diana Taurasi",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "244",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "245",
+          "player": "Satou Sabally",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "246",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "247",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "248",
+          "player": "Pauline Astier",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "249",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "250",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        }
+      ]
+    },
+    {
+      "id": "autographed-memorabilia",
+      "name": "Autographed Memorabilia",
+      "category": "autograph",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "30th Anniversary Prizms",
+          "printRun": 30
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "2",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "3",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "4",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "5",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "6",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "7",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "8",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "9",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "10",
+          "player": "Taina Mair",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "11",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "12",
+          "player": "Veronica Burton",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "13",
+          "player": "Saniya Rivers",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "14",
+          "player": "Brittney Sykes",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "15",
+          "player": "Nneka Ogwumike",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "16",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "17",
+          "player": "Han Xu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "18",
+          "player": "Arike Ogunbowale",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "19",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "20",
+          "player": "Jonquel Jones",
+          "team": "New York Liberty"
+        }
+      ]
+    },
+    {
+      "id": "courtside-action-signatures",
+      "name": "Courtside Action Signatures",
+      "category": "autograph",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Blue Prizm",
+          "printRun": 49
+        },
+        {
+          "name": "Purple Disco Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Ice Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pulsar Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 13
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 5
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "2",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "3",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "4",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "5",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "6",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "7",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "8",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "9",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "10",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "11",
+          "player": "Taina Mair",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "12",
+          "player": "Nell Angloma",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "13",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "14",
+          "player": "Lucy Olsen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "15",
+          "player": "Dearica Hamby",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "16",
+          "player": "Gabby Williams",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "17",
+          "player": "Jordin Canada",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "18",
+          "player": "Natasha Cloud",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "19",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "20",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "21",
+          "player": "Sue Bird",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "22",
+          "player": "Rayah Marshall",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "23",
+          "player": "Lisa Leslie",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "24",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "25",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "26",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "27",
+          "player": "Jackie Young",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "28",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "29",
+          "player": "Maya Moore",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "30",
+          "player": "Elena Delle Donne",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "31",
+          "player": "Kiki Iriafen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "32",
+          "player": "Satou Sabally",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "33",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "34",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "35",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        }
+      ]
+    },
+    {
+      "id": "draft-selections-signatures",
+      "name": "Draft Selections Signatures",
+      "category": "autograph",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Blue Prizm",
+          "printRun": 49
+        },
+        {
+          "name": "Purple Disco Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Ice Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pulsar Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 13
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 5
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "2",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "3",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "4",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "5",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "6",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "7",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "8",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "9",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "10",
+          "player": "Kahleah Copper",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "11",
+          "player": "Swin Cash",
+          "team": "Detroit Shock"
+        },
+        {
+          "number": "12",
+          "player": "Allisha Gray",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "13",
+          "player": "Elena Delle Donne",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "14",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "15",
+          "player": "Jackie Stiles",
+          "team": "Portland Fire"
+        }
+      ]
+    },
+    {
+      "id": "mystery-flawless-rookie-patch-autographs-redemption",
+      "name": "Mystery Flawless Rookie Patch Autographs Redemption",
+      "category": "autograph",
+      "totalCards": 5,
+      "parallels": [
+        {
+          "name": "Emerald",
+          "printRun": null
+        },
+        {
+          "name": "Gold",
+          "printRun": null
+        },
+        {
+          "name": "Platinum",
+          "printRun": null
+        },
+        {
+          "name": "Ruby",
+          "printRun": null
+        },
+        {
+          "name": "Sapphire",
+          "printRun": null
+        },
+        {
+          "name": "Logowoman",
+          "printRun": null
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "TBD",
+          "team": "Historical"
+        },
+        {
+          "number": "2",
+          "player": "TBD",
+          "team": "Historical"
+        },
+        {
+          "number": "3",
+          "player": "TBD",
+          "team": "Historical"
+        },
+        {
+          "number": "4",
+          "player": "TBD",
+          "team": "Historical"
+        },
+        {
+          "number": "5",
+          "player": "TBD",
+          "team": "Historical"
+        }
+      ]
+    },
+    {
+      "id": "rookie-signatures",
+      "name": "Rookie Signatures",
+      "category": "autograph",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Blue Prizm",
+          "printRun": 49
+        },
+        {
+          "name": "Purple Disco Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Ice Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pulsar Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 13
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 5
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "2",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "3",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "4",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "5",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "6",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "7",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "8",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "9",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "10",
+          "player": "Taina Mair",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "11",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "12",
+          "player": "Marta Suarez",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "13",
+          "player": "Nell Angloma",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "14",
+          "player": "Cassandre Prosper",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "15",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        }
+      ]
+    },
+    {
+      "id": "select-pairings-signatures",
+      "name": "Select Pairings Signatures",
+      "category": "autograph",
+      "totalCards": 10,
+      "parallels": [
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Paige Bueckers/Azzi Fudd",
+          "team": "Dallas Wings",
+          "printRun": 25
+        },
+        {
+          "number": "2",
+          "player": "Olivia Miles/Maya Moore",
+          "team": "Minnesota Lynx",
+          "printRun": 25
+        },
+        {
+          "number": "3",
+          "player": "Sue Bird/Awa Fam",
+          "team": "Seattle Storm",
+          "printRun": 25
+        },
+        {
+          "number": "4",
+          "player": "Gabriela Jaquez/Kiki Rice",
+          "team": "Chicago Sky/Toronto Tempo",
+          "printRun": 25
+        },
+        {
+          "number": "5",
+          "player": "Lauren Betts/Angela Dugalic",
+          "team": "Washington Mystics",
+          "printRun": 25
+        },
+        {
+          "number": "6",
+          "player": "Jackie Young/A'ja Wilson",
+          "team": "Las Vegas Aces",
+          "printRun": 25
+        },
+        {
+          "number": "7",
+          "player": "Leonie Fiebich/Marine Johannes",
+          "team": "New York Liberty",
+          "printRun": 25
+        },
+        {
+          "number": "8",
+          "player": "Lisa Leslie/Sheryl Swoopes",
+          "team": "Los Angeles Sparks/Houston Comets",
+          "printRun": 25
+        },
+        {
+          "number": "9",
+          "player": "Veronica Burton/Gabby Williams",
+          "team": "Golden State Valkyries",
+          "printRun": 25
+        },
+        {
+          "number": "10",
+          "player": "Caitlin Clark/Kelsey Mitchell",
+          "team": "Indiana Fever",
+          "printRun": 25
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "name": "Signatures",
+      "category": "autograph",
+      "totalCards": 35,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Blue Prizm",
+          "printRun": 49
+        },
+        {
+          "name": "Purple Disco Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Ice Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pulsar Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Blue Shimmer Prizms FOTL",
+          "printRun": 13
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Pink Shimmer Prizms FOTL",
+          "printRun": 5
+        },
+        {
+          "name": "Black Disco Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "2",
+          "player": "Chennedy Carter",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "3",
+          "player": "Arike Ogunbowale",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "4",
+          "player": "Sylvia Fowles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "5",
+          "player": "Jacy Sheldon",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "6",
+          "player": "Jewell Loyd",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "7",
+          "player": "Dawn Staley",
+          "team": "Charlotte Sting"
+        },
+        {
+          "number": "8",
+          "player": "Alanna Smith",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "9",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "10",
+          "player": "Chelsea Gray",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "11",
+          "player": "Alyssa Thomas",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "12",
+          "player": "Kayla McBride",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "13",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "14",
+          "player": "Ezi Magbegor",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "15",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "16",
+          "player": "Seimone Augustus",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "17",
+          "player": "Teresa Weatherspoon",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "18",
+          "player": "Tiffany Hayes",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "19",
+          "player": "Ticha Penicheiro",
+          "team": "Sacramento Monarchs"
+        },
+        {
+          "number": "20",
+          "player": "Dana Evans",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "21",
+          "player": "Becky Hammon",
+          "team": "San Antonio Stars"
+        },
+        {
+          "number": "22",
+          "player": "Rebecca Lobo",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "23",
+          "player": "Tamika Catchings",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "24",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "25",
+          "player": "Aliyah Boston",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "26",
+          "player": "Sheryl Swoopes",
+          "team": "Houston Comets"
+        },
+        {
+          "number": "27",
+          "player": "Hailey Van Lith",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "28",
+          "player": "Kamilla Cardoso",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "29",
+          "player": "Rhyne Howard",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "30",
+          "player": "Li Yueru",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "31",
+          "player": "Katie Smith",
+          "team": "Detroit Shock"
+        },
+        {
+          "number": "32",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "33",
+          "player": "Lindsay Whalen",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "34",
+          "player": "Diana Taurasi",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "35",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        }
+      ]
+    },
+    {
+      "id": "top-shelf-signatures",
+      "name": "Top Shelf Signatures",
+      "category": "autograph",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "2",
+          "player": "Seimone Augustus",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "3",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "4",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "5",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "6",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "7",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "8",
+          "player": "Lisa Leslie",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "9",
+          "player": "Diana Taurasi",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "10",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "11",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "12",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "13",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "14",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "15",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        }
+      ]
+    },
+    {
+      "id": "selective-swatches",
+      "name": "Selective Swatches",
+      "category": "memorabilia",
+      "totalCards": 40,
+      "parallels": [
+        {
+          "name": "Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "2",
+          "player": "Bridget Carleton",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "3",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "4",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "5",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "6",
+          "player": "Kayla McBride",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "7",
+          "player": "Rhyne Howard",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "8",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "9",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "10",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "11",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "12",
+          "player": "Jackie Young",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "13",
+          "player": "Aliyah Boston",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "14",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "15",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "16",
+          "player": "Rori Harmon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "17",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "18",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "19",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "20",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "21",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "22",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "23",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "24",
+          "player": "Skylar Diggins",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "25",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "26",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "27",
+          "player": "Alanna Smith",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "28",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "29",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "30",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "31",
+          "player": "Gabby Williams",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "32",
+          "player": "Hailey Van Lith",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "33",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "34",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "35",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "36",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "37",
+          "player": "Ta'Niya Latson",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "38",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "39",
+          "player": "Marine Johannes",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "40",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        }
+      ]
+    },
+    {
+      "id": "sparks-relics",
+      "name": "Sparks Relics",
+      "category": "memorabilia",
+      "totalCards": 40,
+      "parallels": [
+        {
+          "name": "Purple Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "2",
+          "player": "Marina Mabrey",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "3",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "4",
+          "player": "Kahleah Copper",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "5",
+          "player": "Lucy Olsen",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "6",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "7",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "8",
+          "player": "Brittney Griner",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "9",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "10",
+          "player": "Ta'Niya Latson",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "11",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "12",
+          "player": "Aliyah Boston",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "13",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "14",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "15",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "16",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "17",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "18",
+          "player": "Bridget Carleton",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "19",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "20",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "21",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "22",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "23",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "24",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "25",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "26",
+          "player": "Leonie Fiebich",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "27",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "28",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "29",
+          "player": "Kaitlyn Chen",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "30",
+          "player": "Arike Ogunbowale",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "31",
+          "player": "Jordin Canada",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "32",
+          "player": "Satou Sabally",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "33",
+          "player": "Allisha Gray",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "34",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "35",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "36",
+          "player": "Kamilla Cardoso",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "37",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "38",
+          "player": "Aaliyah Nye",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "39",
+          "player": "Jacy Sheldon",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "40",
+          "player": "Saniya Rivers",
+          "team": "Connecticut Sun"
+        }
+      ]
+    },
+    {
+      "id": "all-stars",
+      "name": "All-Stars",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Pulsar Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Prizms",
+          "printRun": 65
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pandora Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Pandora Prizms",
+          "printRun": 8
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "2",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "3",
+          "player": "Seimone Augustus",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "4",
+          "player": "Sylvia Fowles",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "5",
+          "player": "Becky Hammon",
+          "team": "San Antonio Stars"
+        },
+        {
+          "number": "6",
+          "player": "Sue Bird",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "7",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "8",
+          "player": "Tina Thompson",
+          "team": "Houston Comets"
+        },
+        {
+          "number": "9",
+          "player": "Allisha Gray",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "10",
+          "player": "Kelsey Plum",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "11",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "12",
+          "player": "Angel Reese",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "13",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "14",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "15",
+          "player": "Skylar Diggins",
+          "team": "Tulsa Shock"
+        }
+      ]
+    },
+    {
+      "id": "black-color-blast",
+      "name": "Black Color Blast",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "2",
+          "player": "Sue Bird",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "3",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "4",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "5",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "6",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "7",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "8",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "9",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "10",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "11",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "12",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "13",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "14",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "15",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "16",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "17",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "18",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "19",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "20",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        }
+      ]
+    },
+    {
+      "id": "black-color-blast-horizontal",
+      "name": "Black Color Blast Horizontal",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Maya Moore",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "2",
+          "player": "Sue Bird",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "3",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "4",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "5",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "6",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "7",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "8",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "9",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "10",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "11",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "12",
+          "player": "Pauline Astier",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "13",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "14",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "15",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        }
+      ]
+    },
+    {
+      "id": "collage",
+      "name": "Collage",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "2",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "3",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "4",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "5",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "6",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "7",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "8",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "9",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "10",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "11",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "12",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "13",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "14",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "15",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        }
+      ]
+    },
+    {
+      "id": "color-wheel",
+      "name": "Color Wheel",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "2",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "3",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "4",
+          "player": "Hailey Van Lith",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "5",
+          "player": "Lisa Leslie",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "6",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "7",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "8",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "9",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "10",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "11",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "12",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "13",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "14",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "15",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "16",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "17",
+          "player": "Marine Johannes",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "18",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "19",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "20",
+          "player": "Kelsey Plum",
+          "team": "Phoenix Mercury"
+        },
+        {
+          "number": "21",
+          "player": "Rhyne Howard",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "22",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "23",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "24",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "25",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        }
+      ]
+    },
+    {
+      "id": "phenomenon",
+      "name": "Phenomenon",
+      "category": "insert",
+      "totalCards": 20,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Pulsar Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Prizms",
+          "printRun": 65
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pandora Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Pandora Prizms",
+          "printRun": 8
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "2",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "3",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "4",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "5",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "6",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "7",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "8",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "9",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "10",
+          "player": "Aliyah Boston",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "11",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "12",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "13",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "14",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "15",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "16",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "17",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "18",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "19",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "20",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        }
+      ]
+    },
+    {
+      "id": "rookie-revolution",
+      "name": "Rookie Revolution",
+      "category": "insert",
+      "totalCards": 15,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Pulsar Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Prizms",
+          "printRun": 65
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pandora Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Pandora Prizms",
+          "printRun": 8
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "2",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "3",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "4",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "5",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "6",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "7",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "8",
+          "player": "Angela Dugalic",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "9",
+          "player": "Raven Johnson",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "10",
+          "player": "Cotie McMahon",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "11",
+          "player": "Nell Angloma",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "12",
+          "player": "Madina Okot",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "13",
+          "player": "Gianna Kneepkens",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "14",
+          "player": "Taina Mair",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "15",
+          "player": "Ta'Niya Latson",
+          "team": "Los Angeles Sparks"
+        }
+      ]
+    },
+    {
+      "id": "score-select-throwback",
+      "name": "Score Select Throwback",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Pulsar Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Prizms",
+          "printRun": 65
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pandora Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Pandora Prizms",
+          "printRun": 8
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Allisha Gray",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "2",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "3",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "4",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "5",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "6",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "7",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "8",
+          "player": "Dominique Malonga",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "9",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "10",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "11",
+          "player": "Napheesa Collier",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "12",
+          "player": "Lexie Hull",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "13",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "14",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "15",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "16",
+          "player": "Gabby Williams",
+          "team": "Golden State Valkyries"
+        },
+        {
+          "number": "17",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "18",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "19",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "20",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "21",
+          "player": "Sydney Taylor",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "22",
+          "player": "Kayla McBride",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "23",
+          "player": "Jessica Shepard",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "24",
+          "player": "Pauline Astier",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "25",
+          "player": "Marina Mabrey",
+          "team": "Toronto Tempo"
+        }
+      ]
+    },
+    {
+      "id": "snapshots",
+      "name": "Snapshots",
+      "category": "insert",
+      "totalCards": 25,
+      "parallels": [
+        {
+          "name": "Disco Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Ice Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Pulsar Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Blue Disco Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "White Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Prizms",
+          "printRun": 65
+        },
+        {
+          "name": "Blue Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Tie-Dye Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "White Pandora Prizms",
+          "printRun": 20
+        },
+        {
+          "name": "White Disco Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Gold Ice Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Pulsar Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Pandora Prizms",
+          "printRun": 8
+        },
+        {
+          "name": "Black Gold Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 1
+        }
+      ],
+      "cards": [
+        {
+          "number": "1",
+          "player": "Gabriela Jaquez",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "2",
+          "player": "Lauren Betts",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "3",
+          "player": "Kate Martin",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "4",
+          "player": "Rickea Jackson",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "5",
+          "player": "Sonia Citron",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "6",
+          "player": "Georgia Amoore",
+          "team": "Washington Mystics"
+        },
+        {
+          "number": "7",
+          "player": "Breanna Stewart",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "8",
+          "player": "Sophie Cunningham",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "9",
+          "player": "Hailey Van Lith",
+          "team": "Connecticut Sun"
+        },
+        {
+          "number": "10",
+          "player": "Skylar Diggins",
+          "team": "Chicago Sky"
+        },
+        {
+          "number": "11",
+          "player": "Angel Reese",
+          "team": "Atlanta Dream"
+        },
+        {
+          "number": "12",
+          "player": "Cameron Brink",
+          "team": "Los Angeles Sparks"
+        },
+        {
+          "number": "13",
+          "player": "Sabrina Ionescu",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "14",
+          "player": "A'ja Wilson",
+          "team": "Las Vegas Aces"
+        },
+        {
+          "number": "15",
+          "player": "Kiki Rice",
+          "team": "Toronto Tempo"
+        },
+        {
+          "number": "16",
+          "player": "Flau'jae Johnson",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "17",
+          "player": "Olivia Miles",
+          "team": "Minnesota Lynx"
+        },
+        {
+          "number": "18",
+          "player": "Azzi Fudd",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "19",
+          "player": "Paige Bueckers",
+          "team": "Dallas Wings"
+        },
+        {
+          "number": "20",
+          "player": "Caitlin Clark",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "21",
+          "player": "Awa Fam",
+          "team": "Seattle Storm"
+        },
+        {
+          "number": "22",
+          "player": "Pauline Astier",
+          "team": "New York Liberty"
+        },
+        {
+          "number": "23",
+          "player": "Kelsey Mitchell",
+          "team": "Indiana Fever"
+        },
+        {
+          "number": "24",
+          "player": "Bridget Carleton",
+          "team": "Portland Fire"
+        },
+        {
+          "number": "25",
+          "player": "Sydney Taylor",
+          "team": "Chicago Sky"
+        }
+      ]
+    }
+  ]
+}

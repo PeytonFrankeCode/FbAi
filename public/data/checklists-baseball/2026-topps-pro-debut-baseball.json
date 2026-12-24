@@ -11,7 +11,52 @@
       "name": "Base",
       "category": "base",
       "totalCards": 200,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Purple Foil",
+          "printRun": 299
+        },
+        {
+          "name": "Fuchsia Foil",
+          "printRun": 199
+        },
+        {
+          "name": "Sparkle Foil",
+          "printRun": 175
+        },
+        {
+          "name": "Blue Foil",
+          "printRun": 150
+        },
+        {
+          "name": "Green Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Aqua Foil",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Foil",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "Donut Foil",
+          "printRun": 15
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 10
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PD-1",
@@ -1020,7 +1065,80 @@
       "name": "Base Chrome",
       "category": "base",
       "totalCards": 200,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "X-Fractor",
+          "printRun": null
+        },
+        {
+          "name": "Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Blue Wave Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 125
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Green Wave Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Aqua Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Aqua Wave Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Gold Mini-Diamond Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Orange Mini-Diamond Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Black Wave Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Red Mini-Diamond Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDC-1",
@@ -2029,7 +2147,52 @@
       "name": "Base Autographs",
       "category": "autograph",
       "totalCards": 172,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Purple Foil",
+          "printRun": 299
+        },
+        {
+          "name": "Fuchsia Foil",
+          "printRun": 199
+        },
+        {
+          "name": "Sparkle Foil",
+          "printRun": 175
+        },
+        {
+          "name": "Blue Foil",
+          "printRun": 150
+        },
+        {
+          "name": "Green Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Aqua Foil",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Foil",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "Donut Foil",
+          "printRun": 15
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 10
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PD-1",
@@ -2898,7 +3061,36 @@
       "name": "Base Chrome Autographs",
       "category": "autograph",
       "totalCards": 159,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDC-1",
@@ -3702,7 +3894,12 @@
       "name": "2025 Arizona Fall League Stars Autographs",
       "category": "autograph",
       "totalCards": 17,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "AFL-1",
@@ -3796,7 +3993,24 @@
       "name": "Future Cornerstones Autographs",
       "category": "autograph",
       "totalCards": 26,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold Foil",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 10
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "FC-AA",
@@ -3935,7 +4149,12 @@
       "name": "Pro Debut Gamers Autographs",
       "category": "autograph",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDG-1",
@@ -4044,7 +4263,12 @@
       "name": "Stars of MiLB Autographs",
       "category": "autograph",
       "totalCards": 19,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "STAR-1",
@@ -4148,7 +4372,16 @@
       "name": "Dual Autographs",
       "category": "autograph",
       "totalCards": 15,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Red Foil",
+          "printRun": 10
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDD-AG",
@@ -4232,7 +4465,16 @@
       "name": "Triple Autographs",
       "category": "autograph",
       "totalCards": 14,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Red Foil",
+          "printRun": 10
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDT-BER",
@@ -4311,7 +4553,36 @@
       "name": "Jumbo Autograph Relic",
       "category": "autograph",
       "totalCards": 21,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDJAR-AS",
@@ -4425,7 +4696,20 @@
       "name": "2025 Arizona Fall League Stars",
       "category": "insert",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green",
+          "printRun": 99
+        },
+        {
+          "name": "Orange",
+          "printRun": 25
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "AFL-1",
@@ -4534,7 +4818,20 @@
       "name": "Ballpark Promos",
       "category": "insert",
       "totalCards": 22,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "BP-1",
@@ -4653,7 +4950,20 @@
       "name": "Pipeline Pairings",
       "category": "insert",
       "totalCards": 24,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PP-1",
@@ -4782,7 +5092,20 @@
       "name": "Pro Debut Gamers",
       "category": "insert",
       "totalCards": 24,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PDG-1",
@@ -4911,7 +5234,20 @@
       "name": "Stars of MiLB",
       "category": "insert",
       "totalCards": 24,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Orange Foil",
+          "printRun": 25
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "STAR-1",

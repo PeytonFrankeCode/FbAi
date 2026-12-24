@@ -75,5 +75,22 @@ check('a page with no Base or tab heading is read from its "<product> Checklist"
 check('  ...a "/0" on the page is read as unnumbered, not a print run of 0',
   ss[0] && ss[0].parallels.find(p => p.name === 'Broken').printRun === null && ss[0].parallels.find(p => p.name === 'Gold Sapphire').printRun === 50);
 
+// 2026-27 Topps Chrome Basketball was taken for 2026-27 Topps Flagship: the
+// brand was the only word they shared.
+const { nameWords, sameProductWords } = require('../scripts/sync-checklistinsider.js');
+const same = (a, b) => sameProductWords(nameWords(a), nameWords(b));
+check('Topps Chrome is not Topps Flagship, nor plain Topps', !same('2026-27-topps-chrome-basketball', '2026-27-topps-flagship-basketball') && !same('2026-topps-chrome-football', '2026-topps-football'));
+check('  ...but Flagship is plain Topps, and other spellings of one product still match', same('2026-topps-flagship-football', '2026-topps-football')
+  && same('2026-topps-london-games-flagship-football', '2026-topps-london-games-football') && same('2025-26-topps-3-basketball', '2025-26-topps-three-basketball')
+  && same('2025-bowman-university-best-football', '2025-bowmans-best-football') && same('2023-24-topps-chrome-ote-basketball', '2023-24-topps-chrome-overtime-elite-basketball')
+  && same('2024-topps-inception-baseball', '2024-topps-inception-mlb-baseball'));
+
+// 2026 Immaculate prints each card's run after its team.
+const runs = parsePage(`<h2>2026 Panini Immaculate Football Checklist</h2><h3>Base Checklist</h3><p>3 cards.</p><p>1 Sam Leavitt - LSU Tigers /60 RC<br />
+2 Emmitt Smith/Barry Sanders - Dallas Cowboys/Detroit Lions /15<br />
+3 Tyrese Maxey - Los Angeles Lakers/Philadelphia 76ers</p>`)[0].cards;
+check('a print run after the team is the card\'s run, not the team\'s name', runs[0].team === 'LSU Tigers' && runs[0].printRun === 60 && runs[0].rookie === true
+  && runs[1].team === 'Dallas Cowboys/Detroit Lions' && runs[1].printRun === 15 && runs[2].team === 'Los Angeles Lakers/Philadelphia 76ers' && !('printRun' in runs[2]), JSON.stringify(runs));
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checklistinsider-parse checks passed');
 process.exit(failures ? 1 : 0);
