@@ -6,16 +6,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
+      - run: |
           B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample))}' | cut -c1-2000
-          curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{built: .map.built, pages: .map.pages}'
-          ns="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f"
-          for i in 0 1; do d=$(date -u -d "-$i day" +%F); cur=""; : > v.txt
-            while :; do r=$(curl -s "$ns/keys?prefix=visitors:v1:$d&limit=1000${cur:+&cursor=$cur}" -H "Authorization: Bearer $T")
-              jq -c '.result[].metadata.c // empty' <<<"$r" >> v.txt; cur=$(jq -r '.result_info.cursor // empty' <<<"$r"); [ -z "$cur" ] && break; done
-            jq -sc --arg d "$d" '{visitors:$d, human:(map(.[7]//0)|add), humanPages:(map(.[10]//0)|add), verifiedBot:(map(.[4]//0)|add)}' v.txt
-          done
+          for p in /partner-terms.html /rookies/ /rookies/2025/ /sets/2026-topps-finest-football/ /sets/2026-panini-immaculate-collection-football/ /data/checklists-basketball/2026-27-topps-chrome-basketball.json /affiliate.html; do
+            c=$(curl -sL --max-time 60 -o o.html -w '%{http_code}' "$B$p"); echo "CHK $p $c $(wc -c <o.html) reward=$(grep -c 'Reward Countr' o.html) eff=$(grep -c 'January 10, 2027' o.html) title=$(grep -o '<title>[^<]*' o.html | head -1)"; done
