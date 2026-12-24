@@ -12,6 +12,14 @@ on:
         type: boolean
         default: false
 
+# One deploy at a time. Three merges in a minute ran three side by side, and an
+# older one finished last and put the older site back: /rookies/ went live and
+# was a 404 23 seconds later (Dec 24, 2026). The one running is left to finish;
+# of those waiting, GitHub keeps only the newest.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
