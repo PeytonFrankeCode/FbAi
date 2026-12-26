@@ -41,14 +41,18 @@ const DATACENTER_ASNS = new Map([
   // Nov 12: company networks people do not browse from (Meta's fetchers with a
   // browser user agent, Yandex's crawlers).
   [32934, 'Meta Platforms'], [13238, 'Yandex'],
+  // Dec 26 2026: 20,362 loads in twelve hours, nearly all of them the home
+  // page, counted as people (the day before had 1,279 in all).
+  [402944, 'EGIHosting'], [62874, 'Web2Objects'],
 ]);
 
 // A network the list has not met yet, known by its own name: people browse
 // from ISPs and phone carriers, not from a "hosting" or "server" company. The
 // words are the ones hosting companies name themselves with; an ISP's name
-// carries none of them. Cloudflare (13335) is left out on purpose: iCloud
+// carries none of them. "hosting" also counts at the end of a longer word
+// ("EGIHosting"), which a whole-word match let through. Cloudflare (13335) is left out on purpose: iCloud
 // Private Relay and WARP put real iPhone users on it.
-const HOSTING_ORG = /\b(hosting|hostroyale|host(ers?)?|servers?|data ?cent(er|re)s?|dedicated|vps|colo(cation)?|seedbox|proxy|proxies|cloud)\b|code200|introserv|datacamp|leaseweb|hetzner|contabo|ovh|linode|vultr|choopa/i;
+const HOSTING_ORG = /hosting\b|\b(hostroyale|host(ers?)?|servers?|data ?cent(er|re)s?|dedicated|vps|colo(cation)?|seedbox|proxy|proxies|cloud)\b|code200|introserv|datacamp|leaseweb|hetzner|contabo|ovh|linode|vultr|choopa/i;
 const isHostingOrg = (org) => !!org && HOSTING_ORG.test(String(org));
 
 const BOT_UA = /bot|crawl|spider|slurp|bingpreview|headless|phantom|puppeteer|playwright|selenium|curl|wget|python-requests|python-urllib|aiohttp|httpclient|scrapy|axios|go-http|java\/|okhttp|libwww|node-fetch|undici|feedfetcher|facebookexternalhit|embedly|semrush|ahrefs|mj12|dotbot|petalbot|dataforseo|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|applebot|yandex|baiduspider|sogou|keenable/i;

@@ -26,6 +26,10 @@ check('a browser-looking visitor from AWS is a datacentre visitor', T.classify({
   check('the Nov 11 wave\'s hosting and proxy networks are not people', !missed.length, JSON.stringify(missed));
   check('  ...and a hosting network the list has never seen is known by its name',
     T.classify({ ua: W, asn: 999001, asOrg: 'Fast VPS Hosting LLC' }) === 'datacenter' && T.classify({ ua: W, asn: 999002, asOrg: 'Example Cloud Servers' }) === 'datacenter');
+  // Dec 26 2026: 20,362 home page loads counted as people: "EGIHosting" is one
+  // word, and the name was only matched as a word of its own.
+  const human = (asn, asOrg) => T.classify({ ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140', asn, asOrg }) === 'human';
+  check('  ...and by a name that only ends in "hosting"', !human(402944, 'EGIHosting') && !human(64500, 'EGIHosting') && !human(64501, 'BlueHosting Inc'));
   const isps = [[7922, 'Comcast Cable Communications, LLC'], [21928, 'T-Mobile USA, Inc.'], [701, 'Verizon Business'], [7018, 'AT&T Services, Inc.'],
     [20115, 'Charter Communications Inc'], [812, 'Rogers Communications Canada Inc.'], [2856, 'British Telecommunications PLC'], [14593, 'Starlink'],
     [13335, 'Cloudflare, Inc.']];
