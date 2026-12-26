@@ -10,12 +10,26 @@ jobs:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          B=https://the-card-huddle.thecardhuddleoffical.workers.dev
-          curl -s --max-time 120 "$B/api/debug/auction-pilot" | jq -c '{last24h, byStatus, snipes, crossCheck: (.crossCheck | {matched, exact}), published, lastTick: (.lastTick | del(.sample))}' | cut -c1-2000
-          curl -s --max-time 90 "$B/api/debug/price-blocks" | jq -c '{built: .map.built, pages: .map.pages}'
-          ns="https://api.cloudflare.com/client/v4/accounts/$A/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f"
-          for i in 0 1; do d=$(date -u -d "-$i day" +%F); cur=""; : > v.txt
-            while :; do r=$(curl -s "$ns/keys?prefix=visitors:v1:$d&limit=1000${cur:+&cursor=$cur}" -H "Authorization: Bearer $T")
-              jq -c '.result[].metadata.c // empty' <<<"$r" >> v.txt; cur=$(jq -r '.result_info.cursor // empty' <<<"$r"); [ -z "$cur" ] && break; done
-            jq -sc --arg d "$d" '{visitors:$d, human:(map(.[7]//0)|add), humanPages:(map(.[10]//0)|add), verifiedBot:(map(.[4]//0)|add)}' v.txt
-          done
+          cat > r.py <<'P'
+          import os,json,urllib.request,urllib.parse,concurrent.futures as f,collections as c,datetime as d
+          B=f"https://api.cloudflare.com/client/v4/accounts/{os.environ['A']}/storage/kv/namespaces/5cc96b5126ec4e57960b945fb810481f"
+          def g(u):
+              for i in range(4):
+                  try: return json.load(urllib.request.urlopen(urllib.request.Request(B+u,headers={'Authorization':'Bearer '+os.environ['T']}),timeout=30))
+                  except Exception as e: err=e
+              return None
+          for off in (0,1):
+              day=(d.datetime.utcnow()-d.timedelta(days=off)).strftime('%Y-%m-%d'); ks=[];cur=''
+              while True:
+                  r=g(f"/keys?prefix=visitors:v1:{day}&limit=1000"+(f"&cursor={cur}" if cur else '')); ks+=r['result']; cur=(r.get('result_info')or{}).get('cursor')
+                  if not cur: break
+              hp=lambda k:((k.get('metadata')or{}).get('c')or[0]*11)[10]
+              ks.sort(key=hp,reverse=True)
+              print('REP',day,'isolates',len(ks),'humanPages',sum(map(hp,ks)),'top10',[hp(k) for k in ks[:10]])
+              with f.ThreadPoolExecutor(12) as p: ts=[t for t in p.map(lambda k:g('/values/'+urllib.parse.quote(k['name'],safe='')),ks[:250]) if t]
+              for b in ('byAsn','byKindCountry','byUa','byPath'):
+                  m=c.Counter()
+                  for t in ts: m.update(t.get(b) or {})
+                  print('REP',day,b,json.dumps(m.most_common(14)))
+          P
+          python3 r.py 2>&1 | grep -vi deprec
