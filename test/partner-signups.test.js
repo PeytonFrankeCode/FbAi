@@ -27,7 +27,7 @@ const DAY = 86400000;
   try {
     const stamp = Date.now().toString(36), maker = 'promo' + stamp, code = 'promo' + stamp;
     const tok = (await call('/api/auth/register', { method: 'POST', body: { username: maker, password: 'secret123' }, ip: '203.0.113.1' })).body.token;
-    await call('/api/partners/apply', { method: 'POST', token: tok, ip: '203.0.113.1', body: { name: 'Promo', channel: 'https://tiktok.com/@promo', payout: 'p@example.com', agreeTerms: true } });
+    await call('/api/partners/apply', { method: 'POST', token: tok, ip: '203.0.113.1', body: { name: 'Promo', channel: 'https://tiktok.com/@promo', payout: 'p@example.com', adult: true, agreeTerms: true } });
     await call('/api/admin/partners/decide', { method: 'POST', admin: true, body: { user: maker, approve: true, code } });
     let r = await call('/api/partners/me', { token: tok, ip: '203.0.113.1' });
     check('a partner on the current terms is offered no sign-up reward', r.body.terms.signupCents === 0 && r.body.terms.signupDays === 3 && r.body.signups);

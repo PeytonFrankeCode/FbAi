@@ -19944,7 +19944,7 @@ const PARTNER_MIN_PAYOUT = 2500;              // cents
 // partner accepts the current version to apply; raising this asks every
 // partner to accept again. Never a condition of being paid for earnings
 // already made (terms section 4.5): Admin only warns.
-const PARTNER_TERMS_VERSION = 4;
+const PARTNER_TERMS_VERSION = 5;
 const _partnerTermsOk = (p) => !!(p && Number(p.termsVersion) >= PARTNER_TERMS_VERSION);
 // Terms version 4 (owner, Dec 2026) made two changes:
 //   - no more money for free sign-ups ("it just makes us no money ... I usually
@@ -19965,6 +19965,11 @@ const PARTNER_REWARD_COUNTRY_TEXT = 'the US, Canada, the UK, Ireland, Australia 
 const PARTNER_V4_FROM = Date.parse('2027-01-10T06:00:00Z');
 const _partnerOnV4 = (p, now) => !p || Number(p.termsVersion) >= 4 || now >= PARTNER_V4_FROM;
 const _partnerCountryOk = (p, country, now) => !_partnerOnV4(p, now) || PARTNER_REWARD_COUNTRIES.has(String(country || '').toUpperCase());
+// Terms version 5 (owner, Dec 2026) ends the visitor reward: partners are paid
+// only out of what a member pays. New partners join on it. A partner from
+// before keeps the old reward until they accept version 5 (terms 2.3); what
+// they earned is still paid.
+const _partnerVisitsFor = (p) => !!p && partnerVisitsOn() && Number(p.termsVersion) < 5;
 const PARTNER_KEY = (u) => `partner:${u}`;
 const PARTNER_CODE_KEY = (c) => `partner:code:${c}`;
 const PARTNER_LEDGER_KEY = (u) => `partner:ledger:${u}`;
@@ -20092,6 +20097,8 @@ async function _partnerSignupCounts(u) {
 // paying for those); partners see a visitor count and a fixed rate, never an
 // ad figure. The rate was set by the owner, not computed from ad revenue.
 //
+// ENDED with Terms version 5 (_partnerVisitsFor): this runs only for a partner
+// still on version 3 or 4.
 // A visitor qualifies on their first search after arriving from the link
 // (growth.js's 24-hour ch_ref cookie) only when all of this holds:
 //   - the Worker classed the request as a person (not a declared or verified
@@ -20162,6 +20169,7 @@ async function partnerVisitCheck({ code, net, kind, score, country = '', user = 
   const owner = await recordGet(PARTNER_CODE_KEY(code));
   const p = owner && owner.user ? await _partnerGet(owner.user) : null;
   if (!p || p.status !== 'approved') return { skip: 'not an approved partner' };
+  if (!_partnerVisitsFor(p)) return { skip: 'ended' };
   if (p.visitsOff) return { skip: 'paused by the owner' };
   if (!(Number(p.termsVersion) >= PARTNER_VISIT_TERMS)) return { skip: 'terms not accepted' };
   if (user && user === p.user) return { skip: 'own account' };
@@ -20317,11 +20325,13 @@ app.post('/api/partners/apply', async (req, res) => {
   const name = clip(b.name, 80), channel = clip(b.channel, 300), audience = clip(b.audience, 80), payout = clip(b.payout, 200), why = clip(b.why, 1000);
   if (!name || !channel) return res.status(400).json({ error: 'Add your name and a link to where you post.' });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payout)) return res.status(400).json({ error: 'Add the PayPal email you want to be paid at.' });
+  // Terms 1.1. Its own box, and kept with when it was ticked.
+  if (b.adult !== true) return res.status(400).json({ error: 'You must be at least 18 to join. Please confirm your age to apply.' });
   if (b.agreeTerms !== true) return res.status(400).json({ error: 'Please read and accept the Partner Program Terms to apply.' });
   const was = await _partnerGet(user);
   if (was && (was.status === 'approved' || was.status === 'pending')) return res.status(409).json({ error: was.status === 'approved' ? 'You are already a partner.' : 'Your application is in. We will get back to you.' });
   const now = new Date().toISOString();
-  const p = { user, status: 'pending', name, channel, audience, payout, why, appliedAt: now,
+  const p = { user, status: 'pending', name, channel, audience, payout, why, appliedAt: now, adultConfirmedAt: now,
     termsVersion: PARTNER_TERMS_VERSION, termsAcceptedAt: now, termsNet: _netHash(req) || null };
   await _partnerSave(p);
   const idx = await _partnerIndex();
@@ -20351,7 +20361,7 @@ app.get('/api/partners/me', async (req, res) => {
   const p = await _partnerGet(user);
   const out = { partner: _partnerView(p), terms: { rate: PARTNER_RATE, months: PARTNER_MONTHS, holdDays: PARTNER_HOLD_DAYS, minPayout: PARTNER_MIN_PAYOUT,
     signupCents: _partnerOnV4(p, Date.now()) ? 0 : PARTNER_SIGNUP_CENTS, signupDays: PARTNER_SIGNUP_DAYS, signupWindowDays: PARTNER_SIGNUP_WINDOW_DAYS, signupMonthlyCap: PARTNER_SIGNUP_MONTHLY_CAP, termsVersion: PARTNER_TERMS_VERSION,
-    visitBatch: PARTNER_VISIT_BATCH, visitBatchCents: PARTNER_VISIT_BATCH_CENTS, visitMonthlyCap: PARTNER_VISIT_MONTHLY_CAP, visitsOn: partnerVisitsOn(), rewardCountries: PARTNER_REWARD_COUNTRY_TEXT } };
+    visitBatch: PARTNER_VISIT_BATCH, visitBatchCents: PARTNER_VISIT_BATCH_CENTS, visitMonthlyCap: PARTNER_VISIT_MONTHLY_CAP, visitsOn: _partnerVisitsFor(p), rewardCountries: PARTNER_REWARD_COUNTRY_TEXT } };
   if (p) await _partnerNoteNet(p, req).catch(() => {});
   if (p && p.status === 'approved') {
     out.signups = await _partnerSignupCounts(user);
@@ -20377,7 +20387,7 @@ app.get('/api/partners/dashboard', async (req, res) => {
   const terms = { rate: PARTNER_RATE, months: PARTNER_MONTHS, holdDays: PARTNER_HOLD_DAYS, minPayout: PARTNER_MIN_PAYOUT,
     signupCents: _partnerOnV4(p, Date.now()) ? 0 : PARTNER_SIGNUP_CENTS, signupDays: PARTNER_SIGNUP_DAYS, signupWindowDays: PARTNER_SIGNUP_WINDOW_DAYS,
     signupMonthlyCap: PARTNER_SIGNUP_MONTHLY_CAP, cookieHours: PARTNER_COOKIE_HOURS, termsVersion: PARTNER_TERMS_VERSION,
-    visitBatch: PARTNER_VISIT_BATCH, visitBatchCents: PARTNER_VISIT_BATCH_CENTS, visitMonthlyCap: PARTNER_VISIT_MONTHLY_CAP, visitsOn: partnerVisitsOn(), rewardCountries: PARTNER_REWARD_COUNTRY_TEXT };
+    visitBatch: PARTNER_VISIT_BATCH, visitBatchCents: PARTNER_VISIT_BATCH_CENTS, visitMonthlyCap: PARTNER_VISIT_MONTHLY_CAP, visitsOn: _partnerVisitsFor(p), rewardCountries: PARTNER_REWARD_COUNTRY_TEXT };
   const out = { partner: _partnerView(p), terms };
   if (p) await _partnerNoteNet(p, req).catch(() => {});
   if (p && p.status === 'approved') {

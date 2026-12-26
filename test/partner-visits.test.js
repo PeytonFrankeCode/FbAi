@@ -102,12 +102,16 @@ const fakeD1 = { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map(
   check('the Worker tells the search what kind of visitor it is (and drops a forged header)', /url\.pathname === '\/api\/search'[\s\S]{0,200}h\.set\('x-visitor-kind', String\(visitorKind/.test(worker));
   check('the Worker sets the country itself', (worker.match(/h\.set\('x-visitor-country', String\(\(request\.cf && request\.cf\.country\) \|\| ''\)\)/g) || []).length === 1);
   const terms = fs.readFileSync(path.join(ROOT, 'public', 'partner-terms.html'), 'utf8');
-  check('the terms are version 4, with the visitor reward and an invalid traffic section', /Version 4 /.test(terms) && /Qualified visitor reward/.test(terms) && /<b>Invalid Traffic\.<\/b>/.test(terms) && S.PARTNER_TERMS_VERSION === 4);
-  check('the terms say visitor rewards never depend on ads', /never depend on whether any advertising is shown, viewed or clicked/i.test(terms));
+  // Ended with Terms version 5: only partners still on 3 or 4 keep it.
+  await db.recordPut('partner:v5', { user: 'v5', status: 'approved', code: 'v5', termsVersion: 5 });
+  await db.recordPut('partner:code:v5', { user: 'v5' });
+  check('a partner on version 5 earns nothing for visits', (await S.partnerVisitCheck({ code: 'v5', kind: 'human', score: 0.9, net: 'v5-us', country: 'US', now })).skip === 'ended');
+  check('the terms are version 5: no visitor reward, earlier ones honoured, invalid traffic still spelled out', /Version 5 /.test(terms) && /Visits and visitors do not earn a reward/.test(terms) && /still applies to visits counted before/.test(terms) && /<b>Invalid Traffic\.<\/b>/.test(terms) && S.PARTNER_TERMS_VERSION === 5);
+  check('the terms say earnings never depend on ads', /depends on whether any advertising is shown, viewed or clicked/i.test(terms));
   const aff = fs.readFileSync(path.join(ROOT, 'public', 'affiliate.html'), 'utf8');
-  check('the affiliate page explains the visitor reward and shows qualified visitors', /\$3 per 1,000/.test(aff) && /qualified visitors/i.test(aff) && /d\.visitors/.test(aff));
-  check('the terms and the partner page name the reward countries, and the date matches the code', /<b>Reward Countries\.<\/b>/.test(terms) && /Ireland, Australia or New Zealand/.test(terms) && /Effective January 10, 2027/.test(terms) && new Date(S.PARTNER_V4_FROM).toISOString().startsWith('2027-01-10') && (aff.match(/Ireland, Australia (and|or) New Zealand/g) || []).length >= 5);
-  check('...and that the 15% has no country limit', /plan commission \(2\.1\) has no country limit/.test(terms) && /15% on plans counts members anywhere/.test(aff));
+  const landing = aff.slice(0, aff.indexOf('<script>'));
+  check('the program page offers no pay for visits', !/\$3\b(?!\.)|per 1,000|qualified visitor/i.test(landing));
+  check('...and says the 15% has no country limit, as the terms do', /plan commission \(2\.1\) has no country limit/.test(terms) && /15% on plans counts members anywhere/.test(aff));
   console.log(failures ? `\n${failures} partner-visits check(s) failed` : '\nall partner-visits checks passed');
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
