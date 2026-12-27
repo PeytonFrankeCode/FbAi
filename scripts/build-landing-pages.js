@@ -2268,6 +2268,8 @@ function main() {
   urls.push(`  <url>\n    <loc>${SITE}/ai</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
   // The affiliate program page (public/affiliate.html), shared by creators.
   urls.push(`  <url>\n    <loc>${SITE}/affiliate</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
+  // The Spanish welcome page (public/es.html).
+  urls.push(`  <url>\n    <loc>${SITE}/es</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
   if (BUILT.size > PAGE_CAP) throw new Error(`${BUILT.size} pages planned, over the ${PAGE_CAP} cap`);
   // What was built, for the Worker: a generated address not on this list
   // answers 404 rather than the app shell (worker.js isBuiltPage).
