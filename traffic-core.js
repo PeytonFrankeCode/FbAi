@@ -44,6 +44,9 @@ const DATACENTER_ASNS = new Map([
   // Dec 26 2026: 20,362 loads in twelve hours, nearly all of them the home
   // page, counted as people (the day before had 1,279 in all).
   [402944, 'EGIHosting'], [62874, 'Web2Objects'],
+  // Dec 29 2026: 3,264 "human" page views by noon UTC against about 1,000 in
+  // a whole normal day, nearly all the home page from US hosts.
+  [397731, 'BigTip'], [400463, 'DynaNode'],
 ]);
 
 // A network the list has not met yet, known by its own name: people browse
@@ -56,6 +59,12 @@ const HOSTING_ORG = /hosting\b|\b(hostroyale|host(ers?)?|servers?|data ?cent(er|
 const isHostingOrg = (org) => !!org && HOSTING_ORG.test(String(org));
 
 const BOT_UA = /bot|crawl|spider|slurp|bingpreview|headless|phantom|puppeteer|playwright|selenium|curl|wget|python-requests|python-urllib|aiohttp|httpclient|scrapy|axios|go-http|java\/|okhttp|libwww|node-fetch|undici|feedfetcher|facebookexternalhit|embedly|semrush|ahrefs|mj12|dotbot|petalbot|dataforseo|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|applebot|yandex|baiduspider|sogou|keenable/i;
+
+// A browser name no browser sends. Chrome and everything built on it says
+// "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/..."; the Dec 29 2026 wave
+// left the middle out, or sent "Mozilla/5.0" and nothing else. This catches
+// them on any network, Cloudflare's included, where the owner's name cannot.
+const FAKE_BROWSER = /^Mozilla\/5\.0$|AppleWebKit\/[\d.]+ Chrome\//;
 
 // SEO-tool and scraper crawlers: they index the site for other people's
 // tools and send no visitors. Live, DotBot (Moz, on Wowrack) loaded the home
@@ -91,7 +100,7 @@ function classify({ ua = '', asn = null, asOrg = '', verifiedBot = false }) {
   if (isBlockedBot(ua)) return 'blockedBot';
   if (verifiedBot) return 'verifiedBot';
   if (!ua) return 'noUa';
-  if (BOT_UA.test(ua)) return 'declaredBot';
+  if (BOT_UA.test(ua) || FAKE_BROWSER.test(ua.trim())) return 'declaredBot';
   if (asn != null && DATACENTER_ASNS.has(Number(asn))) return 'datacenter';
   if (Number(asn) !== 13335 && isHostingOrg(asOrg)) return 'datacenter';
   return 'human';
