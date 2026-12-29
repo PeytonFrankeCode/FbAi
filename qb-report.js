@@ -50,18 +50,23 @@ const countTable = () => '<figure class="sold-table qb-table"><table><thead><tr>
 function renderBody({ adUnit = '', site = '' } = {}) {
   return '<div style="padding:28px 0 0"><span class="kicker">Data report</span><h1>' + TITLE + '</h1><p class="lede">' + STANDFIRST + '</p>'
     + '<div class="meta"><span>The Card Huddle</span><span>&middot;</span><span>' + PUBLISHED + '</span><span>&middot;</span><span>3 min read</span></div><article>'
-    + '<p>Before the season, collectors spread their money across a whole group of young quarterbacks. By December, <strong>Caleb Williams was the clear winner</strong> of the eight we could measure. His cards are up about 34% since August.</p>'
+    // The takes are the owner's own words (Dec 29, 2026), typos fixed only.
+    // Do not reword them; the figures and captions around them are ours.
+    + '<p>I believed that Bo Nix was going to have a better season with the new addition of Jaylen Waddle, and of course my Broncos fan bias.</p>'
+    + '<p>Nix cards are down about 33% since August. Here is how all eight did:</p>'
     + bars()
-    + '<p><strong>Shedeur Sanders</strong> is the other one on the plus side, up about 16%. His gain is less certain: counting auctions alone, it shrinks to about 4%.</p>'
-    + '<p>Everyone else fell. Jaxson Dart, Bo Nix, Drake Maye, Tyler Shough and Jayden Daniels lost between 27% and 35%. Cam Ward lost the most, about 43%.</p>'
+    + '<h2>Why Caleb Williams is up 34%</h2><p>I believe that Caleb&rsquo;s prices being so high is a mix of a young team coming together and playing like a team. They have such good young receivers in Burden, Odunze and Loveland. They also have a great record and a bright future ahead of them.</p>'
+    + '<h2>The drop that surprised me: Tyler Shough</h2><p>I knew that the rookie glaze would drop off a little bit, but I didn&rsquo;t think it would be that much. Yes, Shough isn&rsquo;t Mahomes, but he doesn&rsquo;t have the best team either. I figured they would come down a little bit, but I didn&rsquo;t think people would abandon him so quickly, especially after his strong start to the season.</p>'
     + adUnit
-    + '<h2>One card, eight quarterbacks</h2><p>All eight have a Prizm Silver rookie, so it makes a fair side-by-side. In August, an ungraded Jayden Daniels Silver sold for about $100. In December it was $47.</p>'
+    + '<h2>Should you buy Jayden Daniels at $47?</h2><p>His ungraded Prizm Silver rookie was about $100 in August. All eight quarterbacks have that card:</p>'
     + silverTable()
-    + '<h2>It wasn&rsquo;t the whole market</h2><p>Football cards overall slipped about 7% over the same months. Patrick Mahomes was close to flat at &minus;4%, and cards from before 2000 barely moved (+1%). The big drops were in the newest names.</p>'
-    + '<p>The best run we found belonged to someone a little older: <strong>Brock Purdy</strong>&rsquo;s cards more than doubled across 33 cards. Josh Allen&rsquo;s rose about 35%.</p>'
+    + '<p>I would wait a little longer. Daniels has shown his talent, but I don&rsquo;t think the Commanders can be a contender until they fix their defense. I would wait until the offseason and then maybe purchase one. His talent is one that should not be ignored if he can get his injuries decreased.</p>'
+    + '<h2>Who I&rsquo;m watching next: Jaxson Dart</h2><p>I would watch Dart. Eventually coming back from a knee injury will bring some hype, especially to a Giants team in a weak division that has a legit chance at winning their division. With a solid defense and great additions such as Likely and Fields, with Harbaugh, there will be a lot of hype around Dart entering the season.</p>'
     + '<h2>How we worked it out</h2><p>We compared eBay sales from August 3&ndash;30 with December 1&ndash;28, 2026, and only matched the <strong>same card in the same grade</strong>. That gave ' + cards + ' cards and ' + sales.toLocaleString('en-US') + ' sales for these eight players.</p>'
     + countTable()
     + '<ul><li>Each card needed at least two sales in both months, and each player at least 12 matched cards. J.J. McCarthy and Michael Penix Jr. had too few.</li>'
+    + '<li>Shedeur Sanders&rsquo; gain is the least certain: counting auctions alone, it shrinks from 16% to about 4%.</li>'
+    + '<li>Football cards overall slipped about 7% over the same months. Patrick Mahomes was at &minus;4% and cards from before 2000 at +1%.</li>'
     + '<li>We left out accepted best offers (eBay hides the real price), lots, breaks, reprints and very cheap sales.</li>'
     + '<li>December sales come from <a href="https://www.thecardapi.com" rel="noopener" target="_blank">The Card API</a>. August sales come from our own earlier records. The two don&rsquo;t collect sales in exactly the same way, so treat these as good estimates, not exact figures. Mahomes and vintage cards barely moving suggests the comparison is fair.</li>'
     + '<li>This shows what already happened. It isn&rsquo;t advice on what to buy.</li></ul>'
