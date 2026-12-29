@@ -36,6 +36,16 @@ check('a browser-looking visitor from AWS is a datacentre visitor', T.classify({
   const lost = isps.filter(([asn, org]) => T.classify({ ua: W, asn, asOrg: org }) !== 'human');
   check('  ...while home ISPs, phone carriers and iCloud Private Relay (Cloudflare) stay people', !lost.length, JSON.stringify(lost));
 }
+{
+  // Dec 29 2026: US hosts loading the home page, counted as people and shown ads.
+  const real = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+  check('BigTip and DynaNode are hosts, not people', T.classify({ ua: real, asn: 397731, asOrg: 'BigTip, Inc.' }) === 'datacenter' && T.classify({ ua: real, asn: 400463, asOrg: 'DynaNode LLC' }) === 'datacenter');
+  check('a half-written Chrome name is a bot, on any network', T.classify({ ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36', asn: 13335 }) === 'declaredBot' && T.classify({ ua: 'Mozilla/5.0', asn: 7922 }) === 'declaredBot');
+  const people = [real, real + ' Edg/143.0.0.0', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0.0.0 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (Linux; Android 14; SM-S921U; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36', 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0'];
+  check('...and real Chrome, Edge, Safari, iPhone, Android app and Firefox are still people', people.every(ua => T.classify({ ua, asn: 7922 }) === 'human' && T.classify({ ua, asn: 13335, asOrg: 'Cloudflare, Inc.' }) === 'human'));
+}
 check('python-requests says it is a bot', T.classify({ ua: 'python-requests/2.31', asn: 14061 }) === 'declaredBot');
 check('Googlebot verified by Cloudflare is not a datacentre bot, though it comes from Google\'s network',
   T.classify({ ua: 'Mozilla/5.0 (compatible; Googlebot/2.1)', asn: 15169, verifiedBot: true }) === 'verifiedBot');
