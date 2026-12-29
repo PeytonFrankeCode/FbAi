@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const { refreshKeys, cacheOnly, putSessionRecord, getSessionRecord, deleteSessionRecord, deleteSessionRecordsFor, recordPut, recordGet, recordList, recordDelete, connectDB, loadData, saveData, loadUserData, saveUserData, deleteUserData, loadUserPhoto, saveUserPhoto, deleteUserPhoto, cacheGet, cachePut: _rawCachePut, archiveGet, archivePut, getNflDb: _rawNflDb, getAssets, getPhotos, getAI, getGameDays } = require('./db');
 const digest = require('./market-digest');
 const mreport = require('./market-report');
+const qbReport = require('./qb-report');
 const betaSurvey = require('./beta-survey');
 const accountProfile = require('./account-profile');
 
@@ -19332,7 +19333,8 @@ function saveNews(list) { saveData('news', NEWS_FILE, list); }
 
 function newsPublished() {
   const now = Date.now();
-  return loadNews()
+  // The data report is a page of its own (qb-report.js), listed with the rest.
+  return loadNews().filter(a => a.slug !== qbReport.SLUG).concat(qbReport.LISTING)
     .filter(a => NEWS.isPublished(a, now))
     .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
 }
@@ -19645,6 +19647,22 @@ app.get('/news/market-movers/:week', async (req, res) => {
     console.error('[report]', err && err.message);
     _reportMissing(res);
   }
+});
+
+// The young quarterback report (owner, Dec 2026): before /news/:slug, which
+// would show it as an ordinary article.
+app.get('/news/' + qbReport.SLUG, (req, res) => {
+  const url = NEWS_SITE + '/news/' + qbReport.SLUG, image = NEWS_SITE + qbReport.IMAGE;
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Article', headline: qbReport.TITLE, description: qbReport.STANDFIRST, image: [image],
+    datePublished: qbReport.PUBLISHED, dateModified: qbReport.PUBLISHED, mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'The Card Huddle' }, publisher: { '@type': 'Organization', name: 'The Card Huddle' },
+  }).replace(/</g, '\\u003c');
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=900');
+  res.send(newsShell({ title: qbReport.TITLE, description: qbReport.STANDFIRST, canonical: url, image, jsonLd, css: qbReport.CSS, ads: true, track: qbReport.SLUG,
+    crumbs: '<a href="/">Home</a><span class="sep">/</span><a href="/news">News</a><span class="sep">/</span><span aria-current="page">Young QB card prices</span>',
+    body: qbReport.renderBody({ adUnit: _articleAdUnit() }) }));
 });
 
 app.get('/news/:slug', async (req, res) => {
