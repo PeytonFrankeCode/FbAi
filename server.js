@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const { refreshKeys, cacheOnly, putSessionRecord, getSessionRecord, deleteSessionRecord, deleteSessionRecordsFor, recordPut, recordGet, recordList, recordDelete, connectDB, loadData, saveData, loadUserData, saveUserData, deleteUserData, loadUserPhoto, saveUserPhoto, deleteUserPhoto, cacheGet, cachePut: _rawCachePut, archiveGet, archivePut, getNflDb: _rawNflDb, getAssets, getPhotos, getAI, getGameDays } = require('./db');
 const digest = require('./market-digest');
 const mreport = require('./market-report');
+const qbReport = require('./qb-report');
 const betaSurvey = require('./beta-survey');
 const accountProfile = require('./account-profile');
 
@@ -18673,7 +18674,7 @@ app.post('/api/stripe/create-checkout-adfree', async (req, res) => {
   if (partner && partner.error) return res.status(400).json({ error: partner.error, badCode: true });
   try {
     // The code typed wins over the link the account came from.
-    const ref = partner ? partner.code : await _checkoutRef(req, username);
+    const ref = partner && !partner.house ? partner.code : await _checkoutRef(req, username);
     const product = await _tierProductId(tier);
     const existing = rec.stripeCustomerId;
     const session = await stripe.checkout.sessions.create({
@@ -19339,7 +19340,8 @@ function saveNews(list) { saveData('news', NEWS_FILE, list); }
 
 function newsPublished() {
   const now = Date.now();
-  return loadNews()
+  // The data report is a page of its own (qb-report.js), listed with the rest.
+  return loadNews().filter(a => a.slug !== qbReport.SLUG).concat(qbReport.LISTING)
     .filter(a => NEWS.isPublished(a, now))
     .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
 }
@@ -19652,6 +19654,22 @@ app.get('/news/market-movers/:week', async (req, res) => {
     console.error('[report]', err && err.message);
     _reportMissing(res);
   }
+});
+
+// The young quarterback report (owner, Dec 2026): before /news/:slug, which
+// would show it as an ordinary article.
+app.get('/news/' + qbReport.SLUG, (req, res) => {
+  const url = NEWS_SITE + '/news/' + qbReport.SLUG, image = NEWS_SITE + qbReport.IMAGE;
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Article', headline: qbReport.TITLE, description: qbReport.STANDFIRST, image: [image],
+    datePublished: qbReport.PUBLISHED, dateModified: qbReport.PUBLISHED, mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'The Card Huddle' }, publisher: { '@type': 'Organization', name: 'The Card Huddle' },
+  }).replace(/</g, '\\u003c');
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=900');
+  res.send(newsShell({ title: qbReport.TITLE, description: qbReport.STANDFIRST, canonical: url, image, jsonLd, css: qbReport.CSS, ads: true, track: qbReport.SLUG,
+    crumbs: '<a href="/">Home</a><span class="sep">/</span><a href="/news">News</a><span class="sep">/</span><span aria-current="page">Young QB card prices</span>',
+    body: qbReport.renderBody({ adUnit: _articleAdUnit() }) }));
 });
 
 app.get('/news/:slug', async (req, res) => {
@@ -19981,7 +19999,7 @@ const PARTNER_KEY = (u) => `partner:${u}`;
 const PARTNER_CODE_KEY = (c) => `partner:code:${c}`;
 const PARTNER_LEDGER_KEY = (u) => `partner:ledger:${u}`;
 const PARTNER_INDEX_KEY = 'partner:index';
-const PARTNER_RESERVED = new Set(['org-none', 'org-search', 'org-social', 'org-direct', 'org-other', 'share', 'email', 'app', 'report', 'admin', 'test']);
+const PARTNER_RESERVED = new Set(['org-none', 'org-search', 'org-social', 'org-direct', 'org-other', 'share', 'email', 'app', 'report', 'admin', 'test', 'tch']);
 const _partnerCode = (s) => _growthSrc(s).replace(/^-+|-+$/g, '').slice(0, 30);
 async function _partnerGet(u) { return u ? await recordGet(PARTNER_KEY(u)) : null; }
 async function _partnerSave(p) { await recordPut(PARTNER_KEY(p.user), p); }
@@ -20754,17 +20772,23 @@ app.post('/api/partners/active', async (req, res) => {
 const PARTNER_CODE_PCT = 10;
 const PARTNER_CODE_MONTHS = 3;
 const PARTNER_COUPON_ID = `partner-${PARTNER_CODE_PCT}off-${PARTNER_CODE_MONTHS}mo`;
+// The owner's own code, for the site's YouTube channel (owner, Dec 2026): the
+// same 10%, but nobody is credited for it. No partner can take the name.
+const HOUSE_CODES = new Set(['tch']);
 const _planCodeNew = (rec) => !(rec && (rec.stripeSubscriptionId || rec.trialUsed));
 // The partner behind a code, or why it cannot be used.
 async function _partnerByCode(raw, username) {
   const code = _partnerCode(String(raw || '').trim());
   const bad = { error: 'That code is not valid. Check the spelling.' };
+  const old = { error: 'Codes are for new members on their first plan.' };
+  const used = username && !_planCodeNew(loadSubscriptions()[username]);
+  if (HOUSE_CODES.has(code)) return used ? old : { code, name: 'The Card Huddle', house: true };
   if (!code || PARTNER_RESERVED.has(code)) return bad;
   const owner = await recordGet(PARTNER_CODE_KEY(code));
   const p = owner && owner.user ? await _partnerGet(owner.user) : null;
   if (!p || p.status !== 'approved' || p.code !== code) return bad;
   if (username && p.user === username) return { error: 'You cannot use your own code.' };
-  if (username && !_planCodeNew(loadSubscriptions()[username])) return { error: 'Codes are for new members on their first plan.' };
+  if (used) return old;
   return { code, name: p.name };
 }
 async function _partnerCoupon() {

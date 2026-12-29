@@ -5823,7 +5823,7 @@ function _adFreeModal() {
       <h3 id="adfree-title" class="adfree-title">Choose your plan</h3>
       <p class="adfree-sub">Every search, price and tool on The Card Huddle stays free. A plan removes the ads, and Huddle+ adds <b>Huddle AI</b>: what any card is worth, whether to grade it, and how a player's market is moving, from real sales.</p>
       <div id="trial-strip-slot"></div>
-      <form class="plan-code" id="plan-code"><label for="plan-code-in">Partner code</label>
+      <form class="plan-code" id="plan-code"><label for="plan-code-in">Discount code</label>
         <input id="plan-code-in" name="code" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Optional" />
         <button type="submit">Apply</button><p id="plan-code-msg" role="status" aria-live="polite"></p></form>
       <div class="plan-grid" id="plan-grid"></div>

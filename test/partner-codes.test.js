@@ -58,6 +58,13 @@ S._bountySetStripe({
     await buy(fan, { tier: 'rookie' }, 'ch_ref=' + A.code); s = sessions.pop();
     check('no code: full price, the link still credited, Stripe\'s own code box as before', !s.discounts && s.allow_promotion_codes === true && s.metadata.ref === A.code && !s.metadata.code);
 
+    r = await call('/api/partners/code?c=TCH');
+    check('the owner\'s code TCH: the same 10% for 3 months', r.status === 200 && r.body.code === 'TCH' && r.body.percent === 10 && r.body.months === 3);
+    await buy(fan, { tier: 'rookie', code: 'TCH' }); s = sessions.pop();
+    check('...takes the discount and credits nobody', s.discounts[0].coupon === c.id && s.metadata.code === 'tch' && !s.metadata.ref);
+    r = await call('/api/admin/partners/decide', { method: 'POST', admin: true, body: { user: 'pcb' + run, approve: true, code: 'tch' } });
+    check('...and no partner can take the name', r.status >= 400, JSON.stringify(r.body).slice(0, 120));
+
     const n = sessions.length;
     r = await buy(fan, { tier: 'rookie', code: 'typo' + run });
     check('a wrong code stops checkout instead of charging full price', r.status === 400 && r.body.badCode && sessions.length === n);
