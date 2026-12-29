@@ -1084,7 +1084,7 @@ Anything else? (optional)¦¿Algo más? (opcional)
 I am at least # years old, and the PayPal account is in my own name¦Tengo al menos # años y la cuenta de PayPal está a mi nombre
 I have read and agree to the¦He leído y acepto los
 , including the class action and jury trial waivers in section #¦(disponibles solo en inglés), incluidas las renuncias a demandas colectivas y a juicio por jurado de la sección #
-Apply¦Postularme
+Apply¦Aplicar
 Application sent¦Solicitud enviada
 Application received.¦Solicitud recibida.
 /We'll review it and this page becomes your dashboard once you're approved\. Applied (.+)/¦La revisaremos, y esta página se convertirá en tu panel cuando te aprobemos. Enviada el $1
@@ -1272,4 +1272,19 @@ Downloading¦Descargando
 Downloaded¦Descargado
 Update¦Actualizar
 1 Peter 4:10¦1 Pedro 4:10
+Partner code¦Código de socio
+#% off your first # months.¦#% de descuento en tus primeros # meses.
+for your first # months¦durante tus primeros # meses
+/or (\$[\d.]+) a year \((\$[\d.]+) the first year\)/¦o $1 al año ($2 el primer año)
+That code is not valid. Check the spelling.¦Ese código no es válido. Revisa cómo está escrito.
+You cannot use your own code.¦No puedes usar tu propio código.
+Codes are for new members on their first plan.¦Los códigos son para miembros nuevos en su primer plan.
+Could not check that code. Try again.¦No se pudo comprobar el código. Inténtalo de nuevo.
+Copy code¦Copiar código
+Your code gives new members¦Tu código da a los miembros nuevos
+#% off their first # months¦#% de descuento en sus primeros # meses
+. They enter it when they choose a plan, and it counts for you even if they never opened your link.¦. Lo escriben al elegir un plan, y cuenta para ti aunque nunca hayan abierto tu enlace.
+gives your followers #% off their first # months, and counts for you even if they never clicked.¦da a tus seguidores #% de descuento en sus primeros # meses, y cuenta para ti aunque nunca hayan hecho clic.
+Your own code¦Tu propio código
+: #% off a new member's first # months. You earn your share of what they pay after the discount.¦: #% de descuento en los primeros # meses de un miembro nuevo. Ganas tu parte de lo que pague después del descuento.
 `;
