@@ -242,6 +242,7 @@
         <li><b>Every earning itemised:</b> on hold, ready, paid or refunded, so you always know what's coming.</li>
         <li><b>A monthly leaderboard:</b> the top 3 partners are featured on our home page.</li>
         <li><b>One link everywhere:</b> your link, plus every card's Share button, credits you automatically.</li>
+        <li><b>Your own code:</b> gives your followers 10% off their first 3 months, and counts for you even if they never clicked.</li>
         <li><b>24-hour credit:</b> someone who clicks your link and buys a plan within a day still counts for you.</li>
       </ul>
     </div>
@@ -347,6 +348,7 @@
         + (t.signupCents ? '<li><b>' + money(t.signupCents) + ' per real sign-up</b>: a free account made from your link with Google or Apple sign-in that searches on ' + t.signupDays + ' different days in its first ' + t.signupWindowDays + '. Up to ' + t.signupMonthlyCap + ' a month.</li>' : '')
         + (t.visitBatchCents && t.visitsOn !== false ? '<li><b>' + money(t.visitBatchCents) + ' per ' + t.visitBatch + ' qualified visitors</b> ($3 per 1,000): real people who arrive from your link, search, and pass our human checks, on a network not counted in the last 30 days. Up to ' + num(t.visitMonthlyCap) + ' a month' + (t.rewardCountries ? ', from ' + esc(t.rewardCountries) : '') + '. Bots and fake traffic are filtered out and break the terms.</li>' : '')
         + (t.cookieHours ? '<li><b>' + t.cookieHours + '-hour credit</b>: someone who clicks your link and comes back within ' + t.cookieHours + ' hours to buy a plan counts for you, even if they already had an account.</li>' : '')
+        + (t.codePercent ? '<li><b>Your own code</b>: ' + t.codePercent + '% off a new member\'s first ' + t.codeMonths + ' months. You earn your share of what they pay after the discount.</li>' : '')
         + '<li>Sharing a card\'s price (Share on any search) uses your link automatically.</li>'
         + '<li>Earnings are held ' + t.holdDays + ' days for refunds, then paid by PayPal once you have ' + money(t.minPayout) + ' ready.</li>'
         + '<li>Your own accounts don\'t earn, and no paid ads on the name The Card Huddle.</li>'
@@ -466,6 +468,8 @@
       app.innerHTML =
         '<p class="muted">Welcome back' + (d.partner && d.partner.name ? ', ' + esc(d.partner.name) : '') + '. Share your link anywhere you talk cards.</p>'
         + '<div class="link"><input readonly id="lnk" value="' + esc(d.link) + '" aria-label="Your partner link"><button class="btn" type="button" id="cp" data-copy="lnk">Copy link</button></div>'
+        + '<div class="link"><input readonly id="pcode" value="' + esc(String(d.partner.code || '').toUpperCase()) + '" aria-label="Your partner code"><button class="btn" type="button" data-copy="pcode">Copy code</button></div>'
+        + '<p class="fine">Your code gives new members <b>' + t.codePercent + '% off their first ' + t.codeMonths + ' months</b>. They enter it when they choose a plan, and it counts for you even if they never opened your link.</p>'
 
         + '<h2>This month' + (mo.featured ? '<span class="badge">&#11088; Featured on the home page</span>' : '') + '</h2>'
         + '<div class="tiles">' + tile(num(mo.fans), 'Real fans brought (paying members count 3x)') + tile(mo.rank ? '#' + mo.rank : '&ndash;', 'Leaderboard rank (top 3 are featured)')
@@ -491,7 +495,6 @@
         + streamHtml(si)
 
         + '<h2>How you earn</h2><div class="card">' + termsHtml(t) + '</div>';
-      document.getElementById('cp').addEventListener('click', function (e) { copyBtn(e.target); });
       wireStream();
     }
 

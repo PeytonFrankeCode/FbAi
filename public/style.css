@@ -11194,6 +11194,18 @@ body.oo-on > .oo-bg,body:has(#play-view:not(.hidden)) > .oo-bg{display:block}
 .plan-trial-note{margin:.35rem 0 0;font-size:.74rem;color:var(--text-muted);text-align:center}
 .trial-strip-head{flex-basis:100%;justify-content:center;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 
+/* A partner's code on the plan picker (Dec 2026) */
+.plan-off { font-size: .8rem; color: var(--accent); }
+.plan-code { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin: 0 0 1.1rem; font-size: .82rem; color: var(--text-secondary); }
+.plan-code.hidden { display: none; }
+.plan-code input { flex: 0 1 10.5rem; width: 7rem; min-width: 0; font: inherit; font-size: 1rem; text-transform: uppercase; padding: .4rem .65rem; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text-primary); }
+.plan-code input::placeholder { text-transform: none; }
+.plan-code button { font: inherit; font-weight: 700; padding: .5rem .9rem; border-radius: 9px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.plan-code p { flex-basis: 100%; margin: 0; text-align: center; }
+.plan-code p:empty { display: none; }
+.plan-yearly { white-space: normal; text-align: left; }
+.plan-code p.ok { color: var(--accent); } .plan-code p.err { color: var(--red, #ef6b6b); }
+
 /* ---- Partner program, on My Account (Nov 2026) ---- */
 .partner-terms{margin:.5rem 0 .75rem;padding-left:1.1rem;font-size:.85rem;color:var(--text-secondary);line-height:1.5}
 .partner-link{display:flex;gap:.5rem;margin:.6rem 0}

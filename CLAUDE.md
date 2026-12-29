@@ -56,7 +56,10 @@ and a feature:
   the owner approves them in Admin. An approved partner gets a `?ref=` link
   and earns 15% of every payment a member from that link makes in the
   member's first 12 months (paid invoices only, held 30 days, refunds taken
-  back, no self-referral), paid by PayPal once $25 is ready. 15% of the price
+  back, no self-referral), paid by PayPal once $25 is ready. Each
+  partner's link name is also a code (owner, Dec 2026) that gives a new member
+  10% off their first 3 months, never longer: with the 15% and Stripe's fee
+  Veteran only about breaks even while it runs. 15% of the price
   keeps every plan profitable even when a member uses all their AI credits;
   never more than 20%. It is a cost of growth, not a collector feature.
   No reward for free sign-ups (owner, Dec 2026: "I usually only pay if I get
