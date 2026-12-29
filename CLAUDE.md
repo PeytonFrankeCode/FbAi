@@ -92,6 +92,12 @@ Card Huddle for Business is paused (owner, Oct 2026): `BIZ_PAUSED` in
 server.js. The owner keeps full use with the admin key; the code and API stay
 for later.
 
+Languages (owner, Dec 2026): the site is written in English and offered in
+Spanish by public/i18n.js with the phrase book public/es.js (one
+`English¦Spanish` line each). New or changed wording on the app or the
+affiliate page needs its line there, or Spanish readers see English. Legal
+pages, news and the player pages stay in English.
+
 ## Working with the owner
 
 - **End every reply that did work with a short summary at the bottom** of what

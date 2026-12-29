@@ -5879,8 +5879,8 @@ async function openAdFree() {
     const u = await (await authFetch('/api/ai/usage')).json();
     if (u && Array.isArray(u.plans) && u.plans.length) _plans = u.plans;
     _planTrial = u && u.trialEligible ? { days: u.trialDays || 7, tokens: u.trialTokens || 2.5e6, remind: !!u.trialReminders } : null;
-    if (_planTrial) { const f = m.querySelector('#adfree-fine'); if (f && !/free trial/.test(f.textContent)) f.textContent = `Free trial: ${_planTrial.days} days on any Huddle+ plan with ${_tok(_planTrial.tokens)}+ AI tokens, then the plan's price each month. Cancel before it ends and you pay nothing. One trial per account. ` + f.textContent; }
-    if (u && u.deepTimes) { const f = m.querySelector('#adfree-fine'); f.textContent = f.textContent.replace(/about \d+ times/, `about ${u.deepTimes} times`); }
+    if (_planTrial) { const f = m.querySelector('#adfree-fine'); const en = window.chEn ? window.chEn(f) : f.textContent; if (f && !/free trial/i.test(en)) f.textContent = `Free trial: ${_planTrial.days} days on any Huddle+ plan with ${_tok(_planTrial.tokens)}+ AI tokens, then the plan's price each month. Cancel before it ends and you pay nothing. One trial per account. ` + en; }
+    if (u && u.deepTimes) { const f = m.querySelector('#adfree-fine'); f.textContent = (window.chEn ? window.chEn(f) : f.textContent).replace(/about \d+ times/, `about ${u.deepTimes} times`); }
   } catch (_) { /* the fallback numbers stand */ }
   if (getSessionToken()) await _refreshAdFreePlan();
   _paintPlans(m);
