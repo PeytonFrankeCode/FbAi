@@ -84,6 +84,25 @@ Track your collection's value over time¦Sigue el valor de tu colección con el 
 Price alerts when the market moves¦Alertas de precio cuando el mercado se mueve
 Grading Advisor¦Asesor de graduación
 Card Identifier¦Identificador de tarjetas
+Scan a Slab¦Escanear un slab
+Graded card? Scan the label instead¦¿Tarjeta graduada? Escanea la etiqueta
+Point your camera at the label on a graded card to see what it has sold for. Works with PSA, BGS, SGC and CGC.¦Apunta la cámara a la etiqueta de una tarjeta graduada para ver por cuánto se ha vendido. Funciona con PSA, BGS, SGC y CGC.
+Getting ready…¦Preparando…
+Hold the label inside the box¦Mantén la etiqueta dentro del recuadro
+Move closer, and tilt it if you see glare¦Acércate e inclínala si ves reflejos
+No camera here. Upload a photo of the label instead.¦No hay cámara disponible. Sube una foto de la etiqueta.
+Upload a photo¦Subir una foto
+The label is read on your device. Your photo is not sent to us.¦La etiqueta se lee en tu dispositivo. No recibimos tu foto.
+Reading the label…¦Leyendo la etiqueta…
+Is this your card?¦¿Es esta tu tarjeta?
+Some of the label was hard to read. Fill in the rest:¦Parte de la etiqueta no se pudo leer. Completa lo que falta:
+Any grade¦Cualquier grado
+We could not read the grade. Pick it above.¦No pudimos leer el grado. Elígelo arriba.
+See sold prices¦Ver precios de venta
+Scan again¦Escanear de nuevo
+That photo could not be read. Try another one.¦No se pudo leer esa foto. Prueba con otra.
+The reader did not load. Check your connection and try again.¦El lector no se cargó. Revisa tu conexión e inténtalo de nuevo.
+The scanner did not load. Check your connection and try again.¦El escáner no se cargó. Revisa tu conexión e inténtalo de nuevo.
 e.g. Patrick Mahomes or # Prizm Silver Mahomes¦p. ej., Patrick Mahomes o # Prizm Silver Mahomes
 e.g. Victor Wembanyama or # Prizm Wembanyama¦p. ej., Victor Wembanyama o # Prizm Wembanyama
 e.g. Shohei Ohtani or # Topps Chrome Ohtani¦p. ej., Shohei Ohtani o # Topps Chrome Ohtani

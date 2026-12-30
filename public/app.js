@@ -8952,6 +8952,32 @@ const SCANNER_IMG_QUALITY = 0.85;
 
 function initScannerView() { _startCam('scanner-video', 'scanner-cam-fallback', 'scanner-capture-btn'); }
 
+// ---- Slab scanner (public/slab.js) ----
+// Reads a graded card's label with the phone's camera and searches its sold
+// prices in that grade. Loaded the first time it is opened.
+let _slabLoading = null;
+function openSlabScan() {
+  _stopCam('scanner-video');
+  const go = () => window.SlabScan.open({
+    onSearch(q) {
+      switchSearchSub('search');
+      _setMode('sold');
+      input.value = q;
+      addRecentSearch(q);
+      _hideScanSearchNote();
+      fetchDirectSearch(q);
+      window.scrollTo(0, 0);
+    },
+  });
+  if (window.SlabScan) { go(); return; }
+  if (_slabLoading) return;
+  _slabLoading = document.createElement('script');
+  _slabLoading.src = '/slab.js';
+  _slabLoading.onload = () => { _slabLoading = null; go(); };
+  _slabLoading.onerror = () => { _slabLoading.remove(); _slabLoading = null; alert('The scanner did not load. Check your connection and try again.'); };
+  document.head.appendChild(_slabLoading);
+}
+
 // ---- Shared camera helpers ----
 let _camStreams = {};
 
