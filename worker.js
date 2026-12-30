@@ -179,7 +179,7 @@ async function init(env) {
   // wrap module.exports under `.default`, so reach through both shapes.
   const mod = await import('./server.js');
   const exports = (mod && mod.default) ? mod.default : mod;
-  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore } = exports;
+  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml } = exports;
   if (typeof connectDB !== 'function' || !app) {
     throw new Error('server.js did not export { app, connectDB } — got keys: ' + Object.keys(exports || {}).join(','));
   }
@@ -191,7 +191,7 @@ async function init(env) {
   // Anything the scheduled handler needs must be listed here as well as
   // exported from server.js. This is a whitelist, and forgetting a name here
   // does not fail — the cron just never calls it.
-  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore };
+  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml };
   return serverInit;
 }
 
@@ -1406,6 +1406,17 @@ export default {
                   }
                 } catch (priceErr) {
                   console.error('price block injection skipped:', priceErr && priceErr.message);
+                }
+              }
+              // Our articles about this player, under the prices (Dec 2026).
+              const newsSlug = resp.status === 200 && (/^\/players\/([a-z0-9-]+)\/?$/.exec(url.pathname) || [])[1];
+              if (newsSlug) {
+                try {
+                  const { newsForPlayerHtml } = await init(env);
+                  const html = newsForPlayerHtml ? newsForPlayerHtml(newsSlug) : '';
+                  if (html) out = new HTMLRewriter().on('div[data-price-key]', { element(el) { el.after(html, { html: true }); } }).transform(out);
+                } catch (newsErr) {
+                  console.error('news links skipped:', newsErr && newsErr.message);
                 }
               }
               if (stripsTags(visitorKind, request.headers.get('user-agent'))) {

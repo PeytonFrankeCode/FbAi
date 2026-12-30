@@ -1761,6 +1761,9 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 /* A long card label must not push the page sideways on a phone. */
 @media (max-width:560px){.lp-prices{overflow-x:auto}.lp-price-table{min-width:100%}}
 .lp-muted{color:var(--muted)}
+.lp-news{margin:1.5rem 0}
+.lp-news ul{margin:0;padding:0;list-style:none}
+.lp-news li{padding:.35rem 0;line-height:1.45}
 .lp-ad{margin:1.5rem 0;min-height:120px}
 .lp-ad-label{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
 .ch-adfree .lp-ad{display:none}
