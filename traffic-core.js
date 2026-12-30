@@ -47,6 +47,10 @@ const DATACENTER_ASNS = new Map([
   // Dec 29 2026: 3,264 "human" page views by noon UTC against about 1,000 in
   // a whole normal day, nearly all the home page from US hosts.
   [397731, 'BigTip'], [400463, 'DynaNode'],
+  // Dec 30 2026: Server Mania's network under its other name.
+  [55286, 'B2 Net Solutions/Server Mania'],
+  // Home page only, never the calls a real page makes.
+  [52393, 'Mexico ISP'], [266827, 'BohoBeach Club'], [62904, 'CyberGate Web Solutions'],
 ]);
 
 // A network the list has not met yet, known by its own name: people browse

@@ -42,8 +42,18 @@ Disallow: /
 User-agent: ImagesiftBot
 Disallow: /
 
+# Searches cost us money per read, and crawlers have no use for them.
+# (facebookexternalhit, which makes link previews, is not affected.)
+User-agent: meta-externalagent
+Disallow: /api/
+Disallow: /*?q=
+
 User-agent: *
 Allow: /
+Disallow: /api/search
+Disallow: /api/direct-search
+Disallow: /api/variants
+Disallow: /api/price-history
 
 Sitemap: https://thecardhuddle.com/sitemap.xml
 Sitemap: https://thecardhuddle.com/sitemap-news.xml
