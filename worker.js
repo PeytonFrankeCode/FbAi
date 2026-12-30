@@ -52,6 +52,10 @@ function _countVisitor(request, url, env, ctx) {
 // two hours and ran the Analytics tag on every one. Search ranking does not
 // read either script. Google's ad crawlers are the exception: AdSense looks
 // for its own code on the page.
+// Pages of ours that search eBay live. Kept the same as server.js's list
+// (test/ebay-people-only.test.js). Express matches a path in any case and with
+// a trailing slash, so the Worker compares it that way too.
+export const EBAY_LIVE_PATHS = new Set(['/api/search', '/api/direct-search', '/api/variants', '/api/marketplace']);
 export const NO_TAGS_FOR = new Set(['declaredBot', 'noUa', 'datacenter', 'blockedBot', 'verifiedBot']);
 const AD_CRAWLER = /Mediapartners-Google|AdsBot-Google|Google-Adwords|Google-Display-Ads/i;
 export const stripsTags = (kind, ua) => NO_TAGS_FOR.has(kind) && !AD_CRAWLER.test(String(ua || ''));
@@ -1441,7 +1445,8 @@ export default {
       // Partner visitor rewards (server.js partnerVisitCheck) count only a
       // search the tally takes for a person. Set here, as only the Worker
       // knows; a header the caller sent is replaced.
-      if (url.pathname === '/api/search') {
+      // The live eBay searches read it too (server.js EBAY_LIVE_PATHS).
+      if (url.pathname === '/api/search' || EBAY_LIVE_PATHS.has(url.pathname.toLowerCase().replace(/\/+$/, ''))) {
         const h = new Headers(request.headers);
         h.set('x-visitor-kind', String(visitorKind || ''));
         h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));

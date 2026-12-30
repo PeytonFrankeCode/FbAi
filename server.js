@@ -937,7 +937,7 @@ app.use(async (req, res, next) => {
   if (isAdminReq(req)) return next();
 
   const ip = String(req.headers['cf-connecting-ip'] || '').trim();
-  if (ip && (_captchaTrusted.get(ip) || 0) > Date.now()) { _noteCaptcha('trusted'); return next(); }
+  if (ip && (_captchaTrusted.get(ip) || 0) > Date.now()) { _noteCaptcha('trusted'); req.captchaPassed = true; return next(); }
   const token = String(req.headers['x-recaptcha-token'] || req.query.captcha || '');
   const v = await verifyRecaptcha(token, ip);
 
@@ -945,6 +945,7 @@ app.use(async (req, res, next) => {
   if (v.ok) {
     _noteCaptcha('pass');
     _partnerVisitFromSearch(req, v.score);
+    req.captchaPassed = true;
     if (ip) {
       if (_captchaTrusted.size >= RECAPTCHA_TRUST_MAX) _captchaTrusted.clear();
       _captchaTrusted.set(ip, Date.now() + RECAPTCHA_TRUST_MS);
@@ -982,6 +983,30 @@ app.use((req, res, next) => {
     retryAfter: hit.retryAfter,
   });
 });
+
+// ---- Live eBay searches are for people (Dec 30, 2026) ----
+//
+// eBay allows 5,000 Browse calls a day. Crawlers opening ?q= links and calling
+// /api/direct-search themselves had used 10,000 by 14:55 UTC, seven hours into
+// eBay's day: nothing was left for collectors' listings, and the auction
+// watcher stopped. The Worker says what kind of visitor this is (x-visitor-kind,
+// which replaces anything the caller sent); a program gets no live listings.
+// Sold prices are our own data and are not touched. A person on a VPN can land
+// in "datacenter": they are told why, and /api/search still answers them when
+// their reCAPTCHA check passes.
+const EBAY_LIVE_PATHS = ['/api/search', '/api/direct-search', '/api/variants', '/api/marketplace'];
+const _EBAY_NOT_PEOPLE = new Set(['declaredBot', 'noUa', 'datacenter', 'verifiedBot', 'blockedBot']);
+function _ebayPeopleOnly(req, res, next) {
+  const kind = String(req.headers['x-visitor-kind'] || '');
+  if (!_EBAY_NOT_PEOPLE.has(kind) || isAdminReq(req)) return next();
+  const market = req.baseUrl.toLowerCase() === '/api/marketplace';
+  if (!market && req.query.mode === 'sold') return next();
+  if (kind === 'datacenter' && req.captchaPassed) return next();
+  _noteLimited('ebay-not-people');
+  return res.json({ results: [], variants: [], total: 0, mock: false, mode: 'forsale', searchType: 'exact', rateLimited: true,
+    rateLimitMessage: 'Live eBay listings do not load on this network. If you use a VPN, turn it off and try again.' });
+}
+app.use(EBAY_LIVE_PATHS, _ebayPeopleOnly);
 
 // Cloudflare's edge handles compression automatically; only use locally.
 // Dynamic require keeps the package out of the Workers bundle (it pulls in
