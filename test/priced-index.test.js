@@ -95,7 +95,7 @@ const check = (label, ok, detail) => {
   // is offered to search once it has an article or a report.
   check('Guides & News is noindex while it has no articles, and articles carry the ad tag',
     /noindex: !list\.length && !reportCard,/.test(server) && /ads: !preview, image, preview, noindex: preview(, track: preview \? null : a\.slug)? \}\);/.test(server)
-      && /\(opts\.noindex \? 'noindex, follow' : 'index, follow'\)/.test(server));
+      && /\(opts\.noindex \? 'noindex, follow' : 'index, follow, max-image-preview:large'\)/.test(server));
   const about = fs.readFileSync(path.join(__dirname, '..', 'public', 'about.html'), 'utf8');
   check('  ...and the About page says which pages are offered to search, and why',
     /Which pages we put in front of search engines/.test(about) && /href="\/news"/.test(about));
