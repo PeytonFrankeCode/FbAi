@@ -110,5 +110,8 @@ pages, news and the player pages stay in English.
   was done: what changed, where (PR or branch), and anything the owner needs to
   do (owner, Oct 2026).
 - Commit, push and open pull requests without asking first (owner, Oct 2026).
+- Merge a pull request the site needs without asking, once every test passes
+  (owner, Dec 2026: "You can merge if we need it from now on"), and say so
+  after. Still ask first for anything the owner has put on hold.
 - The owner has no terminal, console or wrangler. Run every command yourself;
   give dashboard click-paths or browser URLs for anything only they can do.
