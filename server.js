@@ -20016,7 +20016,10 @@ async function _growthBump(src, col) {
 app.post('/api/growth/visit', async (req, res) => {
   const ua = String(req.headers['user-agent'] || '');
   const src = _growthSrc((req.body || {}).src);
-  if (src && ua && !_BOT_UA.test(ua)) await _growthBump(src, 'visits');
+  // A crawler or a hosting network (x-visitor-kind, set by the Worker) is not a
+  // visit, though it can scroll like one.
+  const kind = String(req.headers['x-visitor-kind'] || '');
+  if (src && ua && !_BOT_UA.test(ua) && !_SEARCH_BOTS.has(kind) && kind !== 'datacenter') await _growthBump(src, 'visits');
   res.status(204).end();
 });
 
