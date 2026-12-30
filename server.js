@@ -19598,7 +19598,7 @@ const NEWS_CSS = [
   '.story-links ul{margin:0;padding:0;list-style:none}',
   '.story-links li{padding:7px 0;line-height:1.45}',
   '.preview-bar{background:#fbbf24;color:#111;font-weight:800;font-size:13px;text-align:center;padding:8px}',
-  '@media(max-width:640px){h1{font-size:30px}article{font-size:16px}}',
+  '@media(max-width:640px){h1{font-size:30px}article{font-size:16px}.sold-table th,.sold-table td{padding:11px 9px}.sold-table th{letter-spacing:0}}',
 ].join('\n');
 
 // AdSense on an article: written content, the one kind of page here that is
