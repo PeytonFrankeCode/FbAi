@@ -30,6 +30,14 @@ const call = (p, { method = 'GET', token, body } = {}) => fetch(base + p, {
     const v = await call('/api/growth/visit', { method: 'POST', body: { src: 'cardguy' } });
     check('a visit is accepted (204) even without D1', v.status === 204, `status ${v.status}`);
 
+    // Dec 2026: our own events named their button `source`, which Google
+    // Analytics takes for where the visit came from.
+    check('no analytics event sends `source`, `medium` or `campaign`', !/(?:gtag\('event'|_installTrack\()[^;{}\n]*\{(?:[^}\n]*,)?\s*(?:source|medium|campaign)\s*[,:}]/.test(read('public/app.js')));
+    check('a crawler or hosting network is not counted as a visit', /!_SEARCH_BOTS\.has\(kind\) && kind !== 'datacenter'\) await _growthBump\(src, 'visits'\)/.test(read('server.js')));
+    check('  ...and the Worker says which it is without losing the POST body', /'\/api\/growth\/visit' \|\| EBAY_LIVE_PATHS[\s\S]{0,420}new Request\(request, \{ headers: h \}\)/.test(read('worker.js')));
+    const kept = new Request(new Request('https://x.test/api/growth/visit', { method: 'POST', body: '{"src":"a"}' }), { headers: new Headers({ 'x-visitor-kind': 'human' }) });
+    check('  ...as that kind of copy keeps it', kept.method === 'POST' && (await kept.text()) === '{"src":"a"}');
+
     // How a real visit's ads went (Nov 2026): one of five outcomes, nothing else.
     const a1 = await call('/api/growth/ads', { method: 'POST', body: { r: 'open-timeout' } });
     const a2 = await call('/api/growth/ads', { method: 'POST', body: { r: '<script>' } });

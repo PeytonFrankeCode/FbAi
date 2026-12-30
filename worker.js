@@ -1446,11 +1446,12 @@ export default {
       // search the tally takes for a person. Set here, as only the Worker
       // knows; a header the caller sent is replaced.
       // The live eBay searches read it too (server.js EBAY_LIVE_PATHS).
-      if (url.pathname === '/api/search' || EBAY_LIVE_PATHS.has(url.pathname.toLowerCase().replace(/\/+$/, ''))) {
+      // So does the visit count, which leaves automated visitors out.
+      if (url.pathname === '/api/search' || url.pathname === '/api/growth/visit' || EBAY_LIVE_PATHS.has(url.pathname.toLowerCase().replace(/\/+$/, ''))) {
         const h = new Headers(request.headers);
         h.set('x-visitor-kind', String(visitorKind || ''));
         h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));
-        apiRequest = new Request(request.url, { method: request.method, headers: h });
+        apiRequest = new Request(request, { headers: h }); // keeps a POST's body
       }
       if (url.pathname === '/api/game/next') {
         const h = new Headers(request.headers);

@@ -16856,7 +16856,9 @@ function _surveyOffer(source) {
   b.dataset.source = source;
   b.classList.remove('hidden');
   _surveyOffered = true;
-  if (typeof gtag === 'function') { try { gtag('event', 'survey_offer', { source }); } catch (_) {} }
+  // Never `source`: Google Analytics reads that as where the visit came from,
+  // and listed 9 of Dec 29's 34 sessions as "banner" and "return".
+  if (typeof gtag === 'function') { try { gtag('event', 'survey_offer', { survey_source: source }); } catch (_) {} }
 }
 
 // A "no": the first one waits 30 days before asking again, the second is final.
@@ -16925,7 +16927,7 @@ function openSurvey(source) {
   const st = document.getElementById('survey-status');
   if (st) st.classList.add('hidden');
   document.getElementById('survey-modal').classList.remove('hidden');
-  if (typeof gtag === 'function') { try { gtag('event', 'survey_open', { source: _surveySource }); } catch (_) {} }
+  if (typeof gtag === 'function') { try { gtag('event', 'survey_open', { survey_source: _surveySource }); } catch (_) {} }
 }
 
 function closeSurvey() {
@@ -20398,7 +20400,7 @@ function _syncInstallUI() {
 }
 
 function openInstallApp(source) {
-  _installTrack('install_open', { source, os: _installOS(), prompt: !!_installPrompt });
+  _installTrack('install_open', { install_source: source, os: _installOS(), prompt: !!_installPrompt });
   document.getElementById('install-hint')?.classList.add('hidden');
   // Where Chrome can install in one tap, the banner's button just does it.
   if (_installPrompt && source === 'banner') { installNow(); return; }
