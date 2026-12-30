@@ -953,7 +953,20 @@ export const SEARCH_CONSOLE_REDIRECTS = {
   'derek-stingley-jr-lsu-tigers': 'derek-stingley-jr',
 };
 
-export function filterSitemap(xml, blocks) {
+// A set from this season that has not sold enough to be priced yet (Dec 2026).
+// Collectors look for a checklist the week it comes out, before there are any
+// sales to show: 2026 Prizm and Immaculate were hidden from Google on release
+// day. Football set pages only; a season's sets stay "new" until the end of
+// the next July. Not the one-school OnIt sets, which are thin. The page still
+// carries no ads until it has prices.
+export function newRelease(path, now = Date.now()) {
+  const m = String(path || '').match(/^\/sets\/(\d{4})-(?!\d{2}-)([a-z0-9-]+)\/?$/);
+  if (!m || /^onit-/.test(m[2])) return false;
+  const d = new Date(now);
+  return +m[1] >= d.getUTCFullYear() - (d.getUTCMonth() < 7 ? 1 : 0);
+}
+
+export function filterSitemap(xml, blocks, now) {
   const pages = (blocks && blocks.pages) || {};
   if (!Object.keys(pages).length) {                  // no map: only the pruning
     return xml.replace(/[ \t]*<url>[\s\S]*?<\/url>\s*/g, (entry) => {
@@ -967,7 +980,7 @@ export function filterSitemap(xml, blocks) {
     try { path = new URL(loc).pathname; } catch (_) { return entry; }
     if (prunedPath(path)) return '';
     const key = pricedPageKey(path);
-    return key && !pages[key] && !isEarner(path) ? '' : entry;
+    return key && !pages[key] && !isEarner(path) && !newRelease(path, now) ? '' : entry;
   });
 }
 
@@ -1328,8 +1341,9 @@ export default {
                     const blocks = await priceBlocks(env);
                     unpriced = !!(blocks && Object.keys(blocks.pages).length && !blocks.pages[key]);
                     // Searchable all the same if Google already sends it clicks
-                    // (search-earners.js); the ad tag still follows the prices.
-                    hideFromSearch = unpriced && !isEarner(url.pathname);
+                    // (search-earners.js) or the set is a new release; the ad
+                    // tag still follows the prices.
+                    hideFromSearch = unpriced && !isEarner(url.pathname) && !newRelease(url.pathname);
                   } catch (_) { unpriced = false; }
                 }
               }
