@@ -20069,8 +20069,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ?q=<search> opens that sold search: the links in the Market Movers email
 // (and any shared link) land on the card they name, not the front page.
-// ?prefill=<card> is what every card on the player, set and price-list pages
+// #prefill=<card> is what every card on the player, set and price-list pages
 // links to (owner, Oct 2026): it opens the card in For Sale, searched.
+// ?prefill= still works, for the emails and links already out there.
 function _setMode(mode) {
   if (mode !== 'sold' && mode !== 'forsale') return;
   currentMode = mode;
@@ -20083,7 +20084,8 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     const p = new URLSearchParams(location.search);
     q = (p.get('q') || '').trim().slice(0, 120);
-    prefill = (p.get('prefill') || '').trim().slice(0, 120);
+    const h = new URLSearchParams(location.hash.slice(1));
+    prefill = (p.get('prefill') || h.get('prefill') || '').trim().slice(0, 120);
   } catch (_) { return; }
   if ((!q && !prefill) || location.pathname !== '/') return;
   setTimeout(() => {

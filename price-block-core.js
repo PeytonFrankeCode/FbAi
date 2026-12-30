@@ -140,7 +140,8 @@ function thumb(url, alt) {
 // in whichever half the label leaves out.
 function cardSearchHref(noun, label) {
   const q = `${noun && noun !== 'this set' ? noun + ' ' : ''}${label || ''}`.replace(/\s+/g, ' ').trim();
-  return '/?prefill=' + encodeURIComponent(q);
+  // After a #, not a ?: see prefillHref in scripts/build-landing-pages.js.
+  return '/#prefill=' + encodeURIComponent(q);
 }
 
 // The markup.
