@@ -72,7 +72,14 @@
     if (/\bSGC\b/.test(t)) return 'SGC';
     if (/\bC[GS][CG]\b|CERTIFIED\s+GUARANTY/.test(t)) return 'CGC';
     if (/\bPSA\b/.test(t)) return 'PSA';
+    if (/\b(CENTERING|CORNERS|SURFACE)\b/.test(t)) return 'BGS';   // subgrades
     return null;
+  }
+  // The maker's logo is often missed. Only PSA's own shorthand settles it from
+  // the words; anything else is left for the person holding the slab to pick.
+  // Seen on real photos: 13 of 16 SGC slabs would have been called PSA.
+  function guessGrader(t, grade) {
+    return grade !== null && grade !== 9.5 && /GEM\s*MT|NM\s*-\s*MT|EX\s*-\s*MT|VG\s*-\s*EX/.test(t) ? 'PSA' : null;
   }
   // The words say the grade as well as the number does, and the big number is
   // what glare and logos break most, so the words lead and a number beside
@@ -130,7 +137,7 @@
   function parseLabel(text, ix) {
     const up = flat(text).toUpperCase();
     const lines = up.split(/\n+/).map(s => s.trim()).filter(Boolean);
-    const grader = readGrader(up); const year = readYear(up);
+    const grader = readGrader(up); const grade = readGrade(up, grader); const year = readYear(up);
     const hay = ' ' + up.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
     let set = null;
     for (const strict of [true, false]) {
@@ -145,7 +152,7 @@
     const num = /#\s?([A-Z]{0,4}-?[A-Z]{0,3}\d{1,4}[A-Z]?|[A-Z]{1,4}-[A-Z]{1,4})(?![A-Z0-9])/.exec(up);
     return { year, set: set && set.name, player: player && player.name, exact: !!(player && player.exact),
       parallel: parallel.slice(0, 3).map(w => w[0].toUpperCase() + w.slice(1)).join(' ') || null,
-      auto: /\bAUTO(GRAPH(S|ED)?)?\b/.test(up), number: num && num[1], grader, grade: readGrade(up, grader) };
+      auto: /\bAUTO(GRAPH(S|ED)?)?\b/.test(up), number: num && num[1], grader: grader || guessGrader(up, grade), grade };
   }
 
   // Several looks at one label, voted field by field; an exact name counts double.
@@ -288,15 +295,15 @@ if (typeof window !== 'undefined' && window.document) (function () {
     const ok = C.enough(r);
     $('slab-found').textContent = ok ? 'Is this your card?' : 'Some of the label was hard to read. Fill in the rest:';
     $('slab-card').value = C.cardText(r);
-    $('slab-grader').value = r.grader || 'PSA';
+    $('slab-grader').value = r.grader || '';
     $('slab-grade').value = r.grade === null ? '' : String(r.grade);
-    $('slab-check').classList.toggle('hidden', r.grade !== null);
+    $('slab-check').classList.toggle('hidden', r.grade !== null && !!r.grader);
     track('slab_scan', { how, read: ok ? 'yes' : 'part' });
   }
   function search() {
     const card = $('slab-card').value.replace(/\s+/g, ' ').trim();
     if (card.length < 3) { $('slab-card').focus(); return; }
-    const g = $('slab-grade').value;
+    const g = $('slab-grader').value && $('slab-grade').value;
     close(); if (opts.onSearch) opts.onSearch(card + (g ? ` ${$('slab-grader').value} ${g}` : ''));
   }
   function close() { stop(); if (box) box.classList.add('hidden'); document.removeEventListener('keydown', esc); }
@@ -319,9 +326,9 @@ if (typeof window !== 'undefined' && window.document) (function () {
       <div id="slab-done" class="hidden">
         <p id="slab-found" class="slab-found"></p>
         <label class="slab-field">Card<input type="text" id="slab-card" maxlength="110" autocomplete="off" /></label>
-        <div class="slab-row"><label class="slab-field">Grader<select id="slab-grader">${C.GRADERS.map(g => `<option>${g}</option>`).join('')}</select></label>
+        <div class="slab-row"><label class="slab-field">Grader<select id="slab-grader"><option value="">Choose</option>${C.GRADERS.map(g => `<option>${g}</option>`).join('')}</select></label>
         <label class="slab-field">Grade<select id="slab-grade"><option value="">Any grade</option>${grades.map(g => `<option>${g}</option>`).join('')}</select></label></div>
-        <p id="slab-check" class="slab-note hidden">We could not read the grade. Pick it above.</p>
+        <p id="slab-check" class="slab-note hidden">Check the grader and grade above.</p>
         <button type="button" class="cam-capture-btn slab-go" id="slab-go">See sold prices</button>
         <button type="button" class="btn-secondary slab-again" id="slab-again">Scan again</button>
       </div></div>`;

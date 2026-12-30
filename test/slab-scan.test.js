@@ -18,6 +18,8 @@ is('letters read as digits and back, and the longest set name', '2O20 PANINI DON
 is('a BGS label: Gem Mint is 9.5, and the suffix is left off the search', 'BECKETT\n2017 Panini Prizm #269\nPatrick Mahomes II RC\nGEM MINT 9.5', '2017 Prizm Patrick Mahomes #269 | BGS 9.5');
 is('a name one letter out', 'CGC\nGEM MINT 10\n2025 Topps Chrome\nShedeur Sandors\n#201 Refractor', '2025 Topps Chrome Shedeur Sanders Refractor #201 | CGC 10');
 is('initials with dots', 'SGC\n2023 PANINI SELECT\nC.J. STROUD\nMINT 9 #44', '2023 Select C.J. Stroud #44 | SGC 9');
+is('a maker it cannot read is left to pick, never assumed to be PSA', '2023 PANINI SELECT\nJUSTIN HERBERT\nMINT 9 #44', '2023 Select Justin Herbert #44 | null 9');
+is('  ...unless the label uses PSA\'s own shorthand', '2023 PANINI SELECT\nJUSTIN HERBERT\nGEM MT 10', '2023 Select Justin Herbert | PSA 10');
 check('a name two players are equally close to is left for the reader to fill in', C.parseLabel('2025 TOPPS\nCAM WARX MINT 9', ix).player === null);
 check('background print is not a card', !C.enough(C.parseLabel('EBAY STORE 45 CARDS\nTHANK YOU', ix)));
 check('a serial or cert number is not a year', C.parseLabel('BO NIX\n#2024 81202455', ix).year === null);

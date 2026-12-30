@@ -7156,8 +7156,7 @@ footer {
 .slab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .slab-field { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.8rem; }
 .slab-field input, .slab-field select { display: block; width: 100%; box-sizing: border-box; margin-top: 0.3rem; padding: 0.7rem 0.75rem; font-size: 16px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-primary); border-radius: 8px; }
-.slab-go { width: 100%; margin-top: 0.6rem; }
-.slab-again { width: 100%; margin-top: 0.6rem; }
+.slab-go, .slab-again { display: block; width: 100%; margin-top: 0.6rem; text-align: center; justify-content: center; }
 .gv-cell { display: flex; flex-direction: column; align-items: center; }
 .gv-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
 .gv-num { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); }

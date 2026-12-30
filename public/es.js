@@ -97,7 +97,7 @@ Reading the label…¦Leyendo la etiqueta…
 Is this your card?¦¿Es esta tu tarjeta?
 Some of the label was hard to read. Fill in the rest:¦Parte de la etiqueta no se pudo leer. Completa lo que falta:
 Any grade¦Cualquier grado
-We could not read the grade. Pick it above.¦No pudimos leer el grado. Elígelo arriba.
+Check the grader and grade above.¦Revisa la empresa y el grado arriba.
 See sold prices¦Ver precios de venta
 Scan again¦Escanear de nuevo
 That photo could not be read. Try another one.¦No se pudo leer esa foto. Prueba con otra.
