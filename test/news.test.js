@@ -126,5 +126,13 @@ const check = (label, ok, detail) => {
           === 'Short and written on purpose.');
 }
 
+// 7. A price table (owner, Dec 2026).
+{
+  const html = renderMarkdown('| Player | Aug | Change |\n|---|---|---|\n| **Dart** <b>x</b> | $1,082 | \u221220% |\n| Ward | $50.50 | +67% |');
+  check('a table renders, with its numbers to the right', /<th>Player<\/th><th class="num">Aug<\/th><th class="num">Change<\/th>/.test(html) && (html.match(/<tr>/g) || []).length === 3, html);
+  check('  ...escaped like everything else', html.includes('<strong>Dart</strong> &lt;b&gt;x'));
+  check('  ...and a line with a bar in it is still a paragraph', renderMarkdown('this | that') === '<p>this | that</p>');
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall news checks passed');
 process.exit(failures ? 1 : 0);

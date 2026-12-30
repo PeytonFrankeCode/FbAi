@@ -90,6 +90,9 @@ function renderMarkdown(src, shortcode) {
       continue;
     }
 
+    const table = tableBlock(block);
+    if (table) { out.push(table); continue; }
+
     if (/^[-*]\s/.test(block)) {
       const items = block.split('\n').filter(l => /^[-*]\s/.test(l))
         .map(l => `<li>${inline(l.replace(/^[-*]\s+/, ''))}</li>`).join('');
@@ -100,6 +103,18 @@ function renderMarkdown(src, shortcode) {
     out.push(`<p>${inline(block)}</p>`);
   }
   return out.join('\n');
+}
+
+// A table: a | a | row |, a |---|---| line, then more rows (owner, Dec 2026:
+// price tables in articles). Columns of prices or percentages line up right.
+function tableBlock(block) {
+  const lines = block.split('\n').map(l => l.trim());
+  if (lines.length < 3 || !lines.every(l => /^\|.*\|$/.test(l)) || !/^\|(\s*:?-{2,}:?\s*\|)+$/.test(lines[1])) return null;
+  const cells = l => l.slice(1, -1).split('|').map(c => c.trim());
+  const head = cells(lines[0]), rows = lines.slice(2).map(cells);
+  const num = head.map((_, i) => i > 0 && rows.every(r => /^[$+\u2212-]?[$\d][\d,.]*%?$/.test(r[i] || '')));
+  const row = (cs, tag) => '<tr>' + head.map((_, i) => `<${tag}${num[i] ? ' class="num"' : ''}>${inline(cs[i] || '')}</${tag}>`).join('') + '</tr>';
+  return `<figure class="sold-table" style="overflow-x:auto"><table><thead>${row(head, 'th')}</thead><tbody>${rows.map(r => row(r, 'td')).join('')}</tbody></table></figure>`;
 }
 
 // Photos come from our own upload store (/news/img/...) or any https URL;
