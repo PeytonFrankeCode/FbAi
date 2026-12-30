@@ -37,6 +37,18 @@ check('the next set gets its own list, and its cards are not read as parallels',
 check('a list on one line, and one-of-ones, read right',
   JSON.stringify(parseParallels('Gold /50, Red /25, Black 1/1\nInception - 1/1\nPurple - /150'))
   === JSON.stringify([{ name: 'Gold', printRun: 50 }, { name: 'Red', printRun: 25 }, { name: 'Black', printRun: 1 }, { name: 'Inception', printRun: 1 }, { name: 'Purple', printRun: 150 }]));
+// 2026 Panini Prizm: autograph sets list "Versions:", not "Parallels:".
+const ver = parsePage(`<h3>Base Checklist</h3><div>1 card.</div><div>1 Sean Taylor - Washington Redskins</div><h3>Patch Autographs Checklist</h3><div>2 cards.</div><div>/199 or less.</div><div>Refer to the Downloads tab for the version breakdown.</div><div><span><em>Versions</em>:</span><br />
+Base Auto /149 or less<br />
+Preferred Silver /49 or /15<br />
+Silver Prizms /99 or less<br />
+Gold Prizms /10<br />
+Black Finite Prizms 1/1</div><div>1 Derrick Brooks - Tampa Bay Buccaneers /199<br />
+2 Joe Montana - San Francisco 49ers /25 (no base)</div><h3>Team Checklist</h3>`).find(s => s.name === 'Patch Autographs');
+check('a "Versions" list is read as parallels, without the base card, and a run that differs by card is left out',
+  ver && ver.cards.length === 2 && JSON.stringify(ver.parallels) === JSON.stringify([{ name: 'Preferred Silver', printRun: null }, { name: 'Silver Prizms', printRun: null }, { name: 'Gold Prizms', printRun: 10 }, { name: 'Black Finite Prizms', printRun: 1 }]), JSON.stringify(ver));
+const acc = parsePage('<h3>Base Checklist</h3><div>2 cards.</div><div>B25-EL Eli Willits - Washington Nationals<br />\nB25-ÉP Émilien Pitre - Tampa Bay Rays</div><h3>Team Checklist</h3>')[0];
+check('a card number with an accent is a card', acc && acc.cards.length === 2 && acc.cards[1].number === 'B25-ÉP' && acc.cards[1].player === 'Émilien Pitre', JSON.stringify(acc && acc.cards));
 // Which set of ours takes a list (2026 Topps Midnight: its Base and Base
 // Autographs share every number and player, and the Base list landed on the
 // autographs).

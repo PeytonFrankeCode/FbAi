@@ -1321,7 +1321,96 @@
       "name": "Base Autographs",
       "category": "autograph",
       "totalCards": 189,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Pink Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Preferred Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Purple Pulsar Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Wave Prizms",
+          "printRun": 149
+        },
+        {
+          "name": "Green Scope Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Choice Prizms",
+          "printRun": 50
+        },
+        {
+          "name": "Red & Yellow Prizms",
+          "printRun": 50
+        },
+        {
+          "name": "Purple Power Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Camo Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Kangaroo Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Red Shimmer Prizms",
+          "printRun": 15
+        },
+        {
+          "name": "Blue Shimmer Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Lotus Flower Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Preferred Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Vinyl Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Green Shimmer Prizms",
+          "printRun": 5
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Black Shimmer Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Plum Blossom Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Preferred Black Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "White Sparkle Prizms",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "2",
@@ -2321,7 +2410,32 @@
       "name": "2012 Retro Signatures",
       "category": "autograph",
       "totalCards": 22,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Green Scope Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Power Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Navy Camo Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -2463,7 +2577,32 @@
       "name": "College Ties Autographs",
       "category": "autograph",
       "totalCards": 22,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Green Scope Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Power Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Navy Camo Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -2606,7 +2745,36 @@
       "name": "Dual Patch Autographs",
       "category": "autograph",
       "totalCards": 19,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Preferred Silver",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Shimmer Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Preferred Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Preferred Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -2729,7 +2897,36 @@
       "name": "Patch Autographs",
       "category": "autograph",
       "totalCards": 29,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Preferred Silver",
+          "printRun": null
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": null
+        },
+        {
+          "name": "Red Shimmer Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Preferred Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Preferred Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -2912,7 +3109,36 @@
       "name": "Prospect Patch Autographs",
       "category": "autograph",
       "totalCards": 37,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Preferred Silver",
+          "printRun": 199
+        },
+        {
+          "name": "Silver Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Red Shimmer Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Preferred Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Preferred Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -3143,7 +3369,32 @@
       "name": "Sensational Signatures",
       "category": "autograph",
       "totalCards": 48,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Ice Prizms",
+          "printRun": 99
+        },
+        {
+          "name": "Green Scope Prizms",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Power Prizms",
+          "printRun": 49
+        },
+        {
+          "name": "Navy Camo Prizms",
+          "printRun": 25
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "2",
@@ -3889,7 +4140,32 @@
       "name": "Triple Patch Autographs",
       "category": "autograph",
       "totalCards": 10,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Preferred Silver",
+          "printRun": null
+        },
+        {
+          "name": "Red Shimmer Prizms",
+          "printRun": 35
+        },
+        {
+          "name": "Gold Prizms",
+          "printRun": 10
+        },
+        {
+          "name": "Preferred Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Black Finite Prizms",
+          "printRun": 1
+        },
+        {
+          "name": "Preferred Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
