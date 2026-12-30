@@ -7139,6 +7139,24 @@ footer {
 .cam-capture-btn:disabled { opacity: 0.5; cursor: default; }
 .cam-upload-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.3rem; background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-primary); border-radius: 8px; padding: 0.7rem 0.75rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s; text-align: center; }
 .cam-upload-btn:hover { background: var(--bg-hover); border-color: var(--accent); color: var(--accent); }
+
+/* Slab scanner (public/slab.js) */
+.slab-link { display: inline-block; margin: 0 0 1rem; font-size: 0.85rem; padding: 0.45rem 0.9rem; }
+.slab-sub { font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 1rem; line-height: 1.45; }
+.slab-cam { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 360px; background: #111; border-radius: 12px; overflow: hidden; }
+.slab-cam.is-off { display: none; }
+.slab-cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slab-guide { position: absolute; left: 5%; right: 5%; top: 50%; transform: translateY(-50%); aspect-ratio: 3 / 1; border: 2px solid #fff; border-radius: 8px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); pointer-events: none; }
+.slab-say { text-align: center; font-weight: 600; margin: 0.8rem 0; min-height: 1.4em; color: var(--text-primary); }
+.slab-upload { padding: 0.75rem; }
+.slab-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.slab-upload:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slab-note { font-size: 0.8rem; color: var(--text-muted); margin: 0.7rem 0 0; text-align: center; }
+.slab-found { font-weight: 700; margin: 0 0 0.8rem; color: var(--text-primary); }
+.slab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.slab-field { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.8rem; }
+.slab-field input, .slab-field select { display: block; width: 100%; box-sizing: border-box; margin-top: 0.3rem; padding: 0.7rem 0.75rem; font-size: 16px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-primary); border-radius: 8px; }
+.slab-go, .slab-again { display: block; width: 100%; margin-top: 0.6rem; text-align: center; justify-content: center; }
 .gv-cell { display: flex; flex-direction: column; align-items: center; }
 .gv-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
 .gv-num { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); }
