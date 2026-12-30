@@ -984,29 +984,34 @@ app.use((req, res, next) => {
   });
 });
 
-// ---- Live eBay searches are for people (Dec 30, 2026) ----
+// ---- Searches are for people (Dec 30, 2026) ----
 //
-// eBay allows 5,000 Browse calls a day. Crawlers opening ?q= links and calling
-// /api/direct-search themselves had used 10,000 by 14:55 UTC, seven hours into
-// eBay's day: nothing was left for collectors' listings, and the auction
-// watcher stopped. The Worker says what kind of visitor this is (x-visitor-kind,
-// which replaces anything the caller sent); a program gets no live listings.
-// Sold prices are our own data and are not touched. A person on a VPN can land
-// in "datacenter": they are told why, and /api/search still answers them when
-// their reCAPTCHA check passes.
-const EBAY_LIVE_PATHS = ['/api/search', '/api/direct-search', '/api/variants', '/api/marketplace'];
-const _EBAY_NOT_PEOPLE = new Set(['declaredBot', 'noUa', 'datacenter', 'verifiedBot', 'blockedBot']);
-function _ebayPeopleOnly(req, res, next) {
+// Crawlers run our pages' own code, so opening a ?q= link made them search.
+// Facebook's crawler and Bing's made most of Dec 30's searches: 10,000 of the
+// 5,000 eBay Browse calls allowed a day were gone by 14:55 UTC (the auction
+// watcher stopped), and each sold search read the whole sales table, which D1
+// bills for ($4 on Dec 29). The Worker says what kind of visitor this is
+// (x-visitor-kind, which replaces anything the caller sent).
+//   a crawler or script  no search at all, sold or for sale
+//   a hosting network    sold prices, but no live eBay listings: it can be a
+//                        person on a VPN, who is told why. /api/search still
+//                        answers them when their reCAPTCHA check passes.
+const EBAY_LIVE_PATHS = ['/api/search', '/api/direct-search', '/api/variants', '/api/marketplace', '/api/price-estimate'];
+const _SEARCH_BOTS = new Set(['declaredBot', 'noUa', 'verifiedBot', 'blockedBot']);
+function _searchPeopleOnly(req, res, next) {
   const kind = String(req.headers['x-visitor-kind'] || '');
-  if (!_EBAY_NOT_PEOPLE.has(kind) || isAdminReq(req)) return next();
-  const market = req.baseUrl.toLowerCase() === '/api/marketplace';
-  if (!market && req.query.mode === 'sold') return next();
-  if (kind === 'datacenter' && req.captchaPassed) return next();
-  _noteLimited('ebay-not-people');
-  return res.json({ results: [], variants: [], total: 0, mock: false, mode: 'forsale', searchType: 'exact', rateLimited: true,
-    rateLimitMessage: 'Live eBay listings do not load on this network. If you use a VPN, turn it off and try again.' });
+  if (!(_SEARCH_BOTS.has(kind) || kind === 'datacenter') || isAdminReq(req)) return next();
+  const p = req.baseUrl.toLowerCase();
+  if (kind === 'datacenter' && (req.captchaPassed || p === '/api/price-estimate'
+    || (p !== '/api/marketplace' && req.query.mode === 'sold'))) return next();
+  _noteLimited('search-not-people');
+  return res.json({ available: false, results: [], variants: [], total: 0, mock: false, mode: req.query.mode === 'sold' ? 'sold' : 'forsale',
+    searchType: 'exact', rateLimited: true,
+    rateLimitMessage: kind === 'datacenter'
+      ? 'Live eBay listings do not load on this network. If you use a VPN, turn it off and try again.'
+      : 'Searches are for people, not automated visitors.' });
 }
-app.use(EBAY_LIVE_PATHS, _ebayPeopleOnly);
+app.use(EBAY_LIVE_PATHS, _searchPeopleOnly);
 
 // Cloudflare's edge handles compression automatically; only use locally.
 // Dynamic require keeps the package out of the Workers bundle (it pulls in
@@ -2006,6 +2011,59 @@ async function fetchViaNflCardDb(keywords, limit = 50, source = 'unknown') {
 }
 const _nflDbInflight = new Map();
 
+// ---- The title index (sales_search) ----
+//
+// A full-text index of sale titles, built and kept current by
+// scripts/build-sales-search.py (triggers on `sales`). Without it a search
+// reads the whole sales table, 2.3 million rows, whatever it finds; with it,
+// only the sales that hold the words. The index only narrows: the LIKE tests
+// still decide, so the results are the same.
+//
+// It is skipped when the words are so common that walking back from the
+// newest sale is the cheaper way ("prizm"), when it is not built yet, and on
+// any error.
+const SALES_SEARCH_COMMON = 20000;
+let _salesSearch = { at: 0, ready: false };
+function _salesSearchReset() { _salesSearch = { at: 0, ready: false }; } // tests
+async function _salesSearchReady(db) {
+  if (Date.now() - _salesSearch.at < (_salesSearch.ready ? 3600000 : 300000)) return _salesSearch.ready;
+  let ready = false;
+  try { const r = await db.prepare("SELECT v FROM meta WHERE k = 'sales_search_ready'").first(); ready = !!r && String(r.v) === '1'; }
+  catch (_) { /* no meta table: no index */ }
+  _salesSearch = { at: Date.now(), ready };
+  return ready;
+}
+// The words as an index query, never narrower than the LIKE tests: a short
+// word whole, a longer one from its start. A term with a letter outside a-z is
+// left to the LIKE tests. '' = nothing the index can help with.
+function _salesSearchQuery(terms) {
+  const out = [];
+  for (const t of terms) {
+    if (/[^\x20-\x7e]/.test(String(t))) continue;
+    const w = String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!w) continue;
+    const parts = w.split(' ');
+    parts.forEach((p, i) => out.push(`"${p}"${i === parts.length - 1 && w.length > 3 ? '*' : ''}`));
+  }
+  return out.join(' AND ');
+}
+// The FROM clause for a title search: { from, binds, read }.
+async function _salesFrom(db, terms) {
+  const plain = { from: 'sales', binds: [], read: 0 };
+  try {
+    const q = _salesSearchQuery(terms);
+    if (!q || !(await _salesSearchReady(db))) return plain;
+    const r = await db.prepare(`SELECT COUNT(*) AS n FROM (SELECT 1 FROM sales_search WHERE sales_search MATCH ? LIMIT ${SALES_SEARCH_COMMON + 1})`).bind(q).all();
+    const read = (r && r.meta && Number(r.meta.rows_read)) || 0;
+    if (!(r && r.results && r.results[0]) || r.results[0].n > SALES_SEARCH_COMMON) return { ...plain, read };
+    // CROSS JOIN: SQLite keeps this order, index first, then each sale by rowid.
+    return { from: '(SELECT rowid AS rid FROM sales_search WHERE sales_search MATCH ?) AS hit CROSS JOIN sales ON sales.rowid = hit.rid', binds: [q], read };
+  } catch (err) {
+    console.warn('[NflCardDB] title index skipped:', err && err.message);
+    return plain;
+  }
+}
+
 async function _fetchViaNflCardDbUncached(db, cleaned, terms, limit, source, cacheKey) {
   const cached = await cacheGet(cacheKey);
   if (cached) {
@@ -2056,11 +2114,12 @@ async function _fetchViaNflCardDbUncached(db, cleaned, terms, limit, source, cac
     const cols = 'item_id, sold_date, title, price_cents, currency, listing_format, grader, grade, player'
       + (await _nflHasSaleTypeColumns(db) ? ', best_offer, bids' : '')
       + (await _nflHasImageColumn(db) ? ', image_url' : '');
+    const src = await _salesFrom(db, terms);
     const stmt = db.prepare(
       `SELECT ${cols}
-       FROM sales WHERE ${where}${windowClause}
+       FROM ${src.from} WHERE ${where}${windowClause}
        ORDER BY sold_date DESC LIMIT ?`
-    ).bind(...binds, Math.min(limit, 500));
+    ).bind(...src.binds, ...binds, Math.min(limit, 500));
     const t0 = Date.now();
     const out = await _d1Retry(() => stmt.all());
     const elapsed = Date.now() - t0;
@@ -2070,7 +2129,7 @@ async function _fetchViaNflCardDbUncached(db, cleaned, terms, limit, source, cac
     // rows_read is what D1 charges for, and it is nothing like rows returned:
     // a search returning 3 sales can read millions on the way to finding them.
     // Logging both is what makes the difference visible.
-    const read = (out && out.meta && Number(out.meta.rows_read)) || 0;
+    const read = src.read + ((out && out.meta && Number(out.meta.rows_read)) || 0);
     _d1Usage.queries++;
     _d1Usage.rowsRead += read;
     console.log(`[NflCardDB] "${cleaned}" -> ${rows.length} sales, `
@@ -4971,13 +5030,20 @@ async function _aliasReady(db) {
   try {
     const r = await db.prepare(
       `SELECT (SELECT COUNT(*) FROM ${ALIAS_TABLE})   AS rows_,
-              (SELECT COALESCE(SUM(n), 0) FROM ${ALIAS_TABLE}) AS covered,
-              (SELECT COUNT(*) FROM sales
-                WHERE player IS NOT NULL AND player <> '' AND sold_date > ?) AS total`
-    ).bind(since).first();
+              (SELECT COALESCE(SUM(n), 0) FROM ${ALIAS_TABLE}) AS covered`
+    ).first();
     rows = (r && r.rows_) || 0;
     covered = (r && r.covered) || 0;
-    total = (r && r.total) || 0;
+    // Counted once a day: it reads 2.8 million rows, and was read 100 times a
+    // day while the alias table stayed short of its share. (Not from `daily`:
+    // nothing has written that table since October 2026.)
+    const totalKey = `aliastotal:v1:${since}`;
+    const kept = await cacheGet(totalKey);
+    total = (kept && kept.n) || 0;
+    if (!total && rows >= ALIAS_MIN_ROWS) {
+      total = ((await db.prepare("SELECT COUNT(*) AS n FROM sales WHERE player IS NOT NULL AND player <> '' AND sold_date > ?").bind(since).first()) || {}).n || 0;
+      if (total) cachePut(totalKey, { n: total }, 26 * 3600);
+    }
     ready = rows >= ALIAS_MIN_ROWS && total > 0 && (covered / total) >= ALIAS_MIN_COVERAGE;
   } catch (_) {
     ready = false;   // table not created yet — old path, no error to the reader
@@ -25060,7 +25126,7 @@ app.post('/api/admin/game/swap', async (req, res) => {
   } catch (err) { _gameFail(res, 'swap', err); }
 });
 
-module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, PARTNER_REWARD_COUNTRIES, PARTNER_V4_FROM, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml, renderRookieClass: PRICE_CORE.renderRookieClass } };
+module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, fetchViaNflCardDb, _salesFrom, _salesSearchReset, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, PARTNER_REWARD_COUNTRIES, PARTNER_V4_FROM, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml, renderRookieClass: PRICE_CORE.renderRookieClass } };
 
 // Node.js (local / Render): connect to DB then bind to a port as usual.
 // In Cloudflare Workers, worker.js handles startup via the fetch adapter.
