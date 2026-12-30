@@ -54,6 +54,8 @@ function parseParallels(text) {
   for (let line of text.split(/\n|,(?![^()]*\))(?!\d{3}\b)/)) {
     line = line.replace(/^\s*[-•*]\s*/, '').replace(ODDS, '').trim();
     if (!line || /^(tba|none|n\/a)$/i.test(line) || /^parallels?:?$/i.test(line)) continue;
+    // "/199 or less", "/49 or /15": the run differs by card, so none is given.
+    line = line.replace(/\s*#?\/\s*\d+\s+or\s+(?:less|fewer|#?\/?\s*\d+)\s*$/i, '');
     // A one-of-one first: read as "/1" it left "Inception - 1" as the name.
     const m = line.match(/^(.*?)\s*[-–]?\s*(?:#\s*)?1\s*\/\s*(1)\s*$/) || line.match(/^(.*?)\s*[-–]?\s*(?:#\s*)?\/\s*(\d+)\s*$/);
     // A leading year is the product's own ("2026 NFL Draft Pin"): the name is
@@ -66,7 +68,8 @@ function parseParallels(text) {
   return out;
 }
 
-const CARD_LINE = /^([A-Za-z0-9&]+(?:-[A-Za-z0-9&]+)*)\s+(.+?)\s+-\s+(.+?)$/;
+// Accents too: "B25-ÉP Émilien Pitre" was dropped.
+const CARD_LINE = /^([A-Za-zÀ-ÖØ-öø-ÿ0-9&]+(?:-[A-Za-zÀ-ÖØ-öø-ÿ0-9&]+)*)\s+(.+?)\s+-\s+(.+?)$/;
 // A line with a player and team but no number continues the card above it:
 // the second (or third) name on a dual card. Stored the way the existing
 // files store duals: "A/B", with the team once when both share it.
@@ -121,13 +124,17 @@ function parseCards(text) {
 // the block runs to the set's first card (or its odds or card count), not
 // to the first blank line, which kept only the first parallel of every set.
 function parallelLines(text) {
-  const at = text.search(/Parallels?\s*:/i);
+  // Autograph and relic sets call the same list "Versions:" (2026 Prizm).
+  const at = text.search(/\b(?:Parallels?|Versions)\s*:/i);
   if (at < 0) return '';
-  const lines = text.slice(at).replace(/^Parallels?\s*:\s*/i, '').split('\n');
+  const lines = text.slice(at).replace(/^(?:Parallels?|Versions)\s*:\s*/i, '').split('\n');
   const out = [];
   for (const raw of lines) {
     const line = raw.replace(/\s+/g, ' ').trim();
     if (!line) continue;
+    // "Base Auto /149 or less" in a Versions list is the card itself, not a
+    // parallel of it.
+    if (/^Versions/i.test(text.slice(at)) && /^base\b.*\bauto(?:graph)?s?\b/i.test(line)) continue;
     const m = CARD_LINE.exec(line);
     if (m && isNumber(m[1])) break;
     if (/^\d+\s+cards?\b|^odds\b|^print run\b|^(?:base|insert|autograph)s?\b.*\bchecklist$/i.test(line)) break;
