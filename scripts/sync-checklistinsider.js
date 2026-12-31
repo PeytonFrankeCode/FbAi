@@ -87,15 +87,25 @@ const lacksParallels = (doc) => (doc.sets || []).some(s => !(s.parallels || []).
 // half of ours; the same name wins, then the closest in size. -1 for none.
 const nameKey = (n) => slugify(n).replace(/-?(set|checklist)$/, '');
 function matchSetForParallels(ourSets, ourKeys, keys, theirs) {
-  let best = -1, bestScore = -1;
+  let best = -1, bestScore = -1, tied = false;
   ourKeys.forEach((ok, i) => {
     if (!ok.size || !keys.length) return;
     let ov = 0; for (const k of keys) if (ok.has(k)) ov++;
     if (ov < 0.8 * keys.length || ov < 0.5 * ok.size) return;
     const score = (nameKey(ourSets[i].name) === nameKey(theirs.name) ? 2 : 0) + ov / Math.max(ok.size, keys.length);
-    if (score > bestScore) { bestScore = score; best = i; }
+    if (score === bestScore) tied = true;
+    if (score > bestScore) { bestScore = score; best = i; tied = false; }
   });
-  return best;
+  // Several sets with the very same players and numbers (Immaculate's rookie
+  // relics) and none of that name: no telling which, so none.
+  return tied && bestScore < 2 ? -1 : best;
+}
+// Some of our products hold each version as a set of its own ("Rookie Pigskin
+// Commissioner"). Their versions are then no parallels of anything: on
+// Immaculate they landed on Rookie Numbers, a set with the same players.
+function versionsAreSets(ourSets, theirs) {
+  const names = new Set((ourSets || []).map(s => nameKey(s.name)));
+  return (theirs.parallels || []).some(x => names.has(nameKey(`${theirs.name} ${x.name}`)));
 }
 function fillParallels(ours, theirs, fromHere) {
   const tp = (theirs.parallels || []), op = (ours.parallels || []);
@@ -263,7 +273,7 @@ if (require.main === module) (async () => {
       const fromHere = /checklistinsider/i.test(String(doc.note || ''));
       const parSets = (doc.sets || []).map(s => ({ ...s }));
       let nPar = 0, setsPar = 0;
-      const givePar = (i, s) => { const n = fillParallels(parSets[i], s, fromHere); if (n > 0) { nPar += n; setsPar++; } };
+      const givePar = (i, s) => { if (versionsAreSets(doc.sets, s)) return; const n = fillParallels(parSets[i], s, fromHere); if (n > 0) { nPar += n; setsPar++; } };
       const ourKeys = (doc.sets || []).map(o => new Set((o.cards || []).map(cardKey)));
       const parMatch = (keys, s) => matchSetForParallels(doc.sets || [], ourKeys, keys, s);
       for (const s of sets) {
@@ -329,4 +339,4 @@ if (require.main === module) (async () => {
                     : '\nreport only; --write to apply');
 })().catch(e => { console.error(e); process.exit(1); });
 
-module.exports = { matchSetForParallels, fillParallels, cardKey, nameWords, sameProductWords };
+module.exports = { versionsAreSets, matchSetForParallels, fillParallels, cardKey, nameWords, sameProductWords };

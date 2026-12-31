@@ -104,5 +104,23 @@ const runs = parsePage(`<h2>2026 Panini Immaculate Football Checklist</h2><h3>Ba
 check('a print run after the team is the card\'s run, not the team\'s name', runs[0].team === 'LSU Tigers' && runs[0].printRun === 60 && runs[0].rookie === true
   && runs[1].team === 'Dallas Cowboys/Detroit Lions' && runs[1].printRun === 15 && runs[2].team === 'Los Angeles Lakers/Philadelphia 76ers' && !('printRun' in runs[2]), JSON.stringify(runs));
 
+// Dec 31, 2026: lists run together with semicolons, a bracket missing from the
+// odds, and "Base /5" among a set's Versions.
+const { parseParallels: pp, parallelLines: pl2 } = require('../scripts/import-checklistinsider');
+check('"Red /10; Orange /5; Gold 1/1." is three parallels, and broken odds are not part of a name',
+  JSON.stringify(pp('Red /10; Orange /5; Gold 1/1.').map(x => [x.name, x.printRun])) === '[["Red",10],["Orange",5],["Gold",1]]' && pp('Padparadscha 1:14,423)')[0].name === 'Padparadscha');
+check('  ...and "Base /5" in a Versions list is the card, not a parallel', pl2('Versions:\nBase /5\nBrand Logos /15\n1 Abdul Carter - New York Giants') === 'Brand Logos /15');
+check('  ...odds before "Jumbo", a full stop after the odds and a heading in the list are not part of a name',
+  JSON.stringify(pp('Gold Geometric Refractor /50 (1:31 Breaker) Jumbo\nSuperFractor 1/1 (1:975).\nBreaker Parallels: Geometric Refractor\nJumbo/FDI Exclusive Parallels').map(x => [x.name, x.printRun])) === '[["Gold Geometric Refractor",50],["SuperFractor",1],["Geometric Refractor",null]]');
+{
+  const m = require('../scripts/sync-checklistinsider.js').matchSetForParallels, k = new Set(['1|a', '2|b']);
+  check('two sets of ours with the same cards and neither of that name: no guess', m([{ name: 'Rookie Numbers' }, { name: 'Rookie Gloves' }], [k, k], ['1|a', '2|b'], { name: 'Rookie Shoes' }) === -1
+    && m([{ name: 'Rookie Numbers' }, { name: 'Rookie Gloves' }], [k, k], ['1|a', '2|b'], { name: 'Rookie Gloves' }) === 1);
+}
+const { versionsAreSets } = require('../scripts/sync-checklistinsider.js');
+check('versions we hold as sets of their own are not parallels of another set',
+  versionsAreSets([{ name: 'Rookie Numbers' }, { name: 'Rookie Pigskin Laces' }], { name: 'Rookie Pigskin', parallels: [{ name: 'Laces' }] })
+  && !versionsAreSets([{ name: 'Rookie Numbers' }], { name: 'Rookie Numbers', parallels: [{ name: 'Gold' }] }));
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checklistinsider-parse checks passed');
 process.exit(failures ? 1 : 0);

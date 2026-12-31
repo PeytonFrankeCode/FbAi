@@ -13,11 +13,56 @@
       "totalCards": 35,
       "parallels": [
         {
-          "name": "1 Paige Bueckers",
+          "name": "Donuts",
           "printRun": null
+        },
+        {
+          "name": "Diamond Plate",
+          "printRun": null
+        },
+        {
+          "name": "Panini",
+          "printRun": null
+        },
+        {
+          "name": "Red/White/Blue",
+          "printRun": null
+        },
+        {
+          "name": "Swirl",
+          "printRun": 199
+        },
+        {
+          "name": "Lightning Spokes",
+          "printRun": 99
+        },
+        {
+          "name": "Red",
+          "printRun": 50
+        },
+        {
+          "name": "Blue",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Green",
+          "printRun": 5
+        },
+        {
+          "name": "Black",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "2",
           "player": "KK Arnold",
@@ -182,6 +227,11 @@
           "number": "34",
           "player": "Nika Muhl",
           "team": ""
+        },
+        {
+          "number": "35",
+          "player": "Andre Jackson Jr.",
+          "team": ""
         }
       ]
     },
@@ -192,11 +242,56 @@
       "totalCards": 15,
       "parallels": [
         {
-          "name": "36 Breanna Stewart",
+          "name": "Donuts",
           "printRun": null
+        },
+        {
+          "name": "Diamond Plate",
+          "printRun": null
+        },
+        {
+          "name": "Panini",
+          "printRun": null
+        },
+        {
+          "name": "Red/White/Blue",
+          "printRun": null
+        },
+        {
+          "name": "Swirl",
+          "printRun": 199
+        },
+        {
+          "name": "Lightning Spokes",
+          "printRun": 99
+        },
+        {
+          "name": "Red",
+          "printRun": 50
+        },
+        {
+          "name": "Blue",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Green",
+          "printRun": 5
+        },
+        {
+          "name": "Black",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "36",
+          "player": "Breanna Stewart",
+          "team": ""
+        },
         {
           "number": "37",
           "player": "Jen Rizzotti",
@@ -261,6 +356,11 @@
           "number": "49",
           "player": "Katie Lou Samuelson",
           "team": ""
+        },
+        {
+          "number": "50",
+          "player": "Paige Bueckers",
+          "team": ""
         }
       ]
     },
@@ -271,11 +371,56 @@
       "totalCards": 5,
       "parallels": [
         {
-          "name": "1 Breanna Stewart",
+          "name": "Donuts",
           "printRun": null
+        },
+        {
+          "name": "Diamond Plate",
+          "printRun": null
+        },
+        {
+          "name": "Panini",
+          "printRun": null
+        },
+        {
+          "name": "Red/White/Blue",
+          "printRun": null
+        },
+        {
+          "name": "Swirl",
+          "printRun": 199
+        },
+        {
+          "name": "Lightning Spokes",
+          "printRun": 99
+        },
+        {
+          "name": "Red",
+          "printRun": 50
+        },
+        {
+          "name": "Blue",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Green",
+          "printRun": 5
+        },
+        {
+          "name": "Black",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "1",
+          "player": "Breanna Stewart",
+          "team": ""
+        },
         {
           "number": "2",
           "player": "Maya Moore",
@@ -290,6 +435,11 @@
           "number": "4",
           "player": "Richard Hamilton",
           "team": ""
+        },
+        {
+          "number": "5",
+          "player": "Ray Allen",
+          "team": ""
         }
       ]
     },
@@ -300,11 +450,56 @@
       "totalCards": 10,
       "parallels": [
         {
-          "name": "1 Paige Bueckers",
+          "name": "Donuts",
           "printRun": null
+        },
+        {
+          "name": "Diamond Plate",
+          "printRun": null
+        },
+        {
+          "name": "Panini",
+          "printRun": null
+        },
+        {
+          "name": "Red/White/Blue",
+          "printRun": null
+        },
+        {
+          "name": "Swirl",
+          "printRun": 199
+        },
+        {
+          "name": "Lightning Spokes",
+          "printRun": 99
+        },
+        {
+          "name": "Red",
+          "printRun": 50
+        },
+        {
+          "name": "Blue",
+          "printRun": 25
+        },
+        {
+          "name": "Gold",
+          "printRun": 10
+        },
+        {
+          "name": "Green",
+          "printRun": 5
+        },
+        {
+          "name": "Black",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "2",
           "player": "Sarah Strong",
@@ -344,6 +539,11 @@
           "number": "9",
           "player": "Sue Bird",
           "team": ""
+        },
+        {
+          "number": "10",
+          "player": "Diana Taurasi",
+          "team": ""
         }
       ]
     },
@@ -354,11 +554,36 @@
       "totalCards": 15,
       "parallels": [
         {
-          "name": "1 Alex Karaban",
+          "name": "Holo",
           "printRun": null
+        },
+        {
+          "name": "Pink Camo",
+          "printRun": null
+        },
+        {
+          "name": "Neon Green",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkles",
+          "printRun": null
+        },
+        {
+          "name": "Silver Vinyl",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Vinyl",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "1",
+          "player": "Alex Karaban",
+          "team": ""
+        },
         {
           "number": "2",
           "player": "Aidan Mahaney",
@@ -423,6 +648,11 @@
           "number": "14",
           "player": "Sarah Strong",
           "team": ""
+        },
+        {
+          "number": "15",
+          "player": "Jim Calhoun",
+          "team": ""
         }
       ]
     },
@@ -433,6 +663,11 @@
       "totalCards": 5,
       "parallels": [],
       "cards": [
+        {
+          "number": "CB-1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "CB-2",
           "player": "Breanna Stewart",
@@ -447,6 +682,11 @@
           "number": "CB-4",
           "player": "Sarah Strong",
           "team": ""
+        },
+        {
+          "number": "CB-5",
+          "player": "Alex Karaban",
+          "team": ""
         }
       ]
     },
@@ -457,11 +697,36 @@
       "totalCards": 10,
       "parallels": [
         {
-          "name": "TH-1 Paige Bueckers",
+          "name": "Holo",
           "printRun": null
+        },
+        {
+          "name": "Pink Camo",
+          "printRun": null
+        },
+        {
+          "name": "Neon Green",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkles",
+          "printRun": null
+        },
+        {
+          "name": "Silver Vinyl",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Vinyl",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "TH-1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "TH-2",
           "player": "Sarah Strong",
@@ -501,6 +766,11 @@
           "number": "TH-9",
           "player": "Geno Auriemma",
           "team": ""
+        },
+        {
+          "number": "TH-10",
+          "player": "Dan Hurley",
+          "team": ""
         }
       ]
     },
@@ -511,11 +781,36 @@
       "totalCards": 4,
       "parallels": [
         {
-          "name": "F-1 Paige Bueckers",
+          "name": "Holo",
           "printRun": null
+        },
+        {
+          "name": "Pink Camo",
+          "printRun": null
+        },
+        {
+          "name": "Neon Green",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkles",
+          "printRun": null
+        },
+        {
+          "name": "Silver Vinyl",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Vinyl",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "F-1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "F-2",
           "player": "Breanna Stewart",
@@ -524,6 +819,11 @@
         {
           "number": "F-3",
           "player": "Diana Taurasi",
+          "team": ""
+        },
+        {
+          "number": "F-4",
+          "player": "Ray Allen",
           "team": ""
         }
       ]
@@ -535,6 +835,11 @@
       "totalCards": 5,
       "parallels": [],
       "cards": [
+        {
+          "number": "OC-1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "OC-2",
           "player": "Sarah Strong",
@@ -549,6 +854,11 @@
           "number": "OC-4",
           "player": "Diana Taurasi",
           "team": ""
+        },
+        {
+          "number": "OC-5",
+          "player": "Ray Allen",
+          "team": ""
         }
       ]
     },
@@ -559,11 +869,36 @@
       "totalCards": 5,
       "parallels": [
         {
-          "name": "SO-1 Sarah Strong",
+          "name": "Holo",
           "printRun": null
+        },
+        {
+          "name": "Pink Camo",
+          "printRun": null
+        },
+        {
+          "name": "Neon Green",
+          "printRun": null
+        },
+        {
+          "name": "White Sparkles",
+          "printRun": null
+        },
+        {
+          "name": "Silver Vinyl",
+          "printRun": 10
+        },
+        {
+          "name": "Gold Vinyl",
+          "printRun": 1
         }
       ],
       "cards": [
+        {
+          "number": "SO-1",
+          "player": "Sarah Strong",
+          "team": ""
+        },
         {
           "number": "SO-2",
           "player": "Isaiah Abraham",
@@ -578,6 +913,11 @@
           "number": "SO-4",
           "player": "Azzi Fudd",
           "team": ""
+        },
+        {
+          "number": "SO-5",
+          "player": "Jana El Alfy",
+          "team": ""
         }
       ]
     },
@@ -588,6 +928,11 @@
       "totalCards": 6,
       "parallels": [],
       "cards": [
+        {
+          "number": "T-1",
+          "player": "Paige Bueckers",
+          "team": ""
+        },
         {
           "number": "T-2",
           "player": "Alex Karaban",
@@ -606,6 +951,11 @@
         {
           "number": "T-5",
           "player": "Solo Ball",
+          "team": ""
+        },
+        {
+          "number": "T-6",
+          "player": "Hassan Diarra",
           "team": ""
         }
       ]
