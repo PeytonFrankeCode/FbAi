@@ -1476,7 +1476,10 @@ export default {
         const h = new Headers(request.headers);
         h.set('x-visitor-kind', String(visitorKind || ''));
         h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));
-        apiRequest = new Request(request, { headers: h }); // keeps a POST's body
+        // From the address, never from `request`: its body was read into
+        // bodyBuffer above, and copying a read request throws. That lost
+        // every visit from Dec 30, 18:22 UTC to Dec 31, 2026.
+        apiRequest = new Request(request.url, { method: request.method, headers: h });
       }
       if (url.pathname === '/api/game/next') {
         const h = new Headers(request.headers);
