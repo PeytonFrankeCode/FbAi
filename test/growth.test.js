@@ -34,9 +34,13 @@ const call = (p, { method = 'GET', token, body } = {}) => fetch(base + p, {
     // Analytics takes for where the visit came from.
     check('no analytics event sends `source`, `medium` or `campaign`', !/(?:gtag\('event'|_installTrack\()[^;{}\n]*\{(?:[^}\n]*,)?\s*(?:source|medium|campaign)\s*[,:}]/.test(read('public/app.js')));
     check('a crawler or hosting network is not counted as a visit', /!_SEARCH_BOTS\.has\(kind\) && kind !== 'datacenter'\) await _growthBump\(src, 'visits'\)/.test(read('server.js')));
-    check('  ...and the Worker says which it is without losing the POST body', /'\/api\/growth\/visit' \|\| EBAY_LIVE_PATHS[\s\S]{0,420}new Request\(request, \{ headers: h \}\)/.test(read('worker.js')));
-    const kept = new Request(new Request('https://x.test/api/growth/visit', { method: 'POST', body: '{"src":"a"}' }), { headers: new Headers({ 'x-visitor-kind': 'human' }) });
-    check('  ...as that kind of copy keeps it', kept.method === 'POST' && (await kept.text()) === '{"src":"a"}');
+    // Run the Worker's own lines on a POST whose body it has already read, as
+    // it does for every API call: a copy of a read request throws.
+    const wk = read('worker.js'), from = wk.indexOf("      const bodyBuffer = ['GET', 'HEAD']"), to = wk.indexOf("      if (url.pathname === '/api/game/next')", from);
+    const run = new (Object.getPrototypeOf(async function () {}).constructor)('request', 'url', 'visitorKind', 'EBAY_LIVE_PATHS', wk.slice(from, to) + '\nreturn { apiRequest, bodyBuffer };');
+    const post = new Request('https://x.test/api/growth/visit', { method: 'POST', body: '{"src":"a"}', headers: { 'x-visitor-kind': 'faked' } });
+    const got = from > 0 && to > from ? await run(post, new URL(post.url), 'human', new Set(['/api/search'])).catch(e => ({ err: e.message })) : { err: 'lines not found' };
+    check('the Worker passes a visit on with its body, and says what kind of visitor it is', !got.err && got.apiRequest.method === 'POST' && got.apiRequest.headers.get('x-visitor-kind') === 'human' && String(got.bodyBuffer) === '{"src":"a"}', got.err);
 
     // How a real visit's ads went (Nov 2026): one of five outcomes, nothing else.
     const a1 = await call('/api/growth/ads', { method: 'POST', body: { r: 'open-timeout' } });
