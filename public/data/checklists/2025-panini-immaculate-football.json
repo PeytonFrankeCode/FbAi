@@ -908,8 +908,9 @@
         {
           "number": "11",
           "player": "Fred Taylor",
-          "team": "Jacksonville Jaguars /1",
-          "note": "no base"
+          "team": "Jacksonville Jaguars",
+          "note": "no base",
+          "printRun": 1
         }
       ]
     },
@@ -2523,14 +2524,16 @@
         {
           "number": "17",
           "player": "Braelon Allen",
-          "team": "New York Jets /1",
-          "note": "no base"
+          "team": "New York Jets",
+          "note": "no base",
+          "printRun": 1
         },
         {
           "number": "20",
           "player": "Jonnu Smith",
-          "team": "Pittsburgh Steelers /1",
-          "note": "no base"
+          "team": "Pittsburgh Steelers",
+          "note": "no base",
+          "printRun": 1
         }
       ]
     },
@@ -2763,7 +2766,9 @@
         },
         {
           "number": "45",
-          "player": "Amari Cooper Buffalo Bills /99"
+          "player": "Amari Cooper",
+          "team": "Buffalo Bills",
+          "printRun": 99
         },
         {
           "number": "46",
@@ -5859,7 +5864,7 @@
         },
         {
           "number": "12",
-          "player": "Bijan Robinson /Brian Robinson Jr.",
+          "player": "Bijan Robinson/Brian Robinson Jr.",
           "team": "Atlanta Falcons/San Francisco 49ers"
         },
         {
@@ -5919,7 +5924,7 @@
         },
         {
           "number": "24",
-          "player": "DJ Moore /Drake London",
+          "player": "DJ Moore/Drake London",
           "team": "Chicago Bears/Atlanta Falcons"
         },
         {
@@ -8293,122 +8298,122 @@
       "cards": [
         {
           "number": "1",
-          "player": "Tyreek Hill Kansas City Chiefs/",
-          "team": "Miami Dolphins",
+          "player": "Tyreek Hill",
+          "team": "Kansas City Chiefs/Miami Dolphins",
           "printRun": 99
         },
         {
           "number": "2",
-          "player": "Aaron Rodgers Green Bay Packers/",
-          "team": "Pittsburgh Steelers",
+          "player": "Aaron Rodgers",
+          "team": "Green Bay Packers/Pittsburgh Steelers",
           "printRun": 99
         },
         {
           "number": "3",
-          "player": "DK Metcalf Seattle Seahawks/",
-          "team": "Pittsburgh Steelers",
+          "player": "DK Metcalf",
+          "team": "Seattle Seahawks/Pittsburgh Steelers",
           "printRun": 99
         },
         {
           "number": "4",
-          "player": "Cooper Kupp Los Angeles Rams/",
-          "team": "Seattle Seahawks",
+          "player": "Cooper Kupp",
+          "team": "Los Angeles Rams/Seattle Seahawks",
           "printRun": 99
         },
         {
           "number": "5",
-          "player": "Jared Goff Los Angeles Rams/",
-          "team": "Detroit Lions",
+          "player": "Jared Goff",
+          "team": "Los Angeles Rams/Detroit Lions",
           "printRun": 99
         },
         {
           "number": "6",
-          "player": "Matthew Stafford Detroit Lions/",
-          "team": "Los Angeles Rams",
+          "player": "Matthew Stafford",
+          "team": "Detroit Lions/Los Angeles Rams",
           "printRun": 99
         },
         {
           "number": "7",
-          "player": "George Pickens Pittsburgh Steelers/",
-          "team": "Dallas Cowboys",
+          "player": "George Pickens",
+          "team": "Pittsburgh Steelers/Dallas Cowboys",
           "printRun": 99
         },
         {
           "number": "8",
-          "player": "Saquon Barkley New York Giants/",
-          "team": "Philadelphia Eagles",
+          "player": "Saquon Barkley",
+          "team": "New York Giants/Philadelphia Eagles",
           "printRun": 99
         },
         {
           "number": "9",
-          "player": "Geno Smith New York Jets/",
-          "team": "Las Vegas Raiders",
+          "player": "Geno Smith",
+          "team": "New York Jets/Las Vegas Raiders",
           "printRun": 99
         },
         {
           "number": "10",
-          "player": "Deebo Samuel San Francisco 49ers/",
-          "team": "Washington Commanders",
+          "player": "Deebo Samuel",
+          "team": "San Francisco 49ers/Washington Commanders",
           "printRun": 99
         },
         {
           "number": "11",
-          "player": "Josh Jacobs Las Vegas Raiders/",
-          "team": "Green Bay Packers",
+          "player": "Josh Jacobs",
+          "team": "Las Vegas Raiders/Green Bay Packers",
           "printRun": 99
         },
         {
           "number": "12",
-          "player": "Baker Mayfield Cleveland Browns/",
-          "team": "Tampa Bay Buccaneers",
+          "player": "Baker Mayfield",
+          "team": "Cleveland Browns/Tampa Bay Buccaneers",
           "printRun": 99
         },
         {
           "number": "13",
-          "player": "Derrick Henry Tennessee Titans/",
-          "team": "Baltimore Ravens",
+          "player": "Derrick Henry",
+          "team": "Tennessee Titans/Baltimore Ravens",
           "printRun": 99
         },
         {
           "number": "14",
-          "player": "Joey Bosa Los Angeles Chargers/",
-          "team": "Buffalo Bills",
+          "player": "Joey Bosa",
+          "team": "Los Angeles Chargers/Buffalo Bills",
           "printRun": 99
         },
         {
           "number": "15",
-          "player": "Aaron Jones Green Bay Packers/",
-          "team": "Minnesota Vikings",
+          "player": "Aaron Jones",
+          "team": "Green Bay Packers/Minnesota Vikings",
           "printRun": 99
         },
         {
           "number": "16",
-          "player": "Justin Fields Chicago Bears/",
-          "team": "New York Jets",
+          "player": "Justin Fields",
+          "team": "Chicago Bears/New York Jets",
           "printRun": 99
         },
         {
           "number": "17",
-          "player": "Davante Adams Green Bay Packers/",
-          "team": "Los Angeles Rams",
+          "player": "Davante Adams",
+          "team": "Green Bay Packers/Los Angeles Rams",
           "printRun": 99
         },
         {
           "number": "18",
-          "player": "Najee Harris Pittsburgh Steelers/",
-          "team": "Los Angeles Chargers",
+          "player": "Najee Harris",
+          "team": "Pittsburgh Steelers/Los Angeles Chargers",
           "printRun": 99
         },
         {
           "number": "19",
-          "player": "Stefon Diggs Minnesota Vikings/",
-          "team": "New England Patriots",
+          "player": "Stefon Diggs",
+          "team": "Minnesota Vikings/New England Patriots",
           "printRun": 99
         },
         {
           "number": "20",
-          "player": "Russell Wilson Seattle Seahawks/",
-          "team": "New York Giants",
+          "player": "Russell Wilson",
+          "team": "Seattle Seahawks/New York Giants",
           "printRun": 99
         }
       ]
@@ -14574,120 +14579,6 @@
         }
       ],
       "parallels": []
-    },
-    {
-      "id": "past-and-present-materials-2",
-      "name": "Past and Present Materials",
-      "category": "memorabilia",
-      "totalCards": 20,
-      "parallels": [
-        {
-          "name": "Platinum 1",
-          "printRun": 1
-        }
-      ],
-      "cards": [
-        {
-          "number": "1",
-          "player": "Tyreek Hill",
-          "team": "Kansas City Chiefs/Miami Dolphins /99"
-        },
-        {
-          "number": "2",
-          "player": "Aaron Rodgers",
-          "team": "Green Bay Packers/Pittsburgh Steelers /99"
-        },
-        {
-          "number": "3",
-          "player": "DK Metcalf",
-          "team": "Seattle Seahawks/Pittsburgh Steelers /99"
-        },
-        {
-          "number": "4",
-          "player": "Cooper Kupp",
-          "team": "Los Angeles Rams/Seattle Seahawks /99"
-        },
-        {
-          "number": "5",
-          "player": "Jared Goff",
-          "team": "Los Angeles Rams/Detroit Lions /99"
-        },
-        {
-          "number": "6",
-          "player": "Matthew Stafford",
-          "team": "Detroit Lions/Los Angeles Rams /99"
-        },
-        {
-          "number": "7",
-          "player": "George Pickens",
-          "team": "Pittsburgh Steelers/Dallas Cowboys /99"
-        },
-        {
-          "number": "8",
-          "player": "Saquon Barkley",
-          "team": "New York Giants/Philadelphia Eagles /99"
-        },
-        {
-          "number": "9",
-          "player": "Geno Smith",
-          "team": "New York Jets/Las Vegas Raiders /99"
-        },
-        {
-          "number": "10",
-          "player": "Deebo Samuel",
-          "team": "San Francisco 49ers/Washington Commanders /99"
-        },
-        {
-          "number": "11",
-          "player": "Josh Jacobs",
-          "team": "Las Vegas Raiders/Green Bay Packers /99"
-        },
-        {
-          "number": "12",
-          "player": "Baker Mayfield",
-          "team": "Cleveland Browns/Tampa Bay Buccaneers /99"
-        },
-        {
-          "number": "13",
-          "player": "Derrick Henry",
-          "team": "Tennessee Titans/Baltimore Ravens /99"
-        },
-        {
-          "number": "14",
-          "player": "Joey Bosa",
-          "team": "Los Angeles Chargers/Buffalo Bills /99"
-        },
-        {
-          "number": "15",
-          "player": "Aaron Jones",
-          "team": "Green Bay Packers/Minnesota Vikings /99"
-        },
-        {
-          "number": "16",
-          "player": "Justin Fields",
-          "team": "Chicago Bears/New York Jets /99"
-        },
-        {
-          "number": "17",
-          "player": "Davante Adams",
-          "team": "Green Bay Packers/Los Angeles Rams /99"
-        },
-        {
-          "number": "18",
-          "player": "Najee Harris",
-          "team": "Pittsburgh Steelers/Los Angeles Chargers /99"
-        },
-        {
-          "number": "19",
-          "player": "Stefon Diggs",
-          "team": "Minnesota Vikings/New England Patriots /99"
-        },
-        {
-          "number": "20",
-          "player": "Russell Wilson",
-          "team": "Seattle Seahawks/New York Giants /99"
-        }
-      ]
     }
   ]
 }

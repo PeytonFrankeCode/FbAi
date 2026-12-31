@@ -320,7 +320,36 @@
       "name": "Base Autographs",
       "category": "autograph",
       "totalCards": 60,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Foil",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Foil",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Foil",
+          "printRun": 50
+        },
+        {
+          "name": "NCAA Foil",
+          "printRun": 26
+        },
+        {
+          "name": "Black Foil",
+          "printRun": 10
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 5
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1-A",
@@ -629,11 +658,28 @@
       "name": "Dual Autographs",
       "category": "autograph",
       "totalCards": 15,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "NCAA Foil",
+          "printRun": 26
+        },
+        {
+          "name": "Black Foil",
+          "printRun": 10
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 5
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "DA-BB",
-          "player": "DA-BB Cameron Boozer/Cayden Boozer",
+          "player": "Cameron Boozer/Cayden Boozer",
           "team": "Duke"
         },
         {
@@ -713,7 +759,20 @@
       "name": "Triple Autographs",
       "category": "autograph",
       "totalCards": 6,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Black Foil",
+          "printRun": 10
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 5
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "TA-BWS",
@@ -752,7 +811,24 @@
       "name": "Base Autograph Relics",
       "category": "autograph",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "NCAA Foil",
+          "printRun": 26
+        },
+        {
+          "name": "Black Foil",
+          "printRun": 10
+        },
+        {
+          "name": "Red Foil",
+          "printRun": 5
+        },
+        {
+          "name": "FoilFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1-AR",

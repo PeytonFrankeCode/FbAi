@@ -1783,8 +1783,8 @@
       "totalCards": 26,
       "parallels": [
         {
-          "name": "Platinum 1/1.",
-          "printRun": null
+          "name": "Platinum",
+          "printRun": 1
         }
       ],
       "cards": [
@@ -3357,6 +3357,11 @@
           "number": "TCRPA-VG",
           "player": "Vaughn Grissom",
           "team": "Atlanta Braves"
+        },
+        {
+          "number": "TCRPA-FÁL",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
         }
       ]
     },
@@ -6249,8 +6254,8 @@
         },
         {
           "number": "EP-90MD",
-          "player": "Eury Perez/FÁ-1958 Francisco Alvarez/FÁ-1968 Francisco Alvarez/FÁ-1970 Francisco Alvarez/FÁ-1974 Francisco Alvarez/FÁ-1984 Francisco Alvarez",
-          "team": "Miami Marlins/New York Mets/New York Mets/New York Mets/New York Mets/New York Mets"
+          "player": "Eury Perez",
+          "team": "Miami Marlins"
         },
         {
           "number": "GH-1977",
@@ -6576,6 +6581,31 @@
           "number": "VG-94FS",
           "player": "Vaughn Grissom",
           "team": "Atlanta Braves"
+        },
+        {
+          "number": "FÁ-1958",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FÁ-1968",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FÁ-1970",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FÁ-1974",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
+        },
+        {
+          "number": "FÁ-1984",
+          "player": "Francisco Alvarez",
+          "team": "New York Mets"
         }
       ]
     },
