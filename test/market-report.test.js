@@ -54,7 +54,7 @@ store.set('soldstats:last:30', JSON.stringify(month30));
       /href="https:\/\/thecardhuddle\.com\/\?q=2024%20Prizm%20Bo%20Nix%20%23309&amp;utm_source=report/.test(r.text)
       && /ebay\.com\/itm\/123456789\?[^"]*campid=5339145753[^"]*customid=market-report/.test(r.text) && /View on eBay/.test(r.text));
     check('  ...indexable, with Article structured data and one labelled ad unit',
-      /<meta name="robots" content="index, follow">/.test(r.text) && /"@type":"Article"/.test(r.text)
+      /<meta name="robots" content="index, follow, max-image-preview:large">/.test(r.text) && /"@type":"Article"/.test(r.text)
       && (r.text.match(/data-ad-slot="4442737418"/g) || []).length === 1 && /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/.test(r.text));
 
     // Kept as it stood: next week's boards change, this week's page does not.

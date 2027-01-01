@@ -85,6 +85,25 @@ else {
   // Owner, Dec 2026: "it should just be the players".
   check('basketball and baseball sales are stored under the list\'s player, as the checklists spell it', /\nVictor Wembanyama \| Ken Griffey Jr\. \| None$/.test(pyOut), pyOut);
 }
+// One collection a day, even when the vendor's allowance is bigger than what a
+// run spends (1 Jan 2027: a second start bought the same 9,620 sales again).
+// The collector itself runs, with the vendor and the database stood in for.
+let twice = '';
+try {
+  twice = execFileSync('python3', ['-c', [
+    'import importlib.util, sqlite3',
+    `spec = importlib.util.spec_from_file_location("c", ${JSON.stringify(path.join(ROOT, 'scripts', 'collect-sold-cardapi.py'))})`,
+    'm = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)',
+    'db = sqlite3.connect(":memory:"); m.d1 = lambda q: db.execute(q).fetchall()',
+    'runs = []; spend = [0, 300]',
+    'def day():\n    runs.append(1); return (spend[1], spend[0], "")',
+    'm.process_day = day; m.allowance_left = lambda: 41473; m.log = lambda s: None; m.MATURE_DAYS = 14',
+    'a = m.main(); n1 = len(runs); spend[:] = [7000, 8520]; b = m.main(); n2 = len(runs); c = m.main()',
+    'print(a, n1, b, n2, c, len(runs))',
+  ].join('\n')], { encoding: 'utf8', env: { ...process.env, CARD_API_KEY: 'x', CLOUDFLARE_API_TOKEN: 'x', CLOUDFLARE_ACCOUNT_ID: 'x', CARDAPI_PLAN: 'starter', DRY_RUN: '', CARDAPI_DAY: undefined, CARDAPI_FIX: '', CARDAPI_MODE: '', GITHUB_EVENT_NAME: '', GITHUB_STEP_SUMMARY: '' }, timeout: 120000 }).trim();
+} catch (e) { twice = 'python failed: ' + String(e.stderr || e.message).slice(-300); }
+if (/No module named '?nflcarddb|python3: not found|ENOENT/.test(twice)) console.log('SKIP  a second start the same day collects nothing (NflCardDB is not installed here)');
+else check('a run that got next to nothing is tried again, and after a full one the day is done', /^1 2 0 4 0 4$/.test(twice), twice);
 check('...at collection and, once, for the sales already stored', /r\["player"\] = list_player\(/.test(py) && /UPDATE sales SET player = /.test(py));
 console.log(failures ? `\n${failures} cardapi check(s) failed` : '\nall cardapi checks passed');
 process.exit(failures ? 1 : 0);

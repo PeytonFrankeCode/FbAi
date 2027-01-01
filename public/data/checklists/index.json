@@ -391,6 +391,16 @@
       "note": "Built from the published checklist at checklistinsider.com."
     },
     {
+      "id": "2026-panini-prizm-football",
+      "name": "2026 Panini Prizm Football",
+      "year": 2026,
+      "brand": "Panini Prizm",
+      "sport": "Football",
+      "setCount": 23,
+      "totalCards": 1063,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2026-topps-chrome-football",
       "name": "2026 Topps Chrome Football",
       "year": 2026,
@@ -1384,8 +1394,8 @@
       "year": 2025,
       "brand": "Panini Immaculate",
       "sport": "Football",
-      "setCount": 90,
-      "totalCards": 2687
+      "setCount": 89,
+      "totalCards": 2667
     },
     {
       "id": "2025-panini-impeccable-football",

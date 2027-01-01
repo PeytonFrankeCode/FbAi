@@ -2267,7 +2267,44 @@
       "name": "Best of 2023 Refractor Autographs",
       "category": "autograph",
       "totalCards": 98,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold Geometric",
+          "printRun": 50
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Geometric",
+          "printRun": 25
+        },
+        {
+          "name": "Teal Geometric",
+          "printRun": 15
+        },
+        {
+          "name": "Red Geometric",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Lava Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "White Geometric",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "B23-AB",

@@ -17,7 +17,7 @@ const check = (label, ok, detail) => {
 };
 
 (async () => {
-  const { pricedPageKey, filterSitemap, RobotsNoindex } = await import(path.join(__dirname, '..', 'worker.js'));
+  const { pricedPageKey, filterSitemap, newRelease, RobotsNoindex } = await import(path.join(__dirname, '..', 'worker.js'));
 
   check('product, set and player pages need a price block, under the key it is built with',
     pricedPageKey('/sets/2024-panini-prizm-football/') === 'set:2024-panini-prizm-football'
@@ -63,6 +63,18 @@ const check = (label, ok, detail) => {
   check('an empty map (a KV failure) removes only the pruned kinds, rather than de-indexing the site',
     noMap === filterSitemap(xml, null) && !noMap.includes('/basketball/') && (noMap.match(/<loc>/g) || []).length === (xml.match(/<loc>/g) || []).length - 1);
 
+  // A new set is looked for before it has sold (2026 Prizm, Dec 2026).
+  const dec = Date.UTC(2026, 11, 30), jul = Date.UTC(2027, 6, 31), aug = Date.UTC(2027, 7, 1);
+  const prizm = '/sets/2026-panini-prizm-football/';
+  check('this season\'s sets are offered to search before they have prices, until the next August',
+    newRelease(prizm, dec) && newRelease(prizm, jul) && !newRelease(prizm, aug) && newRelease('/sets/2027-topps-football', aug));
+  check('  ...but not last season\'s, one-school sets, inserts, players, year hubs or other sports',
+    ['/sets/2025-panini-prizm-football/', '/sets/2026-onit-athlete-texas-football/', '/sets/2026-panini-prizm-football/downtown/',
+      '/players/bo-nix/', '/sets/2026/', '/basketball/sets/2026-27-topps-basketball/', '/baseball/sets/2026-topps-baseball/', '']
+      .every(p => !newRelease(p, dec)));
+  const fresh = xml.replace('1999-pacific-omega-football', '2026-panini-prizm-football');
+  check('  ...and the sitemap lists one', filterSitemap(fresh, blocks, dec).includes(prizm) && !filterSitemap(fresh, blocks, aug).includes(prizm));
+
   let content = null;
   new RobotsNoindex().element({ setAttribute: (k, v) => { if (k === 'content') content = v; } });
   check('an unpriced page\'s robots tag reads noindex, follow', content === 'noindex, follow');
@@ -72,7 +84,7 @@ const check = (label, ok, detail) => {
     /if \(url\.pathname === '\/sitemap\.xml' && resp\.status === 200\)[\s\S]{0,200}filterSitemap\(await resp\.text\(\), await priceBlocks\(env\)\)/.test(worker));
   check('  ...and marks an unpriced page noindex only when the map loaded',
     /unpriced = !!\(blocks && Object\.keys\(blocks\.pages\)\.length && !blocks\.pages\[key\]\)/.test(worker)
-      && /hideFromSearch = unpriced && !isEarner\(url\.pathname\)/.test(worker)
+      && /hideFromSearch = unpriced && !isEarner\(url\.pathname\) && !newRelease\(url\.pathname\)/.test(worker)
       && /if \(hideFromSearch \|\| pruned\) h\.set\('X-Robots-Tag', 'noindex, follow'\)/.test(worker)
       && /if \(hideFromSearch \|\| pruned\) out = new HTMLRewriter\(\)\.on\('meta\[name="robots"\]', new RobotsNoindex\(\)\)/.test(worker));
 
@@ -83,7 +95,7 @@ const check = (label, ok, detail) => {
   // is offered to search once it has an article or a report.
   check('Guides & News is noindex while it has no articles, and articles carry the ad tag',
     /noindex: !list\.length && !reportCard,/.test(server) && /ads: !preview, image, preview, noindex: preview(, track: preview \? null : a\.slug)? \}\);/.test(server)
-      && /\(opts\.noindex \? 'noindex, follow' : 'index, follow'\)/.test(server));
+      && /\(opts\.noindex \? 'noindex, follow' : 'index, follow, max-image-preview:large'\)/.test(server));
   const about = fs.readFileSync(path.join(__dirname, '..', 'public', 'about.html'), 'utf8');
   check('  ...and the About page says which pages are offered to search, and why',
     /Which pages we put in front of search engines/.test(about) && /href="\/news"/.test(about));

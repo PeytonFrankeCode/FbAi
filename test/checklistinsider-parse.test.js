@@ -37,6 +37,18 @@ check('the next set gets its own list, and its cards are not read as parallels',
 check('a list on one line, and one-of-ones, read right',
   JSON.stringify(parseParallels('Gold /50, Red /25, Black 1/1\nInception - 1/1\nPurple - /150'))
   === JSON.stringify([{ name: 'Gold', printRun: 50 }, { name: 'Red', printRun: 25 }, { name: 'Black', printRun: 1 }, { name: 'Inception', printRun: 1 }, { name: 'Purple', printRun: 150 }]));
+// 2026 Panini Prizm: autograph sets list "Versions:", not "Parallels:".
+const ver = parsePage(`<h3>Base Checklist</h3><div>1 card.</div><div>1 Sean Taylor - Washington Redskins</div><h3>Patch Autographs Checklist</h3><div>2 cards.</div><div>/199 or less.</div><div>Refer to the Downloads tab for the version breakdown.</div><div><span><em>Versions</em>:</span><br />
+Base Auto /149 or less<br />
+Preferred Silver /49 or /15<br />
+Silver Prizms /99 or less<br />
+Gold Prizms /10<br />
+Black Finite Prizms 1/1</div><div>1 Derrick Brooks - Tampa Bay Buccaneers /199<br />
+2 Joe Montana - San Francisco 49ers /25 (no base)</div><h3>Team Checklist</h3>`).find(s => s.name === 'Patch Autographs');
+check('a "Versions" list is read as parallels, without the base card, and a run that differs by card is left out',
+  ver && ver.cards.length === 2 && JSON.stringify(ver.parallels) === JSON.stringify([{ name: 'Preferred Silver', printRun: null }, { name: 'Silver Prizms', printRun: null }, { name: 'Gold Prizms', printRun: 10 }, { name: 'Black Finite Prizms', printRun: 1 }]), JSON.stringify(ver));
+const acc = parsePage('<h3>Base Checklist</h3><div>2 cards.</div><div>B25-EL Eli Willits - Washington Nationals<br />\nB25-ÉP Émilien Pitre - Tampa Bay Rays</div><h3>Team Checklist</h3>')[0];
+check('a card number with an accent is a card', acc && acc.cards.length === 2 && acc.cards[1].number === 'B25-ÉP' && acc.cards[1].player === 'Émilien Pitre', JSON.stringify(acc && acc.cards));
 // Which set of ours takes a list (2026 Topps Midnight: its Base and Base
 // Autographs share every number and player, and the Base list landed on the
 // autographs).
@@ -91,6 +103,24 @@ const runs = parsePage(`<h2>2026 Panini Immaculate Football Checklist</h2><h3>Ba
 3 Tyrese Maxey - Los Angeles Lakers/Philadelphia 76ers</p>`)[0].cards;
 check('a print run after the team is the card\'s run, not the team\'s name', runs[0].team === 'LSU Tigers' && runs[0].printRun === 60 && runs[0].rookie === true
   && runs[1].team === 'Dallas Cowboys/Detroit Lions' && runs[1].printRun === 15 && runs[2].team === 'Los Angeles Lakers/Philadelphia 76ers' && !('printRun' in runs[2]), JSON.stringify(runs));
+
+// Dec 31, 2026: lists run together with semicolons, a bracket missing from the
+// odds, and "Base /5" among a set's Versions.
+const { parseParallels: pp, parallelLines: pl2 } = require('../scripts/import-checklistinsider');
+check('"Red /10; Orange /5; Gold 1/1." is three parallels, and broken odds are not part of a name',
+  JSON.stringify(pp('Red /10; Orange /5; Gold 1/1.').map(x => [x.name, x.printRun])) === '[["Red",10],["Orange",5],["Gold",1]]' && pp('Padparadscha 1:14,423)')[0].name === 'Padparadscha');
+check('  ...and "Base /5" in a Versions list is the card, not a parallel', pl2('Versions:\nBase /5\nBrand Logos /15\n1 Abdul Carter - New York Giants') === 'Brand Logos /15');
+check('  ...odds before "Jumbo", a full stop after the odds and a heading in the list are not part of a name',
+  JSON.stringify(pp('Gold Geometric Refractor /50 (1:31 Breaker) Jumbo\nSuperFractor 1/1 (1:975).\nBreaker Parallels: Geometric Refractor\nJumbo/FDI Exclusive Parallels').map(x => [x.name, x.printRun])) === '[["Gold Geometric Refractor",50],["SuperFractor",1],["Geometric Refractor",null]]');
+{
+  const m = require('../scripts/sync-checklistinsider.js').matchSetForParallels, k = new Set(['1|a', '2|b']);
+  check('two sets of ours with the same cards and neither of that name: no guess', m([{ name: 'Rookie Numbers' }, { name: 'Rookie Gloves' }], [k, k], ['1|a', '2|b'], { name: 'Rookie Shoes' }) === -1
+    && m([{ name: 'Rookie Numbers' }, { name: 'Rookie Gloves' }], [k, k], ['1|a', '2|b'], { name: 'Rookie Gloves' }) === 1);
+}
+const { versionsAreSets } = require('../scripts/sync-checklistinsider.js');
+check('versions we hold as sets of their own are not parallels of another set',
+  versionsAreSets([{ name: 'Rookie Numbers' }, { name: 'Rookie Pigskin Laces' }], { name: 'Rookie Pigskin', parallels: [{ name: 'Laces' }] })
+  && !versionsAreSets([{ name: 'Rookie Numbers' }], { name: 'Rookie Numbers', parallels: [{ name: 'Gold' }] }));
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checklistinsider-parse checks passed');
 process.exit(failures ? 1 : 0);

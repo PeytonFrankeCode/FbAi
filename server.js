@@ -937,7 +937,7 @@ app.use(async (req, res, next) => {
   if (isAdminReq(req)) return next();
 
   const ip = String(req.headers['cf-connecting-ip'] || '').trim();
-  if (ip && (_captchaTrusted.get(ip) || 0) > Date.now()) { _noteCaptcha('trusted'); return next(); }
+  if (ip && (_captchaTrusted.get(ip) || 0) > Date.now()) { _noteCaptcha('trusted'); req.captchaPassed = true; return next(); }
   const token = String(req.headers['x-recaptcha-token'] || req.query.captcha || '');
   const v = await verifyRecaptcha(token, ip);
 
@@ -945,6 +945,7 @@ app.use(async (req, res, next) => {
   if (v.ok) {
     _noteCaptcha('pass');
     _partnerVisitFromSearch(req, v.score);
+    req.captchaPassed = true;
     if (ip) {
       if (_captchaTrusted.size >= RECAPTCHA_TRUST_MAX) _captchaTrusted.clear();
       _captchaTrusted.set(ip, Date.now() + RECAPTCHA_TRUST_MS);
@@ -982,6 +983,35 @@ app.use((req, res, next) => {
     retryAfter: hit.retryAfter,
   });
 });
+
+// ---- Searches are for people (Dec 30, 2026) ----
+//
+// Crawlers run our pages' own code, so opening a ?q= link made them search.
+// Facebook's crawler and Bing's made most of Dec 30's searches: 10,000 of the
+// 5,000 eBay Browse calls allowed a day were gone by 14:55 UTC (the auction
+// watcher stopped), and each sold search read the whole sales table, which D1
+// bills for ($4 on Dec 29). The Worker says what kind of visitor this is
+// (x-visitor-kind, which replaces anything the caller sent).
+//   a crawler or script  no search at all, sold or for sale
+//   a hosting network    sold prices, but no live eBay listings: it can be a
+//                        person on a VPN, who is told why. /api/search still
+//                        answers them when their reCAPTCHA check passes.
+const EBAY_LIVE_PATHS = ['/api/search', '/api/direct-search', '/api/variants', '/api/marketplace', '/api/price-estimate'];
+const _SEARCH_BOTS = new Set(['declaredBot', 'noUa', 'verifiedBot', 'blockedBot']);
+function _searchPeopleOnly(req, res, next) {
+  const kind = String(req.headers['x-visitor-kind'] || '');
+  if (!(_SEARCH_BOTS.has(kind) || kind === 'datacenter') || isAdminReq(req)) return next();
+  const p = req.baseUrl.toLowerCase();
+  if (kind === 'datacenter' && (req.captchaPassed || p === '/api/price-estimate'
+    || (p !== '/api/marketplace' && req.query.mode === 'sold'))) return next();
+  _noteLimited('search-not-people');
+  return res.json({ available: false, results: [], variants: [], total: 0, mock: false, mode: req.query.mode === 'sold' ? 'sold' : 'forsale',
+    searchType: 'exact', rateLimited: true,
+    rateLimitMessage: kind === 'datacenter'
+      ? 'Live eBay listings do not load on this network. If you use a VPN, turn it off and try again.'
+      : 'Searches are for people, not automated visitors.' });
+}
+app.use(EBAY_LIVE_PATHS, _searchPeopleOnly);
 
 // Cloudflare's edge handles compression automatically; only use locally.
 // Dynamic require keeps the package out of the Workers bundle (it pulls in
@@ -1981,6 +2011,59 @@ async function fetchViaNflCardDb(keywords, limit = 50, source = 'unknown') {
 }
 const _nflDbInflight = new Map();
 
+// ---- The title index (sales_search) ----
+//
+// A full-text index of sale titles, built and kept current by
+// scripts/build-sales-search.py (triggers on `sales`). Without it a search
+// reads the whole sales table, 2.3 million rows, whatever it finds; with it,
+// only the sales that hold the words. The index only narrows: the LIKE tests
+// still decide, so the results are the same.
+//
+// It is skipped when the words are so common that walking back from the
+// newest sale is the cheaper way ("prizm"), when it is not built yet, and on
+// any error.
+const SALES_SEARCH_COMMON = 20000;
+let _salesSearch = { at: 0, ready: false };
+function _salesSearchReset() { _salesSearch = { at: 0, ready: false }; } // tests
+async function _salesSearchReady(db) {
+  if (Date.now() - _salesSearch.at < (_salesSearch.ready ? 3600000 : 300000)) return _salesSearch.ready;
+  let ready = false;
+  try { const r = await db.prepare("SELECT v FROM meta WHERE k = 'sales_search_ready'").first(); ready = !!r && String(r.v) === '1'; }
+  catch (_) { /* no meta table: no index */ }
+  _salesSearch = { at: Date.now(), ready };
+  return ready;
+}
+// The words as an index query, never narrower than the LIKE tests: a short
+// word whole, a longer one from its start. A term with a letter outside a-z is
+// left to the LIKE tests. '' = nothing the index can help with.
+function _salesSearchQuery(terms) {
+  const out = [];
+  for (const t of terms) {
+    if (/[^\x20-\x7e]/.test(String(t))) continue;
+    const w = String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!w) continue;
+    const parts = w.split(' ');
+    parts.forEach((p, i) => out.push(`"${p}"${i === parts.length - 1 && w.length > 3 ? '*' : ''}`));
+  }
+  return out.join(' AND ');
+}
+// The FROM clause for a title search: { from, binds, read }.
+async function _salesFrom(db, terms) {
+  const plain = { from: 'sales', binds: [], read: 0 };
+  try {
+    const q = _salesSearchQuery(terms);
+    if (!q || !(await _salesSearchReady(db))) return plain;
+    const r = await db.prepare(`SELECT COUNT(*) AS n FROM (SELECT 1 FROM sales_search WHERE sales_search MATCH ? LIMIT ${SALES_SEARCH_COMMON + 1})`).bind(q).all();
+    const read = (r && r.meta && Number(r.meta.rows_read)) || 0;
+    if (!(r && r.results && r.results[0]) || r.results[0].n > SALES_SEARCH_COMMON) return { ...plain, read };
+    // CROSS JOIN: SQLite keeps this order, index first, then each sale by rowid.
+    return { from: '(SELECT rowid AS rid FROM sales_search WHERE sales_search MATCH ?) AS hit CROSS JOIN sales ON sales.rowid = hit.rid', binds: [q], read };
+  } catch (err) {
+    console.warn('[NflCardDB] title index skipped:', err && err.message);
+    return plain;
+  }
+}
+
 async function _fetchViaNflCardDbUncached(db, cleaned, terms, limit, source, cacheKey) {
   const cached = await cacheGet(cacheKey);
   if (cached) {
@@ -2031,11 +2114,12 @@ async function _fetchViaNflCardDbUncached(db, cleaned, terms, limit, source, cac
     const cols = 'item_id, sold_date, title, price_cents, currency, listing_format, grader, grade, player'
       + (await _nflHasSaleTypeColumns(db) ? ', best_offer, bids' : '')
       + (await _nflHasImageColumn(db) ? ', image_url' : '');
+    const src = await _salesFrom(db, terms);
     const stmt = db.prepare(
       `SELECT ${cols}
-       FROM sales WHERE ${where}${windowClause}
+       FROM ${src.from} WHERE ${where}${windowClause}
        ORDER BY sold_date DESC LIMIT ?`
-    ).bind(...binds, Math.min(limit, 500));
+    ).bind(...src.binds, ...binds, Math.min(limit, 500));
     const t0 = Date.now();
     const out = await _d1Retry(() => stmt.all());
     const elapsed = Date.now() - t0;
@@ -2045,7 +2129,7 @@ async function _fetchViaNflCardDbUncached(db, cleaned, terms, limit, source, cac
     // rows_read is what D1 charges for, and it is nothing like rows returned:
     // a search returning 3 sales can read millions on the way to finding them.
     // Logging both is what makes the difference visible.
-    const read = (out && out.meta && Number(out.meta.rows_read)) || 0;
+    const read = src.read + ((out && out.meta && Number(out.meta.rows_read)) || 0);
     _d1Usage.queries++;
     _d1Usage.rowsRead += read;
     console.log(`[NflCardDB] "${cleaned}" -> ${rows.length} sales, `
@@ -4946,13 +5030,20 @@ async function _aliasReady(db) {
   try {
     const r = await db.prepare(
       `SELECT (SELECT COUNT(*) FROM ${ALIAS_TABLE})   AS rows_,
-              (SELECT COALESCE(SUM(n), 0) FROM ${ALIAS_TABLE}) AS covered,
-              (SELECT COUNT(*) FROM sales
-                WHERE player IS NOT NULL AND player <> '' AND sold_date > ?) AS total`
-    ).bind(since).first();
+              (SELECT COALESCE(SUM(n), 0) FROM ${ALIAS_TABLE}) AS covered`
+    ).first();
     rows = (r && r.rows_) || 0;
     covered = (r && r.covered) || 0;
-    total = (r && r.total) || 0;
+    // Counted once a day: it reads 2.8 million rows, and was read 100 times a
+    // day while the alias table stayed short of its share. (Not from `daily`:
+    // nothing has written that table since October 2026.)
+    const totalKey = `aliastotal:v1:${since}`;
+    const kept = await cacheGet(totalKey);
+    total = (kept && kept.n) || 0;
+    if (!total && rows >= ALIAS_MIN_ROWS) {
+      total = ((await db.prepare("SELECT COUNT(*) AS n FROM sales WHERE player IS NOT NULL AND player <> '' AND sold_date > ?").bind(since).first()) || {}).n || 0;
+      if (total) cachePut(totalKey, { n: total }, 26 * 3600);
+    }
     ready = rows >= ALIAS_MIN_ROWS && total > 0 && (covered / total) >= ALIAS_MIN_COVERAGE;
   } catch (_) {
     ready = false;   // table not created yet — old path, no error to the reader
@@ -19346,6 +19437,60 @@ function newsPublished() {
     .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
 }
 
+// ---- Articles and player pages, linked both ways (owner, Dec 2026: "get our
+// news better rankings") ----
+// An article used to link to nothing but /news, and no player page linked to
+// an article about that player, so neither helped a reader or a search engine
+// find the other. A player counts as part of a story when the title names them
+// or the text does at least twice; one passing mention is not about them.
+const _newsHay = (s) => '-' + String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019.]/g, '').replace(/[^a-z0-9]+/g, '-') + '-';
+const _newsStem = (slug) => String(slug || '').replace(/-(jr|sr|ii|iii|iv|v)$/, '');
+const _newsNames = (a, stem) => _newsHay(a.title).includes('-' + stem + '-') || _newsHay(a.body).split('-' + stem + '-').length > 2;
+function newsForPlayer(slug, max = 3) {
+  const stem = _newsStem(slug);
+  if (!/^[a-z]+(-[a-z]+)+$/.test(stem)) return [];   // a "-2" page is another player of that name
+  return newsPublished()
+    .filter(a => (a.slug === qbReport.SLUG ? qbReport.QBS.some(q => _newsStem(q.slug) === stem) : _newsNames(a, stem)))
+    .slice(0, max).map(a => ({ title: a.title, url: '/news/' + a.slug, date: String(a.publishedAt || '').slice(0, 10) }));
+}
+// The same, as the block the Worker puts on a player page.
+function newsForPlayerHtml(slug) {
+  const list = newsForPlayer(slug);
+  if (!list.length) return '';
+  return '<section class="lp-news"><h2>In our news</h2><ul>'
+    + list.map(a => '<li><a href="' + NEWS.esc(a.url) + '">' + NEWS.esc(a.title) + '</a> <span class="lp-muted">' + NEWS.esc(a.date) + '</span></li>').join('') + '</ul></section>';
+}
+let _newsPlayerIdx = null;   // Map: slug without its suffix -> { name, slug }, pages offered to search only
+async function _newsPlayersIn(a, max = 6) {
+  if (!_newsPlayerIdx) {
+    const idx = await _loadJson('players/index.json');
+    const m = new Map();
+    for (const p of idx.players || []) { const k = _newsStem(p.slug); if (p.indexable && /^[a-z]+(-[a-z]+)+$/.test(k) && !m.has(k)) m.set(k, { name: p.name, slug: p.slug }); }
+    _newsPlayerIdx = m;
+  }
+  const seen = new Map();
+  const words = _newsHay(a.title + ' . ' + a.body).split('-').filter(Boolean);
+  for (let i = 0; i < words.length; i++) for (let n = 2; n <= 4 && i + n <= words.length; n++) {
+    const k = words.slice(i, i + n).join('-');
+    if (_newsPlayerIdx.has(k)) seen.set(k, (seen.get(k) || 0) + 1);
+  }
+  return [...seen.entries()].filter(([k]) => _newsNames(a, k)).sort((x, y) => y[1] - x[1]).slice(0, max).map(([k]) => _newsPlayerIdx.get(k));
+}
+// The end of an article: its players' prices, then other stories.
+async function _newsLinks(a) {
+  let players = [];
+  if (a.slug !== qbReport.SLUG) { try { players = await _newsPlayersIn(a); } catch (_) { players = []; } }   // the report links its own
+  const more = newsPublished().filter(x => x.slug !== a.slug).slice(0, 3);
+  return (players.length ? '<section class="story-links"><h2>Card prices for players in this story</h2><ul>'
+      + players.map(p => '<li><a href="/players/' + NEWS.esc(p.slug) + '/">' + NEWS.esc(p.name) + ' card prices</a></li>').join('') + '</ul></section>' : '')
+    + (more.length ? '<section class="story-links"><h2>More news</h2><ul>'
+      + more.map(x => '<li><a href="/news/' + NEWS.esc(x.slug) + '">' + NEWS.esc(x.title) + '</a></li>').join('') + '</ul></section>' : '');
+}
+// Who writes and publishes, for the structured data. The site is an
+// organization; it was marked as a person called The Card Huddle.
+const NEWS_ORG = { '@type': 'Organization', name: 'The Card Huddle', url: 'https://thecardhuddle.com/', logo: { '@type': 'ImageObject', url: 'https://thecardhuddle.com/logo-dark.png' } };
+const _newsAuthor = (name) => (!name || /^the card huddle$/i.test(name) ? { '@type': 'Organization', name: 'The Card Huddle', url: 'https://thecardhuddle.com/about.html' } : { '@type': 'Person', name });
+
 // Resolve {{sold-table}} blocks before rendering. The renderer's shortcode hook
 // is synchronous and the sales query is not, so the shortcodes are found and
 // resolved first, then handed over as a ready map. The other order would mean
@@ -19455,8 +19600,12 @@ const NEWS_CSS = [
   '.art-ad-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}',
   '.art-ad:has(ins[data-ad-status="unfilled"]){display:none}',
   '.ch-adfree .art-ad{display:none}',
+  '.story-links{max-width:680px;margin:32px 0;padding-top:20px;border-top:1px solid var(--line)}',
+  '.story-links h2{font-size:18px;margin:0 0 10px}',
+  '.story-links ul{margin:0;padding:0;list-style:none}',
+  '.story-links li{padding:7px 0;line-height:1.45}',
   '.preview-bar{background:#fbbf24;color:#111;font-weight:800;font-size:13px;text-align:center;padding:8px}',
-  '@media(max-width:640px){h1{font-size:30px}article{font-size:16px}}',
+  '@media(max-width:640px){h1{font-size:30px}article{font-size:16px}.sold-table th,.sold-table td{padding:11px 9px}.sold-table th{letter-spacing:0}}',
 ].join('\n');
 
 // AdSense on an article: written content, the one kind of page here that is
@@ -19490,7 +19639,7 @@ function newsShell(opts) {
     + '<meta property="og:type" content="article">'
     + '<meta property="og:url" content="' + NEWS.esc(opts.canonical) + '">'
     + (opts.image ? '<meta property="og:image" content="' + NEWS.esc(opts.image) + '"><meta name="twitter:card" content="summary_large_image">' : '')
-    + '<meta name="robots" content="' + (opts.noindex ? 'noindex, follow' : 'index, follow') + '">'
+    + '<meta name="robots" content="' + (opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large') + '">'
     + (opts.ads ? NEWS_AD_TAG : '')
     + '<link rel="preconnect" href="https://fonts.googleapis.com">'
     + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -19527,7 +19676,7 @@ app.get('/news', async (req, res) => {
     + '<div class="foot"><span>' + NEWS.esc(String(a.publishedAt || '').slice(0, 10)) + '</span>'
     + '<span>&middot;</span><span>' + NEWS.readingMinutes(a.body) + ' min</span></div>'
     + '</div>').join('');
-  const body = '<div style="padding:36px 0 0"><h1>News</h1>'
+  const body = '<div style="padding:36px 0 0"><h1>Football Card News</h1>'
     + '<p class="lede">Written from our own sold data &mdash; what actually changed hands, '
     + 'and what it means for what you hold.</p></div>'
     + ((list.length || reportCard) ? '<div class="grid">' + reportCard + cards + '</div>'
@@ -19535,8 +19684,8 @@ app.get('/news', async (req, res) => {
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.set('Cache-Control', 'public, max-age=300');
   res.send(newsShell({
-    title: 'News · The Card Huddle',
-    description: 'Card collecting guides and market analysis, written from real sold data.',
+    title: 'Football Card News and Price Reports · The Card Huddle',
+    description: 'Football card news, player market takes and price reports, written from real eBay sold prices.',
     canonical: NEWS_SITE + '/news', body: body,
     // An empty section is exactly what a low-value review counts against a
     // site; it joins the index with its first article.
@@ -19610,8 +19759,7 @@ async function _sendReport(res, rec, canonicalPath) {
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc,
     datePublished: (start || new Date()).toISOString().slice(0, 10), dateModified: String(rec.builtAt || '').slice(0, 10) || undefined,
-    author: { '@type': 'Organization', name: 'The Card Huddle' },
-    publisher: { '@type': 'Organization', name: 'The Card Huddle' },
+    author: _newsAuthor(), publisher: NEWS_ORG,
     mainEntityOfPage: NEWS_SITE + canonicalPath,
   }).replace(/</g, '\\u003c');
   res.set('Content-Type', 'text/html; charset=utf-8');
@@ -19658,18 +19806,18 @@ app.get('/news/market-movers/:week', async (req, res) => {
 
 // The young quarterback report (owner, Dec 2026): before /news/:slug, which
 // would show it as an ordinary article.
-app.get('/news/' + qbReport.SLUG, (req, res) => {
+app.get('/news/' + qbReport.SLUG, async (req, res) => {
   const url = NEWS_SITE + '/news/' + qbReport.SLUG, image = NEWS_SITE + qbReport.IMAGE;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: qbReport.TITLE, description: qbReport.STANDFIRST, image: [image],
     datePublished: qbReport.PUBLISHED, dateModified: qbReport.PUBLISHED, mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: 'The Card Huddle' }, publisher: { '@type': 'Organization', name: 'The Card Huddle' },
+    author: _newsAuthor(), publisher: NEWS_ORG,
   }).replace(/</g, '\\u003c');
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.set('Cache-Control', 'public, max-age=900');
   res.send(newsShell({ title: qbReport.TITLE, description: qbReport.STANDFIRST, canonical: url, image, jsonLd, css: qbReport.CSS, ads: true, track: qbReport.SLUG,
     crumbs: '<a href="/">Home</a><span class="sep">/</span><a href="/news">News</a><span class="sep">/</span><span aria-current="page">Young QB card prices</span>',
-    body: qbReport.renderBody({ adUnit: _articleAdUnit() }) }));
+    body: qbReport.renderBody({ adUnit: _articleAdUnit() }) + await _newsLinks(qbReport.LISTING) }));
 });
 
 app.get('/news/:slug', async (req, res) => {
@@ -19713,8 +19861,7 @@ async function _articlePage(a, { preview = false } = {}) {
     '@context': 'https://schema.org', '@type': 'NewsArticle',
     headline: a.title, description: desc,
     datePublished: a.publishedAt, dateModified: a.updatedAt || a.publishedAt,
-    author: { '@type': 'Person', name: a.author || 'The Card Huddle' },
-    publisher: { '@type': 'Organization', name: 'The Card Huddle' },
+    author: _newsAuthor(a.author), publisher: NEWS_ORG,
     mainEntityOfPage: NEWS_SITE + '/news/' + a.slug,
     ...(image ? { image: [image] } : {}),
   });
@@ -19731,7 +19878,7 @@ async function _articlePage(a, { preview = false } = {}) {
     + '<div class="meta"><span>' + NEWS.esc(a.author || 'The Card Huddle') + '</span>'
     + '<span>&middot;</span><span>' + NEWS.esc(String(a.publishedAt || '').slice(0, 10)) + '</span>'
     + '<span>&middot;</span><span>' + NEWS.readingMinutes(a.body) + ' min read</span></div>'
-    + '<article>' + withAd + '</article></div>';
+    + '<article>' + withAd + '</article>' + await _newsLinks(a) + '</div>';
   return newsShell({ title: a.title + ' · The Card Huddle', description: desc,
                      canonical: NEWS_SITE + '/news/' + a.slug, body: body, jsonLd: jsonLd,
                      crumbs: '<a href="/">Home</a><span class="sep">/</span><a href="/news">News</a><span class="sep">/</span><span aria-current="page">' + NEWS.esc(a.title) + '</span>',
@@ -19932,7 +20079,10 @@ async function _growthBump(src, col) {
 app.post('/api/growth/visit', async (req, res) => {
   const ua = String(req.headers['user-agent'] || '');
   const src = _growthSrc((req.body || {}).src);
-  if (src && ua && !_BOT_UA.test(ua)) await _growthBump(src, 'visits');
+  // A crawler or a hosting network (x-visitor-kind, set by the Worker) is not a
+  // visit, though it can scroll like one.
+  const kind = String(req.headers['x-visitor-kind'] || '');
+  if (src && ua && !_BOT_UA.test(ua) && !_SEARCH_BOTS.has(kind) && kind !== 'datacenter') await _growthBump(src, 'visits');
   res.status(204).end();
 });
 
@@ -21017,13 +21167,17 @@ app.get('/sitemap-news.xml', async (req, res) => {
   try { weeks = await _reportIndex(); } catch (_) { weeks = []; }
   const reportUrls = (weeks.length ? ['  <url><loc>' + NEWS_SITE + '/news/market-movers</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>'] : [])
     .concat(weeks.map(x => '  <url><loc>' + NEWS_SITE + '/news/market-movers/' + x.week + '</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>'));
+  // Google News reads only what is under two days old.
+  const fresh = (a) => Date.now() - Date.parse(a.publishedAt || '') < 2 * 86400000;
+  const newsTag = (a) => (fresh(a) ? '<news:news><news:publication><news:name>The Card Huddle</news:name><news:language>en</news:language></news:publication>'
+    + '<news:publication_date>' + NEWS.esc(a.publishedAt) + '</news:publication_date><news:title>' + NEWS.esc(a.title) + '</news:title></news:news>' : '');
   const urls = reportUrls.concat(newsPublished().map(a =>
     '  <url><loc>' + NEWS_SITE + '/news/' + NEWS.esc(a.slug) + '</loc>'
     + '<lastmod>' + NEWS.esc(String(a.updatedAt || a.publishedAt || '').slice(0, 10)) + '</lastmod>'
-    + '<changefreq>monthly</changefreq><priority>0.7</priority></url>')).join('\n');
+    + '<changefreq>monthly</changefreq><priority>0.7</priority>' + newsTag(a) + '</url>')).join('\n');
   res.set('Content-Type', 'application/xml; charset=utf-8');
   res.send('<?xml version="1.0" encoding="UTF-8"?>\n'
-    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
     + '  <url><loc>' + NEWS_SITE + '/news</loc><changefreq>daily</changefreq>'
     + '<priority>0.8</priority></url>\n' + urls + '\n</urlset>\n');
 });
@@ -25101,7 +25255,7 @@ app.post('/api/admin/game/swap', async (req, res) => {
   } catch (err) { _gameFail(res, 'swap', err); }
 });
 
-module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, PARTNER_REWARD_COUNTRIES, PARTNER_V4_FROM, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml, renderRookieClass: PRICE_CORE.renderRookieClass } };
+module.exports = { _gameTestHooks, _gameCall, _gameBoardMemo, _gamePackRaw, GAME_SWAP_KEY, GAME_STATS_KEY, _fitTitle, _bountySetStripe, bountyTick, _bountyGet, _bountySave, _bountyPaid, bountyPaymentsOn, _userSyncSave, collectionWeekly, _collWeekCards, _collWeekSummary, _collWeekMessage, _collWeekToken, COLL_WEEK_KEY, _growthSrc, _growthRefOf, _huddleStep, _spellVocab, _huddleFollowUps, HUDDLE_PLANS, _aiCostUsd, _huddleTier, MARKET_OTHER_SPORTS, _computeMarketIndex, _computeMarketBasket, _marketIndexKey, _marketBasketKey, _comparablePlayers, _huddleAiVisuals, HUDDLE_AI_PER_DAY, loadSubscriptions, saveSubscriptions, _bizSetPaused, BIZ_IDENTIFY_SCHEMA, _bizCardsJson, _bizAskSystem, _bizSetClient, _bizSettleEnded, _bizRunTool, _bizToolText, BIZ_AI_TOOLS, _searchChecklists, _d1Retry, _topupShare, _topupCredit, _huddleTopup, _huddleTopupAdd, _huddleTopupSpend, HUDDLE_TOPUP_PRICE_PER_M, _productOverview, _topPlayers, GRADER_FEES, _footballSql, _nflHasSportColumn, MOVERS_MIN_HALF, MOVERS_MIN_YEAR, bizRevalueAll, _bizRevalue, bizActive, _bizSubEvent, _medianCents, _titleNamesANumber, _dominantCardNumber, _soldFallback, SOLD_SOFT_WORDS, _titleHasCardNumber, _ebayPhotoLive, _cardPhotoCandidates, _cardPhotoLookup, _priceSpikes, SPIKE_X, sendPushToUser, _alertPushMessage, isAdFreeUser, _playerCardQuery, _purgeListingPhotos, PHOTO_ARCHIVE_RETIRED, _dealMatches, _dealOf, _dealsBuild, DEAL_MAX_RATIO, _reresolveTeamAliases, _attachSlabScores, _flagSlabPricedRaw, _mapNflDbSale: mapNflDbSale, _stripSeason, _isNotACard, _holdOutRawOutliers, _alertFinds, _attributionFor, sendMarketDigest, app, connectDB, _poolParallelRows, _marketMoveFn, _pooledPlayerTrend, _knownFromRows, runEstimatorBacktest, _tuneEstimator, _backtestBuckets, _checklistBuckets, _primeEstimatorParams, _marketDriftAt, _primeMarketDrift, _playerDrift, _isOversize, _dropOversizeUnlessAsked, _dropAutoMemUnlessAsked, checkCollectionHealth, _collectionReport, _observedChecklist, _gradePremium, _primeParallelLadder, _checklistPrices, _productLevels, _computeParallelLadder, _ladderCurves, _fitRunCurve, warmParallelLadder, parallelLadderMissing, _fitParallelLadder, _checklistParallels, _checklistSetFor, _ladderKey, _ladderSql, _marketDenied, _playerTrendPayload, _baseCardRowsOnly, _basketMove, _basketBaseOnly, _isPackListing, _matchesGradeOpts, _compValue, _estimateGrade, _marketEstimate, _marketRatioFrom, MARKET_ADJ_AFTER_DAYS, warmMarket, _rsiBaseSql, backfillPlayerAliases, flushD1Usage, flushTraffic, rateLimitCheck, RL_TIERS, RSI_JUNK_WORDS, _rsiRawOnlySql, RSI_JUNK_ONLY, _noBestOfferSql, screenCommunityImage, _orderTermsBySelectivity, _soldTimingSummary, _noteSoldTiming, archiveListingPhotos, buildPriceBlocks, warmSoldStats, priceBlocksMissing, PRICE_BLOCKS_KEY, cacheGet, _yearDisagrees, resolveParallelAliased, parallelAliases, parallelIndex, resolveSubsetAliased, insertAliases, insertAliasKeys, CARD_IDENTITY_VERSION, CARD_IDENTITY_MODULES, CARD_IDENTITY_FINGERPRINT, tagSameCard, renderPriceBlock: priceRender, pricedHead, getSessionUserByToken, extractSearchKeywords, matchSoldListings, classifyCardType, buildSimilarCardEstimate, hasExactCardSales, parsePrintRunFromTitle, detectSetTier, getEffectiveSubscription, PRO_GRANT_USERS, fetchViaNflCardDb, _salesFrom, _salesSearchReset, checkAlerts, processScanLeadDrip, trialReminders, _trialReminderEmail, TRIAL_REMIND_DAYS, partnerInvoicePaid, partnerChargeRefunded, _partnerTotals, PARTNER_RATE, PARTNER_TERMS_VERSION, PARTNER_REWARD_COUNTRIES, PARTNER_V4_FROM, _checkoutRef, _partnerFans, _partnerLeaderboard, _partnerBoardMemo, partnerSignupStart, partnerSignupActive, _partnerSignupCounts, PARTNER_SIGNUP_CENTS, _saleLink, _salePlatform, _ebayOnlyBoards, _soldStatsRun, SOLD_STATS_LONG_DAYS, auctionPilotTick, _auctionOutcome, _auctionPilotReport, _ensureAuctionPilotTable, _liveNowList, _liveNowMemo, _isLive, _streamUrlOk, partnerVisitCheck, _partnerVisitStats, PARTNER_VISIT_BATCH, PARTNER_VISIT_BATCH_CENTS, PARTNER_VISIT_MONTHLY_CAP, _auctionPilotPaced, _priceCardLists, _priceMergeSlice, _priceCardRows, priceCardCore: { CARD_KEY_PREFIX: PRICE_CORE.CARD_KEY_PREFIX, cardShard: PRICE_CORE.cardShard, cardPriceHtml: PRICE_CORE.cardPriceHtml, renderRookieClass: PRICE_CORE.renderRookieClass }, newsForPlayer, newsForPlayerHtml, _newsPlayersIn };
 
 // Node.js (local / Render): connect to DB then bind to a port as usual.
 // In Cloudflare Workers, worker.js handles startup via the fetch adapter.

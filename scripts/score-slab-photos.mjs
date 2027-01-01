@@ -58,7 +58,10 @@ async function d1(sql, params = []) {
       return j.result[0].results;
     } catch (err) {
       if (err.fatal || attempt === 3) throw err;
-      await new Promise(res => setTimeout(res, 1000 * 2 ** attempt));
+      // "Overloaded" is counted over ten seconds, so a few quick tries all
+      // land in the same one (1 Jan 2027): wait past it.
+      const busy = /7429|overloaded/i.test(String(err.message));
+      await new Promise(res => setTimeout(res, (busy ? 15000 : 1000) * 2 ** attempt));
     }
   }
 }

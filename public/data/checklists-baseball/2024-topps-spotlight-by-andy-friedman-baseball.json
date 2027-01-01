@@ -548,7 +548,32 @@
       "name": "Base Autographs",
       "category": "autograph",
       "totalCards": 55,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Spotlight Stamp",
+          "printRun": 75
+        },
+        {
+          "name": "Grayscale Filter",
+          "printRun": 49
+        },
+        {
+          "name": "Topps Logo Laminate",
+          "printRun": 25
+        },
+        {
+          "name": "Canvas Stock",
+          "printRun": 10
+        },
+        {
+          "name": "Rainbow Foil",
+          "printRun": 5
+        },
+        {
+          "name": "Gold Foil",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1A",

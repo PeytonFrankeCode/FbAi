@@ -15,7 +15,7 @@
  *                        sets) so we never ship thin/doorway pages.
  *
  * Every card/player click deep-links into the live tool via the existing
- * ?prefill= handler, landing the visitor in a sold-price search.
+ * #prefill= handler, landing the visitor in a sold-price search.
  *
  * Output:
  *   public/sets/index.html                 — sets hub, grouped by year
@@ -458,7 +458,12 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function jsonText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
-function prefillHref(q) { return '/?prefill=' + encodeURIComponent(jsonText(q)); }
+// The search goes after a #, not a ? (Dec 2026). As /?prefill= each link was a
+// separate address serving the home page: 246,000 of them across the site, and
+// Google spent its October crawl on copies (18,800 "alternate page with proper
+// canonical") instead of the pages here. What follows a # is not an address to
+// a crawler, so every one of these is now just the home page.
+function prefillHref(q) { return '/#prefill=' + encodeURIComponent(jsonText(q)); }
 // Where the Worker injects the sold-price block.
 //
 // An empty element with the page's own key on it, and nothing else. The prices
@@ -1756,6 +1761,9 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 /* A long card label must not push the page sideways on a phone. */
 @media (max-width:560px){.lp-prices{overflow-x:auto}.lp-price-table{min-width:100%}}
 .lp-muted{color:var(--muted)}
+.lp-news{margin:1.5rem 0}
+.lp-news ul{margin:0;padding:0;list-style:none}
+.lp-news li{padding:.35rem 0;line-height:1.45}
 .lp-ad{margin:1.5rem 0;min-height:120px}
 .lp-ad-label{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
 .ch-adfree .lp-ad{display:none}

@@ -3010,7 +3010,68 @@
       "name": "Best of 2024 Autographs",
       "category": "autograph",
       "totalCards": 100,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Green Mini-Diamond Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Yellow Lazer Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Mini-Diamond Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Geometric Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Gold Geometric Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Geometric Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Teal Geometric Refractor",
+          "printRun": 15
+        },
+        {
+          "name": "Red Geometric Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "White Geometric Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Black Geometric Refractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "B24-AB",

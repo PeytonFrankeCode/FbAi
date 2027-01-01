@@ -8984,6 +8984,32 @@ const SCANNER_IMG_QUALITY = 0.85;
 
 function initScannerView() { _startCam('scanner-video', 'scanner-cam-fallback', 'scanner-capture-btn'); }
 
+// ---- Slab scanner (public/slab.js) ----
+// Reads a graded card's label with the phone's camera and searches its sold
+// prices in that grade. Loaded the first time it is opened.
+let _slabLoading = null;
+function openSlabScan() {
+  _stopCam('scanner-video');
+  const go = () => window.SlabScan.open({
+    onSearch(q) {
+      switchSearchSub('search');
+      _setMode('sold');
+      input.value = q;
+      addRecentSearch(q);
+      _hideScanSearchNote();
+      fetchDirectSearch(q);
+      window.scrollTo(0, 0);
+    },
+  });
+  if (window.SlabScan) { go(); return; }
+  if (_slabLoading) return;
+  _slabLoading = document.createElement('script');
+  _slabLoading.src = '/slab.js';
+  _slabLoading.onload = () => { _slabLoading = null; go(); };
+  _slabLoading.onerror = () => { _slabLoading.remove(); _slabLoading = null; alert('The scanner did not load. Check your connection and try again.'); };
+  document.head.appendChild(_slabLoading);
+}
+
 // ---- Shared camera helpers ----
 let _camStreams = {};
 
@@ -16888,7 +16914,9 @@ function _surveyOffer(source) {
   b.dataset.source = source;
   b.classList.remove('hidden');
   _surveyOffered = true;
-  if (typeof gtag === 'function') { try { gtag('event', 'survey_offer', { source }); } catch (_) {} }
+  // Never `source`: Google Analytics reads that as where the visit came from,
+  // and listed 9 of Dec 29's 34 sessions as "banner" and "return".
+  if (typeof gtag === 'function') { try { gtag('event', 'survey_offer', { survey_source: source }); } catch (_) {} }
 }
 
 // A "no": the first one waits 30 days before asking again, the second is final.
@@ -16957,7 +16985,7 @@ function openSurvey(source) {
   const st = document.getElementById('survey-status');
   if (st) st.classList.add('hidden');
   document.getElementById('survey-modal').classList.remove('hidden');
-  if (typeof gtag === 'function') { try { gtag('event', 'survey_open', { source: _surveySource }); } catch (_) {} }
+  if (typeof gtag === 'function') { try { gtag('event', 'survey_open', { survey_source: _surveySource }); } catch (_) {} }
 }
 
 function closeSurvey() {
@@ -20099,8 +20127,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ?q=<search> opens that sold search: the links in the Market Movers email
 // (and any shared link) land on the card they name, not the front page.
-// ?prefill=<card> is what every card on the player, set and price-list pages
+// #prefill=<card> is what every card on the player, set and price-list pages
 // links to (owner, Oct 2026): it opens the card in For Sale, searched.
+// ?prefill= still works, for the emails and links already out there.
 function _setMode(mode) {
   if (mode !== 'sold' && mode !== 'forsale') return;
   currentMode = mode;
@@ -20113,7 +20142,8 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     const p = new URLSearchParams(location.search);
     q = (p.get('q') || '').trim().slice(0, 120);
-    prefill = (p.get('prefill') || '').trim().slice(0, 120);
+    const h = new URLSearchParams(location.hash.slice(1));
+    prefill = (p.get('prefill') || h.get('prefill') || '').trim().slice(0, 120);
   } catch (_) { return; }
   if ((!q && !prefill) || location.pathname !== '/') return;
   setTimeout(() => {
@@ -20430,7 +20460,7 @@ function _syncInstallUI() {
 }
 
 function openInstallApp(source) {
-  _installTrack('install_open', { source, os: _installOS(), prompt: !!_installPrompt });
+  _installTrack('install_open', { install_source: source, os: _installOS(), prompt: !!_installPrompt });
   document.getElementById('install-hint')?.classList.add('hidden');
   // Where Chrome can install in one tap, the banner's button just does it.
   if (_installPrompt && source === 'banner') { installNow(); return; }

@@ -11,7 +11,32 @@
       "name": "Base On Demand Set",
       "category": "base",
       "totalCards": 16,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Black",
+          "printRun": null
+        },
+        {
+          "name": "Blue",
+          "printRun": 49
+        },
+        {
+          "name": "NCAA Logo",
+          "printRun": 25
+        },
+        {
+          "name": "Red",
+          "printRun": 10
+        },
+        {
+          "name": "Orange",
+          "printRun": 5
+        },
+        {
+          "name": "Gold",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -100,7 +125,20 @@
       "name": "Autographs",
       "category": "autograph",
       "totalCards": 10,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Red",
+          "printRun": 10
+        },
+        {
+          "name": "Orange",
+          "printRun": 5
+        },
+        {
+          "name": "Gold",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",
@@ -159,7 +197,16 @@
       "name": "Autograph Relics (Redemptions)",
       "category": "autograph",
       "totalCards": 6,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Orange",
+          "printRun": 5
+        },
+        {
+          "name": "Gold",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "1",

@@ -52,6 +52,10 @@ function _countVisitor(request, url, env, ctx) {
 // two hours and ran the Analytics tag on every one. Search ranking does not
 // read either script. Google's ad crawlers are the exception: AdSense looks
 // for its own code on the page.
+// Searches that cost money: live eBay calls and reads of the sales table. Kept the same as server.js's list
+// (test/ebay-people-only.test.js). Express matches a path in any case and with
+// a trailing slash, so the Worker compares it that way too.
+export const EBAY_LIVE_PATHS = new Set(['/api/search', '/api/direct-search', '/api/variants', '/api/marketplace', '/api/price-estimate']);
 export const NO_TAGS_FOR = new Set(['declaredBot', 'noUa', 'datacenter', 'blockedBot', 'verifiedBot']);
 const AD_CRAWLER = /Mediapartners-Google|AdsBot-Google|Google-Adwords|Google-Display-Ads/i;
 export const stripsTags = (kind, ua) => NO_TAGS_FOR.has(kind) && !AD_CRAWLER.test(String(ua || ''));
@@ -175,7 +179,7 @@ async function init(env) {
   // wrap module.exports under `.default`, so reach through both shapes.
   const mod = await import('./server.js');
   const exports = (mod && mod.default) ? mod.default : mod;
-  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore } = exports;
+  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml } = exports;
   if (typeof connectDB !== 'function' || !app) {
     throw new Error('server.js did not export { app, connectDB } — got keys: ' + Object.keys(exports || {}).join(','));
   }
@@ -187,7 +191,7 @@ async function init(env) {
   // Anything the scheduled handler needs must be listed here as well as
   // exported from server.js. This is a whitelist, and forgetting a name here
   // does not fail — the cron just never calls it.
-  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore };
+  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml };
   return serverInit;
 }
 
@@ -949,7 +953,20 @@ export const SEARCH_CONSOLE_REDIRECTS = {
   'derek-stingley-jr-lsu-tigers': 'derek-stingley-jr',
 };
 
-export function filterSitemap(xml, blocks) {
+// A set from this season that has not sold enough to be priced yet (Dec 2026).
+// Collectors look for a checklist the week it comes out, before there are any
+// sales to show: 2026 Prizm and Immaculate were hidden from Google on release
+// day. Football set pages only; a season's sets stay "new" until the end of
+// the next July. Not the one-school OnIt sets, which are thin. The page still
+// carries no ads until it has prices.
+export function newRelease(path, now = Date.now()) {
+  const m = String(path || '').match(/^\/sets\/(\d{4})-(?!\d{2}-)([a-z0-9-]+)\/?$/);
+  if (!m || /^onit-/.test(m[2])) return false;
+  const d = new Date(now);
+  return +m[1] >= d.getUTCFullYear() - (d.getUTCMonth() < 7 ? 1 : 0);
+}
+
+export function filterSitemap(xml, blocks, now) {
   const pages = (blocks && blocks.pages) || {};
   if (!Object.keys(pages).length) {                  // no map: only the pruning
     return xml.replace(/[ \t]*<url>[\s\S]*?<\/url>\s*/g, (entry) => {
@@ -963,7 +980,7 @@ export function filterSitemap(xml, blocks) {
     try { path = new URL(loc).pathname; } catch (_) { return entry; }
     if (prunedPath(path)) return '';
     const key = pricedPageKey(path);
-    return key && !pages[key] && !isEarner(path) ? '' : entry;
+    return key && !pages[key] && !isEarner(path) && !newRelease(path, now) ? '' : entry;
   });
 }
 
@@ -1324,8 +1341,9 @@ export default {
                     const blocks = await priceBlocks(env);
                     unpriced = !!(blocks && Object.keys(blocks.pages).length && !blocks.pages[key]);
                     // Searchable all the same if Google already sends it clicks
-                    // (search-earners.js); the ad tag still follows the prices.
-                    hideFromSearch = unpriced && !isEarner(url.pathname);
+                    // (search-earners.js) or the set is a new release; the ad
+                    // tag still follows the prices.
+                    hideFromSearch = unpriced && !isEarner(url.pathname) && !newRelease(url.pathname);
                   } catch (_) { unpriced = false; }
                 }
               }
@@ -1390,6 +1408,17 @@ export default {
                   console.error('price block injection skipped:', priceErr && priceErr.message);
                 }
               }
+              // Our articles about this player, under the prices (Dec 2026).
+              const newsSlug = resp.status === 200 && (/^\/players\/([a-z0-9-]+)\/?$/.exec(url.pathname) || [])[1];
+              if (newsSlug) {
+                try {
+                  const { newsForPlayerHtml } = await init(env);
+                  const html = newsForPlayerHtml ? newsForPlayerHtml(newsSlug) : '';
+                  if (html) out = new HTMLRewriter().on('div[data-price-key]', { element(el) { el.after(html, { html: true }); } }).transform(out);
+                } catch (newsErr) {
+                  console.error('news links skipped:', newsErr && newsErr.message);
+                }
+              }
               if (stripsTags(visitorKind, request.headers.get('user-agent'))) {
                 out = new HTMLRewriter().on('script[src], script[data-ga], script[data-ad-src]', new BotTagRemover())
                   .on('div.lp-ad', new AdSlotRemover()).transform(out);
@@ -1441,10 +1470,15 @@ export default {
       // Partner visitor rewards (server.js partnerVisitCheck) count only a
       // search the tally takes for a person. Set here, as only the Worker
       // knows; a header the caller sent is replaced.
-      if (url.pathname === '/api/search') {
+      // The live eBay searches read it too (server.js EBAY_LIVE_PATHS).
+      // So does the visit count, which leaves automated visitors out.
+      if (url.pathname === '/api/search' || url.pathname === '/api/growth/visit' || EBAY_LIVE_PATHS.has(url.pathname.toLowerCase().replace(/\/+$/, ''))) {
         const h = new Headers(request.headers);
         h.set('x-visitor-kind', String(visitorKind || ''));
         h.set('x-visitor-country', String((request.cf && request.cf.country) || ''));
+        // From the address, never from `request`: its body was read into
+        // bodyBuffer above, and copying a read request throws. That lost
+        // every visit from Dec 30, 18:22 UTC to Dec 31, 2026.
         apiRequest = new Request(request.url, { method: request.method, headers: h });
       }
       if (url.pathname === '/api/game/next') {

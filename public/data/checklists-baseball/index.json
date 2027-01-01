@@ -286,13 +286,23 @@
       "totalCards": 402
     },
     {
+      "id": "2026-topps-chrome-update-sapphire-baseball",
+      "name": "2026 Topps Chrome Update Sapphire Baseball",
+      "year": 2026,
+      "brand": "Topps Chrome Update Sapphire",
+      "sport": "Baseball",
+      "setCount": 6,
+      "totalCards": 326,
+      "note": "Built from the published checklist at checklistinsider.com."
+    },
+    {
       "id": "2026-topps-chrome-update-series-baseball",
       "name": "2026 Topps Chrome Update Series Baseball",
       "year": 2026,
       "brand": "Topps Chrome Update Series",
       "sport": "Baseball",
       "setCount": 44,
-      "totalCards": 1722,
+      "totalCards": 1726,
       "note": "Built from the published checklist at checklistinsider.com."
     },
     {
@@ -611,8 +621,8 @@
       "year": 2025,
       "brand": "Bowman",
       "sport": "Baseball",
-      "setCount": 20,
-      "totalCards": 463
+      "setCount": 21,
+      "totalCards": 594
     },
     {
       "id": "2025-bowman-sapphire-baseball",

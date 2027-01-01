@@ -11,7 +11,260 @@
       "name": "Base",
       "category": "base",
       "totalCards": 200,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Yellow Refractor",
+          "printRun": 275
+        },
+        {
+          "name": "Pink Refractor",
+          "printRun": 250
+        },
+        {
+          "name": "Aqua Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Aqua Lava Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Blue Lava Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Green Lava Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Lava Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "75th Anniversary Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Gold Lava Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "White Refractor",
+          "printRun": 30
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Orange Lava Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Black Lava Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Red Lava Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        },
+        {
+          "name": "FrozenFractor -5",
+          "printRun": null
+        },
+        {
+          "name": "Prism Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Negative Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Molten Mercury Refractor",
+          "printRun": 13
+        },
+        {
+          "name": "Wave Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Aqua Wave Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue Wave Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Wave Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Wave Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Wave Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Wave Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Wave Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Wave Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Geometric Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Green Geometric Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Geometric Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Geometric Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Geometric Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Geometric Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Geometric Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Blue X-Fractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green X-Fractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple X-Fractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold X-Fractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange X-Fractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black X-Fractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red",
+          "printRun": null
+        },
+        {
+          "name": "White & Blue Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Baseball Seams Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Raywave Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Aqua RayWave Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue RayWave Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green RayWave Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple RayWave Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold RayWave Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange RayWave Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black RayWave Refractor",
+          "printRun": 10
+        }
+      ],
       "cards": [
         {
           "number": "USC1",
@@ -1196,7 +1449,32 @@
       "name": "Base Image Variations",
       "category": "base",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "USC1",
@@ -2000,7 +2278,28 @@
       "name": "Base CupFractor Variation",
       "category": "base",
       "totalCards": 12,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold CupFractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange CupFractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black CupFractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red CupFractor",
+          "printRun": 5
+        },
+        {
+          "name": "Rose Gold CupFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "3",
@@ -2071,7 +2370,44 @@
       "name": "1991 Topps Autographs",
       "category": "autograph",
       "totalCards": 50,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "91CUA-AB",
@@ -2330,7 +2666,132 @@
       "name": "Autographs",
       "category": "autograph",
       "totalCards": 116,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Refractor",
+          "printRun": 499
+        },
+        {
+          "name": "Teal Refractor",
+          "printRun": 299
+        },
+        {
+          "name": "Yellow Refractor",
+          "printRun": 275
+        },
+        {
+          "name": "Pink Refractor",
+          "printRun": 250
+        },
+        {
+          "name": "Aqua Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "White Refractor",
+          "printRun": 30
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        },
+        {
+          "name": "Green Geometric Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Geometric Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Geometric Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Geometric Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Geometric Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Geometric Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Tie-Dye Geometric Refractor",
+          "printRun": 2
+        },
+        {
+          "name": "Green RayWave Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple RayWave Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold RayWave Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange RayWave Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black RayWave Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red RayWave Refractor",
+          "printRun": 5
+        }
+      ],
       "cards": [
         {
           "number": "AC-AA",
@@ -2919,7 +3380,104 @@
       "name": "Autographs Retail",
       "category": "autograph",
       "totalCards": 44,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Refractor",
+          "printRun": 499
+        },
+        {
+          "name": "Teal Refractor",
+          "printRun": 299
+        },
+        {
+          "name": "Yellow Refractor",
+          "printRun": 275
+        },
+        {
+          "name": "Pink Refractor",
+          "printRun": 250
+        },
+        {
+          "name": "Aqua Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Green Raywave Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Purple Raywave Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Gold Raywave Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "White Refractor",
+          "printRun": 30
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Orange Raywave Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Black Raywave Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Red Raywave Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "AC-AGA",
@@ -3148,7 +3706,44 @@
       "name": "Autumn Ascension Autographs",
       "category": "autograph",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "AAA-AB",
@@ -3307,7 +3902,44 @@
       "name": "Chrome Legend Autographs",
       "category": "autograph",
       "totalCards": 45,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "CA-BH",
@@ -3541,7 +4173,60 @@
       "name": "Chromeography",
       "category": "autograph",
       "totalCards": 50,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Molten Mercury Refractor",
+          "printRun": 20
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "CHRU-AB",
@@ -3800,7 +4485,24 @@
       "name": "CupFractor Autographs",
       "category": "autograph",
       "totalCards": 12,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Orange CupFractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black CupFractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red CupFractor",
+          "printRun": 5
+        },
+        {
+          "name": "Rose Gold CupFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "CUP-AR",
@@ -3869,7 +4571,12 @@
       "name": "Radiating Rookies Autographs",
       "category": "autograph",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "RRAU-AP",
@@ -3978,7 +4685,136 @@
       "name": "Rookie Debut Autographs",
       "category": "autograph",
       "totalCards": 46,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Refractor",
+          "printRun": 499
+        },
+        {
+          "name": "Teal Refractor",
+          "printRun": 299
+        },
+        {
+          "name": "Yellow Refractor",
+          "printRun": 275
+        },
+        {
+          "name": "Pink Refractor",
+          "printRun": 250
+        },
+        {
+          "name": "Aqua Refractor",
+          "printRun": 199
+        },
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "White Refractor",
+          "printRun": 30
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Cyan",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Magenta",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Yellow",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plate Black",
+          "printRun": 1
+        },
+        {
+          "name": "Printing Plates",
+          "printRun": 1
+        },
+        {
+          "name": "Green Geometric Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Geometric Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Geometric Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Geometric Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Geometric Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Geometric Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "Tie-Dye Geometric Refractor",
+          "printRun": 2
+        },
+        {
+          "name": "Green RayWave Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple RayWave Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold RayWave Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange RayWave Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black RayWave Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red RayWave Refractor",
+          "printRun": 5
+        }
+      ],
       "cards": [
         {
           "number": "CRDA-AF",
@@ -4216,8 +5052,41 @@
       "id": "rookie-lava-lamp-autographs",
       "name": "Rookie Lava Lamp Autographs",
       "category": "autograph",
-      "totalCards": 111,
-      "parallels": [],
+      "totalCards": 113,
+      "parallels": [
+        {
+          "name": "Aqua/Pink Lava Lamp",
+          "printRun": 225
+        },
+        {
+          "name": "Blue/Aqua Lava Lamp",
+          "printRun": 175
+        },
+        {
+          "name": "Green/Blue Lava Lamp",
+          "printRun": 125
+        },
+        {
+          "name": "Purple/Green Lava Lamp",
+          "printRun": 85
+        },
+        {
+          "name": "Gold/Purple Lava Lamp",
+          "printRun": 60
+        },
+        {
+          "name": "Gold/Orange Lava Lamp",
+          "printRun": 35
+        },
+        {
+          "name": "Orange/Black Lava Lamp",
+          "printRun": 15
+        },
+        {
+          "name": "Red/Black Lava Lamp",
+          "printRun": 8
+        }
+      ],
       "cards": [
         {
           "number": "RA-AA",
@@ -4773,6 +5642,16 @@
           "number": "RA-ZM",
           "player": "Zach Maxwell",
           "team": "Cincinnati Reds"
+        },
+        {
+          "number": "RA-CRA",
+          "player": "Carson Ragsdale",
+          "team": "Baltimore Orioles"
+        },
+        {
+          "number": "RA-NRA",
+          "player": "Nick Raquet",
+          "team": "St. Louis Cardinals"
         }
       ]
     },
@@ -4781,7 +5660,44 @@
       "name": "Signature Style",
       "category": "autograph",
       "totalCards": 50,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Blue Refractor",
+          "printRun": 150
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Molten Mercury Refractor",
+          "printRun": 20
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "SS-AB",
@@ -5040,7 +5956,20 @@
       "name": "Dual Autographs",
       "category": "autograph",
       "totalCards": 42,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "DA-AO",
@@ -5259,7 +6188,20 @@
       "name": "Triple Autographs",
       "category": "autograph",
       "totalCards": 27,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "TA-AHB",
@@ -5402,7 +6344,7 @@
       "id": "mlb-rookie-debut-patch-autographs",
       "name": "MLB Rookie Debut Patch Autographs",
       "category": "autograph",
-      "totalCards": 197,
+      "totalCards": 199,
       "parallels": [],
       "cards": [
         {
@@ -6389,6 +7331,16 @@
           "number": "RDPA-ZM",
           "player": "Zach Maxwell",
           "team": "Cincinnati Reds"
+        },
+        {
+          "number": "RDPA-BB",
+          "player": "Brendan Beck",
+          "team": "New York Yankees"
+        },
+        {
+          "number": "RDPA-CDL",
+          "player": "Chase DeLauter",
+          "team": "Cleveland Guardians"
         }
       ]
     },
@@ -6397,7 +7349,12 @@
       "name": "Alter Ego Super Heroes",
       "category": "insert",
       "totalCards": 10,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "AE-1",
@@ -6456,7 +7413,40 @@
       "name": "Autumn Ascensions",
       "category": "insert",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Geometric Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "AA-1",
@@ -6615,7 +7605,32 @@
       "name": "Celebracion",
       "category": "insert",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "CT-1",
@@ -6724,7 +7739,36 @@
       "name": "Chromatic Cornerstones",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "CC-1",
@@ -6858,7 +7902,36 @@
       "name": "Clutch Gene",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "CG-1",
@@ -6992,7 +8065,40 @@
       "name": "Diamond Impact",
       "category": "insert",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Geometric Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "DI-1",
@@ -7151,7 +8257,32 @@
       "name": "Diamond Moments",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "DM-51",
@@ -7285,7 +8416,12 @@
       "name": "Glass Canvas",
       "category": "insert",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "GC-1",
@@ -7394,7 +8530,12 @@
       "name": "Helix",
       "category": "insert",
       "totalCards": 10,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "HX-16",
@@ -7596,7 +8737,20 @@
       "name": "Major League Minis",
       "category": "insert",
       "totalCards": 10,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "MM-1",
@@ -7655,7 +8809,20 @@
       "name": "Mickey & Friends Away Jersey",
       "category": "memorabilia",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "MLBH-31",
@@ -7814,7 +8981,12 @@
       "name": "Paradox",
       "category": "insert",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PX-1",
@@ -7973,7 +9145,36 @@
       "name": "Past to Present",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "PTP-26",
@@ -8107,7 +9308,40 @@
       "name": "Perspectives",
       "category": "insert",
       "totalCards": 10,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Geometric Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "P-11",
@@ -8166,7 +9400,12 @@
       "name": "Radiating Rookies",
       "category": "insert",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "RR-21",
@@ -8275,7 +9514,36 @@
       "name": "Rivalries Away",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "RVA-26",
@@ -8409,7 +9677,36 @@
       "name": "Rivalries Home",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "RVH-26",
@@ -8543,7 +9840,28 @@
       "name": "Shadow Etch",
       "category": "insert",
       "totalCards": 20,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "SE-21",
@@ -8652,7 +9970,16 @@
       "name": "Topps Chrome Expose",
       "category": "insert",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "TCE-31",
@@ -8811,7 +10138,36 @@
       "name": "Vibin",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "V-1",
@@ -8945,7 +10301,36 @@
       "name": "Wild Style",
       "category": "insert",
       "totalCards": 25,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "WS-26",
@@ -9079,7 +10464,40 @@
       "name": "Wrecking Crew",
       "category": "insert",
       "totalCards": 30,
-      "parallels": [],
+      "parallels": [
+        {
+          "name": "Geometric Refractor",
+          "printRun": null
+        },
+        {
+          "name": "Green Refractor",
+          "printRun": 99
+        },
+        {
+          "name": "Purple Refractor",
+          "printRun": 75
+        },
+        {
+          "name": "Gold Refractor",
+          "printRun": 50
+        },
+        {
+          "name": "Orange Refractor",
+          "printRun": 25
+        },
+        {
+          "name": "Black Refractor",
+          "printRun": 10
+        },
+        {
+          "name": "Red Refractor",
+          "printRun": 5
+        },
+        {
+          "name": "SuperFractor",
+          "printRun": 1
+        }
+      ],
       "cards": [
         {
           "number": "WC-26",
