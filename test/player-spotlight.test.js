@@ -55,6 +55,24 @@ check('  ...without binding more names than D1 allows in one query', [...G.PLAYE
   const w = fs.readFileSync(path.join(root, 'worker.js'), 'utf8');
   check('only Googlebot is turned away, and the page keeps its ads', /'googlebot: noindex, follow'/.test(w) && /name="googlebot" content="noindex, follow"/.test(w));
   check('the daily build is wired into the cron', /playerSpotlightsDue\(\)[\s\S]{0,120}buildPlayerSpotlights\(\)/.test(w));
+  // The whole job, start to stored result, on a stand-in database. It shipped
+  // once with every part tested and the job itself crashing on its first line.
+  const kv = new Map();
+  const KV = { get: async k => kv.get(k) || null, put: async (k, v) => { kv.set(k, v); }, delete: async k => kv.delete(k), list: async () => ({ keys: [] }) };
+  const st = (sql) => ({
+    bind: () => st(sql), run: async () => ({ results: [], meta: {} }),
+    first: async () => (/sold_date AS d/.test(sql) ? { d: TO } : null),
+    all: async () => ({ results: /image_url\s+FROM sales/.test(sql) ? rows : [], meta: {} }),
+  });
+  const server = require('../server.js');
+  await server.connectDB({ KV, NFLDB: { prepare: st } });
+  const noon = new Date('2027-01-02T15:00:00Z');
+  check('the job is due when there is nothing stored', await server.playerSpotlightsDue(noon) === true);
+  const r = await server.buildPlayerSpotlights();
+  await new Promise(f => setTimeout(f, 50));
+  const stored = JSON.parse(kv.get('playerspot:v1') || 'null');
+  check('the whole job runs and stores the page', r.ok === true && stored && stored.pages['bo-nix'] && stored.pages['bo-nix'].trend.pct === 20, JSON.stringify(r));
+  check('  ...says how it went, and waits an hour', /"state":"done"/.test(kv.get('playerspot:attempt:v1')) && await server.playerSpotlightsDue(noon) === false);
   console.log(failures ? `\n${failures} failed` : '\nall passed');
   process.exit(failures ? 1 : 0);
 })();
