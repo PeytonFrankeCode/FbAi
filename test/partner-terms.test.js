@@ -25,10 +25,14 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
     const stamp = Date.now().toString(36), maker = 'terms' + stamp;
     const tok = (await call('/api/auth/register', { method: 'POST', body: { username: maker, password: 'secret123' } })).body.token;
     const app = { name: 'T', channel: 'https://youtube.com/@t', payout: 't@example.com' };
-    let r = await call('/api/partners/apply', { method: 'POST', token: tok, body: app });
+    let r = await call('/api/partners/apply', { method: 'POST', token: tok, body: { ...app, adult: true } });
     check('applying without accepting the terms is refused', r.status === 400 && /Partner Program Terms/.test(r.body.error));
     r = await call('/api/partners/apply', { method: 'POST', token: tok, body: { ...app, agreeTerms: true } });
+    check('...and so is applying without confirming they are 18 or older', r.status === 400 && /at least 18/.test(r.body.error));
+    r = await call('/api/partners/apply', { method: 'POST', token: tok, body: { ...app, adult: true, agreeTerms: true } });
     check('...with them it goes in, recording the version and when', r.status === 200 && r.body.partner.termsVersion === S.PARTNER_TERMS_VERSION && r.body.partner.termsAcceptedAt && !r.body.partner.needsTerms);
+
+    check('...and that they said they are 18 or older', !!(await (require(path.join(ROOT, 'db.js'))).recordGet('partner:' + maker)).adultConfirmedAt);
 
     // An existing partner from before the terms: no version on record.
     await call('/api/admin/partners/decide', { method: 'POST', admin: true, body: { user: maker, approve: true, code: 'terms' + stamp } });
@@ -63,9 +67,15 @@ process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test-admin';
   check('...ban coupon-site posting and allow a fraud hold on sign-up rewards', has(/coupon, deal or discount aggregator/) && has(/delay, review or deny sign-up rewards/));
   check('...ask for FTC disclosures next to the link, not just in a bio', has(/next to the link or recommendation itself/));
   check('...show the version the server asks for', new RegExp(`Version ${S.PARTNER_TERMS_VERSION} `).test(page));
+  // A minor's contracts can be cancelled and a brand name is not a party: the
+  // terms must say who the agreement is with before a partner signs them.
+  const operator = ((page.match(/<span data-operator>([^<]*)<\/span>/) || [])[1] || '').trim();
+  check('the terms name the legal operator (replace [OPERATOR LEGAL NAME] in partner-terms.html before this ships)', operator.length > 3 && !/[\[\]]|OPERATOR|TODO|TBD/.test(operator), operator);
+  const privacy = fs.readFileSync(path.join(ROOT, 'public', 'privacy.html'), 'utf8');
+  check('the privacy policy says what is kept about partners', /<h3>Partners<\/h3>/.test(privacy) && /PayPal email/.test(privacy) && /tax form/.test(privacy));
   check('the page is served', /'partner-terms'/.test(fs.readFileSync(path.join(ROOT, 'worker.js'), 'utf8')));
   const app = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8'), aff = fs.readFileSync(path.join(ROOT, 'public', 'affiliate.html'), 'utf8');
-  check('the application form (on /affiliate, the only one) has the terms checkbox', /name="agreeTerms"/.test(aff) && /class action and jury trial waivers/.test(aff) && /\/partner-terms/.test(aff) && !/name="agreeTerms"/.test(app));
+  check('the application form (on /affiliate, the only one) has the terms and 18+ checkboxes', /name="adult"/.test(aff) && /name="agreeTerms"/.test(aff) && /class action and jury trial waivers/.test(aff) && /\/partner-terms/.test(aff) && !/name="agreeTerms"/.test(app));
   console.log(failures ? `\n${failures} partner-terms check(s) failed` : '\nall partner-terms checks passed');
   process.exit(failures ? 1 : 0);
 })();

@@ -68,7 +68,7 @@ const call = (p, { method = 'GET', token, body } = {}) => fetch(base + p, {
     && /id="gr-ads"/.test(read('public/admin.html')));
   check('only an account made in the last ten minutes can claim', /GROWTH_CLAIM_MS = 10 \* 60 \* 1000/.test(src) && /Date\.now\(\) - Date\.parse\(u\.createdAt \|\| 0\) < GROWTH_CLAIM_MS/.test(src));
   // The account's own source first (_checkoutRef), else a partner link from the last 24 hours.
-  check('checkout carries the source to Stripe', /\.\.\.\(\(await _checkoutRef\(req, username\)\) \? \{ ref: await _checkoutRef\(req, username\) \} : \{\}\)/.test(src) && /const own = _growthRefOf\(username\);\s+if \(own\) return own;/.test(src));
+  check('checkout carries the source to Stripe', /const ref = partner && !partner\.house \? partner\.code : await _checkoutRef\(req, username\);/.test(src) && /\.\.\.\(ref \? \{ ref \} : \{\}\)/.test(src) && /const own = _growthRefOf\(username\);\s+if \(own\) return own;/.test(src));
   check('a trial or a sale is counted for the source (no link counts as "No link")', /_growthBump\(subs\[username\]\.ref, session\.metadata\?\.trial \? 'trials' : 'paid'\)/.test(src));
   check('a trial that turns paid is counted', /was === 'trialing' && data\.status === 'active'\) await _growthBump\(data\.ref \|\| 'org-none', 'converted'\)/.test(src));
 

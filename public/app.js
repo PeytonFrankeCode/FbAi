@@ -5767,6 +5767,7 @@ const PLAN_FALLBACK = [
 ];
 let _plans = null;
 let _planTrial = null; // { days, tokens, remind } while this account can still start the free trial
+let _planCode = null;  // { code, percent, months } once a partner's code is accepted
 const _usd = (c) => '$' + (c / 100).toFixed(2);
 const _num = (n) => Number(n).toLocaleString('en-US');
 const _tok = (n) => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)} million` : _num(n));
@@ -5788,18 +5789,22 @@ function _planCard(p, current) {
   const mine = current === p.id;
   const best = p.id === 'veteran';
   const trial = p.tokens && !current && _planTrial;
+  // A partner's code (owner, Dec 2026): what each plan really costs with it.
+  const off = !current && _planCode;
+  const less = (c) => _usd(Math.round(c * (100 - off.percent) / 100));
   const lines = p.tokens
-    ? [...(trial ? [`<b>$0 today.</b> Free until ${_trialEnds(_planTrial.days)}, then ${_usd(p.monthly)}/month`] : []), `No ads anywhere`, `<b>About ${_num(p.answers)} AI answers</b> a month`, `or about ${_num(p.deep)} Deep answers`, `${_tok(p.tokensShown || p.tokens)}+ AI tokens each month`]
+    ? [...(trial ? [`<b>$0 today.</b> Free until ${_trialEnds(_planTrial.days)}, then ${off ? less(p.monthly) : _usd(p.monthly)}/month`] : []), `No ads anywhere`, `<b>About ${_num(p.answers)} AI answers</b> a month`, `or about ${_num(p.deep)} Deep answers`, `${_tok(p.tokensShown || p.tokens)}+ AI tokens each month`]
     : [`No ads anywhere`, `No Huddle AI`, `Supports the free site`];
   return `<div class="plan-card${best ? ' plan-best' : ''}${mine ? ' plan-mine' : ''}" data-tier="${p.id}">
     ${best ? '<span class="plan-badge">Most popular</span>' : ''}${mine ? '<span class="plan-badge plan-badge-mine">Your plan</span>' : ''}
     <div class="plan-name">${escHtml(p.name)}</div>
     <div class="plan-price">${_usd(p.monthly)}<span>/month</span></div>
+    ${off ? `<div class="plan-off"><b>${less(p.monthly)}/month</b> for your first ${off.months} months</div>` : ''}
     <ul class="plan-lines">${lines.map(l => `<li>${l}</li>`).join('')}</ul>
     ${mine ? '<button type="button" class="plan-btn" disabled>Current plan</button>'
       : `<button type="button" class="plan-btn" data-tier="${p.id}" data-period="monthly"${trial ? ' data-trial="1"' : ''}>${current ? 'Switch to this' : trial ? `Start ${_planTrial.days}-day free trial` : 'Choose'}</button>`}
     ${trial && !mine ? '<p class="plan-trial-note">Card needed, nothing charged today</p>' : ''}
-    ${p.yearly && !mine ? `<button type="button" class="plan-yearly" data-tier="${p.id}" data-period="yearly">or ${_usd(p.yearly)} a year</button>` : ''}
+    ${p.yearly && !mine ? `<button type="button" class="plan-yearly" data-tier="${p.id}" data-period="yearly">or ${_usd(p.yearly)} a year${off ? ` (${less(p.yearly)} the first year)` : ''}</button>` : ''}
   </div>`;
 }
 function _adFreeModal() {
@@ -5818,6 +5823,9 @@ function _adFreeModal() {
       <h3 id="adfree-title" class="adfree-title">Choose your plan</h3>
       <p class="adfree-sub">Every search, price and tool on The Card Huddle stays free. A plan removes the ads, and Huddle+ adds <b>Huddle AI</b>: what any card is worth, whether to grade it, and how a player's market is moving, from real sales.</p>
       <div id="trial-strip-slot"></div>
+      <form class="plan-code" id="plan-code"><label for="plan-code-in">Discount code</label>
+        <input id="plan-code-in" name="code" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Optional" />
+        <button type="submit">Apply</button><p id="plan-code-msg" role="status" aria-live="polite"></p></form>
       <div class="plan-grid" id="plan-grid"></div>
       <p class="adfree-fine" id="adfree-fine">A Deep answer thinks harder on a stronger model and uses about 20 times the tokens of a normal answer. New tokens arrive on the 1st of each month; unused ones do not roll over. Change or cancel anytime. Secure checkout by Stripe.</p>
       <div class="adfree-done hidden" id="adfree-done"><button type="button" class="adfree-manage" id="adfree-manage">Manage billing</button></div>
@@ -5829,12 +5837,30 @@ function _adFreeModal() {
     if (b && !b.disabled) _startAdFreeCheckout(b.dataset.tier, b.dataset.period, b);
   });
   m.querySelector('#adfree-manage').addEventListener('click', _openAdFreeBilling);
+  m.querySelector('#plan-code').addEventListener('submit', (e) => { e.preventDefault(); _applyPlanCode(); });
   return m;
+}
+// Checks a partner's code and shows the prices with it. An empty box takes it off.
+async function _applyPlanCode() {
+  const m = document.getElementById('adfree-modal');
+  const msg = m.querySelector('#plan-code-msg'), typed = m.querySelector('#plan-code-in').value.trim();
+  _planCode = null; msg.className = ''; msg.textContent = '';
+  if (typed) {
+    try {
+      const r = await authFetch('/api/partners/code?c=' + encodeURIComponent(typed));
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.percent) { _planCode = { ...d, typed: typed.toUpperCase() }; msg.className = 'ok'; msg.textContent = `${d.percent}% off your first ${d.months} months.`; }
+      else { msg.className = 'err'; msg.textContent = d.error || 'Could not check that code. Try again.'; }
+    } catch (_) { msg.className = 'err'; msg.textContent = 'Could not check that code. Try again.'; }
+  }
+  _paintPlans(m);
+  return !typed || !!_planCode;
 }
 function _paintPlans(m) {
   const st = _adFreeState || {};
   const current = getSessionToken() && st.on ? (st.tier || (st.owner ? null : 'rookie')) : null;
   m.querySelector('#plan-grid').innerHTML = (_plans || PLAN_FALLBACK).map(p => _planCard(p, current)).join('');
+  m.querySelector('#plan-code').classList.toggle('hidden', !!current || !!st.owner);
   const strip = m.querySelector('#trial-strip-slot');
   if (strip) strip.innerHTML = current ? '' : _trialStrip();
   m.querySelector('#adfree-title').textContent = st.owner ? 'Plans (you have everything as the owner)' : current ? 'Your plan' : 'Choose your plan';
@@ -5870,6 +5896,11 @@ document.addEventListener('keydown', (e) => {
 });
 async function _startAdFreeCheckout(tier, period, btn) {
   const msg = document.getElementById('adfree-msg');
+  // A code typed but not applied yet: apply it first, and stop there so the
+  // new price (or what is wrong with the code) is seen before paying.
+  const codeIn = document.getElementById('plan-code-in');
+  const typed = codeIn && !codeIn.form.classList.contains('hidden') ? codeIn.value.trim() : '';
+  if (typed.toUpperCase() !== ((_planCode && _planCode.typed) || '')) { await _applyPlanCode(); return; }
   if (!getSessionToken()) {
     // An account to put the plan on first; the box comes back after logging in.
     try { localStorage.setItem('chAdFreeAfterLogin', tier || 'rookie'); } catch (_) {}
@@ -5885,7 +5916,7 @@ async function _startAdFreeCheckout(tier, period, btn) {
     : 'Opening secure checkout…';
   try {
     const r = await authFetch('/api/stripe/create-checkout-adfree', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, period }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, period, ...(_planCode ? { code: _planCode.code } : {}) }),
     });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.url) { location.href = d.url; return; }
@@ -5897,6 +5928,7 @@ async function _startAdFreeCheckout(tier, period, btn) {
       return;
     }
     if (r.status === 401) { closeAdFree(); showLogin(); return; }
+    if (d.badCode) _planCode = null;
     msg.textContent = d.error || 'Checkout is not available right now. Please try again soon.';
   } catch (_) {
     msg.textContent = 'Could not reach checkout. Check your connection and try again.';
