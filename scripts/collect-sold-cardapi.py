@@ -650,6 +650,20 @@ def ensure_tracking() -> None:
     d1("CREATE INDEX IF NOT EXISTS vendor_sales_by_date ON vendor_sales (vendor, sold_date)")
 
 
+def already_ran_today() -> bool:
+    """Whether a collection already finished today (UTC). The vendor's
+    allowance alone can't tell when it is larger than what one run spends: on
+    1 Jan 2027 the key still had Builder's 50,000 rows with Starter's 9,700 to
+    spend, so a second start bought the same sales again."""
+    d1("CREATE TABLE IF NOT EXISTS cardapi_runs (ran_on TEXT PRIMARY KEY, added INTEGER NOT NULL)")
+    return bool(d1(f"SELECT 1 AS x FROM cardapi_runs WHERE ran_on = '{datetime.now(timezone.utc):%Y-%m-%d}'"))
+
+
+def mark_ran_today(added: int) -> None:
+    d1(f"INSERT INTO cardapi_runs (ran_on, added) VALUES ('{datetime.now(timezone.utc):%Y-%m-%d}', {int(added)}) "
+       "ON CONFLICT(ran_on) DO UPDATE SET added = added + excluded.added")
+
+
 def already_in_d1(ids: list[str]) -> set[str]:
     have: set[str] = set()
     for i in range(0, len(ids), 90):
@@ -1099,6 +1113,9 @@ def main() -> int:
     # row tells how much of today's allowance is left; nearly none means
     # today's run already happened (a 429 means the same, and costs nothing).
     if PAID and not DRY_RUN and os.environ.get("CARDAPI_DAY") is None:
+        if already_ran_today():
+            log("today's collection already ran; nothing to do")
+            return 0
         left = allowance_left()
         if left == 0 or (left is not None and left < ALLOWANCE_DONE_BELOW):
             log(f"today's allowance already used ({left} rows left): today's collection already ran; nothing to do")
@@ -1107,6 +1124,7 @@ def main() -> int:
         + ("" if PAID else " (free key: evaluation only, nothing will be uploaded)"))
     budget = ROWS
     spent, added_total, stopped = process_day()
+    spent_total = spent
 
     # Complete pass (owner, Nov 2026: fresh data matters most, but a day keeps
     # filling in for about two weeks). The fresh pass above takes the day from
@@ -1121,8 +1139,13 @@ def main() -> int:
         DAY, ROWS, MIN_PRICE = day, left, BACKFILL_FLOOR
         s_, a_, stopped = process_day()
         added_total += a_
+        spent_total += s_
     log("")
     log(f"TOTAL: {added_total:,} new sales added this run")
+    # Only a run that fetched and stored a day counts, so one that failed or
+    # got next to nothing is tried again.
+    if spent_total >= 1000 and PAID and not DRY_RUN and os.environ.get("CARDAPI_DAY") is None:
+        mark_ran_today(added_total)
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
