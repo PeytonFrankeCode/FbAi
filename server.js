@@ -23308,14 +23308,22 @@ async function _buildPlayerSpotlights() {
   const db = getNflDb();
   if (!db) return { ok: false, reason: 'no D1 binding' };
   // An hour between tries, so a bad day is not a query every cron run.
-  await cachePut(SPOT_ATTEMPT_KEY, { at: new Date().toISOString() }, 3600).catch(() => {});
+  // cachePut returns nothing, so there is no promise to catch. The outcome is
+  // kept too: "started" an hour later means the run never finished.
+  const mark = (state, extra) => cachePut(SPOT_ATTEMPT_KEY, { at: new Date().toISOString(), state, ...(extra || {}) }, 3600);
+  const fail = (reason) => { mark('failed', { reason }); return { ok: false, reason }; };
+  mark('started');
+  try { return await _spotlightRun(db, mark, fail); }
+  catch (err) { return fail(String(err && err.message || err).slice(0, 200)); }
+}
+async function _spotlightRun(db, mark, fail) {
   await _nflHasSportColumn(db);
   const where = `price_cents > 0 AND confidence >= ${NFLDB_MIN_CONFIDENCE} AND COALESCE(currency, 'USD') = 'USD'` + (await _noBestOfferSql(db)) + _footballSql();
   const idx = await _loadJson('players/index.json');
   const people = ((idx && idx.players) || []).filter(p => GOOGLE_PAGES.PLAYERS.has(p.slug));
   const newest = await _d1Retry(() => db.prepare('SELECT sold_date AS d FROM sales ORDER BY sold_date DESC LIMIT 1').first(), 4000);
   const to = String((newest && newest.d) || '').slice(0, 10);
-  if (!people.length || !to) return { ok: false, reason: 'no players or no sales' };
+  if (!people.length || !to) return fail('no players or no sales');
   const since = SPOTLIGHT.addDays(to, -(2 * SPOTLIGHT.DAYS - 1));
   const pages = {};
   let read = 0, failed = 0;
@@ -23340,8 +23348,9 @@ async function _buildPlayerSpotlights() {
   }
   const made = Object.keys(pages).length;
   // Yesterday's stays up rather than being replaced by a broken day's.
-  if (!made || failed > 5) return { ok: false, reason: `${made} pages, ${failed} failed queries` };
-  await cachePut(SPOTLIGHT.SPOT_KEY, { at: new Date().toISOString(), to, pages }, 3 * 86400);
+  if (!made || failed > 5) return fail(`${made} pages, ${failed} failed queries`);
+  cachePut(SPOTLIGHT.SPOT_KEY, { at: new Date().toISOString(), to, pages }, 3 * 86400);
+  mark('done', { pages: made, read, failed });
   return { ok: true, pages: made, of: people.length, read, failed };
 }
 
