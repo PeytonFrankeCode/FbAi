@@ -366,7 +366,8 @@ const INDEX_MIN_PRODUCT_CARDS = 50;
 // OTHER_SPORT_PLAYERS biggest players each, and their players hub. Still kept
 // out of search by the Worker while those sports are in testing.
 //
-// Every football page built is offered to search; isIndexed() is that set.
+// Every football page built is open to search; isIndexed() is that set. Google
+// alone is offered fewer: worker.js heldFromGoogle, google-pages.js (Jan 2027).
 const PAGE_CAP = 4000;
 const OTHER_SPORT_PLAYERS = 150;
 const INDEX_FLOOR = { product: INDEX_MIN_PRODUCT_CARDS, subset: INDEX_MIN_SUBSET_CARDS, player: INDEX_MIN_PLAYER_CARDS };
@@ -1310,6 +1311,10 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
       }
     }
     html += `    <section class="lp-subset" id="y${y}">\n      <h2>${y ? esc(S.yearLabel(y)) + ' ' : ''}${esc(p.name)} ${y === minYear ? 'Rookie ' : ''}Cards</h2>\n`;
+    // The rookie and newest years open; the ones between fold up, so the
+    // page is not a wall of checklist (Jan 2027).
+    const folded = y !== minYear && y !== newestYear && shownYears.size > 2;
+    if (folded) html += `      <details class="lp-fold"><summary>Show the ${esc(S.yearLabel(y))} cards <span class="lp-count">${yearCount(y)}</span></summary>\n`;
     for (const set of setList) {
       const n = take.get(set);
       if (n < set.cards.length) truncated = true;
@@ -1337,6 +1342,7 @@ ${teamLinks.length ? `    <p class="lp-teamline">Teams: ${teamLinks.map(t => `<a
       }
       html += `      </ul>\n`;
     }
+    if (folded) html += `      </details>\n`;
     html += `    </section>\n`;
   }
   if (truncated) {
@@ -1741,6 +1747,12 @@ h3.lp-setrow{font-size:1.02rem;font-weight:600;margin:1.1rem 0 .4rem;display:fle
 .lp-prices{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin:1.25rem 0}
 .lp-prices h2{margin:0 0 .5rem;font-size:1.1rem}
 .lp-price-lede{margin:0 0 .9rem}
+.lp-spot td{vertical-align:middle}.lp-spot td:nth-child(3){white-space:nowrap}
+.lp-spot h3{margin:1.1rem 0 .4rem;font-size:1rem}
+.lp-up{color:#5ece99}.lp-down{color:#ff8a8a}
+.lp-moves{margin:0;padding-left:1.1rem;line-height:1.7}
+.lp-grades th:nth-child(2),.lp-grades td:nth-child(2){text-align:right;white-space:nowrap}
+.lp-fold summary{cursor:pointer;padding:.5rem 0;color:var(--accent,#5ece99);font-weight:600}
 .lp-price-table{width:100%;border-collapse:collapse;font-size:.92rem}
 .lp-price-table caption{text-align:left;font-size:.82rem;padding-bottom:.4rem}
 .lp-price-table th,.lp-price-table td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border)}
