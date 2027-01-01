@@ -138,6 +138,7 @@ function thumb(url, alt) {
 // behind it is one tap away, on this site. The label is "player #number" on a
 // set page and "year set #number" on a player page, so the page's noun fills
 // in whichever half the label leaves out.
+const capWords = (s) => String(s || '').replace(/(^|\s)([a-z])/g, (m, sp, ch) => sp + ch.toUpperCase());
 function cardSearchHref(noun, label) {
   const q = `${noun && noun !== 'this set' ? noun + ' ' : ''}${label || ''}`.replace(/\s+/g, ' ').trim();
   // After a #, not a ?: see prefillHref in scripts/build-landing-pages.js.
@@ -173,7 +174,7 @@ function render(summary, opts) {
   html += `  <h2>Recent eBay sold prices</h2>\n`;
   html += `  <p class="lp-price-lede">`;
   html += `<strong>${summary.sales.toLocaleString('en-US')}</strong> completed sales `;
-  html += `across <strong>${summary.cards.toLocaleString('en-US')}</strong> different cards in ${esc(noun)}, `;
+  html += `across <strong>${summary.cards.toLocaleString('en-US')}</strong> ${o.kind === 'player' ? `different ${esc(noun)} cards` : `different cards in ${esc(noun)}`}, `;
   html += `${dates}. Median sale <strong>${esc(money(summary.median))}</strong>${range}.`;
   html += `</p>\n`;
 
@@ -188,7 +189,7 @@ function render(summary, opts) {
     html += `    <tbody>\n`;
     for (const r of summary.top) {
       html += `      <tr><td class="lp-thumb-cell">${thumb(r.img, r.label)}</td>`;
-      html += `<td><a href="${esc(cardSearchHref(noun, r.label))}">${esc(r.label)}</a></td><td>${r.sales.toLocaleString('en-US')}</td>`;
+      html += `<td><a href="${esc(cardSearchHref(noun, r.label))}">${esc(o.kind === 'player' ? capWords(r.label) : r.label)}</a></td><td>${r.sales.toLocaleString('en-US')}</td>`;
       html += `<td>${esc(money(r.median))}</td></tr>\n`;
     }
     html += `    </tbody>\n  </table>\n`;

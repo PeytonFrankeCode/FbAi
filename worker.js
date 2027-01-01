@@ -6,6 +6,7 @@ import { moderateText, stripBidi } from './moderation.js';
 import { noteRequest, newTally, mergeTallies, FLUSH_MS, isBlockedBot, TALLY_COUNTS } from './traffic-core.js';
 import { keyForUrl as photoKeyForUrl } from './photo-archive-core.js';
 import { isEarner } from './search-earners.js';
+import { forGoogle } from './google-pages.js';
 import { GameDay as GameDayRules, runOp as gameOp } from './game-core.js';
 
 // This isolate's visitor tally (traffic-core.js), written to its own KV key
@@ -179,7 +180,7 @@ async function init(env) {
   // wrap module.exports under `.default`, so reach through both shapes.
   const mod = await import('./server.js');
   const exports = (mod && mod.default) ? mod.default : mod;
-  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml } = exports;
+  const { app, connectDB, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml, buildPlayerSpotlights, playerSpotlightsDue, renderSpotlight } = exports;
   if (typeof connectDB !== 'function' || !app) {
     throw new Error('server.js did not export { app, connectDB } — got keys: ' + Object.keys(exports || {}).join(','));
   }
@@ -191,7 +192,7 @@ async function init(env) {
   // Anything the scheduled handler needs must be listed here as well as
   // exported from server.js. This is a whitelist, and forgetting a name here
   // does not fail — the cron just never calls it.
-  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml };
+  serverInit = { app, getSessionUserByToken, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, trialReminders, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, cacheGet, renderPriceBlock, pricedHead, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick, priceCardCore, newsForPlayerHtml, buildPlayerSpotlights, playerSpotlightsDue, renderSpotlight };
   return serverInit;
 }
 
@@ -665,6 +666,19 @@ async function cardPriceList(env, core, pageKey) {
   return hit.pages[pageKey] || null;
 }
 
+// "The last 30 days" on a player's page (player-spotlight.js), one KV value
+// kept for an hour like the price map.
+let _spots = null, _spotsAt = 0;
+async function playerSpots(env) {
+  const now = Date.now();
+  if (_spots && now - _spotsAt < (_spots.empty ? 300000 : PRICE_BLOCKS_ISOLATE_TTL)) return _spots.pages;
+  let v = null;
+  try { const { cacheGet } = await init(env); v = cacheGet ? await cacheGet('playerspot:v1') : null; }
+  catch (err) { console.error('player spotlights unavailable:', err && err.message); }
+  _spots = { pages: (v && v.pages) || {}, empty: !(v && v.pages) }; _spotsAt = now;
+  return _spots.pages;
+}
+
 // A subset page lists cards of its product, so it reads the product's list.
 export function cardListKeyForPath(pathname) {
   const key = priceKeyForPath(pathname);
@@ -966,19 +980,27 @@ export function newRelease(path, now = Date.now()) {
   return +m[1] >= d.getUTCFullYear() - (d.getUTCMonth() < 7 ? 1 : 0);
 }
 
+// Google is asked to list only our best pages (google-pages.js, owner, Jan
+// 2027). The rest stay open to every other search engine, so this names
+// Googlebot and nobody else. New releases are let in on their own.
+export const heldFromGoogle = (path, now) => !forGoogle(path) && !newRelease(path, now);
+export class GooglebotNoindex {
+  element(el) { el.after('\n  <meta name="googlebot" content="noindex, follow" />', { html: true }); }
+}
+
 export function filterSitemap(xml, blocks, now) {
   const pages = (blocks && blocks.pages) || {};
   if (!Object.keys(pages).length) {                  // no map: only the pruning
     return xml.replace(/[ \t]*<url>[\s\S]*?<\/url>\s*/g, (entry) => {
       const loc = (entry.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
-      try { return prunedPath(new URL(loc).pathname) ? '' : entry; } catch (_) { return entry; }
+      try { const p = new URL(loc).pathname; return prunedPath(p) || heldFromGoogle(p, now) ? '' : entry; } catch (_) { return entry; }
     });
   }
   return xml.replace(/[ \t]*<url>[\s\S]*?<\/url>\s*/g, (entry) => {
     const loc = (entry.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
     let path = '';
     try { path = new URL(loc).pathname; } catch (_) { return entry; }
-    if (prunedPath(path)) return '';
+    if (prunedPath(path) || heldFromGoogle(path, now)) return '';
     const key = pricedPageKey(path);
     return key && !pages[key] && !isEarner(path) && !newRelease(path, now) ? '' : entry;
   });
@@ -1349,7 +1371,10 @@ export default {
               }
               const pruned = resp.status === 200 && prunedPath(url.pathname);
               if (hideFromSearch || pruned) h.set('X-Robots-Tag', 'noindex, follow');
+              const notForGoogle = resp.status === 200 && !hideFromSearch && !pruned && heldFromGoogle(url.pathname);
+              if (notForGoogle) h.set('X-Robots-Tag', 'googlebot: noindex, follow');
               let out = new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h });
+              if (notForGoogle) out = new HTMLRewriter().on('meta[name="robots"]', new GooglebotNoindex()).transform(out);
               if (hideFromSearch || pruned) out = new HTMLRewriter().on('meta[name="robots"]', new RobotsNoindex()).transform(out);
 
               // Fill the sold-price block on checklist and player pages.
@@ -1414,7 +1439,10 @@ export default {
                 try {
                   const { newsForPlayerHtml } = await init(env);
                   const html = newsForPlayerHtml ? newsForPlayerHtml(newsSlug) : '';
-                  if (html) out = new HTMLRewriter().on('div[data-price-key]', { element(el) { el.after(html, { html: true }); } }).transform(out);
+                  const { renderSpotlight } = await init(env);
+                  const spot = (await playerSpots(env))[newsSlug];
+                  const top = spot && renderSpotlight ? renderSpotlight(spot, spot.name) : '';
+                  if (html || top) out = new HTMLRewriter().on('div[data-price-key]', { element(el) { if (top) el.before(top, { html: true }); if (html) el.after(html, { html: true }); } }).transform(out);
                 } catch (newsErr) {
                   console.error('news links skipped:', newsErr && newsErr.message);
                 }
@@ -1553,7 +1581,7 @@ export default {
     }
     ctx.waitUntil((async () => {
       try {
-        const { checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick } = await init(env);
+        const { buildPlayerSpotlights, playerSpotlightsDue, checkAlerts, processScanLeadDrip, backfillPlayerAliases, archiveListingPhotos, buildPriceBlocks, warmSoldStats, warmMarket, checkCollectionHealth, sendMarketDigest, warmParallelLadder, parallelLadderMissing, runEstimatorBacktest, priceBlocksMissing, flushD1Usage, flushTraffic, bizRevalueAll, collectionWeekly, bountyTick, auctionPilotTick } = await init(env);
         // The auction watcher pilot (owner, Nov 2026): a few auctions watched
         // to their end each tick, kept apart from the site's sales. First in
         // the tick: after the heavy jobs D1 answered "overloaded" (28 Nov),
@@ -1647,6 +1675,11 @@ export default {
             if (r && r.ok && Array.isArray(r.changed) && r.changed.length) {
               await indexNowChanged(env, r.changed).catch(err => console.error('[Cron] indexnow failed:', err && err.message || err));
             }
+          }
+          // The player pages' "last 30 days", in a run the price build is not in.
+          if (!due && typeof buildPlayerSpotlights === 'function' && await playerSpotlightsDue().catch(() => false)) {
+            const s = await buildPlayerSpotlights().catch(err => ({ ok: false, reason: err && err.message || err }));
+            console.log('[Cron] player spotlights:', JSON.stringify(s));
           }
         } else {
           console.error('[Cron] buildPriceBlocks missing from init() — not wired through');
