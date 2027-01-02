@@ -59,7 +59,9 @@ const DATACENTER_ASNS = new Map([
 // carries none of them. "hosting" also counts at the end of a longer word
 // ("EGIHosting"), which a whole-word match let through. Cloudflare (13335) is left out on purpose: iCloud
 // Private Relay and WARP put real iPhone users on it.
-const HOSTING_ORG = /hosting\b|\b(hostroyale|host(ers?)?|servers?|data ?cent(er|re)s?|dedicated|vps|colo(cation)?|seedbox|proxy|proxies|cloud)\b|code200|introserv|datacamp|leaseweb|hetzner|contabo|ovh|linode|vultr|choopa/i;
+// The last two are server companies whose names say nothing, renting addresses
+// across other owners' networks, so a network number alone misses them (Jan 2 2027).
+const HOSTING_ORG = /hosting\b|\b(hostroyale|host(ers?)?|servers?|data ?cent(er|re)s?|dedicated|vps|colo(cation)?|seedbox|proxy|proxies|cloud)\b|code200|introserv|datacamp|leaseweb|hetzner|contabo|ovh|linode|vultr|choopa|traffictransitsolution|web2objects/i;
 const isHostingOrg = (org) => !!org && HOSTING_ORG.test(String(org));
 
 const BOT_UA = /bot|crawl|spider|slurp|bingpreview|headless|phantom|puppeteer|playwright|selenium|curl|wget|python-requests|python-urllib|aiohttp|httpclient|scrapy|axios|go-http|java\/|okhttp|libwww|node-fetch|undici|feedfetcher|facebookexternalhit|embedly|semrush|ahrefs|mj12|dotbot|petalbot|dataforseo|bytespider|gptbot|claudebot|ccbot|perplexity|amazonbot|applebot|yandex|baiduspider|sogou|keenable/i;

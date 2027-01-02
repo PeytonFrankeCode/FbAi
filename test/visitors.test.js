@@ -40,6 +40,9 @@ check('a browser-looking visitor from AWS is a datacentre visitor', T.classify({
   // Dec 29 2026: US hosts loading the home page, counted as people and shown ads.
   const real = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
   check('BigTip and DynaNode are hosts, not people', T.classify({ ua: real, asn: 397731, asOrg: 'BigTip, Inc.' }) === 'datacenter' && T.classify({ ua: real, asn: 400463, asOrg: 'DynaNode LLC' }) === 'datacenter');
+  // Jan 2 2027: server companies renting addresses on several owners' networks.
+  check('TrafficTransitSolution and Web2Objects are hosts on any network', [[26548, 'TrafficTransitSolution LLC'], [35830, 'TrafficTransitSolution LLC'], [3257, 'Web2Objects LLC']].every(([asn, asOrg]) => T.classify({ ua: real, asn, asOrg }) === 'datacenter'));
+  check('the home ISPs beside them stay people', [[6079, 'RCN'], [7922, 'Comcast Cable Communications, LLC'], [13335, 'SpaceX Services, Inc.'], [3257, 'GTT Communications Inc.']].every(([asn, asOrg]) => T.classify({ ua: real, asn, asOrg }) === 'human'));
   check('a half-written Chrome name is a bot, on any network', T.classify({ ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36', asn: 13335 }) === 'declaredBot' && T.classify({ ua: 'Mozilla/5.0', asn: 7922 }) === 'declaredBot');
   const people = [real, real + ' Edg/143.0.0.0', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
     'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0.0.0 Mobile/15E148 Safari/604.1',
